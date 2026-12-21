@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Administrasi & Keuangan RT 02 RW 10 — Perumahan Graha Gilang Purnama</title>
+    <meta name="description" content="Aplikasi administrasi warga, iuran, kas, laporan keuangan, dan surat pengantar RT 02 RW 10 Perumahan Graha Gilang Purnama.">
+    <meta property="og:title" content="Administrasi & Keuangan RT 02 RW 10 — Perumahan Graha Gilang Purnama">
+    <meta property="og:description" content="Aplikasi administrasi warga, iuran, kas, laporan keuangan, dan surat pengantar RT 02 RW 10 Perumahan Graha Gilang Purnama.">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Supabase JS Client (CDN untuk Hosting Statis / Vercel) -->
@@ -233,7 +236,7 @@
                 <button onclick="openSupabaseModal(); toggleMobileSidebar(false)" id="header-supabase-badge" class="hidden w-full bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-200 text-xs font-medium px-3 py-2.5 rounded-lg transition items-center justify-between gap-2 cursor-pointer" title="Pengaturan Koneksi Database Supabase & Deploy Vercel">
                     <span class="flex items-center gap-2 min-w-0">
                         <span id="supabase-status-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
-                        <span id="supabase-status-text" class="truncate">Lokal (Hubungkan Cloud)</span>
+                        <span id="supabase-status-text" class="truncate">Hubungkan Supabase</span>
                     </span>
                     <i class="fa-solid fa-database text-slate-400 shrink-0"></i>
                 </button>
@@ -495,7 +498,7 @@
                             <i class="fa-solid fa-sitemap text-[10px]"></i> Kepengurusan
                         </span>
                         <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">Pengurus RW 10 &amp; RT 02 Aktif</h2>
-                        <p id="dash-periode-label" class="text-xs text-slate-500 mt-0.5">Periode Masa Bakti: 2025 – 2028</p>
+                        <p id="dash-periode-label" class="text-xs text-slate-500 mt-0.5">Periode Masa Bakti: Belum diatur</p>
                     </div>
                     <button onclick="switchTab('pengurus')" class="text-xs text-teal-700 hover:underline font-semibold cursor-pointer self-start sm:self-center whitespace-nowrap">Lihat Bagan Struktur Organisasi →</button>
                 </div>
@@ -832,9 +835,9 @@
                                 Periode Aktif
                             </span>
                             <span class="text-slate-600">&middot;</span>
-                            <span id="pengurus-sk-badge" class="font-mono text-slate-300">SK RW 10 No: 05/RW.10/GGP-KDR/2025</span>
+                            <span id="pengurus-sk-badge" class="font-mono text-slate-300">SK Belum Diatur</span>
                         </div>
-                        <h2 id="pengurus-periode-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white headline-balance">Masa Bakti Tahun 2025 – 2028</h2>
+                        <h2 id="pengurus-periode-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white headline-balance">Periode Belum Diatur</h2>
                         <p class="text-xs sm:text-sm text-slate-400">Struktur Kepengurusan RT 02 / RW 10 Perumahan Graha Gilang Purnama Kedungrejo (Blok B & Blok C)</p>
                     </div>
 
@@ -1126,13 +1129,13 @@
                             <p>Mengetahui,</p>
                             <p class="font-semibold">Ketua RT 02 / RW 10 Graha Gilang Purnama</p>
                             <div class="h-14"></div>
-                            <p class="font-bold underline ttd-ketua-rt">Bpk. H. Ahmad Fauzi, S.T.</p>
+                            <p class="font-bold underline ttd-ketua-rt">( .............................. )</p>
                         </div>
                         <div>
                             <p>Kedungrejo, <span class="lap-tanggal-cetak">-</span></p>
                             <p class="font-semibold">Sekretaris RT 02 / RW 10</p>
                             <div class="h-14"></div>
-                            <p class="font-bold underline ttd-sekretaris-rt">Bpk. Arif Rahman Hakim</p>
+                            <p class="font-bold underline ttd-sekretaris-rt">( .............................. )</p>
                         </div>
                     </div>
                     <p class="text-[11px] text-slate-400 italic text-right pt-2 border-t border-slate-100">Dicetak pada: <span class="lap-tanggal-cetak">-</span></p>
@@ -1264,19 +1267,19 @@
                             <p>Mengetahui,</p>
                             <p class="font-semibold">Ketua RT 02 / RW 10</p>
                             <div class="h-14"></div>
-                            <p class="font-bold underline ttd-ketua-rt">Bpk. H. Ahmad Fauzi, S.T.</p>
+                            <p class="font-bold underline ttd-ketua-rt">( .............................. )</p>
                         </div>
                         <div>
                             <p>&nbsp;</p>
                             <p class="font-semibold">Bendahara Kas Bapak-bapak</p>
                             <div class="h-14"></div>
-                            <p class="font-bold underline ttd-bendahara-bpk">Bpk. Hendra Wijaya</p>
+                            <p class="font-bold underline ttd-bendahara-bpk">( .............................. )</p>
                         </div>
                         <div>
                             <p>Kedungrejo, <span class="lap-tanggal-cetak">-</span></p>
                             <p class="font-semibold">Bendahara Kas Ibu-ibu (PKK)</p>
                             <div class="h-14"></div>
-                            <p class="font-bold underline ttd-bendahara-ibu">Ibu Siti Aminah Fauzi</p>
+                            <p class="font-bold underline ttd-bendahara-ibu">( .............................. )</p>
                         </div>
                     </div>
                     <p class="text-[11px] text-slate-400 italic text-right pt-2 border-t border-slate-100">Dicetak pada: <span class="lap-tanggal-cetak">-</span></p>
@@ -1378,19 +1381,19 @@
                             <p>Mengetahui,</p>
                             <p class="font-semibold">Ketua RT 02 / RW 10</p>
                             <div class="h-14"></div>
-                            <p class="font-bold underline ttd-ketua-rt">Bpk. H. Ahmad Fauzi, S.T.</p>
+                            <p class="font-bold underline ttd-ketua-rt">( .............................. )</p>
                         </div>
                         <div>
                             <p>&nbsp;</p>
                             <p class="font-semibold">Bendahara Kas Bapak-bapak</p>
                             <div class="h-14"></div>
-                            <p class="font-bold underline ttd-bendahara-bpk">Bpk. Hendra Wijaya</p>
+                            <p class="font-bold underline ttd-bendahara-bpk">( .............................. )</p>
                         </div>
                         <div>
                             <p>Kedungrejo, <span class="lap-tanggal-cetak">-</span></p>
                             <p class="font-semibold">Bendahara Kas Ibu-ibu (PKK)</p>
                             <div class="h-14"></div>
-                            <p class="font-bold underline ttd-bendahara-ibu">Ibu Siti Aminah Fauzi</p>
+                            <p class="font-bold underline ttd-bendahara-ibu">( .............................. )</p>
                         </div>
                     </div>
                     <p class="text-[11px] text-slate-400 italic text-right pt-2 border-t border-slate-100">Dicetak pada: <span class="lap-tanggal-cetak">-</span></p>
@@ -1479,13 +1482,13 @@
                             <p>Mengetahui,</p>
                             <p class="font-semibold">Ketua RT 02 / RW 10 Graha Gilang Purnama</p>
                             <div class="h-14"></div>
-                            <p class="font-bold underline ttd-ketua-rt">Bpk. H. Ahmad Fauzi, S.T.</p>
+                            <p class="font-bold underline ttd-ketua-rt">( .............................. )</p>
                         </div>
                         <div>
                             <p>Kedungrejo, <span class="lap-tanggal-cetak">-</span></p>
                             <p class="font-semibold">Bendahara RT 02 / RW 10</p>
                             <div class="h-14"></div>
-                            <p class="font-bold underline ttd-bendahara-bpk">Bpk. Hendra Wijaya</p>
+                            <p class="font-bold underline ttd-bendahara-bpk">( .............................. )</p>
                         </div>
                     </div>
                     <p class="text-[11px] text-slate-400 italic text-right pt-2 border-t border-slate-100">Dicetak pada: <span class="lap-tanggal-cetak">-</span></p>
@@ -1543,12 +1546,12 @@
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Keperluan Surat Pengantar</label>
-                        <textarea id="surat-keperluan" oninput="updateSuratPreview()" rows="2" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">Pengurusan Perpanjangan KTP / Kartu Keluarga (KK) dan Administrasi Kependudukan di Kelurahan/Desa Kedungrejo.</textarea>
+                        <textarea id="surat-keperluan" oninput="updateSuratPreview()" rows="2" placeholder="Tuliskan keperluan surat pengantar..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600"></textarea>
                     </div>
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Ketua RT 02 / RW 10</label>
-                        <input type="text" id="surat-ketua" oninput="updateSuratPreview()" value="Bpk. H. Ahmad Fauzi, S.T." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <input type="text" id="surat-ketua" oninput="updateSuratPreview()" value="" placeholder="Nama Ketua RT" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-2 pt-1">
@@ -1726,8 +1729,8 @@
                         <button onclick="openSupabaseModal()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
                             <i class="fa-solid fa-cloud-arrow-up text-emerald-700"></i> Koneksi Supabase
                         </button>
-                        <button onclick="confirmResetDemo()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-                            <i class="fa-solid fa-rotate-left"></i> Reset Data Demo
+                        <button onclick="confirmClearAllData()" class="bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i> Kosongkan Semua Data
                         </button>
                         <button onclick="openUserModal()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition inline-flex items-center gap-2 whitespace-nowrap cursor-pointer">
                             <i class="fa-solid fa-user-plus"></i> Tambah Pengguna
@@ -1799,7 +1802,7 @@
                 <input type="hidden" id="warga-edit-id">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kepala Keluarga *</label>
-                    <input type="text" id="warga-nama" required placeholder="Contoh: Bpk. Ahmad Fauzi" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    <input type="text" id="warga-nama" required placeholder="Nama lengkap kepala keluarga" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -2136,7 +2139,7 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Blok / No *</label>
-                        <input type="text" id="pengurus-alamat" required placeholder="Cth: Blok B No. 01" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <input type="text" id="pengurus-alamat" required placeholder="Blok & Nomor Rumah" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP / WhatsApp</label>
@@ -2193,7 +2196,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Periode RW</label>
-                        <input type="text" id="rw-periode" placeholder="2025 – 2028" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <input type="text" id="rw-periode" placeholder="Tahun mulai – selesai" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                     </div>
                 </div>
                 <div>
@@ -2321,7 +2324,7 @@
                         <div class="grid grid-cols-2 gap-2.5">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Blok / No. Rumah *</label>
-                                <input type="text" id="paw-pengganti-alamat" placeholder="Blok B No. 04" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                                <input type="text" id="paw-pengganti-alamat" placeholder="Blok & Nomor Rumah" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP / WA</label>
@@ -2363,7 +2366,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor SK Pengesahan RW / Desa</label>
-                    <input type="text" id="periode-sk" placeholder="Contoh: 05/RW.04/GGP-KDR/2025" class="w-full text-sm font-mono border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    <input type="text" id="periode-sk" placeholder="Nomor SK Pengurus RT" class="w-full text-sm font-mono border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closePeriodeModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">Batal</button>
@@ -2393,7 +2396,7 @@
 
                 <div id="arsip-current-box" class="bg-amber-50 border border-amber-200 p-3.5 rounded-lg text-xs text-amber-900 space-y-1">
                     <p class="font-semibold"><i class="fa-solid fa-circle-info mr-1"></i> Konfirmasi Pergantian Kepengurusan</p>
-                    <p>Seluruh susunan pengurus periode <strong id="arsip-old-periode-text">2025 - 2028</strong> akan dipindahkan ke arsip riwayat, lalu Anda dapat mengisi susunan pengurus untuk periode baru di bawah ini.</p>
+                    <p>Seluruh susunan pengurus periode <strong id="arsip-old-periode-text">Belum diatur</strong> akan dipindahkan ke arsip riwayat, lalu Anda dapat mengisi susunan pengurus untuk periode baru di bawah ini.</p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
@@ -2409,7 +2412,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor SK / Catatan Periode</label>
-                    <input type="text" id="arsip-sk" placeholder="Contoh: SK RW 04 No. 08/2028" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    <input type="text" id="arsip-sk" placeholder="Nomor SK Pengurus Baru" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                 </div>
 
                 <!-- Field khusus jika menambah riwayat periode lama secara manual -->
@@ -2629,7 +2632,7 @@
                 <input type="hidden" id="user-edit-id">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap Pengurus *</label>
-                    <input type="text" id="user-fullname" required placeholder="Contoh: Ibu Siti Aminah Fauzi" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    <input type="text" id="user-fullname" required placeholder="Nama lengkap pengurus" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -2705,13 +2708,16 @@
                 </div>
 
                 <div id="sb-connection-banner" class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
-                    <span id="sb-banner-msg"><i class="fa-solid fa-circle-info text-teal-700 mr-1"></i> Saat ini menggunakan penyimpanan lokal browser. Masukkan kredensial Supabase untuk aktifkan Cloud Sync.</span>
-                    <div class="flex items-center gap-2">
+                    <span id="sb-banner-msg"><i class="fa-solid fa-circle-info text-amber-600 mr-1"></i> Belum terhubung ke Supabase. Data tidak disimpan di localStorage — masukkan kredensial Supabase untuk menyimpan &amp; memuat data.</span>
+                    <div class="flex items-center gap-2 flex-wrap">
                         <button type="button" onclick="pullFromSupabase(true)" id="btn-sb-pull" class="hidden px-2.5 py-1 rounded-md bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-semibold cursor-pointer">
                             <i class="fa-solid fa-cloud-arrow-down mr-1 text-teal-700"></i> Tarik Data Cloud
                         </button>
                         <button type="button" onclick="pushToSupabase(true)" id="btn-sb-push" class="hidden px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer">
                             <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Kirim Semua ke Cloud
+                        </button>
+                        <button type="button" onclick="confirmClearAllData()" id="btn-sb-clear" class="hidden px-2.5 py-1 rounded-md bg-rose-600 hover:bg-rose-700 text-white font-semibold cursor-pointer">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Kosongkan Supabase
                         </button>
                     </div>
                 </div>
@@ -2735,7 +2741,7 @@
                     <span class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                         <i class="fa-solid fa-table-list text-teal-700"></i> Status Koneksi Tabel Database (11 Tabel)
                     </span>
-                    <span id="sb-tables-summary-badge" class="px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 tabular-nums">Mode Lokal</span>
+                    <span id="sb-tables-summary-badge" class="px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 tabular-nums">Belum Terhubung</span>
                 </div>
                 <div id="sb-tables-status-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
                     <!-- Rendered by JS -->
@@ -3143,108 +3149,40 @@ end $$;</pre>
             users: 'Pengaturan Role'
         };
 
+        // Akun bootstrap tunggal (hanya dipakai jika tabel pengguna di Supabase belum memiliki data)
         const DEFAULT_USERS = [
-            { id: 'u_admin', fullname: 'Admin Sistem RT 02', username: 'admin', password: '1234', role: 'Admin Utama', permissions: [...ROLE_DEFAULT_PERMISSIONS['Admin Utama']] },
-            { id: 'u_ketua', fullname: 'Bpk. H. Ahmad Fauzi, S.T.', username: 'ketuart', password: '1234', role: 'Ketua RT', permissions: [...ROLE_DEFAULT_PERMISSIONS['Ketua RT']] },
-            { id: 'u_bendahara', fullname: 'Bpk. Hendra Wijaya', username: 'bendahara', password: '1234', role: 'Bendahara', permissions: [...ROLE_DEFAULT_PERMISSIONS['Bendahara']] },
-            { id: 'u_sekretaris', fullname: 'Bpk. Arif Rahman Hakim', username: 'sekretaris', password: '1234', role: 'Sekretaris', permissions: [...ROLE_DEFAULT_PERMISSIONS['Sekretaris']] }
+            { id: 'u_admin', fullname: 'Admin Utama RT 02', username: 'admin', password: '1234', role: 'Admin Utama', permissions: [...ROLE_DEFAULT_PERMISSIONS['Admin Utama']] }
         ];
 
-        // Default Data Pengurus RW 10 & RT 02 Periode Aktif & Riwayat
+        // Struktur kosong awal — semua data diisi ulang langsung ke Supabase
         const DEFAULT_PENGURUS_RW = {
             nomorRW: 'RW 10',
-            wilayah: 'Dsn. Baran Genitri, Desa Kedungrejo',
-            periode: '2025 – 2028',
-            ketua: 'Bpk. H. Sutrisno Hadi',
-            sekretaris: 'Bpk. Agus Santoso',
-            bendahara: 'Bpk. Hendro Purnomo',
-            hpKetua: '081234500010',
-            alamatSekretariat: 'Perumahan Graha Gilang Purnama'
+            wilayah: '',
+            periode: '',
+            ketua: '',
+            sekretaris: '',
+            bendahara: '',
+            hpKetua: '',
+            alamatSekretariat: ''
         };
 
         const DEFAULT_PENGURUS_DATA = {
-            tahunMulai: '2025',
-            tahunSelesai: '2028',
-            noSK: 'SK RW 10 No. 05/GGP-KDR/2025',
+            tahunMulai: '',
+            tahunSelesai: '',
+            noSK: '',
             rw: { ...DEFAULT_PENGURUS_RW },
-            anggota: [
-                { id: 'p1', jabatan: 'Ketua RT 02 / RW 10', nama: 'Bpk. H. Ahmad Fauzi, S.T.', alamat: 'Blok B No. 01', hp: '081234511001', tugas: 'Koordinator Umum RT 02 / RW 10 Blok B & Blok C' },
-                { id: 'p2', jabatan: 'Sekretaris RT', nama: 'Bpk. Arif Rahman Hakim', alamat: 'Blok C No. 02', hp: '085734522002', tugas: 'Administrasi Warga, Surat Pengantar & Notulensi' },
-                { id: 'p3', jabatan: 'Bendahara Kas Bapak-bapak', nama: 'Bpk. Hendra Wijaya', alamat: 'Blok B No. 02', hp: '081334511002', tugas: 'Pengelola Kas Bapak2, Iuran Sampah, Kematian, RT & RW 10' },
-                { id: 'p4', jabatan: 'Bendahara Kas Ibu-ibu (PKK)', nama: 'Ibu Siti Aminah Fauzi', alamat: 'Blok B No. 01', hp: '081234511099', tugas: 'Pengelola Kas Ibu-ibu, Arisan & Kegiatan PKK' },
-                { id: 'p5', jabatan: 'Seksi Keamanan & Ketertiban', nama: 'Bpk. Drs. Bambang Sutrisno', alamat: 'Blok C No. 01', hp: '081234522001', tugas: 'Koordinator Keamanan Lingkungan Blok B & C' },
-                { id: 'p6', jabatan: 'Seksi Kebersihan & Lingkungan', nama: 'Bpk. Eko Saputro', alamat: 'Blok B No. 05', hp: '082134511005', tugas: 'Koordinator Pengangkutan Sampah & Kerja Bakti' }
-            ]
+            anggota: []
         };
 
-        const DEFAULT_RIWAYAT_PENGURUS = [
-            {
-                id: 'riw_2022_2025',
-                tahunMulai: '2022',
-                tahunSelesai: '2025',
-                noSK: 'SK RW 10 No. 02/GGP-KDR/2022',
-                anggota: [
-                    { jabatan: 'Ketua RT 02', nama: 'Bpk. Drs. Bambang Sutrisno', alamat: 'Blok C No. 01' },
-                    { jabatan: 'Sekretaris RT', nama: 'Bpk. Slamet Riyadi', alamat: 'Blok C No. 04' },
-                    { jabatan: 'Bendahara Kas Bapak-bapak', nama: 'Bpk. Rudi Hartono', alamat: 'Blok B No. 04' },
-                    { jabatan: 'Bendahara Kas Ibu-ibu (PKK)', nama: 'Ibu Ratna Bambang', alamat: 'Blok C No. 01' }
-                ]
-            },
-            {
-                id: 'riw_2019_2022',
-                tahunMulai: '2019',
-                tahunSelesai: '2022',
-                noSK: 'SK RW 10 No. 01/GGP-KDR/2019',
-                anggota: [
-                    { jabatan: 'Ketua RT 02', nama: 'Bpk. Slamet Riyadi', alamat: 'Blok C No. 04' },
-                    { jabatan: 'Sekretaris RT', nama: 'Bpk. Fajar Nugroho', alamat: 'Blok C No. 05' },
-                    { jabatan: 'Bendahara Kas Bapak-bapak', nama: 'Bpk. Eko Saputro', alamat: 'Blok B No. 05' },
-                    { jabatan: 'Bendahara Kas Ibu-ibu (PKK)', nama: 'Ibu Lestari Slamet', alamat: 'Blok C No. 04' }
-                ]
-            }
-        ];
+        const DEFAULT_RIWAYAT_PENGURUS = [];
 
-        // Default Dynamic Master Tarif Iuran List
-        const DEFAULT_TARIF_LIST = [
-            { id: 'tarif_sampah', nama: 'Iuran Sampah', nominal: 17000, kas: 'Kas Bapak2', sifat: 'Rutin Bulanan' },
-            { id: 'tarif_kematian', nama: 'Iuran Kematian', nominal: 10000, kas: 'Kas Bapak2', sifat: 'Rutin Bulanan' },
-            { id: 'tarif_kas_rt', nama: 'Kas RT 02', nominal: 15000, kas: 'Kas Bapak2', sifat: 'Rutin Bulanan' },
-            { id: 'tarif_kas_rw', nama: 'Kas RW 10', nominal: 5000, kas: 'Kas Bapak2', sifat: 'Rutin Bulanan' },
-            { id: 'tarif_kas_ibu', nama: 'Kas Ibu-ibu / PKK', nominal: 10000, kas: 'Kas Ibu2', sifat: 'Rutin Bulanan' }
-        ];
+        const DEFAULT_TARIF_LIST = [];
 
-        // Default Data Warga Blok B & Blok C
-        const DEFAULT_WARGA = [
-            { id: 'w1', nama: 'Bpk. H. Ahmad Fauzi, S.T.', blok: 'Blok B', nomor: '01', hp: '081234511001', status: 'Tetap', statusKK: 'Sudah Pindah KK Perumahan', tglMasuk: '2021-03-15', iuran: 'Lunas' },
-            { id: 'w2', nama: 'Bpk. Hendra Wijaya', blok: 'Blok B', nomor: '02', hp: '081334511002', status: 'Tetap', statusKK: 'Sudah Pindah KK Perumahan', tglMasuk: '2021-05-10', iuran: 'Lunas' },
-            { id: 'w3', nama: 'Bpk. Dimas Prasetyo', blok: 'Blok B', nomor: '03', hp: '085634511003', status: 'Kontrak', statusKK: 'KK Domisili', tglMasuk: '2025-08-01', iuran: 'Belum' },
-            { id: 'w4', nama: 'Bpk. Rudi Hartono', blok: 'Blok B', nomor: '04', hp: '081234511004', status: 'Tetap', statusKK: 'Sudah Pindah KK Perumahan', tglMasuk: '2022-01-20', iuran: 'Lunas' },
-            { id: 'w5', nama: 'Bpk. Eko Saputro', blok: 'Blok B', nomor: '05', hp: '082134511005', status: 'Tetap', statusKK: 'KK Domisili', tglMasuk: '2022-06-12', iuran: 'Lunas' },
-            { id: 'w6', nama: 'Bpk. Drs. Bambang Sutrisno', blok: 'Blok C', nomor: '01', hp: '081234522001', status: 'Tetap', statusKK: 'Sudah Pindah KK Perumahan', tglMasuk: '2020-11-05', iuran: 'Lunas' },
-            { id: 'w7', nama: 'Bpk. Arif Rahman Hakim', blok: 'Blok C', nomor: '02', hp: '085734522002', status: 'Tetap', statusKK: 'Sudah Pindah KK Perumahan', tglMasuk: '2021-07-18', iuran: 'Lunas' },
-            { id: 'w8', nama: 'Bpk. Yoga Pratama', blok: 'Blok C', nomor: '03', hp: '081334522003', status: 'Kontrak', statusKK: 'KK Domisili', tglMasuk: '2026-02-10', iuran: 'Belum' },
-            { id: 'w9', nama: 'Bpk. Slamet Riyadi', blok: 'Blok C', nomor: '04', hp: '081234522004', status: 'Tetap', statusKK: 'Sudah Pindah KK Perumahan', tglMasuk: '2020-09-22', iuran: 'Lunas' },
-            { id: 'w10', nama: 'Bpk. Fajar Nugroho', blok: 'Blok C', nomor: '05', hp: '082234522005', status: 'Tetap', statusKK: 'KK Domisili', tglMasuk: '2023-04-03', iuran: 'Lunas' }
-        ];
+        const DEFAULT_WARGA = [];
 
-        // Default Data Riwayat Warga (Pendatang & Keluar)
-        const DEFAULT_RIWAYAT_WARGA = [
-            { id: 'rw1', jenis: 'Pendatang / Masuk', tanggal: '2026-02-10', blok: 'Blok C', nomor: '03', nama: 'Bpk. Yoga Pratama', status: 'Kontrak', keterangan: 'Pendatang baru mengontrak rumah Blok C No. 03 (asal Sidoarjo)' },
-            { id: 'rw2', jenis: 'Keluar / Pindah', tanggal: '2026-01-25', blok: 'Blok C', nomor: '03', nama: 'Bpk. Bagus Setiawan', status: 'Kontrak', keterangan: 'Masa sewa habis, pindah tugas kerja ke Surabaya' },
-            { id: 'rw3', jenis: 'Pendatang / Masuk', tanggal: '2025-08-01', blok: 'Blok B', nomor: '03', nama: 'Bpk. Dimas Prasetyo', status: 'Kontrak', keterangan: 'Warga pendatang baru menyewa Blok B No. 03 (asal Lowokwaru Malang)' },
-            { id: 'rw4', jenis: 'Keluar / Pindah', tanggal: '2025-07-15', blok: 'Blok B', nomor: '03', nama: 'Bpk. Wahyu Hidayat', status: 'Tetap', keterangan: 'Rumah dijual, pindah domisili ke Kota Batu' }
-        ];
+        const DEFAULT_RIWAYAT_WARGA = [];
 
-        // Default Data Transaksi Kas Bapak2 & Kas Ibu2
-        const DEFAULT_TRANSAKSI = [
-            { id: 't1', tanggal: '2026-12-01', kas: 'Kas Bapak2', jenis: 'Pemasukan', pos: 'Iuran Sampah', keterangan: 'Setoran Iuran Sampah Warga Blok B & C (8 KK)', nominal: 136000 },
-            { id: 't2', tanggal: '2026-12-01', kas: 'Kas Bapak2', jenis: 'Pemasukan', pos: 'Iuran Kematian', keterangan: 'Setoran Iuran Kematian Warga Blok B & C (8 KK)', nominal: 80000 },
-            { id: 't3', tanggal: '2026-12-01', kas: 'Kas Bapak2', jenis: 'Pemasukan', pos: 'Kas RT 02', keterangan: 'Setoran Kas RT 02 Warga Blok B & C (8 KK)', nominal: 120000 },
-            { id: 't4', tanggal: '2026-12-01', kas: 'Kas Bapak2', jenis: 'Pemasukan', pos: 'Kas RW 10', keterangan: 'Setoran Titipan Kas RW 10 Warga Blok B & C (8 KK)', nominal: 40000 },
-            { id: 't5', tanggal: '2026-12-02', kas: 'Kas Ibu2', jenis: 'Pemasukan', pos: 'Kas Ibu-ibu / PKK', keterangan: 'Setoran Kas Ibu-ibu PKK Blok B & C (8 KK)', nominal: 80000 },
-            { id: 't6', tanggal: '2026-12-02', kas: 'Kas Bapak2', jenis: 'Pengeluaran', pos: 'Iuran Sampah', keterangan: 'Pembayaran Retribusi Petugas Sampah Bulan Ini', nominal: 136000 },
-            { id: 't7', tanggal: '2026-12-02', kas: 'Kas Ibu2', jenis: 'Pengeluaran', pos: 'Kas Ibu-ibu / PKK', keterangan: 'Konsumsi Pertemuan Rutin PKK & Posyandu', nominal: 35000 }
-        ];
+        const DEFAULT_TRANSAKSI = [];
 
         // App State
         let wargaList = [];
@@ -3379,56 +3317,63 @@ end $$;</pre>
             return rutinTarifs.every(t => !!w.bayarDetail[t.id]);
         }
 
-        // Load & Save Data
+        // Bersihkan seluruh data aplikasi lama di localStorage (hanya konfigurasi koneksi Supabase yang disimpan di browser)
+        function purgeAppDataLocalStorage() {
+            const appDataKeys = [
+                STORAGE_WARGA_KEY,
+                STORAGE_RIWAYAT_WARGA_KEY,
+                STORAGE_TRX_KEY,
+                STORAGE_TARIF_KEY,
+                STORAGE_PENGURUS_KEY,
+                STORAGE_RIWAYAT_PENGURUS_KEY,
+                STORAGE_PAW_PENGURUS_KEY,
+                STORAGE_USERS_KEY,
+                STORAGE_SURAT_LOG_KEY
+            ];
+            appDataKeys.forEach(key => localStorage.removeItem(key));
+        }
+
+        function resetInMemoryDataToEmpty(keepCurrentUser = false) {
+            tarifList = [];
+            wargaList = [];
+            riwayatWargaList = [];
+            transaksiList = [];
+            pengurusAktif = JSON.parse(JSON.stringify(DEFAULT_PENGURUS_DATA));
+            riwayatPengurusList = [];
+            pawPengurusList = [];
+            suratLogList = [];
+            if (!keepCurrentUser) {
+                userAccounts = JSON.parse(JSON.stringify(DEFAULT_USERS));
+            }
+        }
+
+        // Load & Save Data (Supabase Only — Tanpa localStorage untuk data aplikasi)
         function loadData() {
-            const savedWarga = localStorage.getItem(STORAGE_WARGA_KEY);
-            const savedRiwayatWarga = localStorage.getItem(STORAGE_RIWAYAT_WARGA_KEY);
-            const savedTrx = localStorage.getItem(STORAGE_TRX_KEY);
-            const savedTarif = localStorage.getItem(STORAGE_TARIF_KEY);
-            const savedPengurus = localStorage.getItem(STORAGE_PENGURUS_KEY);
-            const savedRiwayatPengurus = localStorage.getItem(STORAGE_RIWAYAT_PENGURUS_KEY);
-            const savedPawPengurus = localStorage.getItem(STORAGE_PAW_PENGURUS_KEY);
-            const savedUsers = localStorage.getItem(STORAGE_USERS_KEY);
-            const savedSuratLog = localStorage.getItem(STORAGE_SURAT_LOG_KEY);
+            purgeAppDataLocalStorage();
+            resetInMemoryDataToEmpty(false);
+
             const savedSession = sessionStorage.getItem(STORAGE_SESSION_KEY);
-
-            tarifList = savedTarif ? JSON.parse(savedTarif) : JSON.parse(JSON.stringify(DEFAULT_TARIF_LIST));
-            wargaList = savedWarga ? JSON.parse(savedWarga) : JSON.parse(JSON.stringify(DEFAULT_WARGA));
-            riwayatWargaList = savedRiwayatWarga ? JSON.parse(savedRiwayatWarga) : JSON.parse(JSON.stringify(DEFAULT_RIWAYAT_WARGA));
-            transaksiList = savedTrx ? JSON.parse(savedTrx) : JSON.parse(JSON.stringify(DEFAULT_TRANSAKSI));
-            pengurusAktif = savedPengurus ? JSON.parse(savedPengurus) : JSON.parse(JSON.stringify(DEFAULT_PENGURUS_DATA));
-            if (pengurusAktif && !pengurusAktif.rw) {
-                pengurusAktif.rw = JSON.parse(JSON.stringify(DEFAULT_PENGURUS_RW));
-            }
-            riwayatPengurusList = savedRiwayatPengurus ? JSON.parse(savedRiwayatPengurus) : JSON.parse(JSON.stringify(DEFAULT_RIWAYAT_PENGURUS));
-            pawPengurusList = savedPawPengurus ? JSON.parse(savedPawPengurus) : [];
-            userAccounts = savedUsers ? JSON.parse(savedUsers) : JSON.parse(JSON.stringify(DEFAULT_USERS));
-            suratLogList = savedSuratLog ? JSON.parse(savedSuratLog) : [];
-
             if (savedSession) {
-                const parsedSession = JSON.parse(savedSession);
-                currentUser = userAccounts.find(u => u.id === parsedSession.id) || null;
+                try {
+                    const parsedSession = JSON.parse(savedSession);
+                    currentUser = userAccounts.find(u => u.id === parsedSession.id) || null;
+                } catch {
+                    currentUser = null;
+                }
             }
-            if (!savedWarga || !savedRiwayatWarga || !savedTarif || !savedPengurus || !savedUsers) saveDataToStorage();
         }
 
         function saveDataToStorage() {
-            localStorage.setItem(STORAGE_WARGA_KEY, JSON.stringify(wargaList));
-            localStorage.setItem(STORAGE_RIWAYAT_WARGA_KEY, JSON.stringify(riwayatWargaList));
-            localStorage.setItem(STORAGE_TRX_KEY, JSON.stringify(transaksiList));
-            localStorage.setItem(STORAGE_TARIF_KEY, JSON.stringify(tarifList));
-            localStorage.setItem(STORAGE_PENGURUS_KEY, JSON.stringify(pengurusAktif));
-            localStorage.setItem(STORAGE_RIWAYAT_PENGURUS_KEY, JSON.stringify(riwayatPengurusList));
-            localStorage.setItem(STORAGE_PAW_PENGURUS_KEY, JSON.stringify(pawPengurusList));
-            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(userAccounts));
-            localStorage.setItem(STORAGE_SURAT_LOG_KEY, JSON.stringify(suratLogList));
+            purgeAppDataLocalStorage();
 
-            // Sinkronisasi otomatis ke Supabase Cloud jika terhubung
+            // Simpan langsung ke Supabase (tidak disimpan ke localStorage)
             if (isSupabaseConnected && supabaseClient) {
                 clearTimeout(supabaseSyncTimer);
                 supabaseSyncTimer = setTimeout(() => {
                     pushToSupabase(false);
-                }, 500);
+                }, 250);
+            } else {
+                showToast('Supabase belum terhubung! Data tidak disimpan ke localStorage. Silakan hubungkan Supabase terlebih dahulu.', 'error');
             }
         }
 
@@ -3451,40 +3396,106 @@ end $$;</pre>
 
         let supabaseSyncMode = 'none'; // 'none' | 'multi_table' | 'legacy_blob'
         let supabaseTableStatus = {};
+        let activeSupabaseConfig = null; // { url, anonKey, source: 'env' | 'preset' | 'manual' }
+        let lastSupabasePullAt = 0;
 
         function normalizeSupabaseUrl(rawUrl) {
             return (rawUrl || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
         }
 
         function getSavedSupabaseConfig() {
+            if (activeSupabaseConfig && activeSupabaseConfig.url && activeSupabaseConfig.anonKey) {
+                return activeSupabaseConfig;
+            }
+            if (PRESET_SUPABASE_URL && PRESET_SUPABASE_ANON_KEY) {
+                return {
+                    url: normalizeSupabaseUrl(PRESET_SUPABASE_URL),
+                    anonKey: PRESET_SUPABASE_ANON_KEY.trim(),
+                    source: 'preset'
+                };
+            }
             const raw = localStorage.getItem(STORAGE_SUPABASE_CFG_KEY);
             if (raw) {
                 try {
                     const parsed = JSON.parse(raw);
                     if (parsed && parsed.disabled) return null;
                     if (parsed && parsed.url && parsed.anonKey) {
-                        return { url: normalizeSupabaseUrl(parsed.url), anonKey: String(parsed.anonKey).trim() };
+                        return {
+                            url: normalizeSupabaseUrl(parsed.url),
+                            anonKey: String(parsed.anonKey).trim(),
+                            source: 'manual'
+                        };
                     }
                 } catch (e) {
                     console.warn('Invalid saved Supabase config in localStorage');
                 }
             }
-            if (PRESET_SUPABASE_URL && PRESET_SUPABASE_ANON_KEY) {
-                return { url: normalizeSupabaseUrl(PRESET_SUPABASE_URL), anonKey: PRESET_SUPABASE_ANON_KEY.trim() };
-            }
             return null;
         }
 
+        async function resolveSupabaseConfig() {
+            // Prioritas 1: Environment variables server (/api/supabase-config) agar auto-connect di semua perangkat
+            try {
+                const res = await fetch('/api/supabase-config', { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.configured && data.url && data.anonKey) {
+                        activeSupabaseConfig = {
+                            url: normalizeSupabaseUrl(data.url),
+                            anonKey: String(data.anonKey).trim(),
+                            source: 'env'
+                        };
+                        localStorage.removeItem(STORAGE_SUPABASE_CFG_KEY);
+                        return activeSupabaseConfig;
+                    }
+                }
+            } catch (_) {
+                // Abaikan jika berjalan sebagai file statis tanpa backend /api/supabase-config
+            }
+
+            // Prioritas 2: Preset hardcoded di file (untuk hosting statis seperti Vercel)
+            if (PRESET_SUPABASE_URL && PRESET_SUPABASE_ANON_KEY) {
+                const raw = localStorage.getItem(STORAGE_SUPABASE_CFG_KEY);
+                let isDisabled = false;
+                if (raw) {
+                    try { isDisabled = Boolean(JSON.parse(raw)?.disabled); } catch (_) {}
+                }
+                if (!isDisabled) {
+                    activeSupabaseConfig = {
+                        url: normalizeSupabaseUrl(PRESET_SUPABASE_URL),
+                        anonKey: PRESET_SUPABASE_ANON_KEY.trim(),
+                        source: 'preset'
+                    };
+                    return activeSupabaseConfig;
+                }
+            }
+
+            // Prioritas 3: Konfigurasi koneksi yang tersimpan di browser
+            activeSupabaseConfig = null;
+            const fallback = getSavedSupabaseConfig();
+            if (fallback) activeSupabaseConfig = fallback;
+            return fallback;
+        }
+
         function persistLocalCacheOnly() {
-            localStorage.setItem(STORAGE_WARGA_KEY, JSON.stringify(wargaList));
-            localStorage.setItem(STORAGE_RIWAYAT_WARGA_KEY, JSON.stringify(riwayatWargaList));
-            localStorage.setItem(STORAGE_TRX_KEY, JSON.stringify(transaksiList));
-            localStorage.setItem(STORAGE_TARIF_KEY, JSON.stringify(tarifList));
-            localStorage.setItem(STORAGE_PENGURUS_KEY, JSON.stringify(pengurusAktif));
-            localStorage.setItem(STORAGE_RIWAYAT_PENGURUS_KEY, JSON.stringify(riwayatPengurusList));
-            localStorage.setItem(STORAGE_PAW_PENGURUS_KEY, JSON.stringify(pawPengurusList));
-            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(userAccounts));
-            localStorage.setItem(STORAGE_SURAT_LOG_KEY, JSON.stringify(suratLogList));
+            // Sengaja dikosongkan: seluruh data aplikasi hanya disimpan di Supabase, bukan localStorage.
+            purgeAppDataLocalStorage();
+        }
+
+        function hasFilledPeriodeInfo(p) {
+            return Boolean(p && ((p.tahunMulai || '').trim() || (p.tahunSelesai || '').trim() || (p.noSK || '').trim()));
+        }
+
+        function hasFilledRwInfo(rw) {
+            return Boolean(rw && (
+                (rw.wilayah || '').trim() ||
+                (rw.periode || '').trim() ||
+                (rw.ketua || '').trim() ||
+                (rw.sekretaris || '').trim() ||
+                (rw.bendahara || '').trim() ||
+                (rw.hpKetua || '').trim() ||
+                (rw.alamatSekretariat || '').trim()
+            ));
         }
 
         function getLocalTableRowCount(tableName) {
@@ -3493,8 +3504,8 @@ end $$;</pre>
             if (tableName === 'riwayat_warga') return riwayatWargaList.length;
             if (tableName === 'tarif_iuran') return tarifList.length;
             if (tableName === 'transaksi_kas') return transaksiList.length;
-            if (tableName === 'pengaturan_periode') return pengurusAktif ? 1 : 0;
-            if (tableName === 'pengurus_rw') return pengurusAktif?.rw ? 1 : 0;
+            if (tableName === 'pengaturan_periode') return hasFilledPeriodeInfo(pengurusAktif) ? 1 : 0;
+            if (tableName === 'pengurus_rw') return hasFilledRwInfo(pengurusAktif?.rw) ? 1 : 0;
             if (tableName === 'pengurus_rt') return pengurusAktif?.anggota?.length || 0;
             if (tableName === 'riwayat_pengurus') return riwayatPengurusList.length;
             if (tableName === 'paw_pengurus') return pawPengurusList.length;
@@ -3517,14 +3528,14 @@ end $$;</pre>
                     summaryBadge.textContent = 'Mode Snapshot Tunggal (Jalankan SQL 11 Tabel)';
                 } else {
                     summaryBadge.className = 'px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 tabular-nums';
-                    summaryBadge.textContent = 'Mode Lokal';
+                    summaryBadge.textContent = 'Belum Terhubung';
                 }
             }
 
             grid.innerHTML = SUPABASE_TABLES_META.map(meta => {
                 const st = supabaseTableStatus[meta.name];
                 const localCount = getLocalTableRowCount(meta.name);
-                let pillText = 'Lokal';
+                let pillText = 'Belum Terhubung';
                 let pillCls = 'bg-slate-100 text-slate-600 border-slate-200';
                 let countText = `${localCount} data`;
 
@@ -3692,18 +3703,20 @@ end $$;</pre>
         }
 
         function mapPengaturanPeriodeToDb() {
-            const p = pengurusAktif || DEFAULT_PENGURUS_DATA;
+            if (!hasFilledPeriodeInfo(pengurusAktif)) return [];
+            const p = pengurusAktif;
             return [{
                 id: 'periode_aktif',
-                tahun_mulai: p.tahunMulai || '2025',
-                tahun_selesai: p.tahunSelesai || '2028',
+                tahun_mulai: p.tahunMulai || '',
+                tahun_selesai: p.tahunSelesai || '',
                 no_sk: p.noSK || '',
                 updated_at: new Date().toISOString()
             }];
         }
 
         function mapPengurusRwToDb() {
-            const rw = (pengurusAktif && pengurusAktif.rw) ? pengurusAktif.rw : DEFAULT_PENGURUS_RW;
+            const rw = pengurusAktif?.rw;
+            if (!hasFilledRwInfo(rw)) return [];
             return [{
                 id: 'rw_10',
                 nomor_rw: rw.nomorRW || 'RW 10',
@@ -3843,8 +3856,8 @@ end $$;</pre>
                 { name: 'riwayat_warga', rows: riwayatWargaList.map(mapRiwayatWargaToDb), allowEmptyDelete: true },
                 { name: 'tarif_iuran', rows: tarifList.map(mapTarifToDb), allowEmptyDelete: true },
                 { name: 'transaksi_kas', rows: transaksiList.map(mapTransaksiToDb), allowEmptyDelete: true },
-                { name: 'pengaturan_periode', rows: mapPengaturanPeriodeToDb(), allowEmptyDelete: false },
-                { name: 'pengurus_rw', rows: mapPengurusRwToDb(), allowEmptyDelete: false },
+                { name: 'pengaturan_periode', rows: mapPengaturanPeriodeToDb(), allowEmptyDelete: true },
+                { name: 'pengurus_rw', rows: mapPengurusRwToDb(), allowEmptyDelete: true },
                 { name: 'pengurus_rt', rows: anggotaRt.map((p, idx) => mapPengurusRtToDb(p, idx)), allowEmptyDelete: true },
                 { name: 'riwayat_pengurus', rows: riwayatPengurusList.map(mapRiwayatPengurusToDb), allowEmptyDelete: true },
                 { name: 'paw_pengurus', rows: pawPengurusList.map(mapPawPengurusToDb), allowEmptyDelete: true },
@@ -3897,35 +3910,40 @@ end $$;</pre>
             const bannerMsg = document.getElementById('sb-banner-msg');
             const btnPull = document.getElementById('btn-sb-pull');
             const btnPush = document.getElementById('btn-sb-push');
+            const btnClear = document.getElementById('btn-sb-clear');
             const btnDisc = document.getElementById('btn-sb-disconnect');
 
             if (connected) {
                 const isMulti = supabaseSyncMode === 'multi_table';
+                const isEnv = activeSupabaseConfig?.source === 'env';
                 if (dotEl) dotEl.className = `w-2 h-2 rounded-full ${isMulti ? 'bg-emerald-400' : 'bg-amber-400'} shrink-0`;
-                if (textEl) textEl.textContent = labelText || (isMulti ? 'Supabase 11 Tabel Aktif' : 'Supabase (Mode Tunggal)');
+                if (textEl) textEl.textContent = labelText || (isMulti ? (isEnv ? 'Supabase Auto-Connect' : 'Supabase 11 Tabel Aktif') : 'Supabase (Mode Tunggal)');
                 if (bannerMsg) {
+                    const autoTag = isEnv ? ' <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">AUTO-CONNECT SERVER</span>' : '';
                     bannerMsg.innerHTML = isMulti
-                        ? `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>Terhubung ke Semua Tabel Supabase (11/11)!</strong> Data pengguna, warga, kas, tarif, pengurus &amp; surat otomatis tersinkron.`
-                        : `<i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1"></i> <strong>Terhubung (Tabel Lama):</strong> Agar semua tabel (<code>pengguna</code>, <code>warga</code>, dll.) muncul terpisah, salin &amp; jalankan <strong>Skrip SQL Lengkap</strong> di bawah.`;
+                        ? `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>Terhubung ke Semua Tabel Supabase (11/11)!</strong>${autoTag} Seluruh data dimuat &amp; disimpan langsung ke database Supabase.`
+                        : `<i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1"></i> <strong>Terhubung (Tabel Lama):</strong>${autoTag} Agar semua tabel (<code>pengguna</code>, <code>warga</code>, dll.) muncul terpisah, salin &amp; jalankan <strong>Skrip SQL Lengkap</strong> di bawah.`;
                 }
                 if (btnPull) btnPull.classList.remove('hidden');
                 if (btnPush) btnPush.classList.remove('hidden');
+                if (btnClear) btnClear.classList.remove('hidden');
                 if (btnDisc) btnDisc.classList.remove('hidden');
             } else {
                 const cfg = getSavedSupabaseConfig();
                 if (dotEl) dotEl.className = `w-2 h-2 rounded-full ${lastSupabaseErrorMsg ? 'bg-rose-400' : 'bg-amber-400'} shrink-0`;
-                if (textEl) textEl.textContent = labelText || 'Lokal (Hubungkan Cloud)';
+                if (textEl) textEl.textContent = labelText || 'Hubungkan Supabase';
                 if (bannerMsg) {
                     if (lastSupabaseErrorMsg) {
                         bannerMsg.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1"></i> <strong class="text-rose-700">Koneksi Gagal:</strong> <span id="sb-error-text"></span>';
                         const errSpan = document.getElementById('sb-error-text');
                         if (errSpan) errSpan.textContent = lastSupabaseErrorMsg;
                     } else {
-                        bannerMsg.innerHTML = `<i class="fa-solid fa-circle-info text-teal-700 mr-1"></i> Saat ini menggunakan penyimpanan lokal browser. Masukkan kredensial Supabase untuk aktifkan Cloud Sync.`;
+                        bannerMsg.innerHTML = `<i class="fa-solid fa-circle-info text-amber-600 mr-1"></i> Belum terhubung ke Supabase. Data tidak disimpan di localStorage — masukkan kredensial Supabase untuk menyimpan &amp; memuat data.`;
                     }
                 }
                 if (btnPull) btnPull.classList.add('hidden');
                 if (btnPush) btnPush.classList.add('hidden');
+                if (btnClear) btnClear.classList.add('hidden');
                 if (btnDisc) btnDisc.classList.toggle('hidden', !cfg);
             }
             renderSupabaseTablesStatus();
@@ -3971,32 +3989,31 @@ end $$;</pre>
         }
 
         function applyNormalizedTablesToState(dataMap) {
-            const isDbInitialized = (Array.isArray(dataMap.pengaturan_periode) && dataMap.pengaturan_periode.length > 0)
-                || (Array.isArray(dataMap.pengurus_rw) && dataMap.pengurus_rw.length > 0);
-
             if (Array.isArray(dataMap.pengguna) && dataMap.pengguna.length > 0) {
                 userAccounts = dataMap.pengguna.map(mapUserFromDb);
                 if (currentUser) {
                     const refreshedUser = userAccounts.find(u => u.id === currentUser.id);
                     if (refreshedUser) currentUser = refreshedUser;
+                } else {
+                    const savedSession = sessionStorage.getItem(STORAGE_SESSION_KEY);
+                    if (savedSession) {
+                        try {
+                            const parsedSession = JSON.parse(savedSession);
+                            currentUser = userAccounts.find(u => u.id === parsedSession.id) || null;
+                        } catch {
+                            currentUser = null;
+                        }
+                    }
                 }
             }
-            if (Array.isArray(dataMap.warga) && (isDbInitialized || dataMap.warga.length > 0)) {
-                wargaList = dataMap.warga.map(mapWargaFromDb);
-            }
-            if (Array.isArray(dataMap.riwayat_warga) && (isDbInitialized || dataMap.riwayat_warga.length > 0)) {
-                riwayatWargaList = dataMap.riwayat_warga
-                    .map(mapRiwayatWargaFromDb)
-                    .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
-            }
-            if (Array.isArray(dataMap.tarif_iuran) && (isDbInitialized || dataMap.tarif_iuran.length > 0)) {
-                tarifList = dataMap.tarif_iuran.map(mapTarifFromDb);
-            }
-            if (Array.isArray(dataMap.transaksi_kas) && (isDbInitialized || dataMap.transaksi_kas.length > 0)) {
-                transaksiList = dataMap.transaksi_kas
-                    .map(mapTransaksiFromDb)
-                    .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (b.id || '').localeCompare(a.id || ''));
-            }
+            wargaList = Array.isArray(dataMap.warga) ? dataMap.warga.map(mapWargaFromDb) : [];
+            riwayatWargaList = Array.isArray(dataMap.riwayat_warga)
+                ? dataMap.riwayat_warga.map(mapRiwayatWargaFromDb).sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''))
+                : [];
+            tarifList = Array.isArray(dataMap.tarif_iuran) ? dataMap.tarif_iuran.map(mapTarifFromDb) : [];
+            transaksiList = Array.isArray(dataMap.transaksi_kas)
+                ? dataMap.transaksi_kas.map(mapTransaksiFromDb).sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (b.id || '').localeCompare(a.id || ''))
+                : [];
 
             const periodeRow = Array.isArray(dataMap.pengaturan_periode) && dataMap.pengaturan_periode.length > 0
                 ? dataMap.pengaturan_periode[0]
@@ -4004,14 +4021,12 @@ end $$;</pre>
             const rwRow = Array.isArray(dataMap.pengurus_rw) && dataMap.pengurus_rw.length > 0
                 ? dataMap.pengurus_rw[0]
                 : null;
-            const rtRows = Array.isArray(dataMap.pengurus_rt) && (isDbInitialized || dataMap.pengurus_rt.length > 0)
-                ? dataMap.pengurus_rt.map(mapPengurusRtFromDb)
-                : (pengurusAktif?.anggota || JSON.parse(JSON.stringify(DEFAULT_PENGURUS_DATA.anggota)));
+            const rtRows = Array.isArray(dataMap.pengurus_rt) ? dataMap.pengurus_rt.map(mapPengurusRtFromDb) : [];
 
             pengurusAktif = {
-                tahunMulai: periodeRow ? periodeRow.tahun_mulai : (pengurusAktif?.tahunMulai || DEFAULT_PENGURUS_DATA.tahunMulai),
-                tahunSelesai: periodeRow ? periodeRow.tahun_selesai : (pengurusAktif?.tahunSelesai || DEFAULT_PENGURUS_DATA.tahunSelesai),
-                noSK: periodeRow ? periodeRow.no_sk : (pengurusAktif?.noSK || DEFAULT_PENGURUS_DATA.noSK),
+                tahunMulai: periodeRow ? (periodeRow.tahun_mulai || '') : '',
+                tahunSelesai: periodeRow ? (periodeRow.tahun_selesai || '') : '',
+                noSK: periodeRow ? (periodeRow.no_sk || '') : '',
                 rw: rwRow ? {
                     nomorRW: rwRow.nomor_rw || 'RW 10',
                     wilayah: rwRow.wilayah || '',
@@ -4021,28 +4036,22 @@ end $$;</pre>
                     bendahara: rwRow.bendahara || '',
                     hpKetua: rwRow.hp_ketua || '',
                     alamatSekretariat: rwRow.alamat_sekretariat || ''
-                } : (pengurusAktif?.rw || JSON.parse(JSON.stringify(DEFAULT_PENGURUS_RW))),
+                } : JSON.parse(JSON.stringify(DEFAULT_PENGURUS_RW)),
                 anggota: rtRows
             };
 
-            if (Array.isArray(dataMap.riwayat_pengurus) && (isDbInitialized || dataMap.riwayat_pengurus.length > 0)) {
-                riwayatPengurusList = dataMap.riwayat_pengurus
-                    .map(mapRiwayatPengurusFromDb)
-                    .sort((a, b) => (b.tahunMulai || '').localeCompare(a.tahunMulai || ''));
-            }
-            if (Array.isArray(dataMap.paw_pengurus) && (isDbInitialized || dataMap.paw_pengurus.length > 0)) {
-                pawPengurusList = dataMap.paw_pengurus
-                    .map(mapPawPengurusFromDb)
-                    .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
-            }
-            if (Array.isArray(dataMap.surat_pengantar_log) && (isDbInitialized || dataMap.surat_pengantar_log.length > 0)) {
-                suratLogList = dataMap.surat_pengantar_log
-                    .map(mapSuratLogFromDb)
-                    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '') || (b.urut || 0) - (a.urut || 0));
-            }
+            riwayatPengurusList = Array.isArray(dataMap.riwayat_pengurus)
+                ? dataMap.riwayat_pengurus.map(mapRiwayatPengurusFromDb).sort((a, b) => (b.tahunMulai || '').localeCompare(a.tahunMulai || ''))
+                : [];
+            pawPengurusList = Array.isArray(dataMap.paw_pengurus)
+                ? dataMap.paw_pengurus.map(mapPawPengurusFromDb).sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''))
+                : [];
+            suratLogList = Array.isArray(dataMap.surat_pengantar_log)
+                ? dataMap.surat_pengantar_log.map(mapSuratLogFromDb).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '') || (b.urut || 0) - (a.urut || 0))
+                : [];
 
-            persistLocalCacheOnly();
-            return isDbInitialized;
+            purgeAppDataLocalStorage();
+            return true;
         }
 
         function handleSupabaseErrorResponse(error, notifyOnError = false) {
@@ -4064,8 +4073,10 @@ end $$;</pre>
             }
         }
 
-        async function initSupabaseConnection(autoPull = true, notifyOnError = false) {
-            const cfg = getSavedSupabaseConfig();
+        async function initSupabaseConnection(autoPull = true, notifyOnError = false, useResolvedEnv = true) {
+            const cfg = useResolvedEnv
+                ? await resolveSupabaseConfig()
+                : getSavedSupabaseConfig();
             if (!cfg || !cfg.url || !cfg.anonKey || !window.supabase) {
                 supabaseTableStatus = {};
                 lastSupabaseErrorMsg = !window.supabase ? 'Library Supabase gagal dimuat. Periksa koneksi internet Anda.' : '';
@@ -4092,31 +4103,13 @@ end $$;</pre>
                 // Semua 11 tabel tersedia -> gunakan mode Multi-Tabel Penuh
                 if (multiRes.missingCount === 0) {
                     supabaseSyncMode = 'multi_table';
-                    updateSupabaseStatusUI(true, 'Supabase 11 Tabel Aktif');
-
-                    const totalRemoteRows = Object.values(multiRes.dataMap)
-                        .reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+                    updateSupabaseStatusUI(true, cfg.source === 'env' ? 'Supabase Auto-Connect' : 'Supabase 11 Tabel Aktif');
 
                     if (autoPull) {
-                        if (totalRemoteRows > 0) {
-                            const isDbInitialized = applyNormalizedTablesToState(multiRes.dataMap);
-                            refreshAllUI();
-                            if (!isDbInitialized) {
-                                await pushToSupabase(false);
-                            }
-                        } else {
-                            // Cek apakah ada data lama di rt02_ggp_store untuk dimigrasi otomatis ke 11 tabel
-                            const { data: legacyData } = await supabaseClient
-                                .from(SUPABASE_TABLE_NAME)
-                                .select('payload')
-                                .eq('id', SUPABASE_DOC_ID)
-                                .maybeSingle();
-                            if (legacyData && legacyData.payload && Object.keys(legacyData.payload).length > 0) {
-                                applyCloudPayload(legacyData.payload);
-                                refreshAllUI();
-                            }
-                            await pushToSupabase(false);
-                        }
+                        applyNormalizedTablesToState(multiRes.dataMap);
+                        lastSupabasePullAt = Date.now();
+                        applyAuthStateUI();
+                        refreshAllUI();
                         renderSupabaseTablesStatus();
                     }
                     return true;
@@ -4188,31 +4181,34 @@ end $$;</pre>
                 const failedIdx = results.findIndex(r => !r.ok);
                 renderSupabaseTablesStatus();
 
-                // Simpan snapshot cadangan di rt02_ggp_store secara senyap jika tabelnya tersedia
-                const legacyPayload = {
-                    wargaList,
-                    riwayatWargaList,
-                    transaksiList,
-                    tarifList,
-                    pengurusAktif,
-                    riwayatPengurusList,
-                    pawPengurusList,
-                    userAccounts,
-                    suratLogList
-                };
-                supabaseClient.from(SUPABASE_TABLE_NAME).upsert({
-                    id: SUPABASE_DOC_ID,
-                    payload: legacyPayload,
-                    updated_at: new Date().toISOString()
-                }, { onConflict: 'id' }).then(() => {}).catch(() => {});
+                // Simpan snapshot cadangan di rt02_ggp_store jika tabelnya tersedia
+                try {
+                    const legacyPayload = {
+                        wargaList,
+                        riwayatWargaList,
+                        transaksiList,
+                        tarifList,
+                        pengurusAktif,
+                        riwayatPengurusList,
+                        pawPengurusList,
+                        userAccounts,
+                        suratLogList
+                    };
+                    await supabaseClient.from(SUPABASE_TABLE_NAME).upsert({
+                        id: SUPABASE_DOC_ID,
+                        payload: legacyPayload,
+                        updated_at: new Date().toISOString()
+                    }, { onConflict: 'id' });
+                } catch (_) {}
 
                 if (failedIdx !== -1) {
                     const failErr = results[failedIdx].error;
-                    if (notify) showToast(`Gagal sinkron tabel ${entries[failedIdx].name}: ${failErr?.message || 'Error'}`, 'error');
+                    showToast(`Gagal sinkron tabel ${entries[failedIdx].name}: ${failErr?.message || 'Error'}`, 'error');
+                    return false;
                 } else if (notify) {
-                    showToast('Seluruh 11 tabel database (pengguna, warga, kas, tarif, pengurus & surat) berhasil dikirim ke Supabase!');
+                    showToast('Seluruh 11 tabel database berhasil disinkronkan ke Supabase!');
                 }
-                return;
+                return true;
             }
 
             const payload = {
@@ -4236,10 +4232,12 @@ end $$;</pre>
                 }, { onConflict: 'id' });
 
             if (error) {
-                if (notify) showToast(`Gagal mengirim ke Supabase: ${error.message}`, 'error');
+                showToast(`Gagal mengirim ke Supabase: ${error.message}`, 'error');
+                return false;
             } else if (notify) {
                 showToast('Seluruh data RT 02 berhasil dikirim ke Supabase Cloud!');
             }
+            return true;
         }
 
         async function pullFromSupabase(notify = true) {
@@ -4252,17 +4250,17 @@ end $$;</pre>
                     renderSupabaseTablesStatus();
                     return;
                 }
+                applyNormalizedTablesToState(multiRes.dataMap);
+                refreshAllUI();
+                renderSupabaseTablesStatus();
                 const totalRows = Object.values(multiRes.dataMap)
                     .reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
-
-                if (totalRows > 0) {
-                    applyNormalizedTablesToState(multiRes.dataMap);
-                    refreshAllUI();
-                    renderSupabaseTablesStatus();
-                    if (notify) showToast('Seluruh 11 tabel terbaru berhasil ditarik dari Supabase!');
-                } else {
-                    renderSupabaseTablesStatus();
-                    if (notify) showToast('Semua tabel di Supabase masih kosong, klik Kirim Semua ke Cloud.', 'error');
+                if (notify) {
+                    if (totalRows > 0) {
+                        showToast('Seluruh 11 tabel terbaru berhasil ditarik dari Supabase!');
+                    } else {
+                        showToast('Database Supabase saat ini masih kosong. Silakan mulai isi data dari awal.');
+                    }
                 }
                 return;
             }
@@ -4311,21 +4309,26 @@ end $$;</pre>
             e.preventDefault();
             const url = normalizeSupabaseUrl(document.getElementById('sb-url-input').value);
             const anonKey = document.getElementById('sb-key-input').value.trim();
+            activeSupabaseConfig = { url, anonKey, source: 'manual' };
             localStorage.setItem(STORAGE_SUPABASE_CFG_KEY, JSON.stringify({ url, anonKey }));
             lastSupabaseErrorMsg = '';
 
             showToast('Menghubungkan seluruh tabel ke Supabase...');
-            const ok = await initSupabaseConnection(true, true);
+            const ok = await initSupabaseConnection(true, true, false);
             if (ok && supabaseSyncMode === 'multi_table') {
                 showToast('Berhasil terhubung & sinkron semua 11 tabel di Supabase!');
             }
         }
 
         function disconnectSupabase() {
-            if (PRESET_SUPABASE_URL && PRESET_SUPABASE_ANON_KEY) {
-                localStorage.setItem(STORAGE_SUPABASE_CFG_KEY, JSON.stringify({ disabled: true }));
-            } else {
-                localStorage.removeItem(STORAGE_SUPABASE_CFG_KEY);
+            const wasEnv = activeSupabaseConfig?.source === 'env';
+            activeSupabaseConfig = null;
+            if (!wasEnv) {
+                if (PRESET_SUPABASE_URL && PRESET_SUPABASE_ANON_KEY) {
+                    localStorage.setItem(STORAGE_SUPABASE_CFG_KEY, JSON.stringify({ disabled: true }));
+                } else {
+                    localStorage.removeItem(STORAGE_SUPABASE_CFG_KEY);
+                }
             }
             supabaseClient = null;
             supabaseSyncMode = 'none';
@@ -4336,7 +4339,9 @@ end $$;</pre>
             if (urlInput) urlInput.value = '';
             if (keyInput) keyInput.value = '';
             updateSupabaseStatusUI(false);
-            showToast('Koneksi Supabase Cloud diputus. Kembali ke mode lokal.');
+            showToast(wasEnv
+                ? 'Koneksi diputus sementara. Akan terhubung otomatis lagi saat halaman di-refresh.'
+                : 'Koneksi Supabase Cloud diputus. Data tidak disimpan ke localStorage.');
         }
 
         function copySupabaseSQL() {
@@ -4402,7 +4407,6 @@ end $$;</pre>
                     const { data: latestUsers, error } = await supabaseClient.from('pengguna').select('*');
                     if (!error && Array.isArray(latestUsers) && latestUsers.length > 0) {
                         userAccounts = latestUsers.map(mapUserFromDb);
-                        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(userAccounts));
                     }
                 } catch (err) {
                     console.warn('Skip live user refresh during login:', err);
@@ -4771,7 +4775,10 @@ end $$;</pre>
             if (pengurusAktif) {
                 const rw = pengurusAktif.rw || DEFAULT_PENGURUS_RW;
                 if (periodeLabel) {
-                    periodeLabel.textContent = `Periode Masa Bakti: ${pengurusAktif.tahunMulai} – ${pengurusAktif.tahunSelesai} · ${pengurusAktif.noSK || ''}`;
+                    const periodeStr = (pengurusAktif.tahunMulai || pengurusAktif.tahunSelesai)
+                        ? `${pengurusAktif.tahunMulai || '-'} – ${pengurusAktif.tahunSelesai || '-'}`
+                        : 'Belum diatur';
+                    periodeLabel.textContent = `Periode Masa Bakti: ${periodeStr}${pengurusAktif.noSK ? ` · ${pengurusAktif.noSK}` : ''}`;
                 }
                 if (rwBox) {
                     rwBox.innerHTML = `
@@ -6088,7 +6095,7 @@ end $$;</pre>
             const nomorKwitansi = `KWT/${isMasuk ? 'IN' : 'OUT'}/RT02-RW10/${tahun}/${urut}`;
 
             // Tentukan nama Bendahara sesuai kantong kas dari data pengurus aktif
-            let namaBendahara = isIbu ? 'Ibu Siti Aminah Fauzi' : 'Bpk. Hendra Wijaya';
+            let namaBendahara = '( .............................. )';
             if (pengurusAktif && Array.isArray(pengurusAktif.anggota)) {
                 const foundBen = pengurusAktif.anggota.find(p => {
                     const jab = p.jabatan.toLowerCase();
@@ -6340,7 +6347,10 @@ end $$;</pre>
             const canManagePengurus = isPengurusLoggedIn() && hasPermission('pengurus');
 
             if (rwBadgeEl) {
-                rwBadgeEl.textContent = `${rw.nomorRW || 'RW 10'} · RT 02 (${pengurusAktif.tahunMulai}–${pengurusAktif.tahunSelesai})`;
+                const periodeStr = (pengurusAktif.tahunMulai || pengurusAktif.tahunSelesai)
+                    ? ` (${pengurusAktif.tahunMulai || '-'}–${pengurusAktif.tahunSelesai || '-'})`
+                    : '';
+                rwBadgeEl.textContent = `${rw.nomorRW || 'RW 10'} · RT 02${periodeStr}`;
             }
 
             // Kelompokkan peran RT 02 menjadi hierarki bagan organisasi
@@ -6485,8 +6495,12 @@ end $$;</pre>
             const pawListEl = document.getElementById('pengurus-paw-list');
             const riwayatEl = document.getElementById('pengurus-riwayat-list');
 
-            if (titleEl) titleEl.textContent = `Masa Bakti Tahun ${pengurusAktif.tahunMulai} – ${pengurusAktif.tahunSelesai}`;
-            if (skEl) skEl.textContent = pengurusAktif.noSK || 'SK Pengurus RT 02';
+            if (titleEl) {
+                titleEl.textContent = (pengurusAktif.tahunMulai || pengurusAktif.tahunSelesai)
+                    ? `Masa Bakti Tahun ${pengurusAktif.tahunMulai || '-'} – ${pengurusAktif.tahunSelesai || '-'}`
+                    : 'Periode Belum Diatur';
+            }
+            if (skEl) skEl.textContent = pengurusAktif.noSK || 'SK Belum Diatur';
             if (countEl) countEl.textContent = `${pengurusAktif.anggota.length} Pengurus`;
 
             renderPengurusOrgChart();
@@ -6993,11 +7007,12 @@ end $$;</pre>
             document.getElementById('modal-arsip-desc').textContent = 'Pengurus aktif saat ini akan disimpan otomatis ke Riwayat Pengurus.';
             document.getElementById('arsip-current-box').classList.remove('hidden');
             document.getElementById('manual-riwayat-fields').classList.add('hidden');
-            document.getElementById('arsip-old-periode-text').textContent = `${pengurusAktif.tahunMulai} - ${pengurusAktif.tahunSelesai}`;
+            document.getElementById('arsip-old-periode-text').textContent = (pengurusAktif.tahunMulai || pengurusAktif.tahunSelesai) ? `${pengurusAktif.tahunMulai || '-'} - ${pengurusAktif.tahunSelesai || '-'}` : 'Belum diatur';
             document.getElementById('lbl-arsip-mulai').textContent = 'Tahun Mulai Periode Baru *';
             document.getElementById('lbl-arsip-selesai').textContent = 'Tahun Selesai Periode Baru *';
-            document.getElementById('arsip-tahun-mulai').value = pengurusAktif.tahunSelesai;
-            document.getElementById('arsip-tahun-selesai').value = Number(pengurusAktif.tahunSelesai) + 3;
+            const fallbackStart = Number(pengurusAktif.tahunSelesai) || new Date().getFullYear();
+            document.getElementById('arsip-tahun-mulai').value = fallbackStart;
+            document.getElementById('arsip-tahun-selesai').value = fallbackStart + 3;
             document.getElementById('arsip-sk').value = '';
             document.getElementById('btn-submit-arsip').textContent = 'Arsipkan & Mulai Periode Baru';
             modal.classList.remove('hidden');
@@ -7211,15 +7226,16 @@ end $$;</pre>
             document.querySelectorAll('.lap-tanggal-cetak').forEach(el => el.textContent = todayStr);
 
             if (!pengurusAktif) return;
-            const ketua = pengurusAktif.anggota.find(p => p.jabatan.toLowerCase().includes('ketua rt'));
-            const sekretaris = pengurusAktif.anggota.find(p => p.jabatan.toLowerCase().includes('sekretaris'));
-            const benBpk = pengurusAktif.anggota.find(p => p.jabatan.toLowerCase().includes('bendahara') && p.jabatan.toLowerCase().includes('bapak'));
-            const benIbu = pengurusAktif.anggota.find(p => p.jabatan.toLowerCase().includes('bendahara') && p.jabatan.toLowerCase().includes('ibu'));
+            const ketua = pengurusAktif.anggota.find(p => (p.jabatan || '').toLowerCase().includes('ketua rt'));
+            const sekretaris = pengurusAktif.anggota.find(p => (p.jabatan || '').toLowerCase().includes('sekretaris'));
+            const benBpk = pengurusAktif.anggota.find(p => (p.jabatan || '').toLowerCase().includes('bendahara') && (p.jabatan || '').toLowerCase().includes('bapak'));
+            const benIbu = pengurusAktif.anggota.find(p => (p.jabatan || '').toLowerCase().includes('bendahara') && (p.jabatan || '').toLowerCase().includes('ibu'));
 
-            if (ketua) document.querySelectorAll('.ttd-ketua-rt').forEach(el => el.textContent = ketua.nama);
-            if (sekretaris) document.querySelectorAll('.ttd-sekretaris-rt').forEach(el => el.textContent = sekretaris.nama);
-            if (benBpk) document.querySelectorAll('.ttd-bendahara-bpk').forEach(el => el.textContent = benBpk.nama);
-            if (benIbu) document.querySelectorAll('.ttd-bendahara-ibu').forEach(el => el.textContent = benIbu.nama);
+            const placeholderTtd = '( .............................. )';
+            document.querySelectorAll('.ttd-ketua-rt').forEach(el => el.textContent = ketua ? ketua.nama : placeholderTtd);
+            document.querySelectorAll('.ttd-sekretaris-rt').forEach(el => el.textContent = sekretaris ? sekretaris.nama : placeholderTtd);
+            document.querySelectorAll('.ttd-bendahara-bpk').forEach(el => el.textContent = benBpk ? benBpk.nama : placeholderTtd);
+            document.querySelectorAll('.ttd-bendahara-ibu').forEach(el => el.textContent = benIbu ? benIbu.nama : placeholderTtd);
         }
 
         function renderAllLaporan() {
@@ -8326,37 +8342,31 @@ end $$;</pre>
         }
 
         // ==========================================
-        // RESET DEMO DATA
+        // KOSONGKAN SEMUA DATA (LOKAL & SUPABASE)
         // ==========================================
-        function confirmResetDemo() {
+        function confirmClearAllData() {
             openConfirmModal(
-                'Reset ke Data Demo Awal?',
-                'Semua perubahan tarif, warga, pengurus, dan transaksi akan dikembalikan ke data contoh awal Perumahan Graha Gilang Purnama RT 02.',
-                () => {
-                    tarifList = JSON.parse(JSON.stringify(DEFAULT_TARIF_LIST));
-                    wargaList = JSON.parse(JSON.stringify(DEFAULT_WARGA));
-                    riwayatWargaList = JSON.parse(JSON.stringify(DEFAULT_RIWAYAT_WARGA));
-                    transaksiList = JSON.parse(JSON.stringify(DEFAULT_TRANSAKSI));
-                    pengurusAktif = JSON.parse(JSON.stringify(DEFAULT_PENGURUS_DATA));
-                    riwayatPengurusList = JSON.parse(JSON.stringify(DEFAULT_RIWAYAT_PENGURUS));
-                    pawPengurusList = [];
-                    userAccounts = JSON.parse(JSON.stringify(DEFAULT_USERS));
-                    suratLogList = [];
-                    if (currentUser) {
-                        currentUser = userAccounts.find(u => u.id === currentUser.id) || userAccounts[0];
+                'Kosongkan Semua Data?',
+                'Seluruh data warga, riwayat warga, tarif, transaksi kas, pengurus RT/RW, riwayat pengurus, PAW, surat pengantar, dan akun pengguna lain akan dihapus permanen (termasuk di semua tabel Supabase jika terhubung). Hanya akun yang sedang login saat ini yang dipertahankan.',
+                async () => {
+                    resetInMemoryDataToEmpty(true);
+                    userAccounts = currentUser
+                        ? [currentUser]
+                        : JSON.parse(JSON.stringify(DEFAULT_USERS));
+                    purgeAppDataLocalStorage();
+                    if (isSupabaseConnected && supabaseClient) {
+                        const ok = await pushToSupabase(false);
+                        renderSupabaseTablesStatus();
+                        if (ok) {
+                            showToast('Seluruh data berhasil dikosongkan di aplikasi dan Supabase.');
+                        }
+                    } else {
+                        showToast('Seluruh data di aplikasi berhasil dikosongkan. Hubungkan Supabase lalu klik Kosongkan Supabase untuk menghapus data di database cloud.');
                     }
-                    wargaList.forEach(w => {
-                        w.bayarDetail = {};
-                        const isLunas = w.iuran === 'Lunas';
-                        tarifList.forEach(t => {
-                            if (t.sifat === 'Rutin Bulanan') w.bayarDetail[t.id] = isLunas;
-                        });
-                    });
-                    saveDataToStorage();
                     applyAuthStateUI();
                     refreshAllUI();
-                    showToast('Data berhasil dikembalikan ke pengaturan demo awal.');
-                }
+                },
+                { primaryLabel: 'Ya, Kosongkan Semua' }
             );
         }
 
@@ -8465,12 +8475,21 @@ end $$;</pre>
             toggleMobileSidebar(false);
         });
 
-        // Initialize Application on Load
+        // Sinkron ulang otomatis dari Supabase saat tab kembali aktif (selalu tampilkan data terbaru dari DB)
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState !== 'visible') return;
+            if (!isSupabaseConnected || !supabaseClient) return;
+            if (Date.now() - lastSupabasePullAt < 5000) return;
+            lastSupabasePullAt = Date.now();
+            pullFromSupabase(false);
+        });
+
+        // Initialize Application on Load (Auto-Connect ke Supabase)
         window.addEventListener('DOMContentLoaded', async () => {
             loadData();
             applyAuthStateUI();
             refreshAllUI();
-            await initSupabaseConnection(true);
+            await initSupabaseConnection(true, false, true);
         });
     </script>
 </body>
