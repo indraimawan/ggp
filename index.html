@@ -632,11 +632,11 @@
                             </span>
                             <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Identitas</span>
                         </button>
-                        <button type="button" id="m-tile-auth" onclick="handleDrawerAuthAction()" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                        <button type="button" id="m-tile-auth" onclick="openSupabaseModal()" class="hidden flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-slate-800 text-white flex items-center justify-center shadow-sm shadow-slate-800/20">
-                                <i id="m-tile-auth-icon" class="fa-solid fa-right-to-bracket text-[22px]"></i>
+                                <i id="m-tile-auth-icon" class="fa-solid fa-database text-[22px]"></i>
                             </span>
-                            <span id="m-tile-auth-label" class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Login Admin</span>
+                            <span id="m-tile-auth-label" class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Supabase</span>
                         </button>
                     </div>
                 </div>
@@ -4860,6 +4860,7 @@ end $$;</pre>
         const PUBLIC_ALLOWED_TABS = ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'laporan'];
 
         let isLoginBusy = false;
+        let supabaseInitPromise = null;
 
         function setLoginBusy(busy) {
             isLoginBusy = busy;
@@ -4929,32 +4930,63 @@ end $$;</pre>
             }).catch(() => {});
         }
 
+        function findMatchingAccount(rawUsername, rawPassword) {
+            const cleanUser = String(rawUsername || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim().toLowerCase();
+            const rawPwd = String(rawPassword || '');
+            const trimPwd = rawPwd.trim();
+            if (!cleanUser) return null;
+            return userAccounts.find(u => {
+                const uName = String(u.username || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim().toLowerCase();
+                const uPwd = String(u.password || '');
+                return uName === cleanUser && (uPwd === rawPwd || uPwd.trim() === trimPwd);
+            }) || null;
+        }
+
         async function handleLogin(e) {
             e.preventDefault();
             if (isLoginBusy) return;
 
-            const username = document.getElementById('login-username').value.trim().toLowerCase();
-            const password = document.getElementById('login-password').value;
+            const rawUsername = document.getElementById('login-username').value;
+            const rawPassword = document.getElementById('login-password').value;
             const errorBox = document.getElementById('login-error-box');
             const errorText = document.getElementById('login-error-text');
 
             // 1. Cek langsung di memori terlebih dahulu -> LOGIN INSTAN (0ms delay!)
-            let matchedUser = userAccounts.find(
-                u => u.username.toLowerCase() === username && u.password === password
-            );
+            let matchedUser = findMatchingAccount(rawUsername, rawPassword);
 
-            // 2. Hanya query Supabase jika belum cocok (mis. akun baru dibuat dari HP/PC lain) dengan batas waktu 2.5 detik
-            if (!matchedUser && isSupabaseConnected && supabaseClient && supabaseSyncMode === 'multi_table') {
+            // 2. Jika belum cocok & auto-connect Supabase masih berjalan di HP baru, tunggu sebentar (maks 4 detik)
+            if (!matchedUser && supabaseInitPromise) {
                 setLoginBusy(true);
                 try {
-                    const fetchPromise = supabaseClient.from('pengguna').select('*');
-                    const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2500));
-                    const { data: latestUsers, error } = await Promise.race([fetchPromise, timeoutPromise]);
-                    if (!error && Array.isArray(latestUsers) && latestUsers.length > 0) {
-                        userAccounts = latestUsers.map(mapUserFromDb);
-                        matchedUser = userAccounts.find(
-                            u => u.username.toLowerCase() === username && u.password === password
-                        );
+                    const waitTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 4000));
+                    await Promise.race([supabaseInitPromise, waitTimeout]);
+                    matchedUser = findMatchingAccount(rawUsername, rawPassword);
+                } catch (_) {}
+                finally {
+                    setLoginBusy(false);
+                }
+            }
+
+            // 3. Jika masih belum cocok & Supabase aktif, cek langsung ke tabel pengguna / snapshot terbaru
+            if (!matchedUser && isSupabaseConnected && supabaseClient) {
+                setLoginBusy(true);
+                try {
+                    if (supabaseSyncMode === 'multi_table') {
+                        const fetchPromise = supabaseClient.from('pengguna').select('*');
+                        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000));
+                        const { data: latestUsers, error } = await Promise.race([fetchPromise, timeoutPromise]);
+                        if (!error && Array.isArray(latestUsers) && latestUsers.length > 0) {
+                            userAccounts = latestUsers.map(mapUserFromDb);
+                            matchedUser = findMatchingAccount(rawUsername, rawPassword);
+                        }
+                    } else if (supabaseSyncMode === 'legacy_blob') {
+                        const fetchPromise = supabaseClient.from(SUPABASE_TABLE_NAME).select('payload').eq('id', SUPABASE_DOC_ID).maybeSingle();
+                        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000));
+                        const { data: legacyRow, error } = await Promise.race([fetchPromise, timeoutPromise]);
+                        if (!error && legacyRow?.payload?.userAccounts && Array.isArray(legacyRow.payload.userAccounts)) {
+                            userAccounts = legacyRow.payload.userAccounts;
+                            matchedUser = findMatchingAccount(rawUsername, rawPassword);
+                        }
                     }
                 } catch (err) {
                     console.warn('Live user refresh timed out or skipped:', err);
@@ -4965,7 +4997,10 @@ end $$;</pre>
 
             if (!matchedUser) {
                 if (errorBox && errorText) {
-                    errorText.textContent = 'Username atau kata sandi tidak cocok.';
+                    const hasSupabase = isSupabaseConnected && supabaseClient;
+                    errorText.textContent = hasSupabase
+                        ? 'Username atau kata sandi tidak cocok dengan data di Supabase.'
+                        : 'Username atau kata sandi tidak cocok. (Database Supabase belum terhubung.)';
                     errorBox.classList.remove('hidden');
                 }
                 return;
@@ -5037,7 +5072,11 @@ end $$;</pre>
                 loggedInBox.classList.toggle('hidden', !isLoggedIn);
                 loggedInBox.classList.toggle('flex', isLoggedIn);
             }
-            if (publicBanner) publicBanner.classList.toggle('hidden', isLoggedIn);
+            if (publicBanner) {
+                // Keep public viewer banner desktop-only so mobile never shows double login buttons
+                publicBanner.classList.add('hidden');
+                publicBanner.classList.toggle('md:flex', !isLoggedIn);
+            }
             if (supabaseBadge) {
                 supabaseBadge.classList.toggle('hidden', !isLoggedIn);
                 supabaseBadge.classList.toggle('flex', isLoggedIn);
@@ -5124,21 +5163,8 @@ end $$;</pre>
             toggleEl('m-tile-surat', isLoggedIn && hasPermission('surat'), 'flex');
             toggleEl('m-tile-masuk', canKeuangan, 'flex');
             toggleEl('m-tile-identitas', isLoggedIn && hasPermission('identitas'), 'flex');
-            const mTileAuthIcon = document.getElementById('m-tile-auth-icon');
-            const mTileAuthLabel = document.getElementById('m-tile-auth-label');
-            if (mTileAuthIcon && mTileAuthLabel) {
-                if (isLoggedIn) {
-                    mTileAuthIcon.className = 'fa-solid fa-database text-[22px]';
-                    mTileAuthLabel.textContent = 'Supabase';
-                    const mTileAuthBtn = document.getElementById('m-tile-auth');
-                    if (mTileAuthBtn) mTileAuthBtn.setAttribute('onclick', 'openSupabaseModal()');
-                } else {
-                    mTileAuthIcon.className = 'fa-solid fa-right-to-bracket text-[22px]';
-                    mTileAuthLabel.textContent = 'Login Admin';
-                    const mTileAuthBtn = document.getElementById('m-tile-auth');
-                    if (mTileAuthBtn) mTileAuthBtn.setAttribute('onclick', 'openLoginModal()');
-                }
-            }
+            // Tampilkan tile Supabase hanya saat sudah login agar tidak duplikat dengan tombol Masuk di header
+            toggleEl('m-tile-auth', isLoggedIn, 'flex');
 
             const mHeroRole = document.getElementById('m-hero-role');
             const mHeroName = document.getElementById('m-hero-name');
@@ -9595,7 +9621,9 @@ end $$;</pre>
             }
 
             // Connect & pull Supabase in background so UI never freezes waiting for network
-            initSupabaseConnection(true, false, true);
+            supabaseInitPromise = Promise.resolve(initSupabaseConnection(true, false, true)).finally(() => {
+                supabaseInitPromise = null;
+            });
         });
     </script>
 </body>
