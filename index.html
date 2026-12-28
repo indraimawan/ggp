@@ -238,7 +238,7 @@
                         </div>
                     </div>
                     <div class="hidden md:block min-w-0">
-                        <p data-brand-portal-label class="text-xs font-semibold text-blue-700">Portal Pengurus RT 02 · RW 10</p>
+                        <p data-brand-portal-label class="text-xs font-semibold text-blue-700">Portal Pengurus</p>
                         <h2 id="login-modal-title" class="text-lg font-bold tracking-tight text-slate-900 mt-1 headline-balance">Masuk Pengurus <span data-brand-name>Perumahan Graha Gilang Purnama</span></h2>
                         <p class="text-xs text-slate-500 mt-1">Kelola data warga, buku kas, master tarif, dan surat pengantar.</p>
                     </div>
@@ -387,8 +387,8 @@
                     <span class="truncate">Surat Pengantar</span>
                 </button>
                 <button onclick="switchTab('identitas')" id="nav-identitas" data-perm="identitas" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
-                    <i class="fa-solid fa-building-user w-5 text-center shrink-0"></i>
-                    <span class="truncate">Identitas Wilayah</span>
+                    <i class="fa-solid fa-house-chimney w-5 text-center shrink-0"></i>
+                    <span class="truncate">Profil</span>
                 </button>
                 <button onclick="switchTab('users')" id="nav-users" data-perm="users" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
                     <i class="fa-solid fa-user-shield w-5 text-center shrink-0"></i>
@@ -409,9 +409,10 @@
                     </span>
                     <i class="fa-solid fa-database text-slate-400 shrink-0"></i>
                 </button>
-                <div class="text-[11px] text-slate-400 leading-relaxed pt-1">
+                <div class="text-[11px] text-slate-400 leading-relaxed pt-1 space-y-0.5">
                     <p class="font-semibold text-slate-300">Perumahan Graha Gilang Purnama</p>
-                    <p>Blok B &amp; Blok C · Dsn. Baran Genitri</p>
+                    <p>Dsn. Baran Genitri</p>
+                    <p class="text-[10px] text-slate-500 pt-1 border-t border-slate-800/80 mt-1.5">Credit by <span class="text-slate-300 font-semibold">Guardian</span></p>
                 </div>
             </div>
         </aside>
@@ -523,7 +524,7 @@
 
                     <!-- 2x2 KPI White Cards -->
                     <div class="grid grid-cols-2 gap-3">
-                        <div onclick="switchTab('warga')" class="bg-white rounded-2xl p-3.5 shadow-sm active:scale-[0.98] transition cursor-pointer flex flex-col justify-between min-h-[126px]">
+                        <div onclick="navigateFromDashboard('warga', { status: 'SEMUA' })" class="bg-white rounded-2xl p-3.5 shadow-sm active:scale-[0.98] transition cursor-pointer flex flex-col justify-between min-h-[126px]">
                             <div class="flex items-start gap-2.5">
                                 <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-users text-sm"></i>
@@ -532,6 +533,7 @@
                             </div>
                             <div class="mt-2">
                                 <p id="m-stat-total-kk" class="text-[22px] font-extrabold text-slate-900 tracking-tight tabular-nums leading-none">0</p>
+                                <p class="text-[11px] text-blue-600 font-medium truncate mt-1.5">Lihat semua →</p>
                             </div>
                             <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mt-2.5">
                                 <div id="m-bar-warga" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 100%"></div>
@@ -597,37 +599,37 @@
                 <!-- 4-Column Quick Action Icon Tile Card -->
                 <div class="bg-white rounded-[26px] p-4 border border-slate-200/80 shadow-xs">
                     <div class="grid grid-cols-4 gap-x-2 gap-y-4">
-                        <button type="button" onclick="switchTab('warga')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                        <button type="button" data-perm="warga" onclick="navigateFromDashboard('warga', { status: 'SEMUA' })" class="m-quick-tile flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center shadow-sm shadow-teal-600/25">
                                 <i class="fa-solid fa-users text-[22px]"></i>
                             </span>
                             <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Data Warga</span>
                         </button>
-                        <button type="button" onclick="switchTab('iuran')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                        <button type="button" data-perm="iuran" onclick="switchTab('iuran')" class="m-quick-tile flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-orange-500 text-white flex items-center justify-center shadow-sm shadow-orange-500/25">
                                 <i class="fa-solid fa-receipt text-[22px]"></i>
                             </span>
                             <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Iuran RT</span>
                         </button>
-                        <button type="button" onclick="switchTab('keuangan')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                        <button type="button" data-perm="keuangan" onclick="navigateFromDashboard('keuangan', { kas: 'SEMUA' })" class="m-quick-tile flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-sm shadow-blue-600/25">
                                 <i class="fa-solid fa-wallet text-[22px]"></i>
                             </span>
                             <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Kas &amp; Biaya</span>
                         </button>
-                        <button type="button" onclick="switchTab('laporan')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                        <button type="button" data-perm="laporan" onclick="switchTab('laporan')" class="m-quick-tile flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-600/25">
                                 <i class="fa-solid fa-file-invoice text-[22px]"></i>
                             </span>
                             <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Laporan RT</span>
                         </button>
-                        <button type="button" onclick="switchTab('pengurus')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                        <button type="button" data-perm="pengurus" onclick="switchTab('pengurus')" class="m-quick-tile flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-sm shadow-sky-600/25">
                                 <i class="fa-solid fa-sitemap text-[22px]"></i>
                             </span>
                             <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Pengurus</span>
                         </button>
-                        <button type="button" onclick="switchTab('tahlil')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                        <button type="button" data-perm="tahlil" onclick="switchTab('tahlil')" class="m-quick-tile flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shadow-sm shadow-emerald-700/25">
                                 <i class="fa-solid fa-hands-praying text-[22px]"></i>
                             </span>
@@ -647,9 +649,9 @@
                         </button>
                         <button type="button" id="m-tile-identitas" onclick="switchTab('identitas')" class="hidden flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-sm shadow-violet-600/25">
-                                <i class="fa-solid fa-building-user text-[22px]"></i>
+                                <i class="fa-solid fa-house-chimney text-[22px]"></i>
                             </span>
-                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Identitas</span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Profil</span>
                         </button>
                         <button type="button" id="m-tile-auth" onclick="openSupabaseModal()" class="hidden flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-slate-800 text-white flex items-center justify-center shadow-sm shadow-slate-800/20">
@@ -684,66 +686,73 @@
                     </div>
                 </div>
 
-                <!-- 4 Kartu Utama Jumlah Warga -->
+                <!-- 4 Kartu Utama Jumlah Warga (Simetris & Bisa Diklik) -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
                     <!-- Total Warga / Hunian -->
-                    <div class="bg-slate-900 text-white rounded-xl p-4 sm:p-5 border border-slate-800 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="navigateFromDashboard('warga', { status: 'SEMUA' })" class="text-left bg-slate-900 hover:bg-slate-800 text-white rounded-xl p-4 sm:p-5 border border-slate-800 flex flex-col justify-between cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] transition group">
+                        <div class="flex items-center justify-between gap-2 w-full">
                             <span class="text-xs font-medium text-slate-300">Total Warga / Unit</span>
                             <i class="fa-solid fa-house-user text-teal-400 text-sm"></i>
                         </div>
                         <p id="stat-total-kk" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums mt-2.5">0 Unit</p>
-                    </div>
+                        <p class="text-[11px] text-teal-300 font-medium mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between w-full">
+                            <span>Lihat semua warga</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] transition group-hover:translate-x-0.5"></i>
+                        </p>
+                    </button>
 
                     <!-- Warga Tetap -->
-                    <div class="bg-emerald-50/70 rounded-xl p-4 sm:p-5 border border-emerald-200/80 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="navigateFromDashboard('warga', { status: 'Tetap' })" class="text-left bg-emerald-50/70 hover:bg-emerald-50 rounded-xl p-4 sm:p-5 border border-emerald-200/80 flex flex-col justify-between cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] transition group">
+                        <div class="flex items-center justify-between gap-2 w-full">
                             <span class="text-xs font-semibold text-emerald-900">Warga Tetap</span>
                             <i class="fa-solid fa-house-circle-check text-emerald-700 text-sm"></i>
                         </div>
                         <p id="stat-tetap" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight tabular-nums mt-2.5">0 Rumah</p>
-                        <p id="stat-tetap-pct" class="text-[11px] text-emerald-800 font-medium mt-3 pt-2.5 border-t border-emerald-200/60 tabular-nums">
-                            0% dari total unit
+                        <p class="text-[11px] text-emerald-800 font-medium mt-3 pt-2.5 border-t border-emerald-200/60 tabular-nums flex items-center justify-between w-full">
+                            <span id="stat-tetap-pct">0% dari total unit</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] transition group-hover:translate-x-0.5"></i>
                         </p>
-                    </div>
+                    </button>
 
                     <!-- Warga Kontrak -->
-                    <div class="bg-amber-50/70 rounded-xl p-4 sm:p-5 border border-amber-200/80 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="navigateFromDashboard('warga', { status: 'Kontrak' })" class="text-left bg-amber-50/70 hover:bg-amber-50 rounded-xl p-4 sm:p-5 border border-amber-200/80 flex flex-col justify-between cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] transition group">
+                        <div class="flex items-center justify-between gap-2 w-full">
                             <span class="text-xs font-semibold text-amber-950">Warga Kontrak</span>
                             <i class="fa-solid fa-key text-amber-700 text-sm"></i>
                         </div>
                         <p id="stat-kontrak" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight tabular-nums mt-2.5">0 Rumah</p>
-                        <p id="stat-kontrak-pct" class="text-[11px] text-amber-800 font-medium mt-3 pt-2.5 border-t border-amber-200/60 tabular-nums">
-                            0% dari total unit
+                        <p class="text-[11px] text-amber-800 font-medium mt-3 pt-2.5 border-t border-amber-200/60 tabular-nums flex items-center justify-between w-full">
+                            <span id="stat-kontrak-pct">0% dari total unit</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] transition group-hover:translate-x-0.5"></i>
                         </p>
-                    </div>
+                    </button>
 
                     <!-- Rumah Kosong / Lainnya -->
-                    <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="navigateFromDashboard('warga', { status: 'Rumah Kosong' })" class="text-left bg-slate-50 hover:bg-slate-100/80 rounded-xl p-4 sm:p-5 border border-slate-200 flex flex-col justify-between cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] transition group">
+                        <div class="flex items-center justify-between gap-2 w-full">
                             <span class="text-xs font-semibold text-slate-700">Rumah Kosong</span>
                             <i class="fa-solid fa-door-closed text-slate-500 text-sm"></i>
                         </div>
                         <p id="stat-kosong" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight tabular-nums mt-2.5">0 Rumah</p>
-                        <p id="stat-dihuni" class="text-[11px] text-slate-600 font-medium mt-3 pt-2.5 border-t border-slate-200/80 tabular-nums">
-                            0 rumah terisi aktif
+                        <p class="text-[11px] text-slate-600 font-medium mt-3 pt-2.5 border-t border-slate-200/80 tabular-nums flex items-center justify-between w-full">
+                            <span id="stat-dihuni">0 rumah terisi aktif</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] transition group-hover:translate-x-0.5"></i>
                         </p>
-                    </div>
+                    </button>
                 </div>
 
                 <!-- Baris Status Administrasi KK & Kepatuhan Iuran Bulan Ini -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
-                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <button type="button" onclick="navigateFromDashboard('warga', { status: 'SEMUA' })" class="w-full text-left p-3.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs cursor-pointer transition">
                         <span class="font-semibold text-slate-700"><i class="fa-solid fa-id-card text-teal-700 mr-1.5"></i>Status Administrasi KK</span>
                         <div class="flex items-center gap-3 tabular-nums">
                             <span class="text-slate-600">KK Perumahan: <strong id="stat-kk-perum" class="text-slate-900">0</strong></span>
                             <span class="text-slate-300">|</span>
                             <span class="text-slate-600">KK Domisili: <strong id="stat-kk-domisili" class="text-slate-900">0</strong></span>
                         </div>
-                    </div>
+                    </button>
 
-                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
+                    <button type="button" onclick="switchTab('iuran')" class="w-full text-left p-3.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/80 space-y-2 text-xs cursor-pointer transition">
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-semibold text-slate-700"><i class="fa-solid fa-circle-check text-teal-700 mr-1.5"></i>Iuran Lunas Bulan Ini</span>
                             <span id="stat-lunas" class="font-bold text-teal-700 tabular-nums">0 / 0 Unit</span>
@@ -751,7 +760,7 @@
                         <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
                             <div id="stat-lunas-bar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
-                    </div>
+                    </button>
                 </div>
             </div>
 
@@ -774,45 +783,46 @@
                     </div>
                 </div>
 
-                <!-- Kartu Ringkasan Saldo Utama Kas -->
+                <!-- Kartu Ringkasan Saldo Utama Kas (Bisa Diklik) -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
                     <!-- Total Gabungan -->
-                    <div class="bg-slate-900 text-white rounded-xl p-5 sm:p-6 border border-slate-800 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-medium text-slate-300">Total Saldo Gabungan RT 02</span>
+                    <button type="button" onclick="navigateFromDashboard('keuangan', { kas: 'SEMUA' })" class="text-left bg-slate-900 hover:bg-slate-800 text-white rounded-xl p-5 sm:p-6 border border-slate-800 flex flex-col justify-between cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] transition group">
+                        <div class="flex items-center justify-between gap-2 w-full">
+                            <span class="text-xs font-medium text-slate-300">Total Saldo Gabungan</span>
                             <i class="fa-solid fa-vault text-teal-400 text-sm"></i>
                         </div>
                         <p id="dash-saldo-total" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums mt-3">Rp 0</p>
-                        <p class="text-xs text-slate-400 mt-4 pt-3 border-t border-slate-800">
-                            Akumulasi Kas Bapak-bapak &amp; Kas Ibu-ibu
+                        <p class="text-xs text-slate-400 mt-4 pt-3 border-t border-slate-800 flex items-center justify-between w-full">
+                            <span>Akumulasi Kas Bapak &amp; Ibu</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-teal-300 transition group-hover:translate-x-0.5"></i>
                         </p>
-                    </div>
+                    </button>
 
                     <!-- Kas Bapak-bapak -->
-                    <div class="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="navigateFromDashboard('keuangan', { kas: 'Kas Bapak2' })" class="text-left bg-white hover:bg-slate-50 rounded-xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] transition">
+                        <div class="flex items-center justify-between gap-2 w-full">
                             <span class="text-xs font-semibold text-slate-600">Kas Bapak-bapak</span>
                             <span class="text-xs font-medium text-slate-400">Operasional RT</span>
                         </div>
                         <p id="dash-saldo-bapak" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight tabular-nums mt-3">Rp 0</p>
-                        <div class="flex items-center justify-between text-xs mt-4 pt-3 border-t border-slate-100 tabular-nums">
+                        <div class="flex items-center justify-between text-xs mt-4 pt-3 border-t border-slate-100 tabular-nums w-full">
                             <span class="text-slate-500">Masuk <strong id="dash-masuk-bapak" class="text-emerald-700 font-semibold ml-1">Rp 0</strong></span>
                             <span class="text-slate-500">Biaya <strong id="dash-keluar-bapak" class="text-rose-700 font-semibold ml-1">Rp 0</strong></span>
                         </div>
-                    </div>
+                    </button>
 
                     <!-- Kas Ibu-ibu -->
-                    <div class="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="navigateFromDashboard('keuangan', { kas: 'Kas Ibu2' })" class="text-left bg-white hover:bg-slate-50 rounded-xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] transition">
+                        <div class="flex items-center justify-between gap-2 w-full">
                             <span class="text-xs font-semibold text-slate-600">Kas Ibu-ibu / PKK</span>
                             <span class="text-xs font-medium text-slate-400">Kegiatan Warga</span>
                         </div>
                         <p id="dash-saldo-ibu" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight tabular-nums mt-3">Rp 0</p>
-                        <div class="flex items-center justify-between text-xs mt-4 pt-3 border-t border-slate-100 tabular-nums">
+                        <div class="flex items-center justify-between text-xs mt-4 pt-3 border-t border-slate-100 tabular-nums w-full">
                             <span class="text-slate-500">Masuk <strong id="dash-masuk-ibu" class="text-emerald-700 font-semibold ml-1">Rp 0</strong></span>
                             <span class="text-slate-500">Biaya <strong id="dash-keluar-ibu" class="text-rose-700 font-semibold ml-1">Rp 0</strong></span>
                         </div>
-                    </div>
+                    </button>
                 </div>
 
                 <!-- 5 Mutasi Kas Terbaru -->
@@ -841,7 +851,7 @@
                 </div>
 
                 <!-- Ringkasan Pengurus RW 10 -->
-                <div id="dash-pengurus-rw" class="p-4 rounded-xl bg-slate-900 text-white border border-slate-800">
+                <div id="dash-pengurus-rw" onclick="switchTab('pengurus')" class="p-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 cursor-pointer transition">
                     <!-- Rendered by JS -->
                 </div>
 
@@ -902,6 +912,11 @@
                             <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                             <input type="text" id="search-warga" oninput="resetPageAndRender('warga')" placeholder="Cari nama warga atau no. rumah..." class="w-full pl-9 pr-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 bg-white">
                         </div>
+                    </div>
+
+                    <div id="warga-status-filter-pill" class="hidden items-center justify-between gap-2 mb-3 px-3 py-2 rounded-lg bg-teal-50 border border-teal-200 text-xs text-teal-900">
+                        <span>Menampilkan filter status hunian: <strong id="warga-status-filter-label">-</strong></span>
+                        <button type="button" onclick="setWargaStatusFilter('SEMUA')" class="font-semibold text-teal-700 hover:underline cursor-pointer">Tampilkan Semua</button>
                     </div>
 
                     <!-- Tabel Warga -->
@@ -1175,7 +1190,7 @@
                             <span id="pengurus-sk-badge" class="font-mono text-slate-300">SK Belum Diatur</span>
                         </div>
                         <h2 id="pengurus-periode-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white headline-balance">Periode Belum Diatur</h2>
-                        <p class="text-xs sm:text-sm text-slate-400">Struktur Kepengurusan RT 02 / RW 10 Perumahan Graha Gilang Purnama Kedungrejo (Blok B & Blok C)</p>
+                        <p class="text-xs sm:text-sm text-slate-400">Struktur Kepengurusan RT 02 / RW 10 Perumahan Graha Gilang Purnama Kedungrejo</p>
                     </div>
 
                     <div id="pengurus-admin-actions" class="flex flex-wrap items-center gap-2 self-start lg:self-center">
@@ -1275,7 +1290,7 @@
                         <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                             <i class="fa-solid fa-file-lines text-teal-700"></i> Pusat Laporan Administrasi & Keuangan
                         </h2>
-                        <p class="text-xs text-slate-500 mt-0.5">RT 02 / RW 10 Perumahan Graha Gilang Purnama (Blok B & Blok C) &middot; Siap cetak A4 & ekspor CSV</p>
+                        <p class="text-xs text-slate-500 mt-0.5">RT 02 / RW 10 Perumahan Graha Gilang Purnama &middot; Siap cetak A4 & ekspor CSV</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 self-start lg:self-center">
@@ -2095,14 +2110,14 @@
         </section>
 
         <!-- ==========================================
-             TAB 9: IDENTITAS WILAYAH (PERUM / KAMPUNG, BLOK, LOGO)
+             TAB 9: PROFIL RT (PERUM / KAMPUNG, BLOK, LOGO)
         =========================================== -->
         <section id="tab-identitas" class="tab-content hidden space-y-5">
             <div class="bg-white rounded-2xl sm:rounded-xl p-5 sm:p-6 border border-slate-200 space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                     <div>
-                        <h2 class="text-lg font-bold text-slate-900">Identitas Wilayah &amp; Aplikasi</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Atur nama perumahan atau kampung, alamat lengkap, daftar blok yang ada, serta logo aplikasi.</p>
+                        <h2 class="text-lg font-bold text-slate-900">Profil &amp; Pengaturan</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Atur nama perumahan atau kampung, alamat lengkap, pilihan blok wilayah RT ini, serta logo aplikasi.</p>
                     </div>
                     <div class="flex items-center gap-2 self-start sm:self-center">
                         <button type="button" onclick="resetIdentitasToDefault()" class="px-3.5 h-10 rounded-xl sm:rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer active:scale-95 transition whitespace-nowrap">
@@ -2110,7 +2125,7 @@
                         </button>
                         <button type="button" onclick="saveIdentitasForm()" id="btn-save-identitas-top" class="px-4 h-10 rounded-xl sm:rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold cursor-pointer active:scale-95 transition inline-flex items-center gap-2 whitespace-nowrap shadow-xs">
                             <i class="fa-solid fa-floppy-disk"></i>
-                            <span>Simpan Identitas</span>
+                            <span>Simpan Profil</span>
                         </button>
                     </div>
                 </div>
@@ -2196,7 +2211,7 @@
                         <div class="flex justify-end pt-1">
                             <button type="submit" class="w-full sm:w-auto px-6 h-12 rounded-xl sm:rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition cursor-pointer active:scale-[0.98] inline-flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <span>Simpan &amp; Sinkron Identitas ke Supabase</span>
+                                <span>Simpan &amp; Sinkron Profil ke Supabase</span>
                             </button>
                         </div>
                     </div>
@@ -2249,42 +2264,75 @@
                 </div>
             </div>
 
-            <!-- SUB-TAB 1: PENGURUS TAHLIL, PERIODE & RIWAYAT -->
+            <!-- SUB-TAB 1: PENGURUS TAHLIL, PERIODE FLEKSIBEL & RIWAYAT -->
             <div id="tahlil-panel-pengurus" class="tahlil-panel space-y-5">
+                <!-- Banner otomatis muncul saat seluruh tuan rumah pada periode ini sudah selesai -->
+                <div id="tahlil-cycle-done-banner-pengurus" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5 flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-circle-check text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-emerald-900">Putaran tuan rumah periode ini sudah selesai!</p>
+                            <p class="text-xs text-emerald-700 mt-0.5">Masa pengurus bersifat fleksibel. Anda dapat mengganti pengurus dan melakukan kopyok urutan ulang untuk periode berikutnya.</p>
+                        </div>
+                    </div>
+                    <div class="tahlil-admin-only hidden flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="openTahlilKopyokModal('new_periode')" class="px-3.5 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-shuffle"></i> Kopyok Ulang &amp; Periode Baru
+                        </button>
+                        <button type="button" onclick="archiveTahlilPeriode()" class="px-3.5 h-9 rounded-lg border border-amber-300 bg-white hover:bg-amber-50 text-amber-800 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-arrows-rotate"></i> Ganti Pengurus
+                        </button>
+                    </div>
+                </div>
+
                 <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                         <div>
-                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Susunan Pengurus Tahlil Aktif</h3>
-                            <p id="tahlil-periode-summary" class="text-xs text-slate-500 mt-0.5">Periode belum diatur</p>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-sm sm:text-base font-bold text-slate-900">Susunan Pengurus Tahlil Aktif</h3>
+                                <span id="tahlil-periode-badge" class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">Periode 1</span>
+                            </div>
+                            <p id="tahlil-periode-summary" class="text-xs text-slate-500 mt-0.5">Masa jabatan fleksibel mengikuti selesainya putaran tuan rumah</p>
                         </div>
                         <div class="tahlil-admin-only hidden flex-wrap items-center gap-2">
                             <button type="button" onclick="openTahlilPengurusModal()" class="px-3.5 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
                                 <i class="fa-solid fa-user-plus"></i> Tambah Pengurus
                             </button>
                             <button type="button" onclick="archiveTahlilPeriode()" class="px-3.5 h-9 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-                                <i class="fa-solid fa-box-archive"></i> Tutup &amp; Arsipkan Periode
+                                <i class="fa-solid fa-arrows-rotate"></i> Ganti / Arsipkan Pengurus
                             </button>
                         </div>
                     </div>
 
-                    <!-- Form Pengaturan Periode -->
-                    <form id="form-tahlil-periode" onsubmit="saveTahlilPeriode(event)" class="tahlil-admin-only hidden grid grid-cols-1 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <!-- Form Pengaturan Periode Fleksibel -->
+                    <form id="form-tahlil-periode" onsubmit="saveTahlilPeriode(event)" class="tahlil-admin-only hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tahun Mulai</label>
-                            <input type="text" id="tp-tahun-mulai" placeholder="2025" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Periode ke-</label>
+                            <input type="number" min="1" id="tp-periode-ke" placeholder="1" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold tabular-nums">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tahun Selesai</label>
-                            <input type="text" id="tp-tahun-selesai" placeholder="2028" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Label Periode (Fleksibel)</label>
+                            <input type="text" id="tp-periode-label" placeholder="Contoh: Putaran 1" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. SK / Keterangan</label>
-                            <input type="text" id="tp-no-sk" placeholder="SK/THL/2025" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tanggal Mulai</label>
+                            <input type="date" id="tp-mulai-tanggal" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. SK / Catatan</label>
+                            <input type="text" id="tp-no-sk" placeholder="Opsional" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
                         </div>
                         <div class="flex items-end">
                             <button type="submit" class="w-full h-10 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">Simpan Periode</button>
                         </div>
                     </form>
+
+                    <p class="text-[11px] text-slate-500 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info text-emerald-600"></i>
+                        <span>Masa pengurus bersifat fleksibel — tidak terikat tahun tetap. Pergantian pengurus dapat dilakukan kapan saja atau setelah seluruh tuan rumah selesai 1 putaran.</span>
+                    </p>
 
                     <!-- Grid Pengurus Aktif -->
                     <div id="tahlil-pengurus-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -2297,7 +2345,7 @@
                     <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
                         <div>
                             <h3 class="text-sm sm:text-base font-bold text-slate-900">Riwayat Pengurus Tahlil</h3>
-                            <p class="text-xs text-slate-500">Arsip susunan pengurus dari periode sebelumnya</p>
+                            <p class="text-xs text-slate-500">Arsip susunan pengurus dari periode sebelumnya (Periode 1, 2, dst.)</p>
                         </div>
                         <span id="tahlil-riwayat-count" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">0 Periode</span>
                     </div>
@@ -2407,23 +2455,75 @@
                 </div>
             </div>
 
-            <!-- SUB-TAB 3: TUAN RUMAH TAHLIL (RT 01 / RT 02) -->
-            <div id="tahlil-panel-tuan-rumah" class="tahlil-panel hidden space-y-4">
-                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <!-- SUB-TAB 3: TUAN RUMAH TAHLIL, ACAK / KOPYOK & RIWAYAT PERIODE -->
+            <div id="tahlil-panel-tuan-rumah" class="tahlil-panel hidden space-y-5">
+                <!-- Banner selesai putaran -->
+                <div id="tahlil-cycle-done-banner-host" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5 flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-flag-checkered text-lg"></i>
+                        </div>
                         <div>
-                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Jadwal Tuan Rumah Tahlil</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Giliran tuan rumah pertemuan malam Jumat / Kamis lintas RT 01 &amp; RT 02</p>
+                            <p class="text-sm font-bold text-emerald-900">Seluruh tuan rumah pada putaran ini telah selesai!</p>
+                            <p class="text-xs text-emerald-700 mt-0.5">Arsipkan putaran ini ke riwayat lalu kopyok ulang urutan untuk memulai periode berikutnya (sekaligus opsi pergantian pengurus).</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openTahlilKopyokModal('new_periode')" class="tahlil-admin-only hidden px-4 h-10 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+                        <i class="fa-solid fa-shuffle"></i> Kopyok &amp; Mulai Periode Baru
+                    </button>
+                </div>
+
+                <!-- Kartu Jadwal Putaran Aktif -->
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-sm sm:text-base font-bold text-slate-900">Urutan Tuan Rumah Tahlil</h3>
+                                <span id="tahlil-host-periode-badge" class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">Periode 1</span>
+                            </div>
+                            <p id="tahlil-host-periode-desc" class="text-xs text-slate-500 mt-0.5">Urutan giliran tuan rumah lintas RT 01 &amp; RT 02</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <select id="tahlil-host-filter-rt" onchange="renderTahlilHosts()" class="h-9 text-xs font-semibold border border-slate-200 rounded-lg px-3 bg-white text-slate-700">
-                                <option value="SEMUA">Semua RT</option>
-                                <option value="RT 01">Khusus RT 01</option>
-                                <option value="RT 02">Khusus RT 02</option>
-                            </select>
-                            <button type="button" onclick="openTahlilHostModal()" class="tahlil-admin-only hidden px-3.5 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-                                <i class="fa-solid fa-plus"></i> Tambah Jadwal
+                            <button type="button" onclick="importTahlilHostsFromPeserta()" class="tahlil-admin-only hidden px-3 h-9 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-user-group text-teal-700"></i> Ambil dari Peserta
                             </button>
+                            <button type="button" onclick="openTahlilKopyokModal('shuffle_current')" class="tahlil-admin-only hidden px-3.5 h-9 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-xs">
+                                <i class="fa-solid fa-shuffle"></i> Acak / Kopyok Urutan
+                            </button>
+                            <button type="button" onclick="openTahlilHostModal()" class="tahlil-admin-only hidden px-3.5 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-plus"></i> Tambah Tuan Rumah
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Putaran Aktif -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="font-semibold text-slate-700">Progres Putaran <span id="tahlil-host-progress-label">Periode 1</span></span>
+                            <span id="tahlil-host-progress-text" class="font-bold text-slate-900 tabular-nums">0 / 0 Selesai (0%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="tahlil-host-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                                <span id="tahlil-host-stat-selesai" class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">Selesai: 0</span>
+                                <span id="tahlil-host-stat-belum" class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-700 font-semibold">Belum: 0</span>
+                                <span id="tahlil-host-stat-ditunda" class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-700 font-semibold">Ditunda: 0</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <select id="tahlil-host-filter-rt" onchange="renderTahlilHosts()" class="h-8 text-[11px] font-semibold border border-slate-200 rounded-lg px-2.5 bg-white text-slate-700">
+                                    <option value="SEMUA">Semua RT</option>
+                                    <option value="RT 01">Khusus RT 01</option>
+                                    <option value="RT 02">Khusus RT 02</option>
+                                </select>
+                                <select id="tahlil-host-filter-status" onchange="renderTahlilHosts()" class="h-8 text-[11px] font-semibold border border-slate-200 rounded-lg px-2.5 bg-white text-slate-700">
+                                    <option value="SEMUA">Semua Status</option>
+                                    <option value="BELUM">Belum Selesai</option>
+                                    <option value="Selesai">Selesai</option>
+                                    <option value="Ditunda">Ditunda</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 
@@ -2431,6 +2531,7 @@
                         <table class="w-full text-left border-collapse text-xs sm:text-sm">
                             <thead>
                                 <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                                    <th class="py-3 px-3 whitespace-nowrap text-center">Urut</th>
                                     <th class="py-3 px-3 whitespace-nowrap">Tanggal (Kamis)</th>
                                     <th class="py-3 px-3 whitespace-nowrap">RT</th>
                                     <th class="py-3 px-3">Nama Tuan Rumah</th>
@@ -2443,6 +2544,20 @@
                                 <!-- Rendered by JS -->
                             </tbody>
                         </table>
+                    </div>
+                </div>
+
+                <!-- Riwayat Putaran / Periode Tuan Rumah (Periode 1, 2, dst.) -->
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Riwayat Putaran &amp; Periode Tuan Rumah</h3>
+                            <p class="text-xs text-slate-500">Arsip lengkap urutan tuan rumah dan pengurus pada Periode 1, Periode 2, dst.</p>
+                        </div>
+                        <span id="tahlil-putaran-riwayat-count" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">0 Periode</span>
+                    </div>
+                    <div id="tahlil-riwayat-putaran-list" class="space-y-3">
+                        <!-- Rendered by JS -->
                     </div>
                 </div>
             </div>
@@ -2535,6 +2650,14 @@
         </section>
 
     </main>
+
+        <!-- APP FOOTER CREDIT -->
+        <footer class="no-print border-t border-slate-200/80 bg-white/60 px-4 sm:px-6 lg:px-8 py-4 mt-auto mb-16 md:mb-0">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-slate-500">
+                <span>Perumahan Graha Gilang Purnama · Dsn. Baran Genitri</span>
+                <span>Developed by <strong class="text-slate-700 font-semibold">Guardian</strong></span>
+            </div>
+        </footer>
 
         <!-- MOBILE THUMB-ZONE BOTTOM NAVIGATION BAR (NATIVE APK STYLE) -->
         <nav id="mobile-bottom-nav" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-6px_24px_-8px_rgba(15,23,42,0.12)] md:hidden no-print pb-[env(safe-area-inset-bottom)]" aria-label="Navigasi Cepat HP">
@@ -2747,7 +2870,7 @@
     <div id="modal-tahlil-host" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 my-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-                <h3 id="modal-th-title" class="text-base font-bold text-slate-900">Tambah Jadwal Tuan Rumah</h3>
+                <h3 id="modal-th-title" class="text-base font-bold text-slate-900">Tambah Tuan Rumah</h3>
                 <button type="button" onclick="closeTahlilModal('modal-tahlil-host')" class="text-slate-400 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form onsubmit="saveTahlilHost(event)" class="space-y-3">
@@ -2756,22 +2879,28 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Warga (RT 01 / RT 02)</label>
                     <select id="th-warga-pick" onchange="onPickTahlilHostWarga()" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white"></select>
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Kamis *</label>
-                        <input type="date" id="th-tanggal" required class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">No. Urut</label>
+                        <input type="number" min="1" id="th-urutan" placeholder="1" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 font-semibold tabular-nums">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Kamis (Opsional)</label>
+                        <input type="date" id="th-tanggal" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Tuan Rumah *</label>
+                        <input type="text" id="th-nama" required placeholder="Nama kepala keluarga" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Asal RT *</label>
-                        <select id="th-rt" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                        <select id="th-rt" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-2.5 bg-white font-semibold">
                             <option value="RT 01">RT 01</option>
                             <option value="RT 02">RT 02</option>
                         </select>
                     </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Tuan Rumah *</label>
-                    <input type="text" id="th-nama" required placeholder="Nama kepala keluarga tuan rumah" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -2781,6 +2910,7 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
                         <select id="th-status" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                            <option value="Menunggu">Menunggu</option>
                             <option value="Terjadwal">Terjadwal</option>
                             <option value="Selesai">Selesai</option>
                             <option value="Ditunda">Ditunda</option>
@@ -2789,9 +2919,81 @@
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closeTahlilModal('modal-tahlil-host')" class="px-4 h-10 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
-                    <button type="submit" class="px-5 h-10 text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg cursor-pointer">Simpan Jadwal</button>
+                    <button type="submit" class="px-5 h-10 text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg cursor-pointer">Simpan</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- MODAL KOPYOK / ACAK URUTAN TUAN RUMAH & PERIODE BARU -->
+    <div id="modal-tahlil-kopyok" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 my-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Kopyok / Acak Tuan Rumah</h3>
+                        <p class="text-[11px] text-slate-500">Acak urutan giliran secara adil atau mulai periode berikutnya</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeTahlilModal('modal-tahlil-kopyok')" class="text-slate-400 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="space-y-2">
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="kopyok-mode" value="shuffle_current" onchange="onChangeKopyokMode()" class="mt-0.5" checked>
+                    <div class="text-xs">
+                        <p class="font-bold text-slate-900">Acak urutan di <span id="kopyok-current-label">Periode 1</span></p>
+                        <p class="text-slate-500 mt-0.5">Hanya mengacak ulang urutan tuan rumah pada periode aktif saat ini.</p>
+                    </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 cursor-pointer hover:bg-emerald-50 transition">
+                    <input type="radio" name="kopyok-mode" value="new_periode" onchange="onChangeKopyokMode()" class="mt-0.5">
+                    <div class="text-xs">
+                        <p class="font-bold text-emerald-900">Arsipkan &amp; mulai <span id="kopyok-next-label">Periode 2</span></p>
+                        <p class="text-emerald-700 mt-0.5">Simpan daftar putaran ini ke riwayat, reset status jadi Menunggu, lalu kopyok ulang semua tuan rumah.</p>
+                    </div>
+                </label>
+            </div>
+
+            <div id="kopyok-opt-keep-done-wrap" class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="kopyok-keep-done" checked onchange="rerollTahlilKopyokPreview()">
+                    <span>Pertahankan tuan rumah yang sudah <strong>Selesai</strong> di urutan atas</span>
+                </label>
+            </div>
+
+            <div id="kopyok-opt-new-wrap" class="hidden space-y-2.5 px-3 py-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Label Periode Baru</label>
+                    <input type="text" id="kopyok-new-label-input" placeholder="Periode 2" class="w-full h-9 text-xs border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="kopyok-archive-pengurus">
+                    <span>Sekaligus arsipkan pengurus saat ini ke riwayat (untuk pergantian pengurus)</span>
+                </label>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-700">Hasil Kocokan Sementara</span>
+                    <button type="button" onclick="rerollTahlilKopyokPreview()" class="px-3 h-8 rounded-lg bg-violet-100 hover:bg-violet-200 text-violet-800 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition">
+                        <i class="fa-solid fa-dice"></i> Kocok Ulang
+                    </button>
+                </div>
+                <div id="kopyok-preview-list" class="max-h-56 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50/40 text-xs">
+                    <!-- Preview rows rendered by JS -->
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                <button type="button" onclick="closeTahlilModal('modal-tahlil-kopyok')" class="px-4 h-10 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+                <button type="button" onclick="applyTahlilKopyokResult()" class="px-5 h-10 text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg cursor-pointer inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-check"></i> Terapkan &amp; Simpan
+                </button>
+            </div>
         </div>
     </div>
 
@@ -3708,6 +3910,7 @@
                         <select id="user-role" onchange="applyDefaultRolePermissions()" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                             <option value="Super Admin">Super Admin</option>
                             <option value="Admin Utama">Admin Utama</option>
+                            <option value="Admin RT">Admin RT</option>
                             <option value="Ketua RT">Ketua RT</option>
                             <option value="Bendahara">Bendahara</option>
                             <option value="Sekretaris">Sekretaris</option>
@@ -3738,7 +3941,7 @@
                         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="tahlil_admin"> Kelola Tahlil (Edit)</label>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="laporan"> Laporan RT</label>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="surat"> Surat Pengantar</label>
-                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="identitas"> Identitas Wilayah</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="identitas"> Profil</label>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="users"> Pengaturan Role</label>
                     </div>
                 </div>
@@ -4210,6 +4413,7 @@ end $$;</pre>
         const ROLE_DEFAULT_PERMISSIONS = {
             'Super Admin': ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'tahlil', 'tahlil_admin', 'laporan', 'surat', 'identitas', 'users'],
             'Admin Utama': ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'tahlil', 'tahlil_admin', 'laporan', 'surat', 'identitas', 'users'],
+            'Admin RT': ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'tahlil', 'laporan', 'surat', 'identitas'],
             'Ketua RT': ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'tahlil', 'laporan', 'surat', 'identitas'],
             'Bendahara': ['dashboard', 'iuran', 'keuangan', 'tahlil', 'laporan'],
             'Sekretaris': ['dashboard', 'warga', 'pengurus', 'tahlil', 'laporan', 'surat'],
@@ -4218,6 +4422,7 @@ end $$;</pre>
             'Sekretaris Tahlil': ['dashboard', 'tahlil', 'tahlil_admin'],
             'Bendahara Tahlil': ['dashboard', 'tahlil', 'tahlil_admin']
         };
+        let activeWargaStatusFilter = 'SEMUA';
 
         const PERMISSION_LABELS = {
             dashboard: 'Dashboard',
@@ -4229,7 +4434,7 @@ end $$;</pre>
             tahlil_admin: 'Kelola Tahlil',
             laporan: 'Laporan RT',
             surat: 'Surat Pengantar',
-            identitas: 'Identitas Wilayah',
+            identitas: 'Profil',
             users: 'Pengaturan Role'
         };
 
@@ -4257,14 +4462,16 @@ end $$;</pre>
         };
         let rt02BackingProfile = null;
         let tahlilData = {
-            periode: { tahunMulai: '', tahunSelesai: '', noSK: '' },
+            periode: { periodeKe: 1, label: 'Periode 1', mulaiTanggal: '', selesaiTanggal: '', noSK: '' },
             pengurusAktif: [],
             riwayatPengurus: [],
             mutasiKas: [],
             tuanRumah: [],
+            riwayatPutaran: [],
             peserta: [],
             sesiAbsensi: []
         };
+        let tahlilKopyokPreview = [];
         let activeTahlilSubTab = 'pengurus';
         const DEFAULT_IDENTITAS_CONFIG = {
             namaPerum: 'Perumahan Graha Gilang Purnama',
@@ -4470,7 +4677,7 @@ end $$;</pre>
             suratLogList = [];
             rtMeta = { rtList: [...DEFAULT_RT_LIST], allBloks: [], wargaRtMap: {}, riwayatRtMap: {}, trxRtMap: {}, rtProfiles: {} };
             rt02BackingProfile = null;
-            tahlilData = { periode: { tahunMulai: '', tahunSelesai: '', noSK: '' }, pengurusAktif: [], riwayatPengurus: [], mutasiKas: [], tuanRumah: [], peserta: [], sesiAbsensi: [] };
+            tahlilData = { periode: { periodeKe: 1, label: 'Periode 1', mulaiTanggal: '', selesaiTanggal: '', noSK: '' }, pengurusAktif: [], riwayatPengurus: [], mutasiKas: [], tuanRumah: [], riwayatPutaran: [], peserta: [], sesiAbsensi: [] };
             if (!keepCurrentUser) {
                 userAccounts = JSON.parse(JSON.stringify(DEFAULT_USERS));
             }
@@ -4720,13 +4927,21 @@ end $$;</pre>
         function mapUserFromDb(row) {
             const rawPerms = Array.isArray(row.permissions) ? row.permissions : [];
             const scopeToken = rawPerms.find(p => String(p).startsWith(RT_SCOPE_TOKEN_PREFIX));
-            const rtScope = scopeToken ? normalizeRtLabel(String(scopeToken).slice(RT_SCOPE_TOKEN_PREFIX.length)) : (isRoleSuperAdmin(row.role) ? 'SEMUA' : 'RT 02');
+            let rtScope = scopeToken ? normalizeRtLabel(String(scopeToken).slice(RT_SCOPE_TOKEN_PREFIX.length)) : '';
+            if (!rtScope) {
+                if (isRoleSuperAdmin(row.role)) {
+                    rtScope = 'SEMUA';
+                } else {
+                    const m = String(row.fullname || '').match(/\bRT\s*0?(\d+)\b/i);
+                    rtScope = m ? `RT ${String(m[1]).padStart(2, '0')}` : 'RT 02';
+                }
+            }
             return {
                 id: row.id,
                 fullname: row.fullname || '',
                 username: (row.username || '').toLowerCase(),
                 password: row.password || '',
-                role: row.role || 'Sekretaris',
+                role: row.role || 'Admin RT',
                 rtScope,
                 permissions: rawPerms.filter(p => !String(p).startsWith(RT_SCOPE_TOKEN_PREFIX))
             };
@@ -5801,10 +6016,11 @@ end $$;</pre>
             if (isLoggedIn) {
                 const nameEl = document.getElementById('active-user-name');
                 const roleEl = document.getElementById('active-user-role');
+                const displayRole = (currentUser.role === 'Admin RT' && activeRtView) ? `Admin ${activeRtView}` : (currentUser.role || '');
                 if (nameEl) nameEl.textContent = currentUser.fullname;
-                if (roleEl) roleEl.textContent = currentUser.role;
+                if (roleEl) roleEl.textContent = displayRole;
                 if (drawerName) drawerName.textContent = currentUser.fullname;
-                if (drawerRole) drawerRole.textContent = currentUser.role;
+                if (drawerRole) drawerRole.textContent = displayRole;
                 if (drawerAuthBtn) {
                     drawerAuthBtn.textContent = 'Keluar';
                     drawerAuthBtn.className = 'px-2.5 h-8 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-200 hover:bg-rose-600 hover:text-white text-[11px] font-semibold cursor-pointer shrink-0 active:scale-95 whitespace-nowrap';
@@ -5881,6 +6097,12 @@ end $$;</pre>
                 btn.classList.toggle('hidden', !hasPermission(btn.dataset.perm));
             });
 
+            document.querySelectorAll('.m-quick-tile[data-perm]').forEach(btn => {
+                const allowed = hasPermission(btn.dataset.perm);
+                btn.classList.toggle('hidden', !allowed);
+                btn.classList.toggle('flex', allowed);
+            });
+
             toggleEl('m-tile-surat', isLoggedIn && hasPermission('surat'), 'flex');
             toggleEl('m-tile-masuk', canKeuangan, 'flex');
             toggleEl('m-tile-identitas', isLoggedIn && hasPermission('identitas'), 'flex');
@@ -5915,7 +6137,7 @@ end $$;</pre>
             tahlil: 'Tahlil',
             laporan: 'Laporan RT',
             surat: 'Surat Pengantar',
-            identitas: 'Identitas',
+            identitas: 'Profil',
             users: 'Pengaturan Role'
         };
 
@@ -6103,7 +6325,7 @@ end $$;</pre>
                 el.textContent = identitasConfig.subtitle || DEFAULT_IDENTITAS_CONFIG.subtitle;
             });
             document.querySelectorAll('[data-brand-portal-label]').forEach(el => {
-                el.textContent = `Portal Pengurus ${activeRtLabel} · ${rwLabel}`;
+                el.textContent = 'Portal Pengurus';
             });
             document.querySelectorAll('[data-brand-footer]').forEach(el => {
                 el.textContent = `${identitasConfig.namaPerum} · ${activeRtLabel} / ${rwLabel}`;
@@ -6268,7 +6490,7 @@ end $$;</pre>
                     identitasDraftLogo = canvas.toDataURL('image/png');
                     const prevImg = document.getElementById('identitas-logo-preview');
                     if (prevImg) prevImg.src = identitasDraftLogo;
-                    showToast('Logo berhasil dimuat. Klik Simpan Identitas untuk menyimpan.');
+                    showToast('Logo berhasil dimuat. Klik Simpan Profil untuk menyimpan.');
                 };
                 img.onerror = () => showToast('File gambar tidak valid.', 'error');
                 img.src = ev.target.result;
@@ -6282,7 +6504,7 @@ end $$;</pre>
             if (input) input.value = '';
             const prevImg = document.getElementById('identitas-logo-preview');
             if (prevImg) prevImg.src = DEFAULT_LOGO_DATA_URI;
-            showToast('Logo dikembalikan ke bawaan. Klik Simpan Identitas.');
+            showToast('Logo dikembalikan ke bawaan. Klik Simpan Profil.');
         }
 
         function resetIdentitasToDefault() {
@@ -6290,7 +6512,7 @@ end $$;</pre>
             renderIdentitasForm();
             applyIdentitasToUI();
             syncBlokUIControls();
-            showToast('Form identitas direset ke default. Klik Simpan untuk menyinkronkan ke Supabase.');
+            showToast('Form profil direset ke default. Klik Simpan untuk menyinkronkan ke Supabase.');
         }
 
         async function saveIdentitasForm(e) {
@@ -6328,12 +6550,12 @@ end $$;</pre>
                         }, { onConflict: 'id' }));
                     }
                     await Promise.all(ops);
-                    showToast(`Identitas wilayah ${activeRtView} berhasil disimpan ke Supabase!`);
+                    showToast(`Profil ${activeRtView} berhasil disimpan ke Supabase!`);
                 } catch (err) {
-                    showToast('Gagal menyimpan identitas ke Supabase.', 'error');
+                    showToast('Gagal menyimpan profil ke Supabase.', 'error');
                 }
             } else {
-                showToast('Identitas diterapkan. Hubungkan Supabase agar tersimpan permanen di semua perangkat.');
+                showToast('Profil diterapkan. Hubungkan Supabase agar tersimpan permanen di semua perangkat.');
             }
         }
 
@@ -6742,6 +6964,48 @@ end $$;</pre>
             renderWargaTable();
         }
 
+        function setWargaStatusFilter(status) {
+            activeWargaStatusFilter = status || 'SEMUA';
+            const pill = document.getElementById('warga-status-filter-pill');
+            const lbl = document.getElementById('warga-status-filter-label');
+            if (pill) {
+                const show = activeWargaStatusFilter !== 'SEMUA';
+                pill.classList.toggle('hidden', !show);
+                pill.classList.toggle('flex', show);
+            }
+            if (lbl) lbl.textContent = activeWargaStatusFilter;
+            if (typeof resetPageAndRender === 'function') {
+                resetPageAndRender('warga');
+            } else {
+                renderWargaTable();
+            }
+        }
+
+        function navigateFromDashboard(tab, opts = {}) {
+            if (tab === 'warga') {
+                activeWargaStatusFilter = opts.status || 'SEMUA';
+                const pill = document.getElementById('warga-status-filter-pill');
+                const lbl = document.getElementById('warga-status-filter-label');
+                if (pill) {
+                    const show = activeWargaStatusFilter !== 'SEMUA';
+                    pill.classList.toggle('hidden', !show);
+                    pill.classList.toggle('flex', show);
+                }
+                if (lbl) lbl.textContent = activeWargaStatusFilter;
+                switchTab('warga');
+                resetPageAndRender('warga');
+                return;
+            }
+            if (tab === 'keuangan') {
+                const fk = document.getElementById('filter-kas');
+                if (fk && opts.kas) fk.value = opts.kas;
+                switchTab('keuangan');
+                resetPageAndRender('transaksi');
+                return;
+            }
+            switchTab(tab);
+        }
+
         function renderWargaTable() {
             const tbody = document.getElementById('warga-table-body');
             const badgeAktif = document.getElementById('badge-count-warga-aktif');
@@ -6752,6 +7016,7 @@ end $$;</pre>
             const keyword = (document.getElementById('search-warga')?.value || '').toLowerCase().trim();
             const filtered = visibleWarga
                 .filter(w => activeBlokFilter === 'SEMUA' || w.blok === activeBlokFilter)
+                .filter(w => activeWargaStatusFilter === 'SEMUA' || w.status === activeWargaStatusFilter)
                 .filter(w =>
                     w.nama.toLowerCase().includes(keyword) ||
                     w.nomor.toLowerCase().includes(keyword) ||
@@ -8379,7 +8644,7 @@ end $$;</pre>
                 <div class="flex flex-col items-center">
                     <div class="w-0.5 h-4 bg-slate-300"></div>
                     <div class="w-full max-w-2xl px-4 py-2.5 rounded-xl bg-teal-50/60 border border-teal-200/80 text-center text-xs text-teal-900">
-                        <strong class="font-bold">Warga RT 02 / ${escapeHTML(rw.nomorRW || 'RW 10')} (Blok B &amp; Blok C)</strong>
+                        <strong class="font-bold">Warga RT 02 / ${escapeHTML(rw.nomorRW || 'RW 10')}</strong>
                         <span class="text-teal-700 block sm:inline sm:ml-2 tabular-nums">· ${totalWarga} Unit (${tetapCount} Tetap · ${kontrakCount} Kontrak)</span>
                     </div>
                 </div>
@@ -10679,14 +10944,75 @@ end $$;</pre>
         // ==========================================
         // MODUL TAHLIL LINTAS RT 01 & RT 02
         // ==========================================
+        function getTahlilPeriodeInfo() {
+            const per = (tahlilData && tahlilData.periode && typeof tahlilData.periode === 'object') ? tahlilData.periode : {};
+            const periodeKe = Math.max(1, parseInt(per.periodeKe, 10) || 1);
+            const label = (per.label || '').trim() || `Periode ${periodeKe}`;
+            return {
+                periodeKe,
+                label,
+                mulaiTanggal: per.mulaiTanggal || (per.tahunMulai ? `${per.tahunMulai}` : ''),
+                selesaiTanggal: per.selesaiTanggal || (per.tahunSelesai ? `${per.tahunSelesai}` : ''),
+                noSK: per.noSK || ''
+            };
+        }
+
+        function getSortedTahlilHosts() {
+            const list = Array.isArray(tahlilData.tuanRumah) ? [...tahlilData.tuanRumah] : [];
+            return list
+                .map((h, i) => ({ h, fallback: i + 1 }))
+                .sort((a, b) => {
+                    const ua = parseInt(a.h.urutan, 10);
+                    const ub = parseInt(b.h.urutan, 10);
+                    const va = Number.isFinite(ua) && ua > 0 ? ua : (10000 + a.fallback);
+                    const vb = Number.isFinite(ub) && ub > 0 ? ub : (10000 + b.fallback);
+                    if (va !== vb) return va - vb;
+                    return (a.h.tanggal || '').localeCompare(b.h.tanggal || '') || (a.h.nama || '').localeCompare(b.h.nama || '');
+                })
+                .map(x => x.h);
+        }
+
+        function normalizeTahlilHostOrders() {
+            const sorted = getSortedTahlilHosts();
+            sorted.forEach((h, idx) => { h.urutan = idx + 1; });
+            tahlilData.tuanRumah = sorted;
+        }
+
+        function isTahlilCycleComplete() {
+            const list = Array.isArray(tahlilData.tuanRumah) ? tahlilData.tuanRumah : [];
+            return list.length > 0 && list.every(h => h.status === 'Selesai');
+        }
+
+        function shuffleArrayFisherYates(arr) {
+            const out = [...arr];
+            for (let i = out.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = out[i];
+                out[i] = out[j];
+                out[j] = tmp;
+            }
+            return out;
+        }
+
         function applyTahlilPayload(raw) {
             if (!raw || typeof raw !== 'object') return;
+            const rawPer = raw.periode && typeof raw.periode === 'object' ? raw.periode : {};
+            const periodeKe = Math.max(1, parseInt(rawPer.periodeKe, 10) || 1);
             tahlilData = {
-                periode: raw.periode && typeof raw.periode === 'object' ? raw.periode : { tahunMulai: '', tahunSelesai: '', noSK: '' },
+                periode: {
+                    periodeKe,
+                    label: (rawPer.label || '').trim() || `Periode ${periodeKe}`,
+                    mulaiTanggal: rawPer.mulaiTanggal || '',
+                    selesaiTanggal: rawPer.selesaiTanggal || '',
+                    tahunMulai: rawPer.tahunMulai || '',
+                    tahunSelesai: rawPer.tahunSelesai || '',
+                    noSK: rawPer.noSK || ''
+                },
                 pengurusAktif: Array.isArray(raw.pengurusAktif) ? raw.pengurusAktif : [],
                 riwayatPengurus: Array.isArray(raw.riwayatPengurus) ? raw.riwayatPengurus : [],
                 mutasiKas: Array.isArray(raw.mutasiKas) ? raw.mutasiKas : [],
                 tuanRumah: Array.isArray(raw.tuanRumah) ? raw.tuanRumah : [],
+                riwayatPutaran: Array.isArray(raw.riwayatPutaran) ? raw.riwayatPutaran : [],
                 peserta: Array.isArray(raw.peserta) ? raw.peserta : [],
                 sesiAbsensi: Array.isArray(raw.sesiAbsensi) ? raw.sesiAbsensi : []
             };
@@ -10805,17 +11131,34 @@ end $$;</pre>
             if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
         }
 
-        // --- Sub-Tab 1: Pengurus Tahlil ---
+        // --- Sub-Tab 1: Pengurus Tahlil (Periode Fleksibel) ---
         function renderTahlilPengurus() {
-            const per = tahlilData.periode || {};
+            const per = getTahlilPeriodeInfo();
+            const hosts = Array.isArray(tahlilData.tuanRumah) ? tahlilData.tuanRumah : [];
+            const doneCount = hosts.filter(h => h.status === 'Selesai').length;
+            const cycleDone = isTahlilCycleComplete();
+
+            const doneBanner = document.getElementById('tahlil-cycle-done-banner-pengurus');
+            if (doneBanner) {
+                doneBanner.classList.toggle('hidden', !cycleDone);
+                doneBanner.classList.toggle('flex', cycleDone);
+            }
+
+            const badgeEl = document.getElementById('tahlil-periode-badge');
+            if (badgeEl) badgeEl.textContent = per.label;
+
             const sumEl = document.getElementById('tahlil-periode-summary');
             if (sumEl) {
-                sumEl.textContent = (per.tahunMulai || per.tahunSelesai)
-                    ? `Periode ${per.tahunMulai || '-'} – ${per.tahunSelesai || '-'}${per.noSK ? ` · ${per.noSK}` : ''}`
-                    : 'Periode belum diatur';
+                const parts = [`Fleksibel`];
+                if (per.mulaiTanggal) parts.push(`Mulai ${formatTanggalID(per.mulaiTanggal)}`);
+                if (per.noSK) parts.push(per.noSK);
+                if (hosts.length > 0) parts.push(`Putaran tuan rumah: ${doneCount}/${hosts.length} selesai`);
+                sumEl.textContent = parts.join(' · ');
             }
-            const mEl = document.getElementById('tp-tahun-mulai'); if (mEl && document.activeElement !== mEl) mEl.value = per.tahunMulai || '';
-            const sEl = document.getElementById('tp-tahun-selesai'); if (sEl && document.activeElement !== sEl) sEl.value = per.tahunSelesai || '';
+
+            const pkEl = document.getElementById('tp-periode-ke'); if (pkEl && document.activeElement !== pkEl) pkEl.value = per.periodeKe;
+            const lbEl = document.getElementById('tp-periode-label'); if (lbEl && document.activeElement !== lbEl) lbEl.value = per.label;
+            const mtEl = document.getElementById('tp-mulai-tanggal'); if (mtEl && document.activeElement !== mtEl) mtEl.value = /^\d{4}-\d{2}-\d{2}$/.test(per.mulaiTanggal) ? per.mulaiTanggal : '';
             const skEl = document.getElementById('tp-no-sk'); if (skEl && document.activeElement !== skEl) skEl.value = per.noSK || '';
 
             const grid = document.getElementById('tahlil-pengurus-grid');
@@ -10848,31 +11191,44 @@ end $$;</pre>
             if (riwEl) {
                 riwEl.innerHTML = riw.length === 0
                     ? `<p class="text-xs text-slate-400 py-4 text-center">Belum ada arsip riwayat pengurus tahlil.</p>`
-                    : riw.map(r => `
+                    : riw.map(r => {
+                        const tglLabel = r.mulaiTanggal || r.archivedAt
+                            ? `${r.mulaiTanggal ? formatTanggalID(r.mulaiTanggal) : '-'} s/d ${r.selesaiTanggal ? formatTanggalID(r.selesaiTanggal) : (r.archivedAt ? formatTanggalID(r.archivedAt) : '-')}`
+                            : (r.periode || '-');
+                        return `
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <p class="text-sm font-bold text-slate-900">Periode ${escapeHTML(r.periode || '-')}</p>
-                                <span class="text-[11px] text-slate-500">${escapeHTML(r.noSK || '')}</span>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">${escapeHTML(r.label || (r.periodeKe ? `Periode ${r.periodeKe}` : `Periode ${r.periode || '-'}`))}</p>
+                                    <p class="text-[11px] text-slate-500">${escapeHTML(tglLabel)}</p>
+                                </div>
+                                ${r.noSK ? `<span class="text-[11px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">${escapeHTML(r.noSK)}</span>` : ''}
                             </div>
                             <div class="flex flex-wrap gap-1.5">
                                 ${(r.anggota || []).map(a => `<span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700"><strong>${escapeHTML(a.jabatan)}:</strong> ${escapeHTML(a.nama)} (${escapeHTML(a.rt || '-')})</span>`).join('')}
                             </div>
                         </div>
-                    `).join('');
+                    `;
+                    }).join('');
             }
         }
 
         function saveTahlilPeriode(e) {
             e.preventDefault();
             if (!canManageTahlil()) return;
+            const periodeKe = Math.max(1, parseInt(document.getElementById('tp-periode-ke')?.value, 10) || 1);
+            const label = (document.getElementById('tp-periode-label')?.value || '').trim() || `Periode ${periodeKe}`;
             tahlilData.periode = {
-                tahunMulai: (document.getElementById('tp-tahun-mulai')?.value || '').trim(),
-                tahunSelesai: (document.getElementById('tp-tahun-selesai')?.value || '').trim(),
+                ...(tahlilData.periode || {}),
+                periodeKe,
+                label,
+                mulaiTanggal: (document.getElementById('tp-mulai-tanggal')?.value || '').trim(),
                 noSK: (document.getElementById('tp-no-sk')?.value || '').trim()
             };
             saveTahlilToSupabase(false);
             renderTahlilPengurus();
-            showToast('Periode pengurus tahlil berhasil disimpan.');
+            renderTahlilHosts();
+            showToast(`Periode fleksibel (${label}) berhasil disimpan.`);
         }
 
         function openTahlilPengurusModal(editId = null) {
@@ -10945,20 +11301,25 @@ end $$;</pre>
                 showToast('Belum ada pengurus aktif untuk diarsipkan.', 'error');
                 return;
             }
-            openConfirmModal('Tutup & Arsipkan Periode?', 'Susunan pengurus tahlil saat ini akan dipindahkan ke Riwayat Pengurus Tahlil.', () => {
-                const per = tahlilData.periode || {};
+            const per = getTahlilPeriodeInfo();
+            openConfirmModal(`Ganti & Arsipkan Pengurus ${per.label}?`, 'Susunan pengurus tahlil saat ini akan dipindahkan ke Riwayat Pengurus Tahlil agar Anda dapat mengisi susunan pengurus baru.', () => {
+                const today = new Date().toISOString().split('T')[0];
+                if (!Array.isArray(tahlilData.riwayatPengurus)) tahlilData.riwayatPengurus = [];
                 tahlilData.riwayatPengurus.unshift({
                     id: 'tpr_' + Date.now(),
-                    periode: `${per.tahunMulai || '-'} – ${per.tahunSelesai || '-'}`,
+                    periodeKe: per.periodeKe,
+                    label: per.label,
+                    periode: `${per.mulaiTanggal || '-'} – ${today}`,
+                    mulaiTanggal: per.mulaiTanggal || '',
+                    selesaiTanggal: today,
                     noSK: per.noSK || '',
-                    archivedAt: new Date().toISOString().split('T')[0],
+                    archivedAt: today,
                     anggota: JSON.parse(JSON.stringify(tahlilData.pengurusAktif))
                 });
                 tahlilData.pengurusAktif = [];
-                tahlilData.periode = { tahunMulai: '', tahunSelesai: '', noSK: '' };
                 saveTahlilToSupabase(false);
                 renderTahlilPengurus();
-                showToast('Periode pengurus tahlil berhasil diarsipkan.');
+                showToast(`Pengurus ${per.label} diarsipkan. Silakan tambahkan pengurus baru.`);
             });
         }
 
@@ -11158,36 +11519,400 @@ end $$;</pre>
             });
         }
 
-        // --- Sub-Tab 3: Tuan Rumah Tahlil (RT 01 / RT 02) ---
+        // --- Sub-Tab 3: Tuan Rumah Tahlil, Kopyok/Acak & Riwayat Putaran (Periode 1, 2, dst.) ---
         function renderTahlilHosts() {
-            const tbody = document.getElementById('tahlil-hosts-tbody');
-            if (!tbody) return;
-            const rtFilter = document.getElementById('tahlil-host-filter-rt')?.value || 'SEMUA';
-            const canEdit = canManageTahlil();
-            const filtered = [...(tahlilData.tuanRumah || [])]
-                .filter(h => rtFilter === 'SEMUA' || h.rt === rtFilter)
-                .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
+            const per = getTahlilPeriodeInfo();
+            const allHosts = getSortedTahlilHosts();
+            const total = allHosts.length;
+            const selesaiCount = allHosts.filter(h => h.status === 'Selesai').length;
+            const ditundaCount = allHosts.filter(h => h.status === 'Ditunda').length;
+            const belumCount = Math.max(0, total - selesaiCount - ditundaCount);
+            const pct = total > 0 ? Math.round((selesaiCount / total) * 100) : 0;
+            const cycleDone = isTahlilCycleComplete();
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${canEdit ? 6 : 5}" class="py-8 text-center text-xs text-slate-400">Belum ada jadwal tuan rumah tahlil.</td></tr>`;
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setTxt('tahlil-host-periode-badge', per.label);
+            setTxt('tahlil-host-progress-label', per.label);
+            setTxt('tahlil-host-progress-text', `${selesaiCount} / ${total} Selesai (${pct}%)`);
+            setTxt('tahlil-host-stat-selesai', `Selesai: ${selesaiCount}`);
+            setTxt('tahlil-host-stat-belum', `Belum: ${belumCount}`);
+            setTxt('tahlil-host-stat-ditunda', `Ditunda: ${ditundaCount}`);
+            const descEl = document.getElementById('tahlil-host-periode-desc');
+            if (descEl) {
+                descEl.textContent = per.mulaiTanggal
+                    ? `Urutan giliran lintas RT 01 & RT 02 · Mulai ${formatTanggalID(per.mulaiTanggal)}`
+                    : 'Urutan giliran tuan rumah lintas RT 01 & RT 02';
+            }
+            const pBar = document.getElementById('tahlil-host-progress-bar');
+            if (pBar) pBar.style.width = `${pct}%`;
+
+            const doneBanner = document.getElementById('tahlil-cycle-done-banner-host');
+            if (doneBanner) {
+                doneBanner.classList.toggle('hidden', !cycleDone);
+                doneBanner.classList.toggle('flex', cycleDone);
+            }
+
+            const tbody = document.getElementById('tahlil-hosts-tbody');
+            if (tbody) {
+                const rtFilter = document.getElementById('tahlil-host-filter-rt')?.value || 'SEMUA';
+                const statusFilter = document.getElementById('tahlil-host-filter-status')?.value || 'SEMUA';
+                const canEdit = canManageTahlil();
+                const filtered = allHosts.filter(h => {
+                    if (rtFilter !== 'SEMUA' && h.rt !== rtFilter) return false;
+                    if (statusFilter === 'BELUM' && h.status === 'Selesai') return false;
+                    if (statusFilter !== 'SEMUA' && statusFilter !== 'BELUM' && h.status !== statusFilter) return false;
+                    return true;
+                });
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="${canEdit ? 7 : 6}" class="py-8 text-center text-xs text-slate-400">Belum ada daftar tuan rumah tahlil. Tambahkan manual atau klik <strong>Ambil dari Peserta</strong> lalu <strong>Acak / Kopyok Urutan</strong>.</td></tr>`;
+                } else {
+                    tbody.innerHTML = filtered.map((h, i) => {
+                        const ord = parseInt(h.urutan, 10) || (allHosts.indexOf(h) + 1);
+                        const fullIdx = allHosts.indexOf(h);
+                        const statusVal = h.status || 'Menunggu';
+                        const statusCls = statusVal === 'Selesai'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : (statusVal === 'Ditunda'
+                                ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                : (statusVal === 'Terjadwal' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-slate-100 text-slate-600 border-slate-200'));
+                        return `
+                            <tr class="hover:bg-slate-50/70 ${statusVal === 'Selesai' ? 'bg-emerald-50/20' : ''}">
+                                <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                                    <div class="inline-flex items-center gap-1">
+                                        <span class="w-7 h-7 rounded-lg ${statusVal === 'Selesai' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'} inline-flex items-center justify-center text-[11px] font-bold tabular-nums">${ord}</span>
+                                        ${canEdit ? `
+                                            <div class="flex flex-col leading-none">
+                                                <button type="button" onclick="moveTahlilHostOrder('${h.id}', -1)" ${fullIdx <= 0 ? 'disabled' : ''} class="text-[10px] text-slate-400 hover:text-slate-900 disabled:opacity-25 px-1 cursor-pointer" title="Naikkan urutan"><i class="fa-solid fa-chevron-up"></i></button>
+                                                <button type="button" onclick="moveTahlilHostOrder('${h.id}', 1)" ${fullIdx >= allHosts.length - 1 ? 'disabled' : ''} class="text-[10px] text-slate-400 hover:text-slate-900 disabled:opacity-25 px-1 cursor-pointer" title="Turunkan urutan"><i class="fa-solid fa-chevron-down"></i></button>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </td>
+                                <td class="py-2.5 px-3 whitespace-nowrap text-xs font-medium text-slate-700 tabular-nums">${h.tanggal ? formatTanggalID(h.tanggal) : '<span class="text-slate-400">-</span>'}</td>
+                                <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700">${escapeHTML(h.rt)}</span></td>
+                                <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHTML(h.nama)}</td>
+                                <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHTML(h.alamat || '-')}</td>
+                                <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md border text-[11px] font-semibold ${statusCls}">${escapeHTML(statusVal)}</span></td>
+                                ${canEdit ? `<td class="py-2.5 px-3 text-right whitespace-nowrap">
+                                    <button type="button" onclick="toggleTahlilHostDone('${h.id}')" class="px-2 py-1 mr-1 rounded-md text-[11px] font-semibold cursor-pointer ${statusVal === 'Selesai' ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-emerald-600 text-white hover:bg-emerald-700'}" title="${statusVal === 'Selesai' ? 'Batalkan selesai' : 'Tandai selesai'}">
+                                        <i class="fa-solid ${statusVal === 'Selesai' ? 'fa-rotate-left' : 'fa-check'}"></i>
+                                    </button>
+                                    <button type="button" onclick="openTahlilHostModal('${h.id}')" class="p-1.5 text-teal-700 hover:bg-teal-50 rounded-md cursor-pointer" title="Edit"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+                                    <button type="button" onclick="deleteTahlilHost('${h.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-md cursor-pointer" title="Hapus"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                                </td>` : ''}
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+
+            renderTahlilRiwayatPutaran();
+        }
+
+        function renderTahlilRiwayatPutaran() {
+            const container = document.getElementById('tahlil-riwayat-putaran-list');
+            const countEl = document.getElementById('tahlil-putaran-riwayat-count');
+            const riw = Array.isArray(tahlilData.riwayatPutaran) ? tahlilData.riwayatPutaran : [];
+            if (countEl) countEl.textContent = `${riw.length} Periode`;
+            if (!container) return;
+            const canEdit = canManageTahlil();
+            if (riw.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 py-5 text-center border border-dashed border-slate-200 rounded-xl">Belum ada riwayat putaran. Setelah satu putaran selesai dan dikopyok ke periode baru, arsip Periode 1, 2, dst. akan tampil di sini.</p>`;
                 return;
             }
-            tbody.innerHTML = filtered.map(h => {
-                const statusCls = h.status === 'Selesai' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : (h.status === 'Ditunda' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-blue-50 text-blue-700 border-blue-200');
+            container.innerHTML = riw.map((item, idx) => {
+                const hosts = Array.isArray(item.daftarTuanRumah) ? item.daftarTuanRumah : [];
+                const pengurus = Array.isArray(item.pengurusSnapshot) ? item.pengurusSnapshot : [];
+                const tglText = `${item.mulaiTanggal ? formatTanggalID(item.mulaiTanggal) : '-'} s/d ${item.selesaiTanggal ? formatTanggalID(item.selesaiTanggal) : '-'}`;
                 return `
-                    <tr class="hover:bg-slate-50/70">
-                        <td class="py-3 px-3 whitespace-nowrap text-xs font-medium text-slate-700 tabular-nums">${formatTanggalID(h.tanggal)}</td>
-                        <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700">${escapeHTML(h.rt)}</span></td>
-                        <td class="py-3 px-3 font-semibold text-slate-900">${escapeHTML(h.nama)}</td>
-                        <td class="py-3 px-3 text-xs text-slate-600">${escapeHTML(h.alamat || '-')}</td>
-                        <td class="py-3 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md border text-[11px] font-semibold ${statusCls}">${escapeHTML(h.status || 'Terjadwal')}</span></td>
-                        ${canEdit ? `<td class="py-3 px-3 text-right whitespace-nowrap">
-                            <button type="button" onclick="openTahlilHostModal('${h.id}')" class="p-1.5 text-teal-700 hover:bg-teal-50 rounded-md cursor-pointer"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
-                            <button type="button" onclick="deleteTahlilHost('${h.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-md cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>
-                        </td>` : ''}
-                    </tr>
+                    <details ${idx === 0 ? 'open' : ''} class="group rounded-xl border border-slate-200 bg-slate-50/40 overflow-hidden">
+                        <summary class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 cursor-pointer list-none hover:bg-slate-100/70 transition">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-bold whitespace-nowrap">${escapeHTML(item.label || `Periode ${item.periodeKe || '-'}`)}</span>
+                                <span class="text-xs text-slate-600 truncate">${escapeHTML(tglText)}</span>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">${item.selesaiCount || 0}/${item.totalTuanRumah || hosts.length} Selesai</span>
+                                ${canEdit ? `<button type="button" onclick="event.preventDefault();deleteTahlilRiwayatPutaran('${item.id}')" class="p-1 text-rose-500 hover:bg-rose-50 rounded cursor-pointer" title="Hapus arsip"><i class="fa-solid fa-trash-can text-[11px]"></i></button>` : ''}
+                                <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition group-open:rotate-180"></i>
+                            </div>
+                        </summary>
+                        <div class="px-4 pb-4 pt-2 border-t border-slate-200 bg-white space-y-3">
+                            ${pengurus.length > 0 ? `
+                                <div>
+                                    <p class="text-[11px] font-semibold text-slate-500 mb-1.5">Pengurus saat ${escapeHTML(item.label || `Periode ${item.periodeKe || '-'}`)}:</p>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${pengurus.map(p => `<span class="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-[11px] text-slate-700"><strong>${escapeHTML(p.jabatan)}:</strong> ${escapeHTML(p.nama)}</span>`).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                            <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                                <table class="w-full text-left text-[11px] border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase font-semibold">
+                                            <th class="py-2 px-2.5 text-center w-12">Urut</th>
+                                            <th class="py-2 px-2.5">Nama Tuan Rumah</th>
+                                            <th class="py-2 px-2.5">RT</th>
+                                            <th class="py-2 px-2.5">Alamat</th>
+                                            <th class="py-2 px-2.5">Tanggal</th>
+                                            <th class="py-2 px-2.5 text-center">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${hosts.map((h, hi) => `
+                                            <tr>
+                                                <td class="py-2 px-2.5 text-center font-bold text-slate-700 tabular-nums">${h.urutan || hi + 1}</td>
+                                                <td class="py-2 px-2.5 font-semibold text-slate-900">${escapeHTML(h.nama)}</td>
+                                                <td class="py-2 px-2.5 text-slate-600">${escapeHTML(h.rt || '-')}</td>
+                                                <td class="py-2 px-2.5 text-slate-500">${escapeHTML(h.alamat || '-')}</td>
+                                                <td class="py-2 px-2.5 text-slate-500 tabular-nums">${h.tanggal ? formatTanggalID(h.tanggal) : '-'}</td>
+                                                <td class="py-2 px-2.5 text-center font-semibold ${h.status === 'Selesai' ? 'text-emerald-700' : 'text-slate-500'}">${escapeHTML(h.status || 'Menunggu')}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
                 `;
             }).join('');
+        }
+
+        function deleteTahlilRiwayatPutaran(id) {
+            if (!canManageTahlil()) return;
+            openConfirmModal('Hapus Riwayat Putaran?', 'Arsip urutan tuan rumah pada periode ini akan dihapus permanen.', () => {
+                tahlilData.riwayatPutaran = (tahlilData.riwayatPutaran || []).filter(r => r.id !== id);
+                saveTahlilToSupabase(false);
+                renderTahlilRiwayatPutaran();
+                showToast('Riwayat putaran dihapus.');
+            });
+        }
+
+        function toggleTahlilHostDone(id) {
+            if (!canManageTahlil()) return;
+            const h = (tahlilData.tuanRumah || []).find(item => item.id === id);
+            if (!h) return;
+            if (h.status === 'Selesai') {
+                h.status = h.tanggal ? 'Terjadwal' : 'Menunggu';
+                h.selesaiPada = '';
+            } else {
+                h.status = 'Selesai';
+                h.selesaiPada = new Date().toISOString().split('T')[0];
+                if (!h.tanggal) h.tanggal = h.selesaiPada;
+            }
+            saveTahlilToSupabase(false);
+            renderTahlilHosts();
+            renderTahlilPengurus();
+            if (isTahlilCycleComplete()) {
+                showToast('Semua tuan rumah periode ini selesai! Anda bisa kopyok ulang & ganti pengurus.', 'success');
+            }
+        }
+
+        function moveTahlilHostOrder(id, dir) {
+            if (!canManageTahlil()) return;
+            normalizeTahlilHostOrders();
+            const list = tahlilData.tuanRumah;
+            const idx = list.findIndex(h => h.id === id);
+            const target = idx + dir;
+            if (idx === -1 || target < 0 || target >= list.length) return;
+            const tmp = list[idx];
+            list[idx] = list[target];
+            list[target] = tmp;
+            list.forEach((h, i) => { h.urutan = i + 1; });
+            saveTahlilToSupabase(false);
+            renderTahlilHosts();
+        }
+
+        function importTahlilHostsFromPeserta() {
+            if (!canManageTahlil()) return;
+            normalizeTahlilHostOrders();
+            const existing = tahlilData.tuanRumah;
+            const hasKey = (nama, rt) => existing.some(h => (h.nama || '').trim().toLowerCase() === (nama || '').trim().toLowerCase() && (h.rt || '') === (rt || ''));
+
+            let source = Array.isArray(tahlilData.peserta) && tahlilData.peserta.length > 0
+                ? tahlilData.peserta.map(p => {
+                    const w = p.wargaId ? wargaList.find(x => x.id === p.wargaId) : null;
+                    return { nama: p.nama, rt: p.rt || (w ? getWargaRt(w) : 'RT 02'), alamat: w ? `${w.blok} No. ${w.nomor}` : '' };
+                })
+                : wargaList.filter(w => w.status !== 'Rumah Kosong').map(w => ({ nama: w.nama, rt: getWargaRt(w), alamat: `${w.blok} No. ${w.nomor}` }));
+
+            let added = 0;
+            source.forEach(src => {
+                if (!src.nama || hasKey(src.nama, src.rt)) return;
+                existing.push({
+                    id: 'th_' + Date.now() + '_' + added,
+                    urutan: existing.length + 1,
+                    tanggal: '',
+                    rt: src.rt || 'RT 02',
+                    nama: src.nama.trim(),
+                    alamat: (src.alamat || '').trim(),
+                    status: 'Menunggu'
+                });
+                added++;
+            });
+
+            if (added === 0) {
+                showToast('Semua peserta / warga sudah ada di daftar tuan rumah.');
+                return;
+            }
+            saveTahlilToSupabase(false);
+            renderTahlilHosts();
+            renderTahlilPengurus();
+            showToast(`${added} tuan rumah berhasil ditambahkan. Klik Acak / Kopyok Urutan untuk mengundi giliran!`);
+        }
+
+        function openTahlilKopyokModal(defaultMode = 'shuffle_current') {
+            if (!canManageTahlil()) return;
+            if (!Array.isArray(tahlilData.tuanRumah) || tahlilData.tuanRumah.length < 2) {
+                showToast('Minimal harus ada 2 tuan rumah untuk dikopyok / diacak.', 'error');
+                return;
+            }
+            const per = getTahlilPeriodeInfo();
+            const nextKe = per.periodeKe + 1;
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setTxt('kopyok-current-label', per.label);
+            setTxt('kopyok-next-label', `Periode ${nextKe}`);
+            const newLblInput = document.getElementById('kopyok-new-label-input');
+            if (newLblInput) newLblInput.value = `Periode ${nextKe}`;
+            const archChk = document.getElementById('kopyok-archive-pengurus');
+            if (archChk) archChk.checked = false;
+
+            const radio = document.querySelector(`input[name="kopyok-mode"][value="${defaultMode}"]`);
+            if (radio) radio.checked = true;
+            onChangeKopyokMode();
+            openTahlilModal('modal-tahlil-kopyok');
+        }
+
+        function getSelectedKopyokMode() {
+            return document.querySelector('input[name="kopyok-mode"]:checked')?.value || 'shuffle_current';
+        }
+
+        function onChangeKopyokMode() {
+            const mode = getSelectedKopyokMode();
+            const keepWrap = document.getElementById('kopyok-opt-keep-done-wrap');
+            const newWrap = document.getElementById('kopyok-opt-new-wrap');
+            if (keepWrap) keepWrap.classList.toggle('hidden', mode !== 'shuffle_current');
+            if (newWrap) newWrap.classList.toggle('hidden', mode !== 'new_periode');
+            rerollTahlilKopyokPreview();
+        }
+
+        function rerollTahlilKopyokPreview() {
+            const mode = getSelectedKopyokMode();
+            const keepDone = mode === 'shuffle_current' && Boolean(document.getElementById('kopyok-keep-done')?.checked);
+            const current = getSortedTahlilHosts();
+
+            let nextOrder = [];
+            if (keepDone) {
+                const done = current.filter(h => h.status === 'Selesai');
+                const pending = shuffleArrayFisherYates(current.filter(h => h.status !== 'Selesai'));
+                nextOrder = [...done, ...pending];
+            } else {
+                nextOrder = shuffleArrayFisherYates(current);
+            }
+            tahlilKopyokPreview = nextOrder.map((h, i) => ({
+                ...h,
+                previewUrutan: i + 1,
+                previewStatus: mode === 'new_periode' ? 'Menunggu' : (h.status || 'Menunggu')
+            }));
+
+            const listEl = document.getElementById('kopyok-preview-list');
+            if (!listEl) return;
+            listEl.innerHTML = tahlilKopyokPreview.map(h => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 bg-white">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 h-6 rounded-md ${h.previewStatus === 'Selesai' ? 'bg-emerald-600 text-white' : 'bg-violet-600 text-white'} inline-flex items-center justify-center text-[10px] font-bold shrink-0 tabular-nums">${h.previewUrutan}</span>
+                        <div class="min-w-0">
+                            <p class="font-semibold text-slate-900 truncate">${escapeHTML(h.nama)}</p>
+                            <p class="text-[10px] text-slate-500">${escapeHTML(h.rt || '-')}${h.alamat ? ` · ${escapeHTML(h.alamat)}` : ''}</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${h.previewStatus === 'Selesai' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'} shrink-0">${escapeHTML(h.previewStatus)}</span>
+                </div>
+            `).join('');
+        }
+
+        function applyTahlilKopyokResult() {
+            if (!canManageTahlil() || !Array.isArray(tahlilKopyokPreview) || tahlilKopyokPreview.length === 0) return;
+            const mode = getSelectedKopyokMode();
+            const today = new Date().toISOString().split('T')[0];
+
+            if (mode === 'new_periode') {
+                const per = getTahlilPeriodeInfo();
+                const oldHosts = getSortedTahlilHosts();
+                const selesaiOld = oldHosts.filter(h => h.status === 'Selesai').length;
+                const archivePengurus = Boolean(document.getElementById('kopyok-archive-pengurus')?.checked);
+                const newLabel = (document.getElementById('kopyok-new-label-input')?.value || '').trim() || `Periode ${per.periodeKe + 1}`;
+
+                if (!Array.isArray(tahlilData.riwayatPutaran)) tahlilData.riwayatPutaran = [];
+                tahlilData.riwayatPutaran.unshift({
+                    id: 'trp_' + Date.now(),
+                    periodeKe: per.periodeKe,
+                    label: per.label,
+                    mulaiTanggal: per.mulaiTanggal || '',
+                    selesaiTanggal: today,
+                    totalTuanRumah: oldHosts.length,
+                    selesaiCount: selesaiOld,
+                    daftarTuanRumah: JSON.parse(JSON.stringify(oldHosts)),
+                    pengurusSnapshot: JSON.parse(JSON.stringify(tahlilData.pengurusAktif || []))
+                });
+
+                if (archivePengurus && (tahlilData.pengurusAktif || []).length > 0) {
+                    if (!Array.isArray(tahlilData.riwayatPengurus)) tahlilData.riwayatPengurus = [];
+                    tahlilData.riwayatPengurus.unshift({
+                        id: 'tpr_' + Date.now(),
+                        periodeKe: per.periodeKe,
+                        label: per.label,
+                        periode: `${per.mulaiTanggal || '-'} – ${today}`,
+                        mulaiTanggal: per.mulaiTanggal || '',
+                        selesaiTanggal: today,
+                        noSK: per.noSK || '',
+                        archivedAt: today,
+                        anggota: JSON.parse(JSON.stringify(tahlilData.pengurusAktif))
+                    });
+                    tahlilData.pengurusAktif = [];
+                }
+
+                tahlilData.tuanRumah = tahlilKopyokPreview.map((h, i) => ({
+                    id: h.id || ('th_' + Date.now() + '_' + i),
+                    urutan: i + 1,
+                    tanggal: '',
+                    rt: h.rt || 'RT 02',
+                    nama: h.nama,
+                    alamat: h.alamat || '',
+                    status: 'Menunggu',
+                    selesaiPada: ''
+                }));
+
+                tahlilData.periode = {
+                    periodeKe: per.periodeKe + 1,
+                    label: newLabel,
+                    mulaiTanggal: today,
+                    selesaiTanggal: '',
+                    noSK: ''
+                };
+
+                saveTahlilToSupabase(false);
+                closeTahlilModal('modal-tahlil-kopyok');
+                renderTahlilPengurus();
+                renderTahlilHosts();
+                showToast(`${per.label} diarsipkan ke riwayat. ${newLabel} dimulai dengan urutan kopyokan baru!`);
+            } else {
+                tahlilData.tuanRumah = tahlilKopyokPreview.map((h, i) => ({
+                    id: h.id,
+                    urutan: i + 1,
+                    tanggal: h.tanggal || '',
+                    rt: h.rt || 'RT 02',
+                    nama: h.nama,
+                    alamat: h.alamat || '',
+                    status: h.status || 'Menunggu',
+                    selesaiPada: h.selesaiPada || ''
+                }));
+                saveTahlilToSupabase(false);
+                closeTahlilModal('modal-tahlil-kopyok');
+                renderTahlilHosts();
+                showToast('Urutan tuan rumah berhasil diacak / dikopyok dan disimpan!');
+            }
         }
 
         function openTahlilHostModal(editId = null) {
@@ -11197,20 +11922,22 @@ end $$;</pre>
             if (editId) {
                 const h = (tahlilData.tuanRumah || []).find(item => item.id === editId);
                 if (h) {
-                    document.getElementById('modal-th-title').textContent = 'Edit Jadwal Tuan Rumah';
+                    document.getElementById('modal-th-title').textContent = 'Edit Tuan Rumah';
+                    document.getElementById('th-urutan').value = h.urutan || 1;
                     document.getElementById('th-tanggal').value = h.tanggal || '';
                     document.getElementById('th-rt').value = h.rt || 'RT 02';
                     document.getElementById('th-nama').value = h.nama || '';
                     document.getElementById('th-alamat').value = h.alamat || '';
-                    document.getElementById('th-status').value = h.status || 'Terjadwal';
+                    document.getElementById('th-status').value = h.status || 'Menunggu';
                 }
             } else {
-                document.getElementById('modal-th-title').textContent = 'Tambah Jadwal Tuan Rumah';
-                document.getElementById('th-tanggal').value = new Date().toISOString().split('T')[0];
+                document.getElementById('modal-th-title').textContent = 'Tambah Tuan Rumah';
+                document.getElementById('th-urutan').value = (tahlilData.tuanRumah || []).length + 1;
+                document.getElementById('th-tanggal').value = '';
                 document.getElementById('th-rt').value = 'RT 01';
                 document.getElementById('th-nama').value = '';
                 document.getElementById('th-alamat').value = '';
-                document.getElementById('th-status').value = 'Terjadwal';
+                document.getElementById('th-status').value = 'Menunggu';
             }
             openTahlilModal('modal-tahlil-host');
         }
@@ -11229,7 +11956,8 @@ end $$;</pre>
             if (!canManageTahlil()) return;
             const editId = document.getElementById('th-edit-id').value;
             const item = {
-                tanggal: document.getElementById('th-tanggal').value,
+                urutan: Math.max(1, parseInt(document.getElementById('th-urutan')?.value, 10) || ((tahlilData.tuanRumah || []).length + 1)),
+                tanggal: document.getElementById('th-tanggal').value || '',
                 rt: document.getElementById('th-rt').value,
                 nama: document.getElementById('th-nama').value.trim(),
                 alamat: document.getElementById('th-alamat').value.trim(),
@@ -11241,19 +11969,23 @@ end $$;</pre>
             } else {
                 tahlilData.tuanRumah.push({ id: 'th_' + Date.now(), ...item });
             }
+            normalizeTahlilHostOrders();
             saveTahlilToSupabase(false);
             closeTahlilModal('modal-tahlil-host');
             renderTahlilHosts();
-            showToast('Jadwal tuan rumah tahlil disimpan.');
+            renderTahlilPengurus();
+            showToast('Data tuan rumah tahlil disimpan.');
         }
 
         function deleteTahlilHost(id) {
             if (!canManageTahlil()) return;
-            openConfirmModal('Hapus Jadwal?', 'Hapus jadwal tuan rumah ini?', () => {
+            openConfirmModal('Hapus Tuan Rumah?', 'Hapus warga ini dari daftar giliran tuan rumah periode aktif?', () => {
                 tahlilData.tuanRumah = (tahlilData.tuanRumah || []).filter(h => h.id !== id);
+                normalizeTahlilHostOrders();
                 saveTahlilToSupabase(false);
                 renderTahlilHosts();
-                showToast('Jadwal dihapus.');
+                renderTahlilPengurus();
+                showToast('Tuan rumah dihapus dari daftar.');
             });
         }
 
