@@ -374,6 +374,10 @@
                     <i class="fa-solid fa-sitemap w-5 text-center shrink-0"></i>
                     <span class="truncate">Pengurus RT</span>
                 </button>
+                <button onclick="switchTab('tahlil')" id="nav-tahlil" data-perm="tahlil" class="nav-btn w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-hands-praying w-5 text-center shrink-0"></i>
+                    <span class="truncate">Tahlil</span>
+                </button>
                 <button onclick="switchTab('laporan')" id="nav-laporan" data-perm="laporan" class="nav-btn w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
                     <i class="fa-solid fa-file-invoice w-5 text-center shrink-0"></i>
                     <span class="truncate">Laporan RT</span>
@@ -423,15 +427,26 @@
                         <span class="hidden sm:inline text-xs font-semibold">Menu</span>
                     </button>
                     <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0 leading-tight">
-                        <span class="text-slate-400 hidden sm:inline whitespace-nowrap text-sm">RT 02 / RW 10</span>
+                        <span id="header-rt-rw-label" class="text-slate-400 hidden sm:inline whitespace-nowrap text-sm">RT 02 / RW 10</span>
                         <span class="text-slate-300 hidden sm:inline text-sm" aria-hidden="true">/</span>
                         <h1 id="header-page-title" class="text-[16px] sm:text-sm font-extrabold sm:font-bold text-slate-900 truncate">Dashboard Utama</h1>
                         <span id="header-page-subtitle" class="text-[11px] font-medium text-slate-500 truncate sm:hidden">Utama · RT 02 / RW 10</span>
                     </div>
                 </div>
 
-                <!-- Zone 2: Quick Rounded Icon Buttons on Mobile + Primary Action / Active User -->
-                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <!-- Zone 2: RT Switcher + Quick Rounded Icon Buttons + Active User -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <div id="header-rt-switcher-wrap" class="flex items-center">
+                        <select id="header-rt-select" onchange="onSwitchActiveRt(this.value)" class="h-9 sm:h-9 rounded-xl sm:rounded-lg border border-slate-200 bg-slate-50 hover:bg-white text-xs font-bold text-slate-800 px-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer" title="Pilih Wilayah RT">
+                            <option value="RT 01">RT 01</option>
+                            <option value="RT 02" selected>RT 02</option>
+                        </select>
+                    </div>
+                    <span id="header-rt-locked-badge" class="hidden h-9 px-2.5 rounded-xl sm:rounded-lg border border-blue-200 bg-blue-50 text-blue-800 text-xs font-bold items-center gap-1 whitespace-nowrap">
+                        <i class="fa-solid fa-location-dot text-[10px]"></i>
+                        <span id="header-rt-locked-text">RT 02</span>
+                    </span>
+
                     <button id="header-btn-login-pengurus" onclick="openLoginModal()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 h-10 md:h-auto md:py-2 rounded-xl md:rounded-lg shadow-xs transition flex items-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-user-lock text-xs"></i>
                         <span class="sm:hidden">Masuk</span>
@@ -439,12 +454,12 @@
                     </button>
 
                     <div id="header-logged-in-box" class="hidden items-center gap-1.5 sm:gap-3 pl-0 sm:pl-3 sm:border-l sm:border-slate-200">
-                        <button type="button" onclick="openSupabaseModal()" class="md:hidden w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center cursor-pointer active:scale-95 shadow-xs" aria-label="Sinkron Database" title="Status Supabase">
+                        <button type="button" id="header-btn-supabase-mobile" onclick="openSupabaseModal()" class="hidden md:hidden w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 items-center justify-center cursor-pointer active:scale-95 shadow-xs" aria-label="Sinkron Database" title="Status Supabase">
                             <i class="fa-solid fa-database text-sm text-blue-600"></i>
                         </button>
                         <div class="hidden sm:block text-right min-w-0">
-                            <p id="active-user-name" class="text-xs font-bold text-slate-900 leading-tight whitespace-nowrap truncate max-w-[120px] sm:max-w-none">Admin Utama</p>
-                            <p id="active-user-role" class="text-[11px] font-medium text-blue-700 whitespace-nowrap truncate max-w-[120px] sm:max-w-none">Admin Utama</p>
+                            <p id="active-user-name" class="text-xs font-bold text-slate-900 leading-tight whitespace-nowrap truncate max-w-[120px] sm:max-w-none">Super Admin</p>
+                            <p id="active-user-role" class="text-[11px] font-medium text-blue-700 whitespace-nowrap truncate max-w-[120px] sm:max-w-none">Super Admin</p>
                         </div>
                         <button onclick="logoutUser()" class="w-10 h-10 md:w-9 md:h-9 rounded-xl md:rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 text-xs transition flex items-center justify-center cursor-pointer shrink-0 active:scale-95 shadow-xs md:shadow-none" title="Keluar ke Mode Warga" aria-label="Keluar">
                             <i class="fa-solid fa-right-from-bracket text-sm md:text-xs"></i>
@@ -517,7 +532,7 @@
                             </div>
                             <div class="mt-2">
                                 <p id="m-stat-total-kk" class="text-[22px] font-extrabold text-slate-900 tracking-tight tabular-nums leading-none">0</p>
-                                <p id="m-stat-blok-mini" class="text-[11px] text-slate-500 truncate mt-1.5">Blok B · Blok C</p>
+                                <p id="m-stat-blok-mini" class="text-[11px] text-slate-500 truncate mt-1.5">Total unit terdaftar</p>
                             </div>
                             <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mt-2.5">
                                 <div id="m-bar-warga" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 100%"></div>
@@ -582,6 +597,7 @@
                     <button type="button" onclick="switchTab('keuangan')" data-chip="keuangan" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Keuangan</button>
                     <button type="button" onclick="switchTab('laporan')" data-chip="laporan" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Laporan</button>
                     <button type="button" onclick="switchTab('pengurus')" data-chip="pengurus" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Pengurus</button>
+                    <button type="button" onclick="switchTab('tahlil')" data-chip="tahlil" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Tahlil</button>
                     <button type="button" onclick="switchTab('surat')" data-chip="surat" data-perm="surat" class="m-chip hidden px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Surat</button>
                 </div>
 
@@ -617,6 +633,12 @@
                                 <i class="fa-solid fa-sitemap text-[22px]"></i>
                             </span>
                             <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Pengurus</span>
+                        </button>
+                        <button type="button" onclick="switchTab('tahlil')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shadow-sm shadow-emerald-700/25">
+                                <i class="fa-solid fa-hands-praying text-[22px]"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Tahlil</span>
                         </button>
                         <button type="button" id="m-tile-surat" onclick="switchTab('surat')" class="hidden flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/25">
@@ -654,10 +676,10 @@
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-semibold">
                                 <i class="fa-solid fa-users text-[10px]"></i> Kependudukan
                             </span>
-                            <span id="dash-blok-badge-list" class="text-xs text-slate-400">Blok B &amp; Blok C</span>
+                            <span id="dash-blok-badge-list" class="text-xs text-slate-400">Wilayah RT 02</span>
                         </div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5 headline-balance">Data Jumlah &amp; Status Warga RT 02</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi warga tetap, warga kontrak, rumah kosong, dan sebaran blok hunian</p>
+                        <h2 id="dash-warga-heading" class="text-base sm:text-lg font-bold text-slate-900 mt-1.5 headline-balance">Data Jumlah &amp; Status Warga RT 02</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi warga tetap, warga kontrak, dan rumah kosong</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
                         <button id="btn-dash-tambah-warga" onclick="openWargaModal()" class="py-2 px-3.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
@@ -680,7 +702,7 @@
                         </div>
                         <p id="stat-total-kk" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums mt-2.5">0 Unit</p>
                         <p id="stat-blok-summary" class="text-[11px] text-slate-400 mt-3 pt-2.5 border-t border-slate-800 tabular-nums">
-                            Blok B: <strong id="stat-blok-b" class="text-slate-200">0 Unit</strong> · Blok C: <strong id="stat-blok-c" class="text-slate-200">0 Unit</strong>
+                            Seluruh unit terdaftar pada RT aktif
                         </p>
                     </div>
 
@@ -2052,10 +2074,10 @@
                         <p class="text-xs text-slate-500 mt-0.5">Kelola akun login Admin Utama, Ketua RT, Bendahara, Sekretaris beserta izin akses menu & sinkronisasi cloud</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
-                        <button onclick="openSupabaseModal()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                        <button id="btn-users-supabase" onclick="openSupabaseModal()" class="hidden bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
                             <i class="fa-solid fa-cloud-arrow-up text-emerald-700"></i> Koneksi Supabase
                         </button>
-                        <button onclick="confirmClearAllData()" class="bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                        <button id="btn-users-clear" onclick="confirmClearAllData()" class="hidden bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
                             <i class="fa-solid fa-trash-can"></i> Kosongkan Semua Data
                         </button>
                         <button onclick="openUserModal()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition inline-flex items-center gap-2 whitespace-nowrap cursor-pointer">
@@ -2187,6 +2209,336 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             TAB 10: TAHLIL (LINTAS RT 01 & RT 02)
+        =========================================== -->
+        <section id="tab-tahlil" class="tab-content hidden space-y-5">
+            <!-- Header Kartu Utama Tahlil -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-sm shadow-emerald-700/20">
+                            <i class="fa-solid fa-hands-praying text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 class="text-base sm:text-lg font-bold text-slate-900">Jamaah Tahlil</h2>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">Lintas RT 01 &amp; RT 02</span>
+                                <span id="tahlil-access-badge" class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold">Mode Lihat</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">Pengurus, kas bagi otomatis (50% Tuan Rumah · 25% Kas Tahlil · 25% Jariyah), tuan rumah &amp; absensi Kamis Rp 5.000/KK.</p>
+                        </div>
+                    </div>
+                    <div id="tahlil-quick-cta" class="hidden flex-wrap items-center gap-2">
+                        <button type="button" onclick="openTahlilKasInModal('global')" class="px-3.5 min-h-[40px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition whitespace-nowrap">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>1× Input Kas (50/25/25)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-Tab Navigasi Tahlil -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1 bg-slate-100 rounded-xl">
+                    <button type="button" id="tahlil-subbtn-pengurus" onclick="switchTahlilSubTab('pengurus')" class="tahlil-subbtn flex-1 min-w-fit px-3.5 h-9 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs whitespace-nowrap cursor-pointer transition inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-users-gear"></i> Pengurus &amp; Periode
+                    </button>
+                    <button type="button" id="tahlil-subbtn-kas" onclick="switchTahlilSubTab('kas')" class="tahlil-subbtn flex-1 min-w-fit px-3.5 h-9 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer transition inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-wallet"></i> Kas (50/25/25)
+                    </button>
+                    <button type="button" id="tahlil-subbtn-tuan-rumah" onclick="switchTahlilSubTab('tuan-rumah')" class="tahlil-subbtn flex-1 min-w-fit px-3.5 h-9 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer transition inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-house-chimney"></i> Tuan Rumah
+                    </button>
+                    <button type="button" id="tahlil-subbtn-iuran" onclick="switchTahlilSubTab('iuran')" class="tahlil-subbtn flex-1 min-w-fit px-3.5 h-9 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer transition inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-calendar-check"></i> Iuran &amp; Kehadiran
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 1: PENGURUS TAHLIL, PERIODE & RIWAYAT -->
+            <div id="tahlil-panel-pengurus" class="tahlil-panel space-y-5">
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Susunan Pengurus Tahlil Aktif</h3>
+                            <p id="tahlil-periode-summary" class="text-xs text-slate-500 mt-0.5">Periode belum diatur</p>
+                        </div>
+                        <div class="tahlil-admin-only hidden flex-wrap items-center gap-2">
+                            <button type="button" onclick="openTahlilPengurusModal()" class="px-3.5 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-user-plus"></i> Tambah Pengurus
+                            </button>
+                            <button type="button" onclick="archiveTahlilPeriode()" class="px-3.5 h-9 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-box-archive"></i> Tutup &amp; Arsipkan Periode
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Form Pengaturan Periode -->
+                    <form id="form-tahlil-periode" onsubmit="saveTahlilPeriode(event)" class="tahlil-admin-only hidden grid grid-cols-1 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tahun Mulai</label>
+                            <input type="text" id="tp-tahun-mulai" placeholder="2025" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tahun Selesai</label>
+                            <input type="text" id="tp-tahun-selesai" placeholder="2028" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. SK / Keterangan</label>
+                            <input type="text" id="tp-no-sk" placeholder="SK/THL/2025" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" class="w-full h-10 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">Simpan Periode</button>
+                        </div>
+                    </form>
+
+                    <!-- Grid Pengurus Aktif -->
+                    <div id="tahlil-pengurus-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Riwayat Periode Pengurus Tahlil -->
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Riwayat Pengurus Tahlil</h3>
+                            <p class="text-xs text-slate-500">Arsip susunan pengurus dari periode sebelumnya</p>
+                        </div>
+                        <span id="tahlil-riwayat-count" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">0 Periode</span>
+                    </div>
+                    <div id="tahlil-riwayat-pengurus-list" class="space-y-3">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 2: KAS TAHLIL (OTOMATIS 50% / 25% / 25%) -->
+            <div id="tahlil-panel-kas" class="tahlil-panel hidden space-y-5">
+                <!-- 3 Kartu Saldo Kas -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="bg-blue-700 text-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <p class="text-xs font-medium text-blue-100">Kas Tuan Rumah (50%)</p>
+                                <p id="tahlil-saldo-tuanrumah" class="text-2xl font-extrabold tabular-nums tracking-tight mt-1">Rp 0</p>
+                            </div>
+                            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-house-user"></i></span>
+                        </div>
+                        <p class="text-[11px] text-blue-100">Bisa diserahkan langsung ke tuan rumah atau dialihkan ke Jariyah / Kas Tahlil.</p>
+                        <div class="tahlil-admin-only hidden flex-wrap gap-1.5 pt-1">
+                            <button type="button" onclick="openTahlilKasActionModal('serah_tuanrumah')" class="px-2.5 py-1.5 rounded-lg bg-white text-blue-800 hover:bg-blue-50 text-[11px] font-bold cursor-pointer">Serahkan</button>
+                            <button type="button" onclick="openTahlilKasActionModal('alihkan_jariyah')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 border border-blue-400/50 text-white hover:bg-blue-500 text-[11px] font-semibold cursor-pointer">→ Jariyah</button>
+                            <button type="button" onclick="openTahlilKasActionModal('alihkan_tahlil')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 border border-blue-400/50 text-white hover:bg-blue-500 text-[11px] font-semibold cursor-pointer">→ Kas Tahlil</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <p class="text-xs font-semibold text-emerald-900">Kas Tahlil (25%)</p>
+                                <p id="tahlil-saldo-kas" class="text-2xl font-extrabold text-emerald-950 tabular-nums tracking-tight mt-1">Rp 0</p>
+                            </div>
+                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-wallet"></i></span>
+                        </div>
+                        <p class="text-[11px] text-emerald-800">Dana operasional, perlengkapan, dan kegiatan jamaah tahlil.</p>
+                        <div class="tahlil-admin-only hidden flex-wrap gap-1.5 pt-1">
+                            <button type="button" onclick="openTahlilKasActionModal('keluar_tahlil')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-semibold cursor-pointer">Catat Pengeluaran</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <p class="text-xs font-semibold text-amber-900">Kas Jariyah (25%)</p>
+                                <p id="tahlil-saldo-jariyah" class="text-2xl font-extrabold text-amber-950 tabular-nums tracking-tight mt-1">Rp 0</p>
+                            </div>
+                            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-mosque"></i></span>
+                        </div>
+                        <p class="text-[11px] text-amber-800">Disetor ke masjid rata-rata bulanan sesuai keputusan pengurus/bendahara.</p>
+                        <div class="tahlil-admin-only hidden flex-wrap gap-1.5 pt-1">
+                            <button type="button" onclick="openTahlilKasActionModal('setor_masjid')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold cursor-pointer">Setor ke Masjid</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ringkasan & Tombol Input Kas + Filter Riwayat Mutasi -->
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Mutasi &amp; Pembagian Kas Tahlil</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Total Saldo Gabungan: <strong id="tahlil-saldo-total" class="text-slate-900 tabular-nums">Rp 0</strong> · Otomatis terbagi 50% / 25% / 25% dari 1× input</p>
+                        </div>
+                        <div class="tahlil-admin-only hidden flex-wrap items-center gap-2">
+                            <button type="button" onclick="openTahlilKasInModal('global')" class="px-3.5 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-layer-group"></i> Input Global
+                            </button>
+                            <button type="button" onclick="openTahlilKasInModal('satuan')" class="px-3.5 h-9 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-user-check"></i> Input Satu-satu
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="tahlil-kas-filter" onchange="renderTahlilKas()" class="h-9 text-xs font-semibold border border-slate-200 rounded-lg px-3 bg-white text-slate-700">
+                            <option value="SEMUA">Semua Mutasi</option>
+                            <option value="pemasukan">Pemasukan 50/25/25</option>
+                            <option value="tuan_rumah">Kas Tuan Rumah</option>
+                            <option value="kas_tahlil">Kas Tahlil</option>
+                            <option value="jariyah">Kas Jariyah</option>
+                            <option value="setor_masjid">Setoran Masjid</option>
+                            <option value="alihkan">Pengalihan Dana</option>
+                        </select>
+                        <div class="text-[11px] text-slate-500 ml-auto">
+                            Total disetor ke masjid: <strong id="tahlil-total-setor-masjid" class="text-amber-700 tabular-nums">Rp 0</strong>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                                    <th class="py-3 px-3 whitespace-nowrap">Tanggal</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">Jenis</th>
+                                    <th class="py-3 px-3">Keterangan</th>
+                                    <th class="py-3 px-3 text-right whitespace-nowrap">Nominal / Pembagian</th>
+                                    <th class="tahlil-admin-only hidden py-3 px-3 text-right whitespace-nowrap">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tahlil-kas-tbody" class="divide-y divide-slate-100">
+                                <!-- Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 3: TUAN RUMAH TAHLIL (RT 01 / RT 02) -->
+            <div id="tahlil-panel-tuan-rumah" class="tahlil-panel hidden space-y-4">
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Jadwal Tuan Rumah Tahlil</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Giliran tuan rumah pertemuan malam Jumat / Kamis lintas RT 01 &amp; RT 02</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="tahlil-host-filter-rt" onchange="renderTahlilHosts()" class="h-9 text-xs font-semibold border border-slate-200 rounded-lg px-3 bg-white text-slate-700">
+                                <option value="SEMUA">Semua RT</option>
+                                <option value="RT 01">Khusus RT 01</option>
+                                <option value="RT 02">Khusus RT 02</option>
+                            </select>
+                            <button type="button" onclick="openTahlilHostModal()" class="tahlil-admin-only hidden px-3.5 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-plus"></i> Tambah Jadwal
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                                    <th class="py-3 px-3 whitespace-nowrap">Tanggal (Kamis)</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">RT</th>
+                                    <th class="py-3 px-3">Nama Tuan Rumah</th>
+                                    <th class="py-3 px-3">Alamat / Blok</th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap">Status</th>
+                                    <th class="tahlil-admin-only hidden py-3 px-3 text-right whitespace-nowrap">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tahlil-hosts-tbody" class="divide-y divide-slate-100">
+                                <!-- Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 4: IURAN & KEHADIRAN PERTEMUAN KAMIS (RP 5.000 / DOBEL JIKA TIDAK DATANG) -->
+            <div id="tahlil-panel-iuran" class="tahlil-panel hidden space-y-4">
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Iuran &amp; Kehadiran Kamis (Rp 5.000 / KK)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Jika Kamis ini tidak datang, maka tagihan <strong>dobel (akumulasi +Rp 5.000)</strong> pada pertemuan berikutnya.</p>
+                        </div>
+                        <div class="tahlil-admin-only hidden flex-wrap items-center gap-2">
+                            <button type="button" onclick="openTahlilPesertaModal()" class="px-3.5 h-9 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-user-plus"></i> Tambah Anggota
+                            </button>
+                            <button type="button" onclick="syncWargaToTahlilPeserta()" class="px-3.5 h-9 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-rotate"></i> Tarik Warga RT 01 &amp; 02
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pilih Tanggal Pertemuan Kamis -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tanggal Pertemuan (Kamis)</label>
+                            <input type="date" id="tahlil-absen-tanggal" onchange="renderTahlilIuran()" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Filter RT</label>
+                            <select id="tahlil-absen-filter-rt" onchange="renderTahlilIuran()" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                                <option value="SEMUA">Semua RT (01 &amp; 02)</option>
+                                <option value="RT 01">RT 01</option>
+                                <option value="RT 02">RT 02</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col justify-center px-3 py-1.5 rounded-lg bg-white border border-slate-200">
+                            <span class="text-[11px] text-slate-500">Total Bayar Sesi Ini</span>
+                            <strong id="tahlil-absen-total-preview" class="text-base font-extrabold text-emerald-700 tabular-nums">Rp 0</strong>
+                        </div>
+                        <div class="tahlil-admin-only hidden flex items-end">
+                            <button type="button" onclick="saveTahlilAbsensiToKas()" class="w-full h-10 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer shadow-xs">
+                                Simpan &amp; Catat ke Kas (50/25/25)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Preview Pembagian Otomatis -->
+                    <div id="tahlil-absen-split-preview" class="grid grid-cols-3 gap-2 text-center text-xs">
+                        <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-900">
+                            <span class="block text-[10px] font-semibold uppercase tracking-wide text-blue-600">Tuan Rumah (50%)</span>
+                            <strong id="tahlil-prev-50" class="tabular-nums">Rp 0</strong>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                            <span class="block text-[10px] font-semibold uppercase tracking-wide text-emerald-600">Kas Tahlil (25%)</span>
+                            <strong id="tahlil-prev-25a" class="tabular-nums">Rp 0</strong>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+                            <span class="block text-[10px] font-semibold uppercase tracking-wide text-amber-600">Kas Jariyah (25%)</span>
+                            <strong id="tahlil-prev-25b" class="tabular-nums">Rp 0</strong>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                                    <th class="py-3 px-3">Nama Anggota / KK</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">RT</th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap">Tunggakan Lalu</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">Status &amp; Bayar Sesi Ini</th>
+                                    <th class="py-3 px-3 text-right whitespace-nowrap">Nominal (Rp)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tahlil-iuran-tbody" class="divide-y divide-slate-100">
+                                <!-- Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Riwayat Sesi Pertemuan Kamis -->
+                    <div class="pt-3 border-t border-slate-100 space-y-2">
+                        <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Riwayat Pertemuan Kamis Tersimpan</h4>
+                        <div id="tahlil-sesi-history" class="space-y-2">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
         <!-- MOBILE THUMB-ZONE BOTTOM NAVIGATION BAR (NATIVE APK STYLE) -->
@@ -2246,6 +2598,235 @@
     </div>
 
     <!-- ==========================================
+         MODAL TAHLIL: PENGURUS, KAS, AKSI, HOST, PESERTA
+    =========================================== -->
+    <div id="modal-tahlil-pengurus" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 id="modal-tp-title" class="text-base font-bold text-slate-900">Tambah Pengurus Tahlil</h3>
+                <button type="button" onclick="closeTahlilModal('modal-tahlil-pengurus')" class="text-slate-400 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveTahlilPengurus(event)" class="space-y-3">
+                <input type="hidden" id="tp-edit-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih dari Warga (Lintas RT 01 / RT 02)</label>
+                    <select id="tp-warga-pick" onchange="onPickTahlilPengurusWarga()" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                        <option value="">-- Isi Manual / Pilih Warga --</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pengurus *</label>
+                    <input type="text" id="tp-nama" required placeholder="Nama lengkap warga" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jabatan Tahlil *</label>
+                        <select id="tp-jabatan" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                            <option value="Ketua Tahlil">Ketua Tahlil</option>
+                            <option value="Sekretaris Tahlil">Sekretaris Tahlil</option>
+                            <option value="Bendahara Tahlil">Bendahara Tahlil</option>
+                            <option value="Koordinator">Koordinator</option>
+                            <option value="Anggota Pengurus">Anggota Pengurus</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Asal RT *</label>
+                        <select id="tp-rt" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                            <option value="RT 01">RT 01</option>
+                            <option value="RT 02">RT 02</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP / WhatsApp</label>
+                    <input type="tel" id="tp-hp" placeholder="0812xxxxxxxx" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeTahlilModal('modal-tahlil-pengurus')" class="px-4 h-10 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 h-10 text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg cursor-pointer">Simpan Pengurus</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-tahlil-kas-in" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 class="text-base font-bold text-slate-900">1× Input Kas Tahlil (Bagi 50/25/25)</h3>
+                <button type="button" onclick="closeTahlilModal('modal-tahlil-kas-in')" class="text-slate-400 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveTahlilKasIn(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
+                    <button type="button" id="tk-mode-global" onclick="setTahlilKasInMode('global')" class="py-2 rounded-md text-xs font-semibold bg-emerald-700 text-white cursor-pointer">Global (Total)</button>
+                    <button type="button" id="tk-mode-satuan" onclick="setTahlilKasInMode('satuan')" class="py-2 rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Satu-satu (Per KK)</button>
+                </div>
+                <input type="hidden" id="tk-in-mode" value="global">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal *</label>
+                        <input type="date" id="tk-in-tanggal" required class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                    </div>
+                    <div id="tk-in-nominal-wrap">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Total Nominal (Rp) *</label>
+                        <input type="number" id="tk-in-nominal" min="1" oninput="updateTahlilSplitPreview()" placeholder="100000" class="w-full h-10 text-sm font-mono tabular-nums border border-slate-200 rounded-lg px-3">
+                    </div>
+                </div>
+                <div id="tk-in-satuan-wrap" class="hidden space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Warga / KK</label>
+                        <select id="tk-in-warga" onchange="updateTahlilSplitPreview()" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white"></select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Pembayaran</label>
+                            <select id="tk-in-qty" onchange="updateTahlilSplitPreview()" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                                <option value="1">1× Pertemuan (Rp 5.000)</option>
+                                <option value="2">2× / Dobel (Rp 10.000)</option>
+                                <option value="3">3× (Rp 15.000)</option>
+                                <option value="4">4× (Rp 20.000)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nominal (Rp)</label>
+                            <input type="number" id="tk-in-satuan-nom" value="5000" min="500" oninput="updateTahlilSplitPreview()" class="w-full h-10 text-sm font-mono border border-slate-200 rounded-lg px-3 bg-white">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan *</label>
+                    <input type="text" id="tk-in-ket" required placeholder="Contoh: Tahlil Kamis malam di rumah Bp. Ahmad (RT 01)" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center text-xs pt-1">
+                    <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200">
+                        <span class="block text-[10px] font-semibold text-blue-600">Tuan Rumah 50%</span>
+                        <strong id="tk-prev-50" class="text-blue-900 tabular-nums">Rp 0</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <span class="block text-[10px] font-semibold text-emerald-600">Kas Tahlil 25%</span>
+                        <strong id="tk-prev-25a" class="text-emerald-900 tabular-nums">Rp 0</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                        <span class="block text-[10px] font-semibold text-amber-600">Jariyah 25%</span>
+                        <strong id="tk-prev-25b" class="text-amber-900 tabular-nums">Rp 0</strong>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeTahlilModal('modal-tahlil-kas-in')" class="px-4 h-10 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 h-10 text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg cursor-pointer">Simpan &amp; Bagi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-tahlil-kas-action" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 id="modal-tka-title" class="text-base font-bold text-slate-900">Aksi Kas Tahlil</h3>
+                <button type="button" onclick="closeTahlilModal('modal-tahlil-kas-action')" class="text-slate-400 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveTahlilKasAction(event)" class="space-y-3">
+                <input type="hidden" id="tka-type">
+                <p id="tka-saldo-hint" class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 tabular-nums">Saldo tersedia: Rp 0</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal *</label>
+                        <input type="date" id="tka-tanggal" required class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nominal (Rp) *</label>
+                        <input type="number" id="tka-nominal" required min="1" class="w-full h-10 text-sm font-mono tabular-nums border border-slate-200 rounded-lg px-3">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan / Tujuan *</label>
+                    <input type="text" id="tka-ket" required placeholder="Contoh: Setoran bulanan ke Takmir Masjid / Diserahkan ke Bp. Budi" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeTahlilModal('modal-tahlil-kas-action')" class="px-4 h-10 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 h-10 text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Simpan Mutasi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-tahlil-host" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 id="modal-th-title" class="text-base font-bold text-slate-900">Tambah Jadwal Tuan Rumah</h3>
+                <button type="button" onclick="closeTahlilModal('modal-tahlil-host')" class="text-slate-400 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveTahlilHost(event)" class="space-y-3">
+                <input type="hidden" id="th-edit-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Warga (RT 01 / RT 02)</label>
+                    <select id="th-warga-pick" onchange="onPickTahlilHostWarga()" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Kamis *</label>
+                        <input type="date" id="th-tanggal" required class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Asal RT *</label>
+                        <select id="th-rt" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                            <option value="RT 01">RT 01</option>
+                            <option value="RT 02">RT 02</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Tuan Rumah *</label>
+                    <input type="text" id="th-nama" required placeholder="Nama kepala keluarga tuan rumah" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat / Blok</label>
+                        <input type="text" id="th-alamat" placeholder="Blok A No. 05" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+                        <select id="th-status" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                            <option value="Terjadwal">Terjadwal</option>
+                            <option value="Selesai">Selesai</option>
+                            <option value="Ditunda">Ditunda</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeTahlilModal('modal-tahlil-host')" class="px-4 h-10 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 h-10 text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg cursor-pointer">Simpan Jadwal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-tahlil-peserta" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 class="text-base font-bold text-slate-900">Tambah Anggota Tahlil</h3>
+                <button type="button" onclick="closeTahlilModal('modal-tahlil-peserta')" class="text-slate-400 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveTahlilPeserta(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Anggota / KK *</label>
+                    <input type="text" id="tps-nama" required placeholder="Nama lengkap" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Asal RT *</label>
+                    <select id="tps-rt" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
+                        <option value="RT 01">RT 01</option>
+                        <option value="RT 02">RT 02</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeTahlilModal('modal-tahlil-peserta')" class="px-4 h-10 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 h-10 text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg cursor-pointer">Tambah</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
          MODAL 1: TAMBAH / EDIT DATA WARGA
     =========================================== -->
     <div id="modal-warga" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
@@ -2258,6 +2839,13 @@
             </div>
             <form id="form-warga" onsubmit="saveWarga(event)" class="space-y-3.5">
                 <input type="hidden" id="warga-edit-id">
+                <div id="warga-rt-field-wrap" class="hidden">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Wilayah RT *</label>
+                    <select id="warga-rt" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <option value="RT 01">RT 01</option>
+                        <option value="RT 02">RT 02</option>
+                    </select>
+                </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kepala Keluarga *</label>
                     <input type="text" id="warga-nama" required placeholder="Nama lengkap kepala keluarga" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
@@ -3038,6 +3626,13 @@
             </div>
             <form id="form-transaksi" onsubmit="saveTransaksi(event)" class="space-y-3.5">
                 <input type="hidden" id="trx-jenis" value="Pengeluaran">
+                <div id="trx-rt-field-wrap" class="hidden">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Wilayah RT *</label>
+                    <select id="trx-rt" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <option value="RT 01">RT 01</option>
+                        <option value="RT 02">RT 02</option>
+                    </select>
+                </div>
                 <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
                     <button type="button" id="btn-type-Pengeluaran" onclick="setTrxJenis('Pengeluaran')" class="py-2 rounded-md text-xs font-semibold bg-rose-600 text-white shadow-xs transition cursor-pointer">Pengeluaran / Biaya (-)</button>
                     <button type="button" id="btn-type-Pemasukan" onclick="setTrxJenis('Pemasukan')" class="py-2 rounded-md text-xs font-semibold text-slate-600 transition cursor-pointer">Pemasukan / Kas (+)</button>
@@ -3112,25 +3707,43 @@
                         <input type="text" id="user-password" required placeholder="1234" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Role / Peran Jabatan *</label>
-                    <select id="user-role" onchange="applyDefaultRolePermissions()" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
-                        <option value="Admin Utama">Admin Utama</option>
-                        <option value="Ketua RT">Ketua RT</option>
-                        <option value="Bendahara">Bendahara</option>
-                        <option value="Sekretaris">Sekretaris</option>
-                    </select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Role / Peran Jabatan *</label>
+                        <select id="user-role" onchange="applyDefaultRolePermissions()" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                            <option value="Super Admin">Super Admin</option>
+                            <option value="Admin Utama">Admin Utama</option>
+                            <option value="Ketua RT">Ketua RT</option>
+                            <option value="Bendahara">Bendahara</option>
+                            <option value="Sekretaris">Sekretaris</option>
+                            <option value="Admin Tahlil">Admin Tahlil</option>
+                            <option value="Ketua Tahlil">Ketua Tahlil</option>
+                            <option value="Sekretaris Tahlil">Sekretaris Tahlil</option>
+                            <option value="Bendahara Tahlil">Bendahara Tahlil</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Wilayah Akses RT *</label>
+                        <select id="user-rt-scope" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                            <option value="SEMUA">Semua RT (Super Admin)</option>
+                            <option value="RT 01">Khusus RT 01</option>
+                            <option value="RT 02">Khusus RT 02</option>
+                        </select>
+                    </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">Izin Akses Menu Aplikasi:</label>
                     <div class="grid grid-cols-2 gap-2 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
                         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="dashboard" checked> Dashboard</label>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="warga"> Data Warga</label>
-                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="iuran"> Iuran & Tarif</label>
-                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="keuangan"> Kas & Biaya</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="iuran"> Iuran &amp; Tarif</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="keuangan"> Kas &amp; Biaya</label>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="pengurus"> Pengurus RT</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="tahlil"> Tahlil (Lintas RT)</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="tahlil_admin"> Kelola Tahlil (Edit)</label>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="laporan"> Laporan RT</label>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="surat"> Surat Pengantar</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="identitas"> Identitas Wilayah</label>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="user-perm-chk" value="users"> Pengaturan Role</label>
                     </div>
                 </div>
@@ -3600,10 +4213,15 @@ end $$;</pre>
         let lastSupabaseErrorMsg = '';
         let supabaseSyncTimer = null;
         const ROLE_DEFAULT_PERMISSIONS = {
-            'Admin Utama': ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'laporan', 'surat', 'users'],
-            'Ketua RT': ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'laporan', 'surat'],
-            'Bendahara': ['dashboard', 'iuran', 'keuangan', 'laporan'],
-            'Sekretaris': ['dashboard', 'warga', 'pengurus', 'laporan', 'surat']
+            'Super Admin': ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'tahlil', 'tahlil_admin', 'laporan', 'surat', 'identitas', 'users'],
+            'Admin Utama': ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'tahlil', 'tahlil_admin', 'laporan', 'surat', 'identitas', 'users'],
+            'Ketua RT': ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'tahlil', 'laporan', 'surat', 'identitas'],
+            'Bendahara': ['dashboard', 'iuran', 'keuangan', 'tahlil', 'laporan'],
+            'Sekretaris': ['dashboard', 'warga', 'pengurus', 'tahlil', 'laporan', 'surat'],
+            'Admin Tahlil': ['dashboard', 'tahlil', 'tahlil_admin'],
+            'Ketua Tahlil': ['dashboard', 'tahlil', 'tahlil_admin'],
+            'Sekretaris Tahlil': ['dashboard', 'tahlil', 'tahlil_admin'],
+            'Bendahara Tahlil': ['dashboard', 'tahlil', 'tahlil_admin']
         };
 
         const PERMISSION_LABELS = {
@@ -3612,18 +4230,46 @@ end $$;</pre>
             iuran: 'Iuran & Tarif',
             keuangan: 'Kas & Biaya',
             pengurus: 'Pengurus RT',
+            tahlil: 'Tahlil (Lihat)',
+            tahlil_admin: 'Kelola Tahlil',
             laporan: 'Laporan RT',
             surat: 'Surat Pengantar',
+            identitas: 'Identitas Wilayah',
             users: 'Pengaturan Role'
         };
 
         // Akun bootstrap tunggal (hanya dipakai jika tabel pengguna di Supabase belum memiliki data)
         const DEFAULT_USERS = [
-            { id: 'u_admin', fullname: 'Admin Utama RT 02', username: 'admin', password: '1234', role: 'Admin Utama', permissions: [...ROLE_DEFAULT_PERMISSIONS['Admin Utama']] }
+            { id: 'u_admin', fullname: 'Super Admin', username: 'admin', password: '1234', role: 'Super Admin', rtScope: 'SEMUA', permissions: [...ROLE_DEFAULT_PERMISSIONS['Super Admin']] }
         ];
 
         const DEFAULT_LOGO_DATA_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e40af'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M26 62 L64 28 L102 62' fill='none' stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M38 56 V96 A4 4 0 0 0 42 100 H86 A4 4 0 0 0 90 96 V56' fill='%23ffffff'/%3E%3Crect x='54' y='72' width='20' height='28' rx='4' fill='%231d4ed8'/%3E%3Crect x='74' y='34' width='12' height='18' rx='2' fill='%2393c5fd'/%3E%3C/svg%3E";
         const SUPABASE_IDENTITAS_DOC_ID = 'app_identitas';
+        const SUPABASE_RT_META_DOC_ID = 'app_rt_meta';
+        const SUPABASE_TAHLIL_DOC_ID = 'app_tahlil';
+        const DEFAULT_RT_LIST = ['RT 01', 'RT 02'];
+        const RT_SCOPE_TOKEN_PREFIX = 'rt_scope:';
+        const DEFAULT_TAHLIL_IURAN_NOMINAL = 5000;
+
+        let activeRtView = 'RT 02';
+        let rtMeta = {
+            rtList: [...DEFAULT_RT_LIST],
+            wargaRtMap: {},
+            riwayatRtMap: {},
+            trxRtMap: {},
+            rtProfiles: {}
+        };
+        let rt02BackingProfile = null;
+        let tahlilData = {
+            periode: { tahunMulai: '', tahunSelesai: '', noSK: '' },
+            pengurusAktif: [],
+            riwayatPengurus: [],
+            mutasiKas: [],
+            tuanRumah: [],
+            peserta: [],
+            sesiAbsensi: []
+        };
+        let activeTahlilSubTab = 'pengurus';
         const DEFAULT_IDENTITAS_CONFIG = {
             namaPerum: 'Perumahan Graha Gilang Purnama',
             namaSingkat: 'GGP RT 02 / RW 10',
@@ -3826,6 +4472,9 @@ end $$;</pre>
             riwayatPengurusList = [];
             pawPengurusList = [];
             suratLogList = [];
+            rtMeta = { rtList: [...DEFAULT_RT_LIST], wargaRtMap: {}, riwayatRtMap: {}, trxRtMap: {}, rtProfiles: {} };
+            rt02BackingProfile = null;
+            tahlilData = { periode: { tahunMulai: '', tahunSelesai: '', noSK: '' }, pengurusAktif: [], riwayatPengurus: [], mutasiKas: [], tuanRumah: [], peserta: [], sesiAbsensi: [] };
             if (!keepCurrentUser) {
                 userAccounts = JSON.parse(JSON.stringify(DEFAULT_USERS));
             }
@@ -4056,25 +4705,34 @@ end $$;</pre>
         }
 
         function mapUserToDb(u) {
+            const basePerms = (Array.isArray(u.permissions) ? u.permissions : []).filter(p => !String(p).startsWith(RT_SCOPE_TOKEN_PREFIX));
+            const scopeVal = normalizeRtLabel(u.rtScope || 'SEMUA');
+            if (scopeVal && scopeVal !== 'SEMUA') {
+                basePerms.push(RT_SCOPE_TOKEN_PREFIX + scopeVal);
+            }
             return {
                 id: u.id,
                 fullname: u.fullname || '',
                 username: (u.username || '').toLowerCase(),
                 password: u.password || '',
                 role: u.role || 'Sekretaris',
-                permissions: Array.isArray(u.permissions) ? u.permissions : [],
+                permissions: basePerms,
                 updated_at: new Date().toISOString()
             };
         }
 
         function mapUserFromDb(row) {
+            const rawPerms = Array.isArray(row.permissions) ? row.permissions : [];
+            const scopeToken = rawPerms.find(p => String(p).startsWith(RT_SCOPE_TOKEN_PREFIX));
+            const rtScope = scopeToken ? normalizeRtLabel(String(scopeToken).slice(RT_SCOPE_TOKEN_PREFIX.length)) : (isRoleSuperAdmin(row.role) ? 'SEMUA' : 'RT 02');
             return {
                 id: row.id,
                 fullname: row.fullname || '',
                 username: (row.username || '').toLowerCase(),
                 password: row.password || '',
                 role: row.role || 'Sekretaris',
-                permissions: Array.isArray(row.permissions) ? row.permissions : []
+                rtScope,
+                permissions: rawPerms.filter(p => !String(p).startsWith(RT_SCOPE_TOKEN_PREFIX))
             };
         }
 
@@ -4333,19 +4991,28 @@ end $$;</pre>
         }
 
         function getTableSyncEntries() {
-            const anggotaRt = Array.isArray(pengurusAktif?.anggota) ? pengurusAktif.anggota : [];
+            // Simpan snapshot RT aktif ke rtMeta sebelum sinkron; untuk tabel RT 02 selalu gunakan backing RT 02 agar tidak tertimpa saat Super Admin membuka RT 01
+            saveCurrentRtIntoProfile();
+            const rt02Prof = (activeRtView === 'RT 02') ? captureCurrentRtProfile() : (rtMeta.rtProfiles['RT 02'] || rt02BackingProfile || captureCurrentRtProfile());
+            const anggotaRt = Array.isArray(rt02Prof?.pengurusAktif?.anggota) ? rt02Prof.pengurusAktif.anggota : [];
+            const prevPengurus = pengurusAktif;
+            pengurusAktif = rt02Prof?.pengurusAktif || prevPengurus;
+            const periodeRows = mapPengaturanPeriodeToDb();
+            const rwRows = mapPengurusRwToDb();
+            pengurusAktif = prevPengurus;
+
             return [
                 { name: 'pengguna', rows: userAccounts.map(mapUserToDb), allowEmptyDelete: false },
                 { name: 'warga', rows: wargaList.map(mapWargaToDb), allowEmptyDelete: true },
                 { name: 'riwayat_warga', rows: riwayatWargaList.map(mapRiwayatWargaToDb), allowEmptyDelete: true },
-                { name: 'tarif_iuran', rows: tarifList.map(mapTarifToDb), allowEmptyDelete: true },
+                { name: 'tarif_iuran', rows: (rt02Prof?.tarifList || []).map(mapTarifToDb), allowEmptyDelete: true },
                 { name: 'transaksi_kas', rows: transaksiList.map(mapTransaksiToDb), allowEmptyDelete: true },
-                { name: 'pengaturan_periode', rows: mapPengaturanPeriodeToDb(), allowEmptyDelete: true },
-                { name: 'pengurus_rw', rows: mapPengurusRwToDb(), allowEmptyDelete: true },
+                { name: 'pengaturan_periode', rows: periodeRows, allowEmptyDelete: true },
+                { name: 'pengurus_rw', rows: rwRows, allowEmptyDelete: true },
                 { name: 'pengurus_rt', rows: anggotaRt.map((p, idx) => mapPengurusRtToDb(p, idx)), allowEmptyDelete: true },
-                { name: 'riwayat_pengurus', rows: riwayatPengurusList.map(mapRiwayatPengurusToDb), allowEmptyDelete: true },
-                { name: 'paw_pengurus', rows: pawPengurusList.map(mapPawPengurusToDb), allowEmptyDelete: true },
-                { name: 'surat_pengantar_log', rows: suratLogList.map(mapSuratLogToDb), allowEmptyDelete: true }
+                { name: 'riwayat_pengurus', rows: (rt02Prof?.riwayatPengurusList || []).map(mapRiwayatPengurusToDb), allowEmptyDelete: true },
+                { name: 'paw_pengurus', rows: (rt02Prof?.pawPengurusList || []).map(mapPawPengurusToDb), allowEmptyDelete: true },
+                { name: 'surat_pengantar_log', rows: (rt02Prof?.suratLogList || []).map(mapSuratLogToDb), allowEmptyDelete: true }
             ];
         }
 
@@ -4596,15 +5263,25 @@ end $$;</pre>
                     if (autoPull) {
                         applyNormalizedTablesToState(multiRes.dataMap);
                         try {
-                            const { data: idRow } = await supabaseClient
+                            const { data: metaRows } = await supabaseClient
                                 .from(SUPABASE_TABLE_NAME)
-                                .select('payload')
-                                .eq('id', SUPABASE_IDENTITAS_DOC_ID)
-                                .maybeSingle();
-                            if (idRow && idRow.payload && idRow.payload.identitas) {
-                                applyIdentitasPayload(idRow.payload.identitas);
+                                .select('id, payload')
+                                .in('id', [SUPABASE_IDENTITAS_DOC_ID, SUPABASE_RT_META_DOC_ID, SUPABASE_TAHLIL_DOC_ID]);
+                            if (Array.isArray(metaRows)) {
+                                metaRows.forEach(r => {
+                                    if (r.id === SUPABASE_IDENTITAS_DOC_ID && r.payload?.identitas) {
+                                        applyIdentitasPayload(r.payload.identitas);
+                                    } else if (r.id === SUPABASE_RT_META_DOC_ID && r.payload?.rtMeta) {
+                                        applyRtMetaPayload(r.payload.rtMeta);
+                                    } else if (r.id === SUPABASE_TAHLIL_DOC_ID && r.payload?.tahlil) {
+                                        applyTahlilPayload(r.payload.tahlil);
+                                    }
+                                });
                             }
                         } catch (_) {}
+                        rt02BackingProfile = captureCurrentRtProfile();
+                        rtMeta.rtProfiles['RT 02'] = JSON.parse(JSON.stringify(rt02BackingProfile));
+                        enforceUserRtScopeView();
                         lastSupabasePullAt = Date.now();
                         applyIdentitasToUI();
                         applyAuthStateUI({ skipRender: true });
@@ -4667,6 +5344,9 @@ end $$;</pre>
             if (Array.isArray(payload.userAccounts) && payload.userAccounts.length > 0) userAccounts = payload.userAccounts;
             if (Array.isArray(payload.suratLogList)) suratLogList = payload.suratLogList;
             if (payload.identitas) applyIdentitasPayload(payload.identitas);
+            if (payload.rtMeta) applyRtMetaPayload(payload.rtMeta);
+            if (payload.tahlilData) applyTahlilPayload(payload.tahlilData);
+            enforceUserRtScopeView();
 
             applyIdentitasToUI();
             persistLocalCacheOnly();
@@ -4683,19 +5363,28 @@ end $$;</pre>
                 const failedIdx = results.findIndex(r => !r.ok);
                 renderSupabaseTablesStatus();
 
+                // Simpan metadata per-RT (profil RT 01/02, mapping RT warga/trx) dan Tahlil ke rt02_ggp_store
+                try {
+                    await saveRtMetaToSupabase(false);
+                    await saveTahlilToSupabase(false);
+                } catch (_) {}
+
                 // Simpan snapshot cadangan di rt02_ggp_store jika tabelnya tersedia
                 try {
+                    const rt02Prof = rtMeta.rtProfiles['RT 02'] || captureCurrentRtProfile();
                     const legacyPayload = {
                         wargaList,
                         riwayatWargaList,
                         transaksiList,
-                        tarifList,
-                        pengurusAktif,
-                        riwayatPengurusList,
-                        pawPengurusList,
+                        tarifList: rt02Prof.tarifList || tarifList,
+                        pengurusAktif: rt02Prof.pengurusAktif || pengurusAktif,
+                        riwayatPengurusList: rt02Prof.riwayatPengurusList || riwayatPengurusList,
+                        pawPengurusList: rt02Prof.pawPengurusList || pawPengurusList,
                         userAccounts,
-                        suratLogList,
-                        identitas: identitasConfig
+                        suratLogList: rt02Prof.suratLogList || suratLogList,
+                        identitas: rt02Prof.identitas || identitasConfig,
+                        rtMeta,
+                        tahlilData
                     };
                     await supabaseClient.from(SUPABASE_TABLE_NAME).upsert({
                         id: SUPABASE_DOC_ID,
@@ -4788,6 +5477,15 @@ end $$;</pre>
         }
 
         function openSupabaseModal() {
+            // Setting database hanya boleh diakses Super Admin (atau saat belum terhubung dari layar login)
+            if (isPengurusLoggedIn() && !isSuperAdmin()) {
+                showToast('Pengaturan database Supabase hanya dapat diakses oleh Super Admin.', 'error');
+                return;
+            }
+            if (!isPengurusLoggedIn() && isSupabaseConnected) {
+                showToast('Masuk sebagai Super Admin untuk membuka pengaturan database.', 'error');
+                return;
+            }
             const modal = document.getElementById('modal-supabase');
             if (!modal) return;
             const cfg = getSavedSupabaseConfig();
@@ -4861,7 +5559,7 @@ end $$;</pre>
         // ==========================================
         // AUTHENTICATION & ROLE ACCESS CONTROL
         // ==========================================
-        const PUBLIC_ALLOWED_TABS = ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'laporan'];
+        const PUBLIC_ALLOWED_TABS = ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'tahlil', 'laporan'];
 
         let isLoginBusy = false;
         let supabaseInitPromise = null;
@@ -5047,11 +5745,14 @@ end $$;</pre>
             if (!currentUser) {
                 return PUBLIC_ALLOWED_TABS.includes(permKey);
             }
+            if (isSuperAdmin()) return true;
+            if (permKey === 'tahlil') return true; // Tahlil selalu bisa dilihat lintas RT
+            if (permKey === 'tahlil_admin') return canManageTahlil();
             if (permKey === 'identitas') {
                 return Array.isArray(currentUser.permissions) && (
                     currentUser.permissions.includes('identitas') ||
                     currentUser.permissions.includes('users') ||
-                    currentUser.role === 'Admin Utama'
+                    currentUser.role === 'Ketua RT'
                 );
             }
             return Array.isArray(currentUser.permissions) && currentUser.permissions.includes(permKey);
@@ -5068,6 +5769,9 @@ end $$;</pre>
             const drawerIcon = document.getElementById('drawer-user-icon');
 
             const isLoggedIn = isPengurusLoggedIn();
+            const isSA = isSuperAdmin();
+            enforceUserRtScopeView();
+            syncRtSwitcherUI();
             const canKeuangan = isLoggedIn && hasPermission('keuangan');
             const canWarga = isLoggedIn && hasPermission('warga');
             const canIuran = isLoggedIn && hasPermission('iuran');
@@ -5083,10 +5787,20 @@ end $$;</pre>
                 publicBanner.classList.add('hidden');
                 publicBanner.classList.toggle('md:flex', !isLoggedIn);
             }
+            // Pengaturan Supabase HANYA untuk Super Admin
             if (supabaseBadge) {
-                supabaseBadge.classList.toggle('hidden', !isLoggedIn);
-                supabaseBadge.classList.toggle('flex', isLoggedIn);
+                supabaseBadge.classList.toggle('hidden', !isSA);
+                supabaseBadge.classList.toggle('flex', isSA);
             }
+            const sbMobileBtn = document.getElementById('header-btn-supabase-mobile');
+            if (sbMobileBtn) {
+                sbMobileBtn.classList.toggle('hidden', !isSA);
+                sbMobileBtn.classList.toggle('flex', isSA);
+            }
+            const btnUsersSb = document.getElementById('btn-users-supabase');
+            if (btnUsersSb) btnUsersSb.classList.toggle('hidden', !isSA);
+            const btnUsersClear = document.getElementById('btn-users-clear');
+            if (btnUsersClear) btnUsersClear.classList.toggle('hidden', !isSA);
 
             if (isLoggedIn) {
                 const nameEl = document.getElementById('active-user-name');
@@ -5169,18 +5883,19 @@ end $$;</pre>
             toggleEl('m-tile-surat', isLoggedIn && hasPermission('surat'), 'flex');
             toggleEl('m-tile-masuk', canKeuangan, 'flex');
             toggleEl('m-tile-identitas', isLoggedIn && hasPermission('identitas'), 'flex');
-            // Tampilkan tile Supabase hanya saat sudah login agar tidak duplikat dengan tombol Masuk di header
-            toggleEl('m-tile-auth', isLoggedIn, 'flex');
+            // Tile Supabase hanya muncul untuk Super Admin
+            toggleEl('m-tile-auth', isSA, 'flex');
 
             const mHeroRole = document.getElementById('m-hero-role');
             const mHeroName = document.getElementById('m-hero-name');
             if (mHeroRole && mHeroName) {
                 if (isLoggedIn) {
-                    mHeroRole.textContent = currentUser.role || 'Pengurus RT';
+                    const scopeNote = isSA ? ' · Semua RT' : (isRoleTahlil(currentUser.role) ? ' · Lintas RT' : ` · ${activeRtView}`);
+                    mHeroRole.textContent = (currentUser.role || 'Pengurus RT') + scopeNote;
                     mHeroName.textContent = currentUser.fullname || currentUser.username || 'Pengurus Aktif';
                 } else {
                     mHeroRole.textContent = 'Mode Publik Warga';
-                    mHeroName.textContent = 'Portal Transparansi RT 02';
+                    mHeroName.textContent = `Portal Transparansi ${activeRtView}`;
                 }
             }
 
@@ -5196,6 +5911,7 @@ end $$;</pre>
             iuran: 'Iuran & Tarif',
             keuangan: 'Kas & Biaya',
             pengurus: 'Pengurus RT',
+            tahlil: 'Tahlil',
             laporan: 'Laporan RT',
             surat: 'Surat Pengantar',
             identitas: 'Identitas',
@@ -5232,6 +5948,8 @@ end $$;</pre>
                 renderTransactionTable();
             } else if (tabName === 'pengurus') {
                 renderPengurusSection();
+            } else if (tabName === 'tahlil') {
+                renderTahlilSection();
             } else if (tabName === 'laporan') {
                 renderAllLaporan();
             } else if (tabName === 'surat') {
@@ -5369,6 +6087,8 @@ end $$;</pre>
 
         function applyIdentitasToUI() {
             const logoSrc = getActiveLogoSrc();
+            const activeRtLabel = activeRtView || identitasConfig.nomorRT || 'RT 02';
+            const rwLabel = identitasConfig.nomorRW || 'RW 10';
             document.querySelectorAll('img[data-brand-logo]').forEach(img => {
                 img.src = logoSrc;
             });
@@ -5382,17 +6102,23 @@ end $$;</pre>
                 el.textContent = identitasConfig.subtitle || DEFAULT_IDENTITAS_CONFIG.subtitle;
             });
             document.querySelectorAll('[data-brand-portal-label]').forEach(el => {
-                el.textContent = `Portal Pengurus ${identitasConfig.nomorRT || 'RT 02'} · ${identitasConfig.nomorRW || 'RW 10'}`;
+                el.textContent = `Portal Pengurus ${activeRtLabel} · ${rwLabel}`;
             });
             document.querySelectorAll('[data-brand-footer]').forEach(el => {
-                el.textContent = `${identitasConfig.namaPerum} · ${identitasConfig.nomorRT || 'RT 02'} / ${identitasConfig.nomorRW || 'RW 10'}`;
+                el.textContent = `${identitasConfig.namaPerum} · ${activeRtLabel} / ${rwLabel}`;
             });
+            const hdrRtRw = document.getElementById('header-rt-rw-label');
+            if (hdrRtRw) hdrRtRw.textContent = `${activeRtLabel} / ${rwLabel}`;
+            const dashWargaHeading = document.getElementById('dash-warga-heading');
+            if (dashWargaHeading) dashWargaHeading.textContent = `Data Jumlah & Status Warga ${activeRtLabel}`;
+            const dashBadge = document.getElementById('dash-blok-badge-list');
+            if (dashBadge) dashBadge.textContent = `Wilayah ${activeRtLabel}`;
             if (identitasConfig.namaSingkat || identitasConfig.namaPerum) {
                 document.title = `${identitasConfig.namaSingkat} — ${identitasConfig.namaPerum}`;
             }
             const pageSubEl = document.getElementById('header-page-subtitle');
             if (pageSubEl) {
-                pageSubEl.textContent = `${TAB_TITLES[activeTab] || 'Utama'} · ${identitasConfig.nomorRT || 'RT 02'} / ${identitasConfig.nomorRW || 'RW 10'}`;
+                pageSubEl.textContent = `${TAB_TITLES[activeTab] || 'Utama'} · ${activeRtLabel} / ${rwLabel}`;
             }
         }
 
@@ -5522,13 +6248,14 @@ end $$;</pre>
             identitasConfig = {
                 namaPerum,
                 namaSingkat,
-                nomorRT: (document.getElementById('id-nomor-rt')?.value || 'RT 02').trim(),
+                nomorRT: activeRtView || (document.getElementById('id-nomor-rt')?.value || 'RT 02').trim(),
                 nomorRW: (document.getElementById('id-nomor-rw')?.value || 'RW 10').trim(),
                 subtitle: (document.getElementById('id-subtitle')?.value || '').trim(),
                 alamatLengkap: (document.getElementById('id-alamat-lengkap')?.value || '').trim(),
                 daftarBlok: identitasDraftBloks.length > 0 ? [...identitasDraftBloks].sort(compareBlokAlpha) : [...DEFAULT_BLOK_LIST].sort(compareBlokAlpha),
                 logoDataUrl: identitasDraftLogo || ''
             };
+            saveCurrentRtIntoProfile();
 
             applyIdentitasToUI();
             syncBlokUIControls();
@@ -5536,16 +6263,16 @@ end $$;</pre>
 
             if (isSupabaseConnected && supabaseClient) {
                 try {
-                    const { error } = await supabaseClient.from(SUPABASE_TABLE_NAME).upsert({
-                        id: SUPABASE_IDENTITAS_DOC_ID,
-                        payload: { identitas: identitasConfig },
-                        updated_at: new Date().toISOString()
-                    }, { onConflict: 'id' });
-                    if (error) {
-                        showToast(`Identitas diterapkan lokal, gagal simpan Supabase: ${error.message}`, 'error');
-                        return;
+                    const ops = [saveRtMetaToSupabase(false)];
+                    if (activeRtView === 'RT 02') {
+                        ops.push(supabaseClient.from(SUPABASE_TABLE_NAME).upsert({
+                            id: SUPABASE_IDENTITAS_DOC_ID,
+                            payload: { identitas: identitasConfig },
+                            updated_at: new Date().toISOString()
+                        }, { onConflict: 'id' }));
                     }
-                    showToast('Identitas wilayah & logo berhasil disimpan ke Supabase!');
+                    await Promise.all(ops);
+                    showToast(`Identitas wilayah ${activeRtView} berhasil disimpan ke Supabase!`);
                 } catch (err) {
                     showToast('Gagal menyimpan identitas ke Supabase.', 'error');
                 }
@@ -5624,12 +6351,10 @@ end $$;</pre>
                 activeBlokFilter = 'SEMUA';
             }
 
-            // 1. Update badge ringkasan blok di Dashboard
+            // 1. Tampilkan label wilayah RT aktif di Dashboard (daftar blok dihilangkan)
             const dashBadge = document.getElementById('dash-blok-badge-list');
             if (dashBadge) {
-                dashBadge.textContent = bloks.length <= 2
-                    ? bloks.join(' & ')
-                    : `${bloks.length} Blok (${bloks.slice(0, 3).join(', ')}${bloks.length > 3 ? ', ...' : ''})`;
+                dashBadge.textContent = `Wilayah ${activeRtView}`;
             }
 
             // 2. Update tombol filter blok pada Data Warga
@@ -5693,10 +6418,12 @@ end $$;</pre>
         // DASHBOARD RENDERING
         // ==========================================
         function renderDashboard() {
+            const visibleWarga = getVisibleWargaList();
+            const visibleTrx = getVisibleTransaksiList();
             let masukBapak = 0, keluarBapak = 0;
             let masukIbu = 0, keluarIbu = 0;
 
-            transaksiList.forEach(trx => {
+            visibleTrx.forEach(trx => {
                 const nom = Number(trx.nominal) || 0;
                 if (trx.kas === 'Kas Bapak2') {
                     if (trx.jenis === 'Pemasukan') masukBapak += nom;
@@ -5727,55 +6454,52 @@ end $$;</pre>
             // Render Rekap Saldo Pos Iuran & Dana Titipan
             const posGrid = document.getElementById('dash-pos-grid');
             if (posGrid) {
-                posGrid.innerHTML = tarifList.map(t => {
-                    let pMasuk = 0, pKeluar = 0;
-                    transaksiList.forEach(trx => {
-                        if (trx.pos === t.nama) {
-                            if (trx.jenis === 'Pemasukan') pMasuk += Number(trx.nominal) || 0;
-                            else pKeluar += Number(trx.nominal) || 0;
-                        }
-                    });
-                    const pSaldo = pMasuk - pKeluar;
-                    const isIbu = t.kas === 'Kas Ibu2';
-                    return `
-                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 hover:bg-white hover:border-slate-300 transition flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-1">
-                                    <span class="text-xs font-bold text-slate-900 truncate">${escapeHTML(t.nama)}</span>
-                                    <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${isIbu ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-slate-100 text-slate-600'} whitespace-nowrap shrink-0">
-                                        ${isIbu ? 'Kas Ibu2' : 'Kas Bapak2'}
-                                    </span>
+                posGrid.innerHTML = tarifList.length === 0
+                    ? `<div class="col-span-full py-6 text-center text-xs text-slate-400">Belum ada tarif/pos anggaran untuk ${escapeHTML(activeRtView)}. Atur di menu Iuran &amp; Tarif.</div>`
+                    : tarifList.map(t => {
+                        let pMasuk = 0, pKeluar = 0;
+                        visibleTrx.forEach(trx => {
+                            if (trx.pos === t.nama) {
+                                if (trx.jenis === 'Pemasukan') pMasuk += Number(trx.nominal) || 0;
+                                else pKeluar += Number(trx.nominal) || 0;
+                            }
+                        });
+                        const pSaldo = pMasuk - pKeluar;
+                        const isIbu = t.kas === 'Kas Ibu2';
+                        return `
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 hover:bg-white hover:border-slate-300 transition flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="text-xs font-bold text-slate-900 truncate">${escapeHTML(t.nama)}</span>
+                                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${isIbu ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-slate-100 text-slate-600'} whitespace-nowrap shrink-0">
+                                            ${isIbu ? 'Kas Ibu2' : 'Kas Bapak2'}
+                                        </span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 tabular-nums">Tarif: <strong class="text-slate-700">${formatRupiah(t.nominal)}</strong>/${t.sifat === 'Rutin Bulanan' ? 'bln' : 'sekali'}</p>
                                 </div>
-                                <p class="text-[11px] text-slate-500 tabular-nums">Tarif: <strong class="text-slate-700">${formatRupiah(t.nominal)}</strong>/${t.sifat === 'Rutin Bulanan' ? 'bln' : 'sekali'}</p>
+                                <p class="text-lg font-bold text-slate-900 tabular-nums mt-2.5">${formatRupiah(pSaldo)}</p>
+                                <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-slate-200/70 tabular-nums">
+                                    <span class="text-emerald-700 font-medium">+${formatRupiah(pMasuk)}</span>
+                                    <span class="text-rose-600 font-medium">-${formatRupiah(pKeluar)}</span>
+                                </div>
                             </div>
-                            <p class="text-lg font-bold text-slate-900 tabular-nums mt-2.5">${formatRupiah(pSaldo)}</p>
-                            <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-slate-200/70 tabular-nums">
-                                <span class="text-emerald-700 font-medium">+${formatRupiah(pMasuk)}</span>
-                                <span class="text-rose-600 font-medium">-${formatRupiah(pKeluar)}</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+                        `;
+                    }).join('');
             }
 
-            // Statistik Hunian Warga per Blok (mendukung blok tambahan / RT lain)
-            const totalWarga = wargaList.length;
-            const activeBloks = getAvailableBlokList();
+            // Statistik Hunian Warga pada RT aktif (tanpa menampilkan daftar blok)
+            const totalWarga = visibleWarga.length;
             const blokSummaryEl = document.getElementById('stat-blok-summary');
             if (blokSummaryEl) {
-                const blokItems = activeBloks.map(b => {
-                    const cnt = wargaList.filter(w => w.blok === b).length;
-                    return `${escapeHTML(b)}: <strong class="text-slate-200">${cnt} Unit</strong>`;
-                });
-                blokSummaryEl.innerHTML = blokItems.join(' · ');
+                blokSummaryEl.textContent = `Seluruh unit terdaftar di ${activeRtView}`;
             }
-            const tetapCount = wargaList.filter(w => w.status === 'Tetap').length;
-            const kontrakCount = wargaList.filter(w => w.status === 'Kontrak').length;
-            const kosongCount = wargaList.filter(w => w.status === 'Rumah Kosong').length;
+            const tetapCount = visibleWarga.filter(w => w.status === 'Tetap').length;
+            const kontrakCount = visibleWarga.filter(w => w.status === 'Kontrak').length;
+            const kosongCount = visibleWarga.filter(w => w.status === 'Rumah Kosong').length;
             const dihuniCount = Math.max(0, totalWarga - kosongCount);
-            const kkPerumCount = wargaList.filter(w => w.statusKK === 'Sudah Pindah KK Perumahan').length;
-            const kkDomisiliCount = wargaList.filter(w => w.statusKK === 'KK Domisili').length;
-            const lunasCount = wargaList.filter(w => evaluateWargaLunasStatus(w)).length;
+            const kkPerumCount = visibleWarga.filter(w => w.statusKK === 'Sudah Pindah KK Perumahan').length;
+            const kkDomisiliCount = visibleWarga.filter(w => w.statusKK === 'KK Domisili').length;
+            const lunasCount = visibleWarga.filter(w => evaluateWargaLunasStatus(w)).length;
             const tetapPct = totalWarga ? Math.round((tetapCount / totalWarga) * 100) : 0;
             const kontrakPct = totalWarga ? Math.round((kontrakCount / totalWarga) * 100) : 0;
             const lunasPct = totalWarga ? Math.round((lunasCount / totalWarga) * 100) : 0;
@@ -5797,7 +6521,7 @@ end $$;</pre>
             const belumLunasCount = Math.max(0, totalWarga - lunasCount);
             const dihuniPct = totalWarga ? Math.round((dihuniCount / totalWarga) * 100) : 0;
             setText('m-stat-total-kk', `${totalWarga}`);
-            setText('m-stat-blok-mini', activeBloks.join(' · '));
+            setText('m-stat-blok-mini', `Unit terdaftar ${activeRtView}`);
             setText('m-stat-dihuni', `${dihuniCount}`);
             setText('m-stat-tetap-kontrak', `${tetapCount} tetap · ${kontrakCount} kontrak`);
             const mBarDihuni = document.getElementById('m-bar-dihuni');
@@ -5964,11 +6688,12 @@ end $$;</pre>
         function renderWargaTable() {
             const tbody = document.getElementById('warga-table-body');
             const badgeAktif = document.getElementById('badge-count-warga-aktif');
-            if (badgeAktif) badgeAktif.textContent = wargaList.length;
+            const visibleWarga = getVisibleWargaList();
+            if (badgeAktif) badgeAktif.textContent = visibleWarga.length;
             if (!tbody) return;
 
             const keyword = (document.getElementById('search-warga')?.value || '').toLowerCase().trim();
-            const filtered = wargaList
+            const filtered = visibleWarga
                 .filter(w => activeBlokFilter === 'SEMUA' || w.blok === activeBlokFilter)
                 .filter(w =>
                     w.nama.toLowerCase().includes(keyword) ||
@@ -6074,21 +6799,22 @@ end $$;</pre>
         function renderRiwayatWargaTable() {
             const tbody = document.getElementById('riwayat-warga-table-body');
             const badgeRiwayat = document.getElementById('badge-count-warga-riwayat');
-            if (badgeRiwayat) badgeRiwayat.textContent = riwayatWargaList.length;
+            const visibleRiwayat = getVisibleRiwayatWargaList();
+            if (badgeRiwayat) badgeRiwayat.textContent = visibleRiwayat.length;
 
-            const masukCount = riwayatWargaList.filter(r => r.jenis === 'Pendatang / Masuk').length;
-            const keluarCount = riwayatWargaList.filter(r => r.jenis === 'Keluar / Pindah').length;
+            const masukCount = visibleRiwayat.filter(r => r.jenis === 'Pendatang / Masuk').length;
+            const keluarCount = visibleRiwayat.filter(r => r.jenis === 'Keluar / Pindah').length;
             const statMasuk = document.getElementById('stat-riwayat-masuk');
             const statKeluar = document.getElementById('stat-riwayat-keluar');
             const statTotal = document.getElementById('stat-riwayat-total');
             if (statMasuk) statMasuk.textContent = `${masukCount} KK`;
             if (statKeluar) statKeluar.textContent = `${keluarCount} KK`;
-            if (statTotal) statTotal.textContent = `${riwayatWargaList.length} Catatan`;
+            if (statTotal) statTotal.textContent = `${visibleRiwayat.length} Catatan`;
 
             if (!tbody) return;
 
             const keyword = (document.getElementById('search-riwayat-warga')?.value || '').toLowerCase().trim();
-            const filtered = [...riwayatWargaList]
+            const filtered = [...visibleRiwayat]
                 .filter(r => activeRiwayatWargaFilter === 'SEMUA' || r.jenis === activeRiwayatWargaFilter)
                 .filter(r =>
                     r.nama.toLowerCase().includes(keyword) ||
@@ -6161,10 +6887,16 @@ end $$;</pre>
             document.getElementById('warga-tgl-masuk').value = new Date().toISOString().split('T')[0];
             onBlokSelectChange('warga');
 
+            const rtWrap = document.getElementById('warga-rt-field-wrap');
+            const rtSelect = document.getElementById('warga-rt');
+            if (rtWrap) rtWrap.classList.toggle('hidden', !isSuperAdmin());
+            if (rtSelect) rtSelect.value = activeRtView;
+
             if (editId) {
                 const w = wargaList.find(item => item.id === editId);
                 if (w) {
-                    document.getElementById('modal-warga-title').textContent = 'Edit Data Warga RT 02';
+                    if (rtSelect) rtSelect.value = getWargaRt(w);
+                    document.getElementById('modal-warga-title').textContent = `Edit Data Warga ${getWargaRt(w)}`;
                     document.getElementById('warga-nama').value = w.nama;
                     setBlokSelectValue('warga', w.blok);
                     document.getElementById('warga-nomor').value = w.nomor;
@@ -6175,8 +6907,8 @@ end $$;</pre>
                     document.getElementById('warga-ket-masuk').value = w.ketMasuk || '';
                 }
             } else {
-                document.getElementById('modal-warga-title').textContent = 'Tambah Data Warga / Unit Rumah';
-                setBlokSelectValue('warga', activeBlokFilter !== 'SEMUA' ? activeBlokFilter : 'Blok B');
+                document.getElementById('modal-warga-title').textContent = `Tambah Data Warga ${activeRtView}`;
+                setBlokSelectValue('warga', activeBlokFilter !== 'SEMUA' ? activeBlokFilter : (getAvailableBlokList()[0] || 'Blok B'));
             }
 
             modal.classList.remove('hidden');
@@ -6208,15 +6940,22 @@ end $$;</pre>
             const tglMasuk = document.getElementById('warga-tgl-masuk').value;
             const ketMasuk = document.getElementById('warga-ket-masuk').value.trim();
 
+            const targetRt = isSuperAdmin()
+                ? normalizeRtLabel(document.getElementById('warga-rt')?.value || activeRtView)
+                : activeRtView;
+
             if (editId) {
                 const idx = wargaList.findIndex(w => w.id === editId);
                 if (idx !== -1) {
                     wargaList[idx] = { ...wargaList[idx], nama, blok, nomor, hp, status, statusKK, tglMasuk, ketMasuk };
+                    rtMeta.wargaRtMap[editId] = targetRt;
                 }
-                showToast('Data warga berhasil diperbarui.');
+                showToast(`Data warga ${targetRt} berhasil diperbarui.`);
             } else {
+                const newWargaId = 'w_' + Date.now();
+                const newRiwId = 'rw_' + Date.now();
                 wargaList.push({
-                    id: 'w_' + Date.now(),
+                    id: newWargaId,
                     nama,
                     blok,
                     nomor,
@@ -6228,10 +6967,11 @@ end $$;</pre>
                     iuran: 'Belum',
                     bayarDetail: {}
                 });
+                rtMeta.wargaRtMap[newWargaId] = targetRt;
 
                 // Otomatis catat ke Riwayat Warga sebagai Pendatang / Masuk
                 riwayatWargaList.unshift({
-                    id: 'rw_' + Date.now(),
+                    id: newRiwId,
                     jenis: 'Pendatang / Masuk',
                     tanggal: tglMasuk,
                     blok,
@@ -6240,7 +6980,8 @@ end $$;</pre>
                     status,
                     keterangan: ketMasuk || `Warga pendatang baru menempati ${blok} No. ${nomor} (${statusKK})`
                 });
-                showToast('Warga baru berhasil ditambahkan & tercatat di Riwayat Pendatang.');
+                rtMeta.riwayatRtMap[newRiwId] = targetRt;
+                showToast(`Warga baru ${targetRt} berhasil ditambahkan & tercatat di Riwayat Pendatang.`);
             }
 
             saveDataToStorage();
@@ -6335,8 +7076,9 @@ end $$;</pre>
             const keterangan = document.getElementById('riw-keterangan').value.trim();
             const hapusDariAktif = document.getElementById('riw-hapus-dari-aktif').checked;
 
+            const newRiwId = 'rw_' + Date.now();
             riwayatWargaList.unshift({
-                id: 'rw_' + Date.now(),
+                id: newRiwId,
                 jenis,
                 tanggal,
                 blok,
@@ -6345,6 +7087,7 @@ end $$;</pre>
                 status,
                 keterangan
             });
+            rtMeta.riwayatRtMap[newRiwId] = activeRtView;
 
             if (jenis === 'Keluar / Pindah' && hapusDariAktif) {
                 if (sourceId) {
@@ -6400,7 +7143,8 @@ end $$;</pre>
         // PENGATURAN ROLE & AKUN PENGGUNA
         // ==========================================
         function getRoleBadgeStyle(role) {
-            if (role === 'Admin Utama') return 'bg-slate-900 text-white border-slate-900';
+            if (isRoleSuperAdmin(role)) return 'bg-slate-900 text-white border-slate-900';
+            if (isRoleTahlil(role)) return 'bg-emerald-700 text-white border-emerald-700';
             if (role === 'Ketua RT') return 'bg-teal-50 text-teal-800 border-teal-200';
             if (role === 'Bendahara') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
             return 'bg-amber-50 text-amber-800 border-amber-200';
@@ -6413,6 +7157,7 @@ end $$;</pre>
             tbody.innerHTML = userAccounts.map(u => {
                 const isSelf = currentUser && currentUser.id === u.id;
                 const badgeClass = getRoleBadgeStyle(u.role);
+                const scopeLabel = isRoleSuperAdmin(u.role) ? 'Semua RT' : (isRoleTahlil(u.role) ? 'Lintas RT (Tahlil)' : (u.rtScope || 'RT 02'));
                 const permBadges = (u.permissions || []).map(p =>
                     `<span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80 text-[11px] font-medium mr-1 mb-1">${PERMISSION_LABELS[p] || p}</span>`
                 ).join('');
@@ -6425,7 +7170,10 @@ end $$;</pre>
                         </td>
                         <td class="py-3.5 px-4 font-mono text-xs text-slate-600">${escapeHTML(u.username)}</td>
                         <td class="py-3.5 px-4">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold border ${badgeClass}">${escapeHTML(u.role)}</span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-semibold border ${badgeClass}">${escapeHTML(u.role)}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">${escapeHTML(scopeLabel)}</span>
+                            </div>
                         </td>
                         <td class="py-3.5 px-4 max-w-md">${permBadges || '<span class="text-xs text-slate-400">Tidak ada akses</span>'}</td>
                         <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
@@ -6447,6 +7195,11 @@ end $$;</pre>
             const modal = document.getElementById('modal-user');
             if (!modal) return;
             document.getElementById('user-edit-id').value = editId || '';
+            const scopeEl = document.getElementById('user-rt-scope');
+            if (scopeEl) {
+                scopeEl.innerHTML = `<option value="SEMUA">Semua RT (Super Admin)</option>` +
+                    getRtList().map(rt => `<option value="${escapeHTML(rt)}">Khusus ${escapeHTML(rt)}</option>`).join('');
+            }
 
             if (editId) {
                 const u = userAccounts.find(item => item.id === editId);
@@ -6456,6 +7209,7 @@ end $$;</pre>
                     document.getElementById('user-username').value = u.username;
                     document.getElementById('user-password').value = u.password;
                     document.getElementById('user-role').value = u.role;
+                    if (scopeEl) scopeEl.value = u.rtScope || (isRoleSuperAdmin(u.role) ? 'SEMUA' : 'RT 02');
                     document.querySelectorAll('.user-perm-chk').forEach(chk => {
                         chk.checked = (u.permissions || []).includes(chk.value);
                     });
@@ -6466,6 +7220,7 @@ end $$;</pre>
                 document.getElementById('user-username').value = '';
                 document.getElementById('user-password').value = '1234';
                 document.getElementById('user-role').value = 'Bendahara';
+                if (scopeEl) scopeEl.value = activeRtView;
                 applyDefaultRolePermissions();
             }
 
@@ -6487,6 +7242,14 @@ end $$;</pre>
             document.querySelectorAll('.user-perm-chk').forEach(chk => {
                 chk.checked = defaults.includes(chk.value);
             });
+            const scopeEl = document.getElementById('user-rt-scope');
+            if (scopeEl) {
+                if (isRoleSuperAdmin(role) || isRoleTahlil(role)) {
+                    scopeEl.value = 'SEMUA';
+                } else if (scopeEl.value === 'SEMUA') {
+                    scopeEl.value = activeRtView || 'RT 02';
+                }
+            }
         }
 
         function saveUserAccount(e) {
@@ -6496,6 +7259,7 @@ end $$;</pre>
             const username = document.getElementById('user-username').value.trim().toLowerCase();
             const password = document.getElementById('user-password').value.trim();
             const role = document.getElementById('user-role').value;
+            const rtScope = document.getElementById('user-rt-scope')?.value || (isRoleSuperAdmin(role) ? 'SEMUA' : 'RT 02');
             const permissions = [...document.querySelectorAll('.user-perm-chk:checked')].map(c => c.value);
 
             const duplicate = userAccounts.find(u => u.username.toLowerCase() === username && u.id !== editId);
@@ -6507,7 +7271,7 @@ end $$;</pre>
             if (editId) {
                 const idx = userAccounts.findIndex(u => u.id === editId);
                 if (idx !== -1) {
-                    userAccounts[idx] = { ...userAccounts[idx], fullname, username, password, role, permissions };
+                    userAccounts[idx] = { ...userAccounts[idx], fullname, username, password, role, rtScope, permissions };
                     if (currentUser && currentUser.id === editId) {
                         currentUser = userAccounts[idx];
                         applyAuthStateUI();
@@ -6521,6 +7285,7 @@ end $$;</pre>
                     username,
                     password,
                     role,
+                    rtScope,
                     permissions
                 });
                 showToast('Akun pengguna baru berhasil ditambahkan.');
@@ -6715,7 +7480,7 @@ end $$;</pre>
 
             const canManageIuran = isPengurusLoggedIn() && hasPermission('iuran');
             const blokFilter = document.getElementById('filter-iuran-blok')?.value || 'SEMUA';
-            const filteredWarga = wargaList
+            const filteredWarga = getVisibleWargaList()
                 .filter(w => blokFilter === 'SEMUA' || w.blok === blokFilter)
                 .sort((a, b) => a.blok.localeCompare(b.blok) || a.nomor.localeCompare(b.nomor));
 
@@ -7056,8 +7821,9 @@ end $$;</pre>
         // BUKU KAS & TRANSAKSI BIAYA
         // ==========================================
         function renderTransactionTable() {
+            const visibleTrx = getVisibleTransaksiList();
             let masukBapak = 0, keluarBapak = 0, masukIbu = 0, keluarIbu = 0;
-            transaksiList.forEach(trx => {
+            visibleTrx.forEach(trx => {
                 const nom = Number(trx.nominal) || 0;
                 if (trx.kas === 'Kas Bapak2') {
                     if (trx.jenis === 'Pemasukan') masukBapak += nom; else keluarBapak += nom;
@@ -7080,7 +7846,7 @@ end $$;</pre>
             const filterJenis = document.getElementById('filter-jenis')?.value || 'SEMUA';
             const filterPos = document.getElementById('filter-pos')?.value || 'SEMUA';
 
-            const filtered = [...transaksiList]
+            const filtered = [...visibleTrx]
                 .filter(t => filterKas === 'SEMUA' || t.kas === filterKas)
                 .filter(t => filterJenis === 'SEMUA' || t.jenis === filterJenis)
                 .filter(t => filterPos === 'SEMUA' || (t.pos || 'Umum') === filterPos)
@@ -7253,6 +8019,10 @@ end $$;</pre>
             document.getElementById('form-transaksi').reset();
             populatePosDropdowns();
             document.getElementById('trx-tanggal').value = new Date().toISOString().split('T')[0];
+            const rtWrap = document.getElementById('trx-rt-field-wrap');
+            const rtSelect = document.getElementById('trx-rt');
+            if (rtWrap) rtWrap.classList.toggle('hidden', !isSuperAdmin());
+            if (rtSelect) rtSelect.value = activeRtView;
             setTrxJenis(jenis);
             onTrxPosChange();
             modal.classList.remove('hidden');
@@ -7355,8 +8125,12 @@ end $$;</pre>
             const nominal = Number(document.getElementById('trx-nominal').value) || 0;
             const keterangan = document.getElementById('trx-keterangan').value.trim();
 
+            const newTrxId = 'trx_' + Date.now();
+            const targetRt = isSuperAdmin()
+                ? normalizeRtLabel(document.getElementById('trx-rt')?.value || activeRtView)
+                : activeRtView;
             transaksiList.unshift({
-                id: 'trx_' + Date.now(),
+                id: newTrxId,
                 tanggal,
                 kas,
                 jenis,
@@ -7364,11 +8138,12 @@ end $$;</pre>
                 keterangan,
                 nominal
             });
+            rtMeta.trxRtMap[newTrxId] = targetRt;
 
             saveDataToStorage();
             closeTransaksiModal();
             refreshAllUI();
-            showToast(`${jenis} sebesar ${formatRupiah(nominal)} berhasil dicatat.`);
+            showToast(`${jenis} ${targetRt} sebesar ${formatRupiah(nominal)} berhasil dicatat.`);
         }
 
         function deleteTransaksi(id) {
@@ -8235,15 +9010,16 @@ end $$;</pre>
             const badge = document.getElementById('lap-periode-active-badge');
 
             let labelPeriode = 'Semua Periode (Akumulasi)';
-            let filtered = [...transaksiList];
+            const visibleTrx = getVisibleTransaksiList();
+            let filtered = [...visibleTrx];
 
             if (mode === 'BULANAN') {
                 const prefix = `${tahun}-${bulan}`;
                 labelPeriode = `Bulan ${NAMA_BULAN_ID[bulan] || bulan} ${tahun}`;
-                filtered = transaksiList.filter(t => (t.tanggal || '').startsWith(prefix));
+                filtered = visibleTrx.filter(t => (t.tanggal || '').startsWith(prefix));
             } else if (mode === 'TAHUNAN') {
                 labelPeriode = `Tahun ${tahun} (Januari – Desember)`;
-                filtered = transaksiList.filter(t => (t.tanggal || '').startsWith(`${tahun}-`));
+                filtered = visibleTrx.filter(t => (t.tanggal || '').startsWith(`${tahun}-`));
             }
 
             if (badge) badge.textContent = labelPeriode;
@@ -8453,7 +9229,7 @@ end $$;</pre>
             const statusFilter = document.getElementById('lap-warga-status')?.value || 'SEMUA';
             const kkFilter = document.getElementById('lap-warga-kk')?.value || 'SEMUA';
 
-            const filtered = wargaList
+            const filtered = getVisibleWargaList()
                 .filter(w => blokFilter === 'SEMUA' || w.blok === blokFilter)
                 .filter(w => statusFilter === 'SEMUA' || w.status === statusFilter)
                 .filter(w => kkFilter === 'SEMUA' || (w.statusKK || 'Sudah Pindah KK Perumahan') === kkFilter)
@@ -9093,7 +9869,7 @@ end $$;</pre>
             const wargaId = select?.value || '';
             const nomor = document.getElementById('surat-nomor')?.value.trim() || '';
             const namaWarga = document.getElementById('prev-nama')?.textContent || '-';
-            const alamat = document.getElementById('prev-alamat')?.textContent || 'RT 02 / RW 10';
+            const alamat = document.getElementById('prev-alamat')?.textContent || `${activeRtView} / ${identitasConfig.nomorRW || 'RW 10'}`;
             const statusWarga = document.getElementById('prev-status')?.textContent || '';
             const nik = document.getElementById('surat-nik')?.value.trim() || '';
             const ttl = document.getElementById('surat-ttl')?.value.trim() || '';
@@ -9147,7 +9923,7 @@ end $$;</pre>
             const select = document.getElementById('surat-warga-select');
             if (!select) return;
             const prevVal = select.value;
-            const sorted = [...wargaList].sort((a, b) => a.blok.localeCompare(b.blok) || a.nomor.localeCompare(b.nomor));
+            const sorted = [...getVisibleWargaList()].sort((a, b) => a.blok.localeCompare(b.blok) || a.nomor.localeCompare(b.nomor));
             select.innerHTML = sorted.map(w => `<option value="${w.id}">${w.blok} No. ${w.nomor} - ${w.nama}</option>`).join('');
             if (sorted.some(w => w.id === prevVal)) {
                 select.value = prevVal;
@@ -9169,7 +9945,7 @@ end $$;</pre>
             const prevAlamat = document.getElementById('prev-alamat');
             if (prevNama) prevNama.textContent = w.nama;
             if (prevStatus) prevStatus.textContent = `${statusHunianLabel} (${statusKKLabel})`;
-            if (prevAlamat) prevAlamat.textContent = `Perumahan Graha Gilang Purnama ${w.blok} No. ${w.nomor}, RT 02 / RW 10 Desa Kedungrejo`;
+            if (prevAlamat) prevAlamat.textContent = `${identitasConfig.namaPerum || 'Perumahan Graha Gilang Purnama'} ${w.blok} No. ${w.nomor}, ${activeRtView} / ${identitasConfig.nomorRW || 'RW 10'}${identitasConfig.alamatLengkap ? ` · ${identitasConfig.alamatLengkap}` : ''}`;
             updateSuratPreview();
         }
 
@@ -9637,6 +10413,971 @@ end $$;</pre>
                 supabaseInitPromise = null;
             });
         });
+        // ==========================================
+        // PER-RT ISOLATION & PROFILES ENGINE
+        // ==========================================
+        function normalizeRtLabel(rt) {
+            const s = String(rt || '').trim().toUpperCase();
+            if (!s || s === 'SEMUA' || s === 'ALL') return 'SEMUA';
+            const m = s.match(/(\d+)/);
+            if (m) return `RT ${m[1].padStart(2, '0')}`;
+            return s;
+        }
+
+        function isRoleSuperAdmin(role) {
+            return role === 'Super Admin' || role === 'Admin Utama';
+        }
+
+        function isSuperAdmin() {
+            return !!(currentUser && isRoleSuperAdmin(currentUser.role));
+        }
+
+        function isRoleTahlil(role) {
+            return ['Admin Tahlil', 'Ketua Tahlil', 'Sekretaris Tahlil', 'Bendahara Tahlil'].includes(role);
+        }
+
+        function canManageTahlil() {
+            if (!currentUser) return false;
+            if (isSuperAdmin() || isRoleTahlil(currentUser.role)) return true;
+            return Array.isArray(currentUser.permissions) && currentUser.permissions.includes('tahlil_admin');
+        }
+
+        function getRtList() {
+            const list = Array.isArray(rtMeta?.rtList) && rtMeta.rtList.length > 0 ? rtMeta.rtList : DEFAULT_RT_LIST;
+            return [...new Set([...list, ...DEFAULT_RT_LIST].map(normalizeRtLabel).filter(r => r && r !== 'SEMUA'))].sort(compareBlokAlpha);
+        }
+
+        function getWargaRt(w) {
+            if (!w) return 'RT 02';
+            const mapped = rtMeta?.wargaRtMap?.[w.id];
+            if (mapped) return normalizeRtLabel(mapped);
+            return 'RT 02';
+        }
+
+        function getRiwayatRt(r) {
+            if (!r) return 'RT 02';
+            const mapped = rtMeta?.riwayatRtMap?.[r.id];
+            if (mapped) return normalizeRtLabel(mapped);
+            return 'RT 02';
+        }
+
+        function getTrxRt(t) {
+            if (!t) return 'RT 02';
+            const mapped = rtMeta?.trxRtMap?.[t.id];
+            if (mapped) return normalizeRtLabel(mapped);
+            return 'RT 02';
+        }
+
+        function getVisibleWargaList() {
+            return wargaList.filter(w => getWargaRt(w) === activeRtView);
+        }
+
+        function getVisibleRiwayatWargaList() {
+            return riwayatWargaList.filter(r => getRiwayatRt(r) === activeRtView);
+        }
+
+        function getVisibleTransaksiList() {
+            return transaksiList.filter(t => getTrxRt(t) === activeRtView);
+        }
+
+        function captureCurrentRtProfile() {
+            return {
+                tarifList: JSON.parse(JSON.stringify(tarifList || [])),
+                pengurusAktif: JSON.parse(JSON.stringify(pengurusAktif || DEFAULT_PENGURUS_DATA)),
+                riwayatPengurusList: JSON.parse(JSON.stringify(riwayatPengurusList || [])),
+                pawPengurusList: JSON.parse(JSON.stringify(pawPengurusList || [])),
+                suratLogList: JSON.parse(JSON.stringify(suratLogList || [])),
+                identitas: JSON.parse(JSON.stringify(identitasConfig || DEFAULT_IDENTITAS_CONFIG))
+            };
+        }
+
+        function createEmptyRtProfile(rtLabel) {
+            return {
+                tarifList: [],
+                pengurusAktif: JSON.parse(JSON.stringify(DEFAULT_PENGURUS_DATA)),
+                riwayatPengurusList: [],
+                pawPengurusList: [],
+                suratLogList: [],
+                identitas: {
+                    ...JSON.parse(JSON.stringify(DEFAULT_IDENTITAS_CONFIG)),
+                    nomorRT: rtLabel,
+                    namaSingkat: `GGP ${rtLabel} / ${DEFAULT_IDENTITAS_CONFIG.nomorRW}`
+                }
+            };
+        }
+
+        function saveCurrentRtIntoProfile() {
+            if (!rtMeta.rtProfiles) rtMeta.rtProfiles = {};
+            const key = normalizeRtLabel(activeRtView);
+            if (key && key !== 'SEMUA') {
+                rtMeta.rtProfiles[key] = captureCurrentRtProfile();
+                if (key === 'RT 02') {
+                    rt02BackingProfile = JSON.parse(JSON.stringify(rtMeta.rtProfiles[key]));
+                }
+            }
+        }
+
+        function applyRtProfileToState(profile, rtLabel) {
+            const p = profile || createEmptyRtProfile(rtLabel);
+            tarifList = JSON.parse(JSON.stringify(p.tarifList || []));
+            pengurusAktif = JSON.parse(JSON.stringify(p.pengurusAktif || DEFAULT_PENGURUS_DATA));
+            if (!pengurusAktif.rw) pengurusAktif.rw = JSON.parse(JSON.stringify(DEFAULT_PENGURUS_RW));
+            riwayatPengurusList = JSON.parse(JSON.stringify(p.riwayatPengurusList || []));
+            pawPengurusList = JSON.parse(JSON.stringify(p.pawPengurusList || []));
+            suratLogList = JSON.parse(JSON.stringify(p.suratLogList || []));
+            if (p.identitas) {
+                applyIdentitasPayload({ ...p.identitas, nomorRT: rtLabel });
+            } else {
+                applyIdentitasPayload({ ...DEFAULT_IDENTITAS_CONFIG, nomorRT: rtLabel, namaSingkat: `GGP ${rtLabel} / ${DEFAULT_IDENTITAS_CONFIG.nomorRW}` });
+            }
+        }
+
+        function applyRtMetaPayload(raw) {
+            if (!raw || typeof raw !== 'object') return;
+            rtMeta = {
+                rtList: Array.isArray(raw.rtList) && raw.rtList.length ? raw.rtList : [...DEFAULT_RT_LIST],
+                wargaRtMap: raw.wargaRtMap && typeof raw.wargaRtMap === 'object' ? raw.wargaRtMap : {},
+                riwayatRtMap: raw.riwayatRtMap && typeof raw.riwayatRtMap === 'object' ? raw.riwayatRtMap : {},
+                trxRtMap: raw.trxRtMap && typeof raw.trxRtMap === 'object' ? raw.trxRtMap : {},
+                rtProfiles: raw.rtProfiles && typeof raw.rtProfiles === 'object' ? raw.rtProfiles : {}
+            };
+        }
+
+        function enforceUserRtScopeView() {
+            if (currentUser && !isSuperAdmin() && !isRoleTahlil(currentUser.role)) {
+                const lockedRt = normalizeRtLabel(currentUser.rtScope || 'RT 02');
+                if (lockedRt && lockedRt !== 'SEMUA' && activeRtView !== lockedRt) {
+                    saveCurrentRtIntoProfile();
+                    activeRtView = lockedRt;
+                    applyRtProfileToState(rtMeta.rtProfiles[lockedRt] || createEmptyRtProfile(lockedRt), lockedRt);
+                }
+            }
+        }
+
+        function syncRtSwitcherUI() {
+            const wrap = document.getElementById('header-rt-switcher-wrap');
+            const select = document.getElementById('header-rt-select');
+            const lockedBadge = document.getElementById('header-rt-locked-badge');
+            const lockedText = document.getElementById('header-rt-locked-text');
+            const canSwitch = !currentUser || isSuperAdmin() || isRoleTahlil(currentUser.role);
+
+            if (select) {
+                const rts = getRtList();
+                select.innerHTML = rts.map(rt => `<option value="${escapeHTML(rt)}">${escapeHTML(rt)}</option>`).join('');
+                if (rts.includes(activeRtView)) select.value = activeRtView;
+            }
+            if (wrap) wrap.classList.toggle('hidden', !canSwitch);
+            if (lockedBadge) {
+                lockedBadge.classList.toggle('hidden', canSwitch);
+                lockedBadge.classList.toggle('flex', !canSwitch);
+            }
+            if (lockedText) lockedText.textContent = activeRtView;
+        }
+
+        function onSwitchActiveRt(newRt) {
+            if (currentUser && !isSuperAdmin() && !isRoleTahlil(currentUser.role)) {
+                showToast('Anda hanya dapat mengakses data wilayah RT Anda sendiri.', 'error');
+                syncRtSwitcherUI();
+                return;
+            }
+            const target = normalizeRtLabel(newRt);
+            if (!target || target === 'SEMUA' || target === activeRtView) return;
+            saveCurrentRtIntoProfile();
+            activeRtView = target;
+            applyRtProfileToState(rtMeta.rtProfiles[target] || createEmptyRtProfile(target), target);
+            activeBlokFilter = 'SEMUA';
+            applyIdentitasToUI();
+            syncBlokUIControls();
+            syncRtSwitcherUI();
+            refreshAllUI();
+            showToast(`Menampilkan data wilayah ${target}.`);
+        }
+
+        async function saveRtMetaToSupabase(notify = false) {
+            if (!isSupabaseConnected || !supabaseClient) return false;
+            saveCurrentRtIntoProfile();
+            const { error } = await supabaseClient.from(SUPABASE_TABLE_NAME).upsert({
+                id: SUPABASE_RT_META_DOC_ID,
+                payload: { rtMeta },
+                updated_at: new Date().toISOString()
+            }, { onConflict: 'id' });
+            if (error) {
+                if (notify) showToast(`Gagal menyimpan data wilayah RT: ${error.message}`, 'error');
+                return false;
+            }
+            return true;
+        }
+
+        // ==========================================
+        // MODUL TAHLIL LINTAS RT 01 & RT 02
+        // ==========================================
+        function applyTahlilPayload(raw) {
+            if (!raw || typeof raw !== 'object') return;
+            tahlilData = {
+                periode: raw.periode && typeof raw.periode === 'object' ? raw.periode : { tahunMulai: '', tahunSelesai: '', noSK: '' },
+                pengurusAktif: Array.isArray(raw.pengurusAktif) ? raw.pengurusAktif : [],
+                riwayatPengurus: Array.isArray(raw.riwayatPengurus) ? raw.riwayatPengurus : [],
+                mutasiKas: Array.isArray(raw.mutasiKas) ? raw.mutasiKas : [],
+                tuanRumah: Array.isArray(raw.tuanRumah) ? raw.tuanRumah : [],
+                peserta: Array.isArray(raw.peserta) ? raw.peserta : [],
+                sesiAbsensi: Array.isArray(raw.sesiAbsensi) ? raw.sesiAbsensi : []
+            };
+        }
+
+        async function saveTahlilToSupabase(notify = false) {
+            if (!isSupabaseConnected || !supabaseClient) {
+                if (notify) showToast('Supabase belum terhubung.', 'error');
+                return false;
+            }
+            const { error } = await supabaseClient.from(SUPABASE_TABLE_NAME).upsert({
+                id: SUPABASE_TAHLIL_DOC_ID,
+                payload: { tahlil: tahlilData },
+                updated_at: new Date().toISOString()
+            }, { onConflict: 'id' });
+            if (error) {
+                if (notify) showToast(`Gagal menyimpan data Tahlil: ${error.message}`, 'error');
+                return false;
+            }
+            return true;
+        }
+
+        function splitTahlilNominal(total) {
+            const amt = Math.max(0, Math.round(Number(total) || 0));
+            const tuanRumah = Math.round(amt * 0.5);
+            const kasTahlil = Math.round(amt * 0.25);
+            const jariyah = amt - tuanRumah - kasTahlil; // jaminan jumlah pas 100%
+            return { total: amt, tuanRumah, kasTahlil, jariyah };
+        }
+
+        function getTahlilSaldo() {
+            let saldoTR = 0, saldoKas = 0, saldoJariyah = 0, totalSetorMasjid = 0;
+            (tahlilData.mutasiKas || []).forEach(m => {
+                const nom = Number(m.nominal) || 0;
+                if (m.tipe === 'pemasukan') {
+                    saldoTR += Number(m.bagianTuanRumah) || 0;
+                    saldoKas += Number(m.bagianKasTahlil) || 0;
+                    saldoJariyah += Number(m.bagianJariyah) || 0;
+                } else if (m.tipe === 'serah_tuanrumah') {
+                    saldoTR -= nom;
+                } else if (m.tipe === 'alihkan_jariyah') {
+                    saldoTR -= nom;
+                    saldoJariyah += nom;
+                } else if (m.tipe === 'alihkan_tahlil') {
+                    saldoTR -= nom;
+                    saldoKas += nom;
+                } else if (m.tipe === 'keluar_tahlil') {
+                    saldoKas -= nom;
+                } else if (m.tipe === 'setor_masjid') {
+                    saldoJariyah -= nom;
+                    totalSetorMasjid += nom;
+                }
+            });
+            return {
+                saldoTR,
+                saldoKas,
+                saldoJariyah,
+                saldoTotal: saldoTR + saldoKas + saldoJariyah,
+                totalSetorMasjid
+            };
+        }
+
+        function switchTahlilSubTab(sub) {
+            activeTahlilSubTab = sub;
+            document.querySelectorAll('.tahlil-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById(`tahlil-panel-${sub}`);
+            if (panel) panel.classList.remove('hidden');
+
+            document.querySelectorAll('.tahlil-subbtn').forEach(btn => {
+                const active = btn.id === `tahlil-subbtn-${sub}`;
+                btn.className = active
+                    ? 'tahlil-subbtn flex-1 min-w-fit px-3.5 h-9 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs whitespace-nowrap cursor-pointer transition inline-flex items-center justify-center gap-1.5'
+                    : 'tahlil-subbtn flex-1 min-w-fit px-3.5 h-9 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer transition inline-flex items-center justify-center gap-1.5';
+            });
+            renderTahlilSection();
+        }
+
+        function renderTahlilSection() {
+            const canEdit = canManageTahlil();
+            const badge = document.getElementById('tahlil-access-badge');
+            if (badge) {
+                badge.textContent = canEdit ? 'Mode Kelola' : 'Mode Lihat';
+                badge.className = canEdit
+                    ? 'px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-800 text-[11px] font-semibold'
+                    : 'px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold';
+            }
+            const cta = document.getElementById('tahlil-quick-cta');
+            if (cta) {
+                cta.classList.toggle('hidden', !canEdit);
+                cta.classList.toggle('flex', canEdit);
+            }
+            document.querySelectorAll('.tahlil-admin-only').forEach(el => {
+                el.classList.toggle('hidden', !canEdit);
+                if (el.tagName === 'DIV' && el.classList.contains('flex-wrap')) el.classList.toggle('flex', canEdit);
+            });
+
+            renderTahlilPengurus();
+            renderTahlilKas();
+            renderTahlilHosts();
+            renderTahlilIuran();
+        }
+
+        function populateCrossRtWargaSelect(selectEl, includeManual = true) {
+            if (!selectEl) return;
+            const sorted = [...wargaList].sort((a, b) => getWargaRt(a).localeCompare(getWargaRt(b)) || a.nama.localeCompare(b.nama));
+            selectEl.innerHTML = (includeManual ? '<option value="">-- Isi Manual / Pilih Warga --</option>' : '') +
+                sorted.map(w => `<option value="${w.id}">${escapeHTML(w.nama)} (${escapeHTML(getWargaRt(w))} · ${escapeHTML(w.blok)} No. ${escapeHTML(w.nomor)})</option>`).join('');
+        }
+
+        function openTahlilModal(id) {
+            const m = document.getElementById(id);
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+        function closeTahlilModal(id) {
+            const m = document.getElementById(id);
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        // --- Sub-Tab 1: Pengurus Tahlil ---
+        function renderTahlilPengurus() {
+            const per = tahlilData.periode || {};
+            const sumEl = document.getElementById('tahlil-periode-summary');
+            if (sumEl) {
+                sumEl.textContent = (per.tahunMulai || per.tahunSelesai)
+                    ? `Periode ${per.tahunMulai || '-'} – ${per.tahunSelesai || '-'}${per.noSK ? ` · ${per.noSK}` : ''}`
+                    : 'Periode belum diatur';
+            }
+            const mEl = document.getElementById('tp-tahun-mulai'); if (mEl && document.activeElement !== mEl) mEl.value = per.tahunMulai || '';
+            const sEl = document.getElementById('tp-tahun-selesai'); if (sEl && document.activeElement !== sEl) sEl.value = per.tahunSelesai || '';
+            const skEl = document.getElementById('tp-no-sk'); if (skEl && document.activeElement !== skEl) skEl.value = per.noSK || '';
+
+            const grid = document.getElementById('tahlil-pengurus-grid');
+            const canEdit = canManageTahlil();
+            if (grid) {
+                const list = tahlilData.pengurusAktif || [];
+                grid.innerHTML = list.length === 0
+                    ? `<div class="col-span-full py-8 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">Belum ada pengurus tahlil aktif. Tambahkan Ketua, Sekretaris, dan Bendahara Tahlil.</div>`
+                    : list.map(p => `
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold uppercase tracking-wide">${escapeHTML(p.jabatan)}</span>
+                                <p class="font-bold text-slate-900 text-sm mt-1.5 truncate">${escapeHTML(p.nama)}</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(p.rt || 'RT 02')}${p.hp ? ` · ${escapeHTML(p.hp)}` : ''}</p>
+                            </div>
+                            ${canEdit ? `
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button type="button" onclick="openTahlilPengurusModal('${p.id}')" class="p-1.5 text-teal-700 hover:bg-teal-50 rounded-md cursor-pointer"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+                                    <button type="button" onclick="deleteTahlilPengurus('${p.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-md cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('');
+            }
+
+            const riwEl = document.getElementById('tahlil-riwayat-pengurus-list');
+            const riwCount = document.getElementById('tahlil-riwayat-count');
+            const riw = tahlilData.riwayatPengurus || [];
+            if (riwCount) riwCount.textContent = `${riw.length} Periode`;
+            if (riwEl) {
+                riwEl.innerHTML = riw.length === 0
+                    ? `<p class="text-xs text-slate-400 py-4 text-center">Belum ada arsip riwayat pengurus tahlil.</p>`
+                    : riw.map(r => `
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-sm font-bold text-slate-900">Periode ${escapeHTML(r.periode || '-')}</p>
+                                <span class="text-[11px] text-slate-500">${escapeHTML(r.noSK || '')}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${(r.anggota || []).map(a => `<span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700"><strong>${escapeHTML(a.jabatan)}:</strong> ${escapeHTML(a.nama)} (${escapeHTML(a.rt || '-')})</span>`).join('')}
+                            </div>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        function saveTahlilPeriode(e) {
+            e.preventDefault();
+            if (!canManageTahlil()) return;
+            tahlilData.periode = {
+                tahunMulai: (document.getElementById('tp-tahun-mulai')?.value || '').trim(),
+                tahunSelesai: (document.getElementById('tp-tahun-selesai')?.value || '').trim(),
+                noSK: (document.getElementById('tp-no-sk')?.value || '').trim()
+            };
+            saveTahlilToSupabase(false);
+            renderTahlilPengurus();
+            showToast('Periode pengurus tahlil berhasil disimpan.');
+        }
+
+        function openTahlilPengurusModal(editId = null) {
+            if (!canManageTahlil()) return;
+            populateCrossRtWargaSelect(document.getElementById('tp-warga-pick'), true);
+            document.getElementById('tp-edit-id').value = editId || '';
+            if (editId) {
+                const p = (tahlilData.pengurusAktif || []).find(item => item.id === editId);
+                if (p) {
+                    document.getElementById('modal-tp-title').textContent = 'Edit Pengurus Tahlil';
+                    document.getElementById('tp-nama').value = p.nama;
+                    document.getElementById('tp-jabatan').value = p.jabatan;
+                    document.getElementById('tp-rt').value = p.rt || 'RT 02';
+                    document.getElementById('tp-hp').value = p.hp || '';
+                }
+            } else {
+                document.getElementById('modal-tp-title').textContent = 'Tambah Pengurus Tahlil';
+                document.getElementById('tp-nama').value = '';
+                document.getElementById('tp-jabatan').value = 'Ketua Tahlil';
+                document.getElementById('tp-rt').value = 'RT 02';
+                document.getElementById('tp-hp').value = '';
+            }
+            openTahlilModal('modal-tahlil-pengurus');
+        }
+
+        function onPickTahlilPengurusWarga() {
+            const id = document.getElementById('tp-warga-pick')?.value;
+            const w = wargaList.find(item => item.id === id);
+            if (!w) return;
+            document.getElementById('tp-nama').value = w.nama;
+            document.getElementById('tp-rt').value = getWargaRt(w);
+            document.getElementById('tp-hp').value = w.hp || '';
+        }
+
+        function saveTahlilPengurus(e) {
+            e.preventDefault();
+            if (!canManageTahlil()) return;
+            const editId = document.getElementById('tp-edit-id').value;
+            const data = {
+                nama: document.getElementById('tp-nama').value.trim(),
+                jabatan: document.getElementById('tp-jabatan').value,
+                rt: document.getElementById('tp-rt').value,
+                hp: document.getElementById('tp-hp').value.trim()
+            };
+            if (editId) {
+                const idx = tahlilData.pengurusAktif.findIndex(p => p.id === editId);
+                if (idx !== -1) tahlilData.pengurusAktif[idx] = { ...tahlilData.pengurusAktif[idx], ...data };
+            } else {
+                tahlilData.pengurusAktif.push({ id: 'tp_' + Date.now(), ...data });
+            }
+            saveTahlilToSupabase(false);
+            closeTahlilModal('modal-tahlil-pengurus');
+            renderTahlilPengurus();
+            showToast('Pengurus tahlil berhasil disimpan.');
+        }
+
+        function deleteTahlilPengurus(id) {
+            if (!canManageTahlil()) return;
+            openConfirmModal('Hapus Pengurus Tahlil?', 'Anggota ini akan dihapus dari susunan pengurus aktif.', () => {
+                tahlilData.pengurusAktif = (tahlilData.pengurusAktif || []).filter(p => p.id !== id);
+                saveTahlilToSupabase(false);
+                renderTahlilPengurus();
+                showToast('Pengurus tahlil dihapus.');
+            });
+        }
+
+        function archiveTahlilPeriode() {
+            if (!canManageTahlil()) return;
+            if (!tahlilData.pengurusAktif || tahlilData.pengurusAktif.length === 0) {
+                showToast('Belum ada pengurus aktif untuk diarsipkan.', 'error');
+                return;
+            }
+            openConfirmModal('Tutup & Arsipkan Periode?', 'Susunan pengurus tahlil saat ini akan dipindahkan ke Riwayat Pengurus Tahlil.', () => {
+                const per = tahlilData.periode || {};
+                tahlilData.riwayatPengurus.unshift({
+                    id: 'tpr_' + Date.now(),
+                    periode: `${per.tahunMulai || '-'} – ${per.tahunSelesai || '-'}`,
+                    noSK: per.noSK || '',
+                    archivedAt: new Date().toISOString().split('T')[0],
+                    anggota: JSON.parse(JSON.stringify(tahlilData.pengurusAktif))
+                });
+                tahlilData.pengurusAktif = [];
+                tahlilData.periode = { tahunMulai: '', tahunSelesai: '', noSK: '' };
+                saveTahlilToSupabase(false);
+                renderTahlilPengurus();
+                showToast('Periode pengurus tahlil berhasil diarsipkan.');
+            });
+        }
+
+        // --- Sub-Tab 2: Kas Tahlil (50% Tuan Rumah / 25% Kas Tahlil / 25% Kas Jariyah) ---
+        function renderTahlilKas() {
+            const s = getTahlilSaldo();
+            const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setText('tahlil-saldo-tuanrumah', formatRupiah(s.saldoTR));
+            setText('tahlil-saldo-kas', formatRupiah(s.saldoKas));
+            setText('tahlil-saldo-jariyah', formatRupiah(s.saldoJariyah));
+            setText('tahlil-saldo-total', formatRupiah(s.saldoTotal));
+            setText('tahlil-total-setor-masjid', formatRupiah(s.totalSetorMasjid));
+
+            const tbody = document.getElementById('tahlil-kas-tbody');
+            if (!tbody) return;
+            const filter = document.getElementById('tahlil-kas-filter')?.value || 'SEMUA';
+            const canEdit = canManageTahlil();
+            const labels = {
+                pemasukan: { text: 'Masuk (50/25/25)', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+                serah_tuanrumah: { text: 'Serah Tuan Rumah', cls: 'bg-blue-50 text-blue-800 border-blue-200' },
+                alihkan_jariyah: { text: 'TR → Jariyah', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+                alihkan_tahlil: { text: 'TR → Kas Tahlil', cls: 'bg-teal-50 text-teal-800 border-teal-200' },
+                keluar_tahlil: { text: 'Keluar Kas Tahlil', cls: 'bg-rose-50 text-rose-800 border-rose-200' },
+                setor_masjid: { text: 'Setor ke Masjid', cls: 'bg-amber-100 text-amber-900 border-amber-300' }
+            };
+
+            const filtered = [...(tahlilData.mutasiKas || [])]
+                .filter(m => {
+                    if (filter === 'SEMUA') return true;
+                    if (filter === 'pemasukan') return m.tipe === 'pemasukan';
+                    if (filter === 'tuan_rumah') return ['pemasukan', 'serah_tuanrumah', 'alihkan_jariyah', 'alihkan_tahlil'].includes(m.tipe);
+                    if (filter === 'kas_tahlil') return ['pemasukan', 'keluar_tahlil', 'alihkan_tahlil'].includes(m.tipe);
+                    if (filter === 'jariyah') return ['pemasukan', 'setor_masjid', 'alihkan_jariyah'].includes(m.tipe);
+                    if (filter === 'setor_masjid') return m.tipe === 'setor_masjid';
+                    if (filter === 'alihkan') return ['alihkan_jariyah', 'alihkan_tahlil'].includes(m.tipe);
+                    return true;
+                })
+                .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (b.id || '').localeCompare(a.id || ''));
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${canEdit ? 5 : 4}" class="py-8 text-center text-xs text-slate-400">Belum ada mutasi kas tahlil.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = filtered.map(m => {
+                const l = labels[m.tipe] || { text: m.tipe, cls: 'bg-slate-100 text-slate-700 border-slate-200' };
+                const nomHtml = m.tipe === 'pemasukan'
+                    ? `<strong class="text-emerald-700 tabular-nums">+${formatRupiah(m.nominal)}</strong><div class="text-[10px] text-slate-500 tabular-nums mt-0.5">TR ${formatRupiah(m.bagianTuanRumah)} · KT ${formatRupiah(m.bagianKasTahlil)} · JR ${formatRupiah(m.bagianJariyah)}</div>`
+                    : `<strong class="${m.tipe.startsWith('alihkan') ? 'text-blue-700' : 'text-rose-700'} tabular-nums">${m.tipe.startsWith('alihkan') ? '' : '-'}${formatRupiah(m.nominal)}</strong>`;
+                return `
+                    <tr class="hover:bg-slate-50/70">
+                        <td class="py-3 px-3 whitespace-nowrap text-xs text-slate-600 tabular-nums">${formatTanggalID(m.tanggal)}</td>
+                        <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md border text-[10px] font-semibold ${l.cls}">${l.text}</span></td>
+                        <td class="py-3 px-3 text-xs text-slate-800">${escapeHTML(m.keterangan || '')}</td>
+                        <td class="py-3 px-3 text-right whitespace-nowrap text-xs">${nomHtml}</td>
+                        ${canEdit ? `<td class="py-3 px-3 text-right"><button type="button" onclick="deleteTahlilMutasi('${m.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-md cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button></td>` : ''}
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function setTahlilKasInMode(mode) {
+            document.getElementById('tk-in-mode').value = mode;
+            const isGlobal = mode === 'global';
+            document.getElementById('tk-mode-global').className = isGlobal ? 'py-2 rounded-md text-xs font-semibold bg-emerald-700 text-white cursor-pointer' : 'py-2 rounded-md text-xs font-semibold text-slate-600 cursor-pointer';
+            document.getElementById('tk-mode-satuan').className = !isGlobal ? 'py-2 rounded-md text-xs font-semibold bg-blue-600 text-white cursor-pointer' : 'py-2 rounded-md text-xs font-semibold text-slate-600 cursor-pointer';
+            document.getElementById('tk-in-nominal-wrap').classList.toggle('hidden', !isGlobal);
+            document.getElementById('tk-in-satuan-wrap').classList.toggle('hidden', isGlobal);
+            updateTahlilSplitPreview();
+        }
+
+        function updateTahlilSplitPreview() {
+            const mode = document.getElementById('tk-in-mode')?.value || 'global';
+            let total = 0;
+            if (mode === 'global') {
+                total = Number(document.getElementById('tk-in-nominal')?.value) || 0;
+            } else {
+                const qty = Number(document.getElementById('tk-in-qty')?.value) || 1;
+                const nomInput = document.getElementById('tk-in-satuan-nom');
+                if (nomInput && document.activeElement !== nomInput) {
+                    nomInput.value = qty * DEFAULT_TAHLIL_IURAN_NOMINAL;
+                }
+                total = Number(nomInput?.value) || 0;
+            }
+            const s = splitTahlilNominal(total);
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = formatRupiah(v); };
+            set('tk-prev-50', s.tuanRumah);
+            set('tk-prev-25a', s.kasTahlil);
+            set('tk-prev-25b', s.jariyah);
+        }
+
+        function openTahlilKasInModal(mode = 'global') {
+            if (!canManageTahlil()) return;
+            document.getElementById('tk-in-tanggal').value = new Date().toISOString().split('T')[0];
+            document.getElementById('tk-in-nominal').value = '';
+            document.getElementById('tk-in-ket').value = '';
+            populateCrossRtWargaSelect(document.getElementById('tk-in-warga'), false);
+            setTahlilKasInMode(mode);
+            openTahlilModal('modal-tahlil-kas-in');
+        }
+
+        function saveTahlilKasIn(e) {
+            e.preventDefault();
+            if (!canManageTahlil()) return;
+            const mode = document.getElementById('tk-in-mode').value;
+            const tanggal = document.getElementById('tk-in-tanggal').value;
+            const ketRaw = document.getElementById('tk-in-ket').value.trim();
+            const nominal = mode === 'global'
+                ? (Number(document.getElementById('tk-in-nominal').value) || 0)
+                : (Number(document.getElementById('tk-in-satuan-nom').value) || 0);
+            if (nominal <= 0) {
+                showToast('Nominal kas harus lebih dari 0.', 'error');
+                return;
+            }
+            let keterangan = ketRaw;
+            if (mode === 'satuan') {
+                const wSel = document.getElementById('tk-in-warga');
+                const wName = wSel?.options[wSel.selectedIndex]?.text || '';
+                if (wName && !ketRaw.includes(wName.split(' (')[0])) {
+                    keterangan = `${wName.split(' (')[0]} — ${ketRaw}`;
+                }
+            }
+            const s = splitTahlilNominal(nominal);
+            tahlilData.mutasiKas.unshift({
+                id: 'tkm_' + Date.now(),
+                tanggal,
+                tipe: 'pemasukan',
+                nominal: s.total,
+                bagianTuanRumah: s.tuanRumah,
+                bagianKasTahlil: s.kasTahlil,
+                bagianJariyah: s.jariyah,
+                keterangan
+            });
+            saveTahlilToSupabase(false);
+            closeTahlilModal('modal-tahlil-kas-in');
+            renderTahlilKas();
+            showToast(`Kas ${formatRupiah(s.total)} dicatat & dibagi (TR ${formatRupiah(s.tuanRumah)} · Tahlil ${formatRupiah(s.kasTahlil)} · Jariyah ${formatRupiah(s.jariyah)}).`);
+        }
+
+        function openTahlilKasActionModal(type) {
+            if (!canManageTahlil()) return;
+            const s = getTahlilSaldo();
+            const titles = {
+                serah_tuanrumah: ['Serahkan ke Tuan Rumah', s.saldoTR],
+                alihkan_jariyah: ['Alihkan Kas Tuan Rumah → Jariyah', s.saldoTR],
+                alihkan_tahlil: ['Alihkan Kas Tuan Rumah → Kas Tahlil', s.saldoTR],
+                keluar_tahlil: ['Pengeluaran Kas Tahlil', s.saldoKas],
+                setor_masjid: ['Setor Kas Jariyah ke Masjid', s.saldoJariyah]
+            };
+            const [title, maxSaldo] = titles[type] || ['Aksi Kas Tahlil', 0];
+            document.getElementById('tka-type').value = type;
+            document.getElementById('modal-tka-title').textContent = title;
+            document.getElementById('tka-saldo-hint').textContent = `Saldo tersedia: ${formatRupiah(maxSaldo)}`;
+            document.getElementById('tka-tanggal').value = new Date().toISOString().split('T')[0];
+            document.getElementById('tka-nominal').value = maxSaldo > 0 ? maxSaldo : '';
+            document.getElementById('tka-ket').value = type === 'setor_masjid' ? 'Setoran Kas Jariyah ke Takmir Masjid' : '';
+            openTahlilModal('modal-tahlil-kas-action');
+        }
+
+        function saveTahlilKasAction(e) {
+            e.preventDefault();
+            if (!canManageTahlil()) return;
+            const tipe = document.getElementById('tka-type').value;
+            const tanggal = document.getElementById('tka-tanggal').value;
+            const nominal = Number(document.getElementById('tka-nominal').value) || 0;
+            const keterangan = document.getElementById('tka-ket').value.trim();
+            if (nominal <= 0) {
+                showToast('Nominal harus lebih dari 0.', 'error');
+                return;
+            }
+            const s = getTahlilSaldo();
+            if (['serah_tuanrumah', 'alihkan_jariyah', 'alihkan_tahlil'].includes(tipe) && nominal > s.saldoTR) {
+                showToast('Nominal melebihi saldo Kas Tuan Rumah.', 'error');
+                return;
+            }
+            if (tipe === 'keluar_tahlil' && nominal > s.saldoKas) {
+                showToast('Nominal melebihi saldo Kas Tahlil.', 'error');
+                return;
+            }
+            if (tipe === 'setor_masjid' && nominal > s.saldoJariyah) {
+                showToast('Nominal melebihi saldo Kas Jariyah.', 'error');
+                return;
+            }
+            tahlilData.mutasiKas.unshift({ id: 'tka_' + Date.now(), tanggal, tipe, nominal, keterangan });
+            saveTahlilToSupabase(false);
+            closeTahlilModal('modal-tahlil-kas-action');
+            renderTahlilKas();
+            showToast('Mutasi kas tahlil berhasil dicatat.');
+        }
+
+        function deleteTahlilMutasi(id) {
+            if (!canManageTahlil()) return;
+            openConfirmModal('Hapus Mutasi Kas?', 'Data mutasi ini akan dihapus dari pembukuan Kas Tahlil.', () => {
+                tahlilData.mutasiKas = (tahlilData.mutasiKas || []).filter(m => m.id !== id);
+                saveTahlilToSupabase(false);
+                renderTahlilKas();
+                showToast('Mutasi kas tahlil dihapus.');
+            });
+        }
+
+        // --- Sub-Tab 3: Tuan Rumah Tahlil (RT 01 / RT 02) ---
+        function renderTahlilHosts() {
+            const tbody = document.getElementById('tahlil-hosts-tbody');
+            if (!tbody) return;
+            const rtFilter = document.getElementById('tahlil-host-filter-rt')?.value || 'SEMUA';
+            const canEdit = canManageTahlil();
+            const filtered = [...(tahlilData.tuanRumah || [])]
+                .filter(h => rtFilter === 'SEMUA' || h.rt === rtFilter)
+                .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${canEdit ? 6 : 5}" class="py-8 text-center text-xs text-slate-400">Belum ada jadwal tuan rumah tahlil.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = filtered.map(h => {
+                const statusCls = h.status === 'Selesai' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : (h.status === 'Ditunda' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-blue-50 text-blue-700 border-blue-200');
+                return `
+                    <tr class="hover:bg-slate-50/70">
+                        <td class="py-3 px-3 whitespace-nowrap text-xs font-medium text-slate-700 tabular-nums">${formatTanggalID(h.tanggal)}</td>
+                        <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700">${escapeHTML(h.rt)}</span></td>
+                        <td class="py-3 px-3 font-semibold text-slate-900">${escapeHTML(h.nama)}</td>
+                        <td class="py-3 px-3 text-xs text-slate-600">${escapeHTML(h.alamat || '-')}</td>
+                        <td class="py-3 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md border text-[11px] font-semibold ${statusCls}">${escapeHTML(h.status || 'Terjadwal')}</span></td>
+                        ${canEdit ? `<td class="py-3 px-3 text-right whitespace-nowrap">
+                            <button type="button" onclick="openTahlilHostModal('${h.id}')" class="p-1.5 text-teal-700 hover:bg-teal-50 rounded-md cursor-pointer"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+                            <button type="button" onclick="deleteTahlilHost('${h.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-md cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                        </td>` : ''}
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openTahlilHostModal(editId = null) {
+            if (!canManageTahlil()) return;
+            populateCrossRtWargaSelect(document.getElementById('th-warga-pick'), true);
+            document.getElementById('th-edit-id').value = editId || '';
+            if (editId) {
+                const h = (tahlilData.tuanRumah || []).find(item => item.id === editId);
+                if (h) {
+                    document.getElementById('modal-th-title').textContent = 'Edit Jadwal Tuan Rumah';
+                    document.getElementById('th-tanggal').value = h.tanggal || '';
+                    document.getElementById('th-rt').value = h.rt || 'RT 02';
+                    document.getElementById('th-nama').value = h.nama || '';
+                    document.getElementById('th-alamat').value = h.alamat || '';
+                    document.getElementById('th-status').value = h.status || 'Terjadwal';
+                }
+            } else {
+                document.getElementById('modal-th-title').textContent = 'Tambah Jadwal Tuan Rumah';
+                document.getElementById('th-tanggal').value = new Date().toISOString().split('T')[0];
+                document.getElementById('th-rt').value = 'RT 01';
+                document.getElementById('th-nama').value = '';
+                document.getElementById('th-alamat').value = '';
+                document.getElementById('th-status').value = 'Terjadwal';
+            }
+            openTahlilModal('modal-tahlil-host');
+        }
+
+        function onPickTahlilHostWarga() {
+            const id = document.getElementById('th-warga-pick')?.value;
+            const w = wargaList.find(item => item.id === id);
+            if (!w) return;
+            document.getElementById('th-nama').value = w.nama;
+            document.getElementById('th-rt').value = getWargaRt(w);
+            document.getElementById('th-alamat').value = `${w.blok} No. ${w.nomor}`;
+        }
+
+        function saveTahlilHost(e) {
+            e.preventDefault();
+            if (!canManageTahlil()) return;
+            const editId = document.getElementById('th-edit-id').value;
+            const item = {
+                tanggal: document.getElementById('th-tanggal').value,
+                rt: document.getElementById('th-rt').value,
+                nama: document.getElementById('th-nama').value.trim(),
+                alamat: document.getElementById('th-alamat').value.trim(),
+                status: document.getElementById('th-status').value
+            };
+            if (editId) {
+                const idx = tahlilData.tuanRumah.findIndex(h => h.id === editId);
+                if (idx !== -1) tahlilData.tuanRumah[idx] = { ...tahlilData.tuanRumah[idx], ...item };
+            } else {
+                tahlilData.tuanRumah.push({ id: 'th_' + Date.now(), ...item });
+            }
+            saveTahlilToSupabase(false);
+            closeTahlilModal('modal-tahlil-host');
+            renderTahlilHosts();
+            showToast('Jadwal tuan rumah tahlil disimpan.');
+        }
+
+        function deleteTahlilHost(id) {
+            if (!canManageTahlil()) return;
+            openConfirmModal('Hapus Jadwal?', 'Hapus jadwal tuan rumah ini?', () => {
+                tahlilData.tuanRumah = (tahlilData.tuanRumah || []).filter(h => h.id !== id);
+                saveTahlilToSupabase(false);
+                renderTahlilHosts();
+                showToast('Jadwal dihapus.');
+            });
+        }
+
+        // --- Sub-Tab 4: Iuran & Kehadiran Kamis (Rp 5.000 / Dobel jika tidak datang) ---
+        function getTahlilPesertaList() {
+            const list = Array.isArray(tahlilData.peserta) ? tahlilData.peserta : [];
+            return list.sort((a, b) => (a.rt || '').localeCompare(b.rt || '') || (a.nama || '').localeCompare(b.nama || ''));
+        }
+
+        function getPesertaTunggakanSebelumnya(pesertaId, beforeDate) {
+            let tunggakan = 0;
+            const sessions = [...(tahlilData.sesiAbsensi || [])]
+                .filter(s => !beforeDate || (s.tanggal || '') < beforeDate)
+                .sort((a, b) => (a.tanggal || '').localeCompare(b.tanggal || ''));
+            sessions.forEach(s => {
+                const rec = (s.records || []).find(r => r.pesertaId === pesertaId);
+                if (!rec) return;
+                if (rec.status === 'tidak_hadir') {
+                    tunggakan += DEFAULT_TAHLIL_IURAN_NOMINAL;
+                } else if (rec.status === 'bayar_dobel' || rec.status === 'hadir_bayar') {
+                    const extra = Math.max(0, (Number(rec.nominal) || 0) - DEFAULT_TAHLIL_IURAN_NOMINAL);
+                    tunggakan = Math.max(0, tunggakan - extra);
+                }
+            });
+            return tunggakan;
+        }
+
+        function syncWargaToTahlilPeserta() {
+            if (!canManageTahlil()) return;
+            if (!Array.isArray(tahlilData.peserta)) tahlilData.peserta = [];
+            let added = 0;
+            wargaList.filter(w => w.status !== 'Rumah Kosong').forEach(w => {
+                if (!tahlilData.peserta.some(p => p.wargaId === w.id)) {
+                    tahlilData.peserta.push({ id: 'tps_w_' + w.id, wargaId: w.id, nama: w.nama, rt: getWargaRt(w) });
+                    added++;
+                }
+            });
+            saveTahlilToSupabase(false);
+            renderTahlilIuran();
+            showToast(added > 0 ? `${added} warga lintas RT berhasil ditambahkan ke daftar Tahlil.` : 'Semua warga sudah terdaftar di Tahlil.');
+        }
+
+        function openTahlilPesertaModal() {
+            if (!canManageTahlil()) return;
+            document.getElementById('tps-nama').value = '';
+            document.getElementById('tps-rt').value = 'RT 01';
+            openTahlilModal('modal-tahlil-peserta');
+        }
+
+        function saveTahlilPeserta(e) {
+            e.preventDefault();
+            if (!canManageTahlil()) return;
+            if (!Array.isArray(tahlilData.peserta)) tahlilData.peserta = [];
+            tahlilData.peserta.push({
+                id: 'tps_' + Date.now(),
+                wargaId: '',
+                nama: document.getElementById('tps-nama').value.trim(),
+                rt: document.getElementById('tps-rt').value
+            });
+            saveTahlilToSupabase(false);
+            closeTahlilModal('modal-tahlil-peserta');
+            renderTahlilIuran();
+            showToast('Anggota tahlil ditambahkan.');
+        }
+
+        function renderTahlilIuran() {
+            const tglInput = document.getElementById('tahlil-absen-tanggal');
+            if (tglInput && !tglInput.value) tglInput.value = new Date().toISOString().split('T')[0];
+            const tanggal = tglInput?.value || '';
+            const rtFilter = document.getElementById('tahlil-absen-filter-rt')?.value || 'SEMUA';
+            const canEdit = canManageTahlil();
+
+            const tbody = document.getElementById('tahlil-iuran-tbody');
+            if (!tbody) return;
+            const peserta = getTahlilPesertaList().filter(p => rtFilter === 'SEMUA' || p.rt === rtFilter);
+            const existingSesi = (tahlilData.sesiAbsensi || []).find(s => s.tanggal === tanggal);
+
+            if (peserta.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">Belum ada anggota tahlil. Klik <strong>Tarik Warga RT 01 &amp; 02</strong> atau <strong>Tambah Anggota</strong>.</td></tr>`;
+                recalcTahlilAbsenTotals();
+                renderTahlilSesiHistory();
+                return;
+            }
+
+            tbody.innerHTML = peserta.map(p => {
+                const tunggakan = getPesertaTunggakanSebelumnya(p.id, tanggal);
+                const prevRec = existingSesi?.records?.find(r => r.pesertaId === p.id);
+                const defaultStatus = prevRec ? prevRec.status : (tunggakan > 0 ? 'bayar_dobel' : 'hadir_bayar');
+                const defaultNom = prevRec ? Number(prevRec.nominal) : (defaultStatus === 'tidak_hadir' ? 0 : DEFAULT_TAHLIL_IURAN_NOMINAL + tunggakan);
+                return `
+                    <tr class="tahlil-absen-row hover:bg-slate-50/70" data-pid="${escapeHTML(p.id)}" data-nama="${escapeHTML(p.nama)}" data-rt="${escapeHTML(p.rt)}" data-tunggakan="${tunggakan}">
+                        <td class="py-3 px-3 font-semibold text-slate-900">${escapeHTML(p.nama)}</td>
+                        <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-bold text-slate-700">${escapeHTML(p.rt)}</span></td>
+                        <td class="py-3 px-3 text-center whitespace-nowrap text-xs ${tunggakan > 0 ? 'text-rose-700 font-bold' : 'text-slate-400'} tabular-nums">${tunggakan > 0 ? formatRupiah(tunggakan) : '-'}</td>
+                        <td class="py-3 px-3 whitespace-nowrap">
+                            <select ${canEdit ? '' : 'disabled'} onchange="onChangeTahlilAbsenStatus(this)" class="tahlil-absen-status h-9 text-xs font-semibold border border-slate-200 rounded-lg px-2.5 bg-white">
+                                <option value="hadir_bayar" ${defaultStatus === 'hadir_bayar' ? 'selected' : ''}>Hadir &amp; Bayar (Rp 5.000)</option>
+                                <option value="bayar_dobel" ${defaultStatus === 'bayar_dobel' ? 'selected' : ''}>Bayar Dobel / Tunggakan</option>
+                                <option value="tidak_hadir" ${defaultStatus === 'tidak_hadir' ? 'selected' : ''}>Tidak Hadir (Dobel Kamis Depan)</option>
+                            </select>
+                        </td>
+                        <td class="py-3 px-3 text-right whitespace-nowrap">
+                            <input type="number" ${canEdit ? '' : 'disabled'} min="0" value="${defaultNom}" oninput="recalcTahlilAbsenTotals()" class="tahlil-absen-nom w-24 h-9 text-right text-xs font-mono font-bold border border-slate-200 rounded-lg px-2 bg-white tabular-nums">
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            recalcTahlilAbsenTotals();
+            renderTahlilSesiHistory();
+        }
+
+        function onChangeTahlilAbsenStatus(sel) {
+            const row = sel.closest('.tahlil-absen-row');
+            if (!row) return;
+            const tunggakan = Number(row.dataset.tunggakan) || 0;
+            const nomInput = row.querySelector('.tahlil-absen-nom');
+            if (!nomInput) return;
+            if (sel.value === 'tidak_hadir') nomInput.value = 0;
+            else if (sel.value === 'hadir_bayar') nomInput.value = DEFAULT_TAHLIL_IURAN_NOMINAL;
+            else nomInput.value = DEFAULT_TAHLIL_IURAN_NOMINAL + (tunggakan > 0 ? tunggakan : DEFAULT_TAHLIL_IURAN_NOMINAL);
+            recalcTahlilAbsenTotals();
+        }
+
+        function recalcTahlilAbsenTotals() {
+            let total = 0;
+            document.querySelectorAll('.tahlil-absen-row').forEach(row => {
+                total += Number(row.querySelector('.tahlil-absen-nom')?.value) || 0;
+            });
+            const s = splitTahlilNominal(total);
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = formatRupiah(v); };
+            set('tahlil-absen-total-preview', s.total);
+            set('tahlil-prev-50', s.tuanRumah);
+            set('tahlil-prev-25a', s.kasTahlil);
+            set('tahlil-prev-25b', s.jariyah);
+        }
+
+        function saveTahlilAbsensiToKas() {
+            if (!canManageTahlil()) return;
+            const tanggal = document.getElementById('tahlil-absen-tanggal')?.value;
+            if (!tanggal) { showToast('Pilih tanggal pertemuan terlebih dahulu.', 'error'); return; }
+            const rows = [...document.querySelectorAll('.tahlil-absen-row')];
+            if (rows.length === 0) { showToast('Belum ada daftar anggota tahlil.', 'error'); return; }
+
+            let total = 0, hadirCount = 0, absentCount = 0;
+            const records = rows.map(row => {
+                const status = row.querySelector('.tahlil-absen-status')?.value || 'tidak_hadir';
+                const nominal = Number(row.querySelector('.tahlil-absen-nom')?.value) || 0;
+                total += nominal;
+                if (status === 'tidak_hadir') absentCount++; else hadirCount++;
+                return { pesertaId: row.dataset.pid, nama: row.dataset.nama, rt: row.dataset.rt, status, nominal };
+            });
+
+            tahlilData.sesiAbsensi = (tahlilData.sesiAbsensi || []).filter(s => s.tanggal !== tanggal);
+            tahlilData.sesiAbsensi.unshift({ id: 'ts_' + Date.now(), tanggal, total, hadirCount, absentCount, records });
+
+            if (total > 0) {
+                // Hapus mutasi otomatis lama untuk tanggal yang sama agar tidak dobel saat disimpan ulang
+                tahlilData.mutasiKas = (tahlilData.mutasiKas || []).filter(m => m.sesiTanggalRef !== tanggal);
+                const s = splitTahlilNominal(total);
+                tahlilData.mutasiKas.unshift({
+                    id: 'tkm_abs_' + Date.now(),
+                    tanggal,
+                    tipe: 'pemasukan',
+                    sesiTanggalRef: tanggal,
+                    nominal: s.total,
+                    bagianTuanRumah: s.tuanRumah,
+                    bagianKasTahlil: s.kasTahlil,
+                    bagianJariyah: s.jariyah,
+                    keterangan: `Iuran Tahlil Kamis (${hadirCount} hadir · ${absentCount} tidak hadir)`
+                });
+            }
+            saveTahlilToSupabase(false);
+            renderTahlilSection();
+            showToast(`Absensi ${formatTanggalID(tanggal)} disimpan & ${formatRupiah(total)} otomatis dibagi 50/25/25.`);
+        }
+
+        function renderTahlilSesiHistory() {
+            const box = document.getElementById('tahlil-sesi-history');
+            if (!box) return;
+            const list = [...(tahlilData.sesiAbsensi || [])].sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
+            box.innerHTML = list.length === 0
+                ? `<p class="text-xs text-slate-400">Belum ada riwayat pertemuan Kamis tersimpan.</p>`
+                : list.map(s => `
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                        <div>
+                            <strong class="text-slate-900">${formatTanggalID(s.tanggal)}</strong>
+                            <span class="text-slate-500 ml-2">${s.hadirCount || 0} hadir · ${s.absentCount || 0} tidak hadir (dobel berikutnya)</span>
+                        </div>
+                        <strong class="text-emerald-700 tabular-nums">${formatRupiah(s.total || 0)}</strong>
+                    </div>
+                `).join('');
+        }
     </script>
 </body>
 </html>
