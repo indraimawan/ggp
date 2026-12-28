@@ -7,7 +7,7 @@
     <meta name="description" content="Aplikasi administrasi warga, iuran, kas, laporan keuangan, dan surat pengantar RT 02 RW 10 Perumahan Graha Gilang Purnama.">
     <meta property="og:title" content="Administrasi & Keuangan RT 02 RW 10 — Perumahan Graha Gilang Purnama">
     <meta property="og:description" content="Aplikasi administrasi warga, iuran, kas, laporan keuangan, dan surat pengantar RT 02 RW 10 Perumahan Graha Gilang Purnama.">
-    <meta name="theme-color" content="#0f766e">
+    <meta name="theme-color" content="#1d4ed8">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,15 +15,20 @@
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/svg+xml" href="/icon.svg">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Supabase JS Client (CDN untuk Hosting Statis / Vercel) -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <!-- Preconnect hints to slash cold TLS handshake latency on new devices -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS Client (Deferred so HTML paints immediately on new devices) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Font Awesome Icons (Non-render-blocking) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -32,6 +37,10 @@
             --border-hairline: #e2e8f0;
             --accent-primary: #0f766e;
             --accent-ink: #0f172a;
+        }
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
         }
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -134,11 +143,14 @@
                 content: '';
                 position: absolute;
                 top: 0;
-                left: 24%;
-                right: 24%;
+                left: 22%;
+                right: 22%;
                 height: 3px;
                 border-radius: 0 0 9999px 9999px;
-                background: #0f766e;
+                background: #2563eb;
+            }
+            .mobile-hero-blue {
+                background: linear-gradient(155deg, #1e40af 0%, #2563eb 52%, #1d4ed8 100%);
             }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -211,82 +223,82 @@
     <!-- ==========================================
          MODAL LOGIN PENGURUS (PORTAL KHUSUS PENGURUS)
     =========================================== -->
-    <div id="login-screen" class="fixed inset-0 bg-slate-50 md:bg-slate-950/60 md:backdrop-blur-xs z-50 hidden flex-col md:items-center md:justify-center md:p-4 overflow-y-auto no-print" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
-        <div class="apk-login-card w-full min-h-[100dvh] md:min-h-0 md:max-w-md bg-slate-50 md:bg-white md:rounded-2xl md:shadow-xl overflow-hidden md:border md:border-slate-200 md:my-auto relative flex flex-col">
-            <!-- Header Native APK (Mobile Hero Curve / Desktop Clean Header) -->
-            <div class="bg-slate-900 text-white px-6 pt-[calc(1.75rem+env(safe-area-inset-top))] pb-10 md:pt-6 md:pb-5 md:bg-white md:text-slate-900 md:border-b md:border-slate-100 rounded-b-[28px] md:rounded-none relative shrink-0">
-                <div class="flex items-start justify-between gap-4">
-                    <div class="flex items-center gap-3 md:hidden">
-                        <div class="w-11 h-11 rounded-2xl bg-teal-500/20 border border-teal-400/30 text-teal-300 flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-house-chimney text-lg"></i>
+    <div id="login-screen" class="fixed inset-0 bg-[#f4f7fb] md:bg-slate-950/60 md:backdrop-blur-xs z-50 hidden flex-col md:items-center md:justify-center md:p-4 overflow-y-auto overflow-x-hidden no-print" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+        <div class="apk-login-card w-full min-h-[100dvh] md:min-h-0 md:max-w-md bg-[#f4f7fb] md:bg-white md:rounded-2xl md:shadow-xl overflow-hidden md:border md:border-slate-200 md:my-auto relative flex flex-col">
+            <!-- Header Native APK (Vibrant Blue Mobile Hero / Clean Desktop Header) -->
+            <div class="mobile-hero-blue bg-blue-600 text-white px-5 pt-[calc(1.75rem+env(safe-area-inset-top))] pb-12 md:pt-6 md:pb-5 md:bg-white md:bg-none md:text-slate-900 md:border-b md:border-slate-100 rounded-b-[32px] md:rounded-none relative shrink-0 shadow-lg shadow-blue-900/15 md:shadow-none">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3 md:hidden min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-sm flex items-center justify-center shrink-0">
+                            <img src="/icon.svg" alt="GGP RT 02" class="w-full h-full object-contain rounded-xl">
                         </div>
-                        <div>
-                            <p class="text-xs font-semibold text-teal-300 tracking-wide">GGP RT 02 · RW 10</p>
-                            <p class="text-[11px] text-slate-400">Kedungrejo · Pakis · Malang</p>
+                        <div class="min-w-0">
+                            <p class="text-[13px] font-bold text-white tracking-tight truncate">GGP RT 02 / RW 10</p>
+                            <p class="text-[11px] text-blue-100 truncate">Graha Gilang Purnama · Pakis</p>
                         </div>
                     </div>
                     <div class="hidden md:block">
-                        <p class="text-xs font-semibold text-teal-700">Portal Pengurus RT 02 · RW 10</p>
+                        <p class="text-xs font-semibold text-blue-700">Portal Pengurus RT 02 · RW 10</p>
                         <h2 id="login-modal-title" class="text-lg font-bold tracking-tight text-slate-900 mt-1 headline-balance">Masuk Pengurus Graha Gilang Purnama</h2>
                         <p class="text-xs text-slate-500 mt-1">Kelola data warga, buku kas, master tarif, dan surat pengantar.</p>
                     </div>
-                    <button type="button" onclick="closeLoginModal()" class="w-11 h-11 md:w-9 md:h-9 -mr-2 -mt-1 md:m-0 rounded-xl md:rounded-lg text-slate-300 md:text-slate-400 hover:text-white md:hover:text-slate-700 hover:bg-slate-800 md:hover:bg-slate-100 flex items-center justify-center transition cursor-pointer shrink-0 active:scale-95" aria-label="Tutup">
+                    <button type="button" onclick="closeLoginModal()" class="w-12 h-12 md:w-9 md:h-9 -mr-1 -mt-1 md:m-0 rounded-2xl md:rounded-lg bg-white/15 md:bg-transparent text-white md:text-slate-400 hover:bg-white/25 md:hover:text-slate-700 md:hover:bg-slate-100 flex items-center justify-center transition cursor-pointer shrink-0 active:scale-95" aria-label="Tutup">
                         <i class="fa-solid fa-xmark text-lg md:text-base"></i>
                     </button>
                 </div>
 
                 <!-- Mobile Hero Copy -->
                 <div class="mt-7 md:hidden">
-                    <h2 class="text-2xl font-bold tracking-tight text-white headline-balance">Selamat Datang</h2>
-                    <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">Masuk untuk mengelola data warga, iuran, kas, laporan, dan surat pengantar RT 02.</p>
+                    <h2 class="text-[26px] leading-tight font-extrabold tracking-tight text-white headline-balance">Masuk Pengurus</h2>
+                    <p class="text-sm text-blue-100 mt-1.5 leading-relaxed">Akses cepat kelola warga, iuran, kas, laporan, dan surat pengantar RT 02.</p>
                 </div>
             </div>
 
-            <!-- Form Sheet -->
-            <div class="flex-1 flex flex-col justify-between px-5 -mt-6 md:mt-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-6">
-                <form onsubmit="handleLogin(event)" class="bg-white rounded-2xl p-5 shadow-lg shadow-slate-900/5 border border-slate-200/80 md:bg-transparent md:p-0 md:shadow-none md:border-0 space-y-4">
+            <!-- Form Sheet (Single Column, 64px inputs, comfortable touch targets) -->
+            <div class="flex-1 flex flex-col justify-between px-4 sm:px-6 -mt-7 md:mt-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-6 w-full max-w-[440px] mx-auto">
+                <form onsubmit="handleLogin(event)" class="w-full bg-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-slate-900/5 border border-slate-200/80 md:bg-transparent md:p-0 md:shadow-none md:border-0 space-y-5 md:space-y-4">
                     <div>
-                        <label for="login-username" class="block text-xs font-semibold text-slate-700 mb-1.5">Username / ID Pengurus</label>
+                        <label for="login-username" class="block text-[13px] md:text-xs font-semibold text-slate-700 mb-2 md:mb-1.5">Username / ID Pengurus</label>
                         <div class="relative">
-                            <i class="fa-solid fa-user text-slate-400 text-sm md:text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                            <input type="text" id="login-username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Masukkan username..." class="w-full h-12 md:h-auto pl-10 md:pl-9 pr-3.5 md:py-2.5 text-base md:text-sm border border-slate-200 rounded-xl md:rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 bg-slate-50/70 md:bg-white text-slate-900 transition">
+                            <i class="fa-solid fa-user text-slate-400 text-base md:text-xs absolute left-4 md:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="login-username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Masukkan username..." class="w-full h-[64px] md:h-auto pl-12 md:pl-9 pr-4 md:py-2.5 text-base md:text-sm font-medium border border-slate-200 rounded-2xl md:rounded-lg focus:outline-none focus:ring-4 md:focus:ring-2 focus:ring-blue-600/15 focus:border-blue-600 bg-slate-50 md:bg-white text-slate-900 placeholder:text-slate-400 transition">
                         </div>
                     </div>
 
                     <div>
-                        <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
+                        <label for="login-password" class="block text-[13px] md:text-xs font-semibold text-slate-700 mb-2 md:mb-1.5">Kata Sandi</label>
                         <div class="relative">
-                            <i class="fa-solid fa-lock text-slate-400 text-sm md:text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                            <input type="password" id="login-password" required autocomplete="current-password" enterkeyhint="go" placeholder="Masukkan kata sandi..." class="w-full h-12 md:h-auto pl-10 md:pl-9 pr-12 md:pr-10 md:py-2.5 text-base md:text-sm border border-slate-200 rounded-xl md:rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 bg-slate-50/70 md:bg-white text-slate-900 transition">
-                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 md:w-8 md:h-8 rounded-lg text-slate-400 hover:text-slate-700 flex items-center justify-center cursor-pointer active:scale-95" aria-label="Tampilkan atau sembunyikan password">
-                                <i id="login-eye-icon" class="fa-solid fa-eye text-sm md:text-xs"></i>
+                            <i class="fa-solid fa-lock text-slate-400 text-base md:text-xs absolute left-4 md:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="password" id="login-password" required autocomplete="current-password" enterkeyhint="go" placeholder="Masukkan kata sandi..." class="w-full h-[64px] md:h-auto pl-12 md:pl-9 pr-14 md:pr-10 md:py-2.5 text-base md:text-sm font-medium border border-slate-200 rounded-2xl md:rounded-lg focus:outline-none focus:ring-4 md:focus:ring-2 focus:ring-blue-600/15 focus:border-blue-600 bg-slate-50 md:bg-white text-slate-900 placeholder:text-slate-400 transition">
+                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-[52px] h-[52px] md:w-8 md:h-8 rounded-xl md:rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/50 flex items-center justify-center cursor-pointer active:scale-95 transition" aria-label="Tampilkan atau sembunyikan password">
+                                <i id="login-eye-icon" class="fa-solid fa-eye text-base md:text-xs"></i>
                             </button>
                         </div>
                     </div>
 
-                    <div id="login-error-box" class="hidden p-3 rounded-xl md:rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
-                        <i class="fa-solid fa-circle-exclamation shrink-0"></i>
+                    <div id="login-error-box" class="hidden p-3.5 rounded-2xl md:rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-exclamation shrink-0 text-sm"></i>
                         <span id="login-error-text">Username atau kata sandi salah.</span>
                     </div>
 
-                    <div class="flex items-center justify-end gap-2 pt-2">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-end gap-2.5 pt-2">
                         <button type="button" onclick="closeLoginModal()" class="hidden md:inline-flex px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-lg transition cursor-pointer whitespace-nowrap">
                             Batal
                         </button>
-                        <button type="submit" id="login-submit-btn" class="w-full md:flex-1 h-12 md:h-auto md:py-2.5 px-4 bg-teal-700 hover:bg-teal-800 active:scale-[0.98] disabled:opacity-70 text-white font-semibold text-sm rounded-xl md:rounded-lg shadow-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
-                            <i id="login-submit-icon" class="fa-solid fa-right-to-bracket text-xs"></i>
+                        <button type="submit" id="login-submit-btn" class="w-full md:flex-1 h-[60px] md:h-auto md:py-2.5 px-5 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] disabled:opacity-70 text-white font-bold md:font-semibold text-base md:text-sm rounded-2xl md:rounded-lg shadow-lg shadow-blue-600/25 md:shadow-xs transition flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap">
+                            <i id="login-submit-icon" class="fa-solid fa-right-to-bracket text-sm md:text-xs"></i>
                             <span id="login-submit-text">Masuk Pengurus</span>
                         </button>
                     </div>
                 </form>
 
                 <!-- Mobile Footer Link -->
-                <div class="pt-6 text-center md:hidden space-y-3">
-                    <button type="button" onclick="closeLoginModal()" class="w-full h-11 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm active:scale-[0.98] transition cursor-pointer inline-flex items-center justify-center gap-2">
+                <div class="pt-5 text-center md:hidden space-y-3">
+                    <button type="button" onclick="closeLoginModal()" class="w-full h-[56px] rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm active:scale-[0.98] transition cursor-pointer inline-flex items-center justify-center gap-2 shadow-xs">
                         <i class="fa-solid fa-arrow-left text-xs text-slate-500"></i>
                         <span>Kembali ke Mode Warga</span>
                     </button>
-                    <p class="text-[11px] text-slate-400">Perumahan Graha Gilang Purnama · Blok B &amp; Blok C</p>
+                    <p class="text-[11px] text-slate-400">Perumahan Graha Gilang Purnama · RT 02 / RW 10</p>
                 </div>
             </div>
         </div>
@@ -393,36 +405,40 @@
 
         <!-- RIGHT WORKSPACE COLUMN -->
         <div class="flex-1 min-w-0 flex flex-col">
-            <!-- TOP BAR (NATIVE COMPACT APP BAR ON MOBILE, 3-ZONE ON DESKTOP) -->
-            <header id="app-header" class="sticky top-0 z-20 min-h-[56px] md:h-16 pt-[env(safe-area-inset-top)] bg-white/95 backdrop-blur-md border-b border-slate-200 px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-shadow duration-150 no-print">
+            <!-- TOP BAR (NATIVE COMPACT APP BAR LIKE REFERENCE ON MOBILE, 3-ZONE ON DESKTOP) -->
+            <header id="app-header" class="sticky top-0 z-20 min-h-[60px] md:h-16 pt-[env(safe-area-inset-top)] bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-shadow duration-150 no-print">
                 <!-- Zone 1: Menu Trigger + Active Title -->
-                <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
-                    <button id="header-menu-btn" type="button" onclick="toggleMobileSidebar()" class="inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] sm:min-w-0 sm:px-2.5 sm:h-10 rounded-xl sm:rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 active:bg-slate-200 active:scale-95 transition cursor-pointer shrink-0" aria-label="Buka Menu Navigasi" aria-expanded="false">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <button id="header-menu-btn" type="button" onclick="toggleMobileSidebar()" class="inline-flex items-center justify-center gap-2 w-10 h-10 sm:w-auto sm:min-w-0 sm:px-2.5 sm:h-10 rounded-xl sm:rounded-lg border border-slate-200 sm:border-transparent bg-white hover:bg-slate-100 active:bg-slate-200 active:scale-95 text-slate-700 hover:text-slate-900 transition cursor-pointer shrink-0 shadow-xs sm:shadow-none" aria-label="Buka Menu Navigasi" aria-expanded="false">
                         <i class="fa-solid fa-bars text-base"></i>
                         <span class="hidden sm:inline text-xs font-semibold">Menu</span>
                     </button>
-                    <div class="flex items-center gap-2 text-sm min-w-0">
-                        <span class="text-slate-400 hidden sm:inline whitespace-nowrap">RT 02 / RW 10</span>
-                        <span class="text-slate-300 hidden sm:inline" aria-hidden="true">/</span>
-                        <h1 id="header-page-title" class="text-[15px] sm:text-sm font-bold text-slate-900 truncate">Dashboard</h1>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0 leading-tight">
+                        <span class="text-slate-400 hidden sm:inline whitespace-nowrap text-sm">RT 02 / RW 10</span>
+                        <span class="text-slate-300 hidden sm:inline text-sm" aria-hidden="true">/</span>
+                        <h1 id="header-page-title" class="text-[16px] sm:text-sm font-extrabold sm:font-bold text-slate-900 truncate">Dashboard Utama</h1>
+                        <span id="header-page-subtitle" class="text-[11px] font-medium text-slate-500 truncate sm:hidden">Utama · RT 02 / RW 10</span>
                     </div>
                 </div>
 
-                <!-- Zone 2: Primary Action / Active User -->
+                <!-- Zone 2: Quick Rounded Icon Buttons on Mobile + Primary Action / Active User -->
                 <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-                    <button id="header-btn-login-pengurus" onclick="openLoginModal()" class="bg-teal-700 hover:bg-teal-800 active:scale-95 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 h-10 md:h-auto md:py-2 rounded-xl md:rounded-lg shadow-xs transition flex items-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap shrink-0">
+                    <button id="header-btn-login-pengurus" onclick="openLoginModal()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 h-10 md:h-auto md:py-2 rounded-xl md:rounded-lg shadow-xs transition flex items-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-user-lock text-xs"></i>
                         <span class="sm:hidden">Masuk</span>
                         <span class="hidden sm:inline">Login Pengurus</span>
                     </button>
 
-                    <div id="header-logged-in-box" class="hidden items-center gap-2 sm:gap-3 pl-1 sm:pl-3 sm:border-l sm:border-slate-200">
-                        <div class="text-right min-w-0">
-                            <p id="active-user-name" class="text-xs font-bold text-slate-900 leading-tight whitespace-nowrap truncate max-w-[96px] sm:max-w-none">Admin Utama</p>
-                            <p id="active-user-role" class="text-[10px] sm:text-[11px] font-medium text-teal-700 whitespace-nowrap truncate max-w-[96px] sm:max-w-none">Admin Utama</p>
+                    <div id="header-logged-in-box" class="hidden items-center gap-1.5 sm:gap-3 pl-0 sm:pl-3 sm:border-l sm:border-slate-200">
+                        <button type="button" onclick="openSupabaseModal()" class="md:hidden w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center cursor-pointer active:scale-95 shadow-xs" aria-label="Sinkron Database" title="Status Supabase">
+                            <i class="fa-solid fa-database text-sm text-blue-600"></i>
+                        </button>
+                        <div class="hidden sm:block text-right min-w-0">
+                            <p id="active-user-name" class="text-xs font-bold text-slate-900 leading-tight whitespace-nowrap truncate max-w-[120px] sm:max-w-none">Admin Utama</p>
+                            <p id="active-user-role" class="text-[11px] font-medium text-blue-700 whitespace-nowrap truncate max-w-[120px] sm:max-w-none">Admin Utama</p>
                         </div>
-                        <button onclick="logoutUser()" class="w-10 h-10 md:w-9 md:h-9 rounded-xl md:rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 text-xs transition flex items-center justify-center cursor-pointer shrink-0 active:scale-95" title="Keluar ke Mode Warga" aria-label="Keluar">
-                            <i class="fa-solid fa-right-from-bracket"></i>
+                        <button onclick="logoutUser()" class="w-10 h-10 md:w-9 md:h-9 rounded-xl md:rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 text-xs transition flex items-center justify-center cursor-pointer shrink-0 active:scale-95 shadow-xs md:shadow-none" title="Keluar ke Mode Warga" aria-label="Keluar">
+                            <i class="fa-solid fa-right-from-bracket text-sm md:text-xs"></i>
                         </button>
                     </div>
                 </div>
@@ -431,14 +447,14 @@
             <!-- ==========================================
                  MAIN CONTENT AREA
             =========================================== -->
-            <main class="flex-1 max-w-[1280px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-8 space-y-4 sm:space-y-6">
-                <!-- Banner Info Mode Warga / Publik -->
-                <div id="public-viewer-banner" class="px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl md:rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 no-print">
+            <main class="flex-1 max-w-[1280px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-8 space-y-4 sm:space-y-6 min-w-0">
+                <!-- Banner Info Mode Warga / Publik (Desktop & secondary hint on mobile) -->
+                <div id="public-viewer-banner" class="hidden md:flex px-4 py-3 rounded-xl bg-white border border-slate-200 flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 no-print">
                     <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-shield-halved text-teal-700 shrink-0"></i>
+                        <i class="fa-solid fa-shield-halved text-blue-600 shrink-0"></i>
                         <span><strong class="text-slate-900">Mode Publik Warga RT 02</strong> · Transparansi saldo kas, tarif iuran, dan pengurus aktif.</span>
                     </div>
-                    <button onclick="openLoginModal()" class="text-teal-700 hover:text-teal-900 font-semibold hover:underline cursor-pointer whitespace-nowrap self-start sm:self-center">Masuk Portal Pengurus →</button>
+                    <button onclick="openLoginModal()" class="text-blue-700 hover:text-blue-900 font-semibold hover:underline cursor-pointer whitespace-nowrap self-start sm:self-center">Masuk Portal Pengurus →</button>
                 </div>
 
                 <!-- Workspace Toolbar Aksi Cepat (Scrollable horizontal strip on mobile like native app) -->
@@ -464,9 +480,160 @@
         <!-- ==========================================
              TAB 1: DASHBOARD RINGKASAN
         =========================================== -->
-        <section id="tab-dashboard" class="tab-content space-y-6">
-            <!-- 1. RINGKASAN DATA JUMLAH & STATUS WARGA (PALING ATAS) -->
-            <div class="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 space-y-5">
+        <section id="tab-dashboard" class="tab-content space-y-4 md:space-y-6">
+            <!-- MOBILE SUPER-APP HERO & QUICK LAUNCHER (Matching reference screenshot) -->
+            <div class="md:hidden space-y-4 no-print">
+                <!-- Vibrant Blue Container -->
+                <div class="mobile-hero-blue bg-blue-600 rounded-[28px] p-3.5 space-y-3 shadow-lg shadow-blue-900/15">
+                    <!-- Top White Identity Card -->
+                    <div class="bg-white rounded-2xl p-3.5 flex items-center gap-3.5 shadow-sm">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200/80 p-1.5 flex items-center justify-center shrink-0">
+                            <img src="/icon.svg" alt="GGP RT 02" class="w-full h-full object-contain rounded-xl">
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[14px] font-extrabold text-slate-900 truncate leading-snug">Graha Gilang Purnama</p>
+                            <p id="m-hero-role" class="text-[12px] font-medium text-slate-500 truncate mt-0.5">Mode Publik Warga</p>
+                            <p id="m-hero-name" class="text-[13px] font-bold text-blue-600 truncate">Portal Transparansi RT 02</p>
+                            <p id="m-hero-periode" class="text-[11px] text-slate-400 truncate mt-0.5">RT 02 / RW 10 · Kedungrejo</p>
+                        </div>
+                    </div>
+
+                    <!-- 2x2 KPI White Cards -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div onclick="switchTab('warga')" class="bg-white rounded-2xl p-3.5 shadow-sm active:scale-[0.98] transition cursor-pointer flex flex-col justify-between min-h-[126px]">
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-users text-sm"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold text-slate-500 leading-tight pt-0.5">Total Warga &amp; Unit</span>
+                            </div>
+                            <div class="mt-2">
+                                <p id="m-stat-total-kk" class="text-[22px] font-extrabold text-slate-900 tracking-tight tabular-nums leading-none">0</p>
+                                <p id="m-stat-blok-mini" class="text-[11px] text-slate-500 truncate mt-1.5">Blok B · Blok C</p>
+                            </div>
+                            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mt-2.5">
+                                <div id="m-bar-warga" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 100%"></div>
+                            </div>
+                        </div>
+
+                        <div onclick="switchTab('warga')" class="bg-white rounded-2xl p-3.5 shadow-sm active:scale-[0.98] transition cursor-pointer flex flex-col justify-between min-h-[126px]">
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-house-circle-check text-sm"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold text-slate-500 leading-tight pt-0.5">Hunian Aktif</span>
+                            </div>
+                            <div class="mt-2">
+                                <p id="m-stat-dihuni" class="text-[22px] font-extrabold text-slate-900 tracking-tight tabular-nums leading-none">0</p>
+                                <p id="m-stat-tetap-kontrak" class="text-[11px] text-slate-500 truncate mt-1.5">0 tetap · 0 kontrak</p>
+                            </div>
+                            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mt-2.5">
+                                <div id="m-bar-dihuni" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div onclick="switchTab('keuangan')" class="bg-white rounded-2xl p-3.5 shadow-sm active:scale-[0.98] transition cursor-pointer flex flex-col justify-between min-h-[126px]">
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-wallet text-sm"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold text-slate-500 leading-tight pt-0.5">Saldo Kas RT</span>
+                            </div>
+                            <div class="mt-2 min-w-0">
+                                <p id="m-stat-saldo-total" class="text-[16px] font-extrabold text-amber-600 tracking-tight tabular-nums leading-tight truncate">Rp 0</p>
+                                <p id="m-stat-saldo-sub" class="text-[11px] text-slate-500 truncate mt-1">Kas Bapak &amp; Ibu</p>
+                            </div>
+                            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mt-2.5">
+                                <div id="m-bar-saldo" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 72%"></div>
+                            </div>
+                        </div>
+
+                        <div onclick="switchTab('iuran')" class="bg-white rounded-2xl p-3.5 shadow-sm active:scale-[0.98] transition cursor-pointer flex flex-col justify-between min-h-[126px]">
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-receipt text-sm"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold text-slate-500 leading-tight pt-0.5">Iuran Bulan Ini</span>
+                            </div>
+                            <div class="mt-2">
+                                <p id="m-stat-lunas-ratio" class="text-[22px] font-extrabold text-slate-900 tracking-tight tabular-nums leading-none">0 · 0</p>
+                                <p id="m-stat-lunas-sub" class="text-[11px] text-slate-500 truncate mt-1.5">0% lunas</p>
+                            </div>
+                            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mt-2.5">
+                                <div id="m-stat-lunas-bar" class="h-full bg-rose-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horizontal Category Chips -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-3.5 px-3.5 py-0.5">
+                    <button type="button" onclick="switchTab('dashboard')" data-chip="dashboard" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-blue-600 text-white shadow-sm whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Utama</button>
+                    <button type="button" onclick="switchTab('warga')" data-chip="warga" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Warga</button>
+                    <button type="button" onclick="switchTab('iuran')" data-chip="iuran" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Iuran</button>
+                    <button type="button" onclick="switchTab('keuangan')" data-chip="keuangan" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Keuangan</button>
+                    <button type="button" onclick="switchTab('laporan')" data-chip="laporan" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Laporan</button>
+                    <button type="button" onclick="switchTab('pengurus')" data-chip="pengurus" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Pengurus</button>
+                    <button type="button" onclick="switchTab('surat')" data-chip="surat" data-perm="surat" class="m-chip hidden px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Surat</button>
+                </div>
+
+                <!-- 4-Column Quick Action Icon Tile Card -->
+                <div class="bg-white rounded-[26px] p-4 border border-slate-200/80 shadow-xs">
+                    <div class="grid grid-cols-4 gap-x-2 gap-y-4">
+                        <button type="button" onclick="switchTab('warga')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center shadow-sm shadow-teal-600/25">
+                                <i class="fa-solid fa-users text-[22px]"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Data Warga</span>
+                        </button>
+                        <button type="button" onclick="switchTab('iuran')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-orange-500 text-white flex items-center justify-center shadow-sm shadow-orange-500/25">
+                                <i class="fa-solid fa-receipt text-[22px]"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Iuran RT</span>
+                        </button>
+                        <button type="button" onclick="switchTab('keuangan')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-sm shadow-blue-600/25">
+                                <i class="fa-solid fa-wallet text-[22px]"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Kas &amp; Biaya</span>
+                        </button>
+                        <button type="button" onclick="switchTab('laporan')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-600/25">
+                                <i class="fa-solid fa-file-invoice text-[22px]"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Laporan RT</span>
+                        </button>
+                        <button type="button" onclick="switchTab('pengurus')" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-sm shadow-sky-600/25">
+                                <i class="fa-solid fa-sitemap text-[22px]"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Pengurus</span>
+                        </button>
+                        <button type="button" id="m-tile-surat" onclick="switchTab('surat')" class="hidden flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/25">
+                                <i class="fa-solid fa-file-signature text-[22px]"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Surat RT</span>
+                        </button>
+                        <button type="button" id="m-tile-masuk" onclick="openTransaksiModal('Pemasukan')" class="hidden flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-cyan-600 text-white flex items-center justify-center shadow-sm shadow-cyan-600/25">
+                                <i class="fa-solid fa-circle-plus text-[22px]"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Kas Masuk</span>
+                        </button>
+                        <button type="button" id="m-tile-auth" onclick="handleDrawerAuthAction()" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-slate-800 text-white flex items-center justify-center shadow-sm shadow-slate-800/20">
+                                <i id="m-tile-auth-icon" class="fa-solid fa-right-to-bracket text-[22px]"></i>
+                            </span>
+                            <span id="m-tile-auth-label" class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Login Admin</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. RINGKASAN DATA JUMLAH & STATUS WARGA (DESKTOP) -->
+            <div class="hidden md:block bg-white rounded-xl p-5 sm:p-6 border border-slate-200 space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                     <div>
                         <div class="flex items-center gap-2">
@@ -4132,8 +4299,8 @@ end $$;</pre>
             renderSupabaseTablesStatus();
         }
 
-        async function fetchAllNormalizedTables() {
-            const results = await Promise.all(
+        async function fetchAllNormalizedTables(timeoutMs = 8000) {
+            const fetchPromise = Promise.all(
                 SUPABASE_TABLES_META.map(async (meta) => {
                     const query = meta.name === 'pengurus_rt'
                         ? supabaseClient.from(meta.name).select('*').order('urutan', { ascending: true })
@@ -4142,6 +4309,10 @@ end $$;</pre>
                     return { name: meta.name, data: data || [], error };
                 })
             );
+            const timeoutPromise = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error('Koneksi Supabase melebihi batas waktu. Coba tarik ulang.')), timeoutMs)
+            );
+            const results = await Promise.race([fetchPromise, timeoutPromise]);
 
             const statusMap = {};
             const dataMap = {};
@@ -4291,9 +4462,10 @@ end $$;</pre>
                     if (autoPull) {
                         applyNormalizedTablesToState(multiRes.dataMap);
                         lastSupabasePullAt = Date.now();
-                        applyAuthStateUI();
+                        applyAuthStateUI({ skipRender: true });
                         refreshAllUI();
-                        renderSupabaseTablesStatus();
+                        const sbModal = document.getElementById('modal-supabase');
+                        if (sbModal && !sbModal.classList.contains('hidden')) renderSupabaseTablesStatus();
                     }
                     return true;
                 }
@@ -4794,6 +4966,40 @@ end $$;</pre>
                 btn.classList.toggle('flex', allowed);
             });
 
+            document.querySelectorAll('.m-chip[data-perm]').forEach(btn => {
+                btn.classList.toggle('hidden', !hasPermission(btn.dataset.perm));
+            });
+
+            toggleEl('m-tile-surat', isLoggedIn && hasPermission('surat'), 'flex');
+            toggleEl('m-tile-masuk', canKeuangan, 'flex');
+            const mTileAuthIcon = document.getElementById('m-tile-auth-icon');
+            const mTileAuthLabel = document.getElementById('m-tile-auth-label');
+            if (mTileAuthIcon && mTileAuthLabel) {
+                if (isLoggedIn) {
+                    mTileAuthIcon.className = 'fa-solid fa-database text-[22px]';
+                    mTileAuthLabel.textContent = 'Supabase';
+                    const mTileAuthBtn = document.getElementById('m-tile-auth');
+                    if (mTileAuthBtn) mTileAuthBtn.setAttribute('onclick', 'openSupabaseModal()');
+                } else {
+                    mTileAuthIcon.className = 'fa-solid fa-right-to-bracket text-[22px]';
+                    mTileAuthLabel.textContent = 'Login Admin';
+                    const mTileAuthBtn = document.getElementById('m-tile-auth');
+                    if (mTileAuthBtn) mTileAuthBtn.setAttribute('onclick', 'openLoginModal()');
+                }
+            }
+
+            const mHeroRole = document.getElementById('m-hero-role');
+            const mHeroName = document.getElementById('m-hero-name');
+            if (mHeroRole && mHeroName) {
+                if (isLoggedIn) {
+                    mHeroRole.textContent = currentUser.role || 'Pengurus RT';
+                    mHeroName.textContent = currentUser.fullname || currentUser.username || 'Pengurus Aktif';
+                } else {
+                    mHeroRole.textContent = 'Mode Publik Warga';
+                    mHeroName.textContent = 'Portal Transparansi RT 02';
+                }
+            }
+
             if (!options.skipSwitchTab) {
                 const nextTab = hasPermission(activeTab) ? activeTab : (firstAllowedTab || 'dashboard');
                 switchTab(nextTab, { skipRender: Boolean(options.skipRender) });
@@ -4878,32 +5084,45 @@ end $$;</pre>
             }
 
             const pageTitleEl = document.getElementById('header-page-title');
-            if (pageTitleEl) pageTitleEl.textContent = TAB_TITLES[tabName] || 'Dashboard';
+            if (pageTitleEl) pageTitleEl.textContent = tabName === 'dashboard' ? 'Dashboard Utama' : (TAB_TITLES[tabName] || 'Dashboard');
+            const pageSubEl = document.getElementById('header-page-subtitle');
+            if (pageSubEl) pageSubEl.textContent = `${TAB_TITLES[tabName] || 'Utama'} · RT 02 / RW 10`;
+
+            document.querySelectorAll('.m-chip').forEach(chip => {
+                const isActive = chip.dataset.chip === tabName;
+                chip.classList.toggle('bg-blue-600', isActive);
+                chip.classList.toggle('text-white', isActive);
+                chip.classList.toggle('shadow-sm', isActive);
+                chip.classList.toggle('bg-white', !isActive);
+                chip.classList.toggle('border', !isActive);
+                chip.classList.toggle('border-slate-200', !isActive);
+                chip.classList.toggle('text-slate-700', !isActive);
+            });
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-teal-600', 'text-white', 'font-semibold');
+                btn.classList.remove('active', 'bg-teal-600', 'bg-blue-600', 'text-white', 'font-semibold');
                 btn.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white', 'font-medium');
             });
 
             const activeBtn = document.getElementById(`nav-${tabName}`);
             if (activeBtn) {
                 activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white', 'font-medium');
-                activeBtn.classList.add('active', 'bg-teal-600', 'text-white', 'font-semibold');
+                activeBtn.classList.add('active', 'bg-blue-600', 'text-white', 'font-semibold');
             }
 
             document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-                btn.classList.remove('is-active-tab', 'text-teal-700', 'font-semibold');
+                btn.classList.remove('is-active-tab', 'text-teal-700', 'text-blue-600', 'font-semibold');
                 btn.classList.add('text-slate-500', 'hover:text-slate-900', 'font-medium');
             });
             const activeMobileBtn = document.querySelector(`.mobile-nav-btn[data-perm="${tabName}"]`);
             if (activeMobileBtn) {
                 activeMobileBtn.classList.remove('text-slate-500', 'hover:text-slate-900', 'font-medium');
-                activeMobileBtn.classList.add('is-active-tab', 'text-teal-700', 'font-semibold');
+                activeMobileBtn.classList.add('is-active-tab', 'text-blue-600', 'font-semibold');
             } else {
                 const moreBtn = document.getElementById('mobile-nav-more');
                 if (moreBtn) {
                     moreBtn.classList.remove('text-slate-500', 'hover:text-slate-900', 'font-medium');
-                    moreBtn.classList.add('is-active-tab', 'text-teal-700', 'font-semibold');
+                    moreBtn.classList.add('is-active-tab', 'text-blue-600', 'font-semibold');
                 }
             }
 
@@ -5176,6 +5395,34 @@ end $$;</pre>
             setText('stat-lunas', `${lunasCount} / ${totalWarga} Unit (${lunasPct}%)`);
             const lunasBar = document.getElementById('stat-lunas-bar');
             if (lunasBar) lunasBar.style.width = `${lunasPct}%`;
+
+            // Update Mobile Super-App Hero KPIs
+            const belumLunasCount = Math.max(0, totalWarga - lunasCount);
+            const dihuniPct = totalWarga ? Math.round((dihuniCount / totalWarga) * 100) : 0;
+            setText('m-stat-total-kk', `${totalWarga}`);
+            setText('m-stat-blok-mini', activeBloks.join(' · '));
+            setText('m-stat-dihuni', `${dihuniCount}`);
+            setText('m-stat-tetap-kontrak', `${tetapCount} tetap · ${kontrakCount} kontrak`);
+            const mBarDihuni = document.getElementById('m-bar-dihuni');
+            if (mBarDihuni) mBarDihuni.style.width = `${dihuniPct}%`;
+            setText('m-stat-saldo-total', formatRupiah(saldoTotal));
+            setText('m-stat-saldo-sub', `Bpk ${formatRupiah(saldoBapak).replace('Rp ', '')}`);
+            const mBarSaldo = document.getElementById('m-bar-saldo');
+            if (mBarSaldo) mBarSaldo.style.width = saldoTotal > 0 ? '78%' : '12%';
+            setText('m-stat-lunas-ratio', `${lunasCount} · ${belumLunasCount}`);
+            setText('m-stat-lunas-sub', `${lunasPct}% lunas (${belumLunasCount} belum)`);
+            const mBarLunas = document.getElementById('m-stat-lunas-bar');
+            if (mBarLunas) {
+                mBarLunas.style.width = `${totalWarga ? Math.max(lunasPct, 6) : 0}%`;
+                mBarLunas.className = `h-full rounded-full transition-all duration-300 ${lunasPct >= 80 ? 'bg-emerald-500' : (lunasPct >= 40 ? 'bg-amber-500' : 'bg-rose-500')}`;
+            }
+            const mHeroPeriode = document.getElementById('m-hero-periode');
+            if (mHeroPeriode) {
+                const pStr = (pengurusAktif && (pengurusAktif.tahunMulai || pengurusAktif.tahunSelesai))
+                    ? `Periode ${pengurusAktif.tahunMulai || '-'}–${pengurusAktif.tahunSelesai || '-'}`
+                    : 'Kedungrejo · Pakis · Malang';
+                mHeroPeriode.textContent = `RT 02 / RW 10 · ${pStr}`;
+            }
 
             // Ringkasan Pengurus RW 10 & RT 02 di Dashboard
             const periodeLabel = document.getElementById('dash-periode-label');
