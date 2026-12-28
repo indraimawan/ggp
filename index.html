@@ -276,9 +276,14 @@
                         </div>
                     </div>
 
-                    <div id="login-error-box" class="hidden p-3.5 rounded-2xl md:rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2.5">
-                        <i class="fa-solid fa-circle-exclamation shrink-0 text-sm"></i>
-                        <span id="login-error-text">Username atau kata sandi salah.</span>
+                    <div id="login-error-box" class="hidden p-3.5 rounded-2xl md:rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex flex-col gap-2">
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-exclamation shrink-0 text-sm mt-0.5"></i>
+                            <span id="login-error-text">Username atau kata sandi salah.</span>
+                        </div>
+                        <button type="button" id="login-error-sb-btn" onclick="closeLoginModal(); openSupabaseModal();" class="hidden self-start px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-700 hover:bg-rose-100 text-[11px] font-semibold cursor-pointer active:scale-95 transition">
+                            <i class="fa-solid fa-database mr-1"></i> Hubungkan Supabase
+                        </button>
                     </div>
 
                     <div class="flex flex-col md:flex-row md:items-center md:justify-end gap-2.5 pt-1">
@@ -452,13 +457,12 @@
                  MAIN CONTENT AREA
             =========================================== -->
             <main class="flex-1 max-w-[1280px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-8 space-y-4 sm:space-y-6 min-w-0">
-                <!-- Banner Info Mode Warga / Publik (Desktop & secondary hint on mobile) -->
-                <div id="public-viewer-banner" class="hidden md:flex px-4 py-3 rounded-xl bg-white border border-slate-200 flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 no-print">
+                <!-- Banner Info Mode Warga / Publik (Desktop) -->
+                <div id="public-viewer-banner" class="hidden md:flex px-4 py-3 rounded-xl bg-white border border-slate-200 items-center justify-between gap-2 text-xs text-slate-600 no-print">
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-shield-halved text-blue-600 shrink-0"></i>
                         <span><strong class="text-slate-900">Mode Publik Warga RT 02</strong> · Transparansi saldo kas, tarif iuran, dan pengurus aktif.</span>
                     </div>
-                    <button onclick="openLoginModal()" class="text-blue-700 hover:text-blue-900 font-semibold hover:underline cursor-pointer whitespace-nowrap self-start sm:self-center">Masuk Portal Pengurus →</button>
                 </div>
 
                 <!-- Workspace Toolbar Aksi Cepat (Scrollable horizontal strip on mobile like native app) -->
@@ -5000,7 +5004,9 @@ end $$;</pre>
                     const hasSupabase = isSupabaseConnected && supabaseClient;
                     errorText.textContent = hasSupabase
                         ? 'Username atau kata sandi tidak cocok dengan data di Supabase.'
-                        : 'Username atau kata sandi tidak cocok. (Database Supabase belum terhubung.)';
+                        : 'Database Supabase belum terhubung di perangkat ini. Pastikan SUPABASE_URL & SUPABASE_ANON_KEY sudah disetel di server/Vercel, atau hubungkan manual.';
+                    const sbBtn = document.getElementById('login-error-sb-btn');
+                    if (sbBtn) sbBtn.classList.toggle('hidden', hasSupabase);
                     errorBox.classList.remove('hidden');
                 }
                 return;
@@ -5390,9 +5396,14 @@ end $$;</pre>
             }
         }
 
+        function compareBlokAlpha(a, b) {
+            return String(a || '').localeCompare(String(b || ''), 'id', { numeric: true, sensitivity: 'base' });
+        }
+
         function renderIdentitasBlokChips() {
             const listEl = document.getElementById('id-blok-chip-list');
             if (!listEl) return;
+            identitasDraftBloks.sort(compareBlokAlpha);
             listEl.innerHTML = identitasDraftBloks.map((blok, idx) => {
                 const countWarga = wargaList.filter(w => w.blok === blok).length;
                 return `
@@ -5434,6 +5445,7 @@ end $$;</pre>
                 return;
             }
             identitasDraftBloks.push(val);
+            identitasDraftBloks.sort(compareBlokAlpha);
             if (input) input.value = '';
             renderIdentitasBlokChips();
         }
@@ -5514,7 +5526,7 @@ end $$;</pre>
                 nomorRW: (document.getElementById('id-nomor-rw')?.value || 'RW 10').trim(),
                 subtitle: (document.getElementById('id-subtitle')?.value || '').trim(),
                 alamatLengkap: (document.getElementById('id-alamat-lengkap')?.value || '').trim(),
-                daftarBlok: identitasDraftBloks.length > 0 ? [...identitasDraftBloks] : [...DEFAULT_BLOK_LIST],
+                daftarBlok: identitasDraftBloks.length > 0 ? [...identitasDraftBloks].sort(compareBlokAlpha) : [...DEFAULT_BLOK_LIST].sort(compareBlokAlpha),
                 logoDataUrl: identitasDraftLogo || ''
             };
 
@@ -5555,7 +5567,7 @@ end $$;</pre>
                 const b = (r.blok || '').trim();
                 if (b) set.add(b);
             });
-            return [...set].sort((a, b) => a.localeCompare(b, 'id'));
+            return [...set].sort(compareBlokAlpha);
         }
 
         function onBlokSelectChange(prefix) {

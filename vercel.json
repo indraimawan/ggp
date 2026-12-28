@@ -1,5 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p dist && cp index.html dist/index.html",
+  "buildCommand": "mkdir -p dist && cp index.html dist/index.html && (cp -r public/* dist/ 2>/dev/null || true)",
   "outputDirectory": "dist"
 }
