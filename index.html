@@ -226,42 +226,42 @@
     <div id="login-screen" class="fixed inset-0 bg-[#f4f7fb] md:bg-slate-950/60 md:backdrop-blur-xs z-50 hidden flex-col md:items-center md:justify-center md:p-4 overflow-y-auto overflow-x-hidden no-print" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
         <div class="apk-login-card w-full min-h-[100dvh] md:min-h-0 md:max-w-md bg-[#f4f7fb] md:bg-white md:rounded-2xl md:shadow-xl overflow-hidden md:border md:border-slate-200 md:my-auto relative flex flex-col">
             <!-- Header Native APK (Vibrant Blue Mobile Hero / Clean Desktop Header) -->
-            <div class="mobile-hero-blue bg-blue-600 text-white px-5 pt-[calc(1.75rem+env(safe-area-inset-top))] pb-12 md:pt-6 md:pb-5 md:bg-white md:bg-none md:text-slate-900 md:border-b md:border-slate-100 rounded-b-[32px] md:rounded-none relative shrink-0 shadow-lg shadow-blue-900/15 md:shadow-none">
+            <div class="mobile-hero-blue bg-blue-600 text-white px-5 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-9 md:pt-6 md:pb-5 md:bg-white md:bg-none md:text-slate-900 md:border-b md:border-slate-100 rounded-b-[28px] md:rounded-none relative z-0 shrink-0">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-center gap-3 md:hidden min-w-0">
-                        <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-sm flex items-center justify-center shrink-0">
-                            <img src="/icon.svg" alt="GGP RT 02" class="w-full h-full object-contain rounded-xl">
+                        <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
+                            <img data-brand-logo alt="Logo" class="w-full h-full object-contain rounded-xl">
                         </div>
                         <div class="min-w-0">
-                            <p class="text-[13px] font-bold text-white tracking-tight truncate">GGP RT 02 / RW 10</p>
-                            <p class="text-[11px] text-blue-100 truncate">Graha Gilang Purnama · Pakis</p>
+                            <p data-brand-short class="text-[13px] font-bold text-white tracking-tight truncate">GGP RT 02 / RW 10</p>
+                            <p data-brand-subtitle class="text-[11px] text-blue-100 truncate">Graha Gilang Purnama · Pakis</p>
                         </div>
                     </div>
-                    <div class="hidden md:block">
-                        <p class="text-xs font-semibold text-blue-700">Portal Pengurus RT 02 · RW 10</p>
-                        <h2 id="login-modal-title" class="text-lg font-bold tracking-tight text-slate-900 mt-1 headline-balance">Masuk Pengurus Graha Gilang Purnama</h2>
+                    <div class="hidden md:block min-w-0">
+                        <p data-brand-portal-label class="text-xs font-semibold text-blue-700">Portal Pengurus RT 02 · RW 10</p>
+                        <h2 id="login-modal-title" class="text-lg font-bold tracking-tight text-slate-900 mt-1 headline-balance">Masuk Pengurus <span data-brand-name>Perumahan Graha Gilang Purnama</span></h2>
                         <p class="text-xs text-slate-500 mt-1">Kelola data warga, buku kas, master tarif, dan surat pengantar.</p>
                     </div>
-                    <button type="button" onclick="closeLoginModal()" class="w-12 h-12 md:w-9 md:h-9 -mr-1 -mt-1 md:m-0 rounded-2xl md:rounded-lg bg-white/15 md:bg-transparent text-white md:text-slate-400 hover:bg-white/25 md:hover:text-slate-700 md:hover:bg-slate-100 flex items-center justify-center transition cursor-pointer shrink-0 active:scale-95" aria-label="Tutup">
+                    <button type="button" onclick="closeLoginModal()" class="w-11 h-11 md:w-9 md:h-9 -mr-1 -mt-0.5 md:m-0 rounded-2xl md:rounded-lg bg-white/15 md:bg-transparent text-white md:text-slate-400 hover:bg-white/25 md:hover:text-slate-700 md:hover:bg-slate-100 flex items-center justify-center transition cursor-pointer shrink-0 active:scale-95" aria-label="Tutup">
                         <i class="fa-solid fa-xmark text-lg md:text-base"></i>
                     </button>
                 </div>
 
                 <!-- Mobile Hero Copy -->
-                <div class="mt-7 md:hidden">
-                    <h2 class="text-[26px] leading-tight font-extrabold tracking-tight text-white headline-balance">Masuk Pengurus</h2>
-                    <p class="text-sm text-blue-100 mt-1.5 leading-relaxed">Akses cepat kelola warga, iuran, kas, laporan, dan surat pengantar RT 02.</p>
+                <div class="mt-5 md:hidden">
+                    <h2 class="text-[24px] leading-tight font-extrabold tracking-tight text-white headline-balance">Masuk Pengurus</h2>
+                    <p class="text-[13px] text-blue-100 mt-1 leading-relaxed">Kelola data warga, iuran, kas, laporan, dan surat pengantar dengan cepat.</p>
                 </div>
             </div>
 
-            <!-- Form Sheet (Single Column, 64px inputs, comfortable touch targets) -->
-            <div class="flex-1 flex flex-col justify-between px-4 sm:px-6 -mt-7 md:mt-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-6 w-full max-w-[440px] mx-auto">
-                <form onsubmit="handleLogin(event)" class="w-full bg-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-slate-900/5 border border-slate-200/80 md:bg-transparent md:p-0 md:shadow-none md:border-0 space-y-5 md:space-y-4">
+            <!-- Form Sheet (z-10 prevents blue curve from overlapping label!) -->
+            <div class="relative z-10 flex-1 flex flex-col justify-between px-4 sm:px-6 pt-5 md:pt-0 -mt-0 md:mt-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-6 w-full max-w-[440px] mx-auto">
+                <form onsubmit="handleLogin(event)" class="w-full bg-white rounded-3xl p-5 sm:p-6 shadow-md shadow-slate-900/5 border border-slate-200/80 md:bg-transparent md:p-0 md:shadow-none md:border-0 space-y-4 sm:space-y-5 md:space-y-4">
                     <div>
                         <label for="login-username" class="block text-[13px] md:text-xs font-semibold text-slate-700 mb-2 md:mb-1.5">Username / ID Pengurus</label>
                         <div class="relative">
                             <i class="fa-solid fa-user text-slate-400 text-base md:text-xs absolute left-4 md:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                            <input type="text" id="login-username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Masukkan username..." class="w-full h-[64px] md:h-auto pl-12 md:pl-9 pr-4 md:py-2.5 text-base md:text-sm font-medium border border-slate-200 rounded-2xl md:rounded-lg focus:outline-none focus:ring-4 md:focus:ring-2 focus:ring-blue-600/15 focus:border-blue-600 bg-slate-50 md:bg-white text-slate-900 placeholder:text-slate-400 transition">
+                            <input type="text" id="login-username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Masukkan username..." class="w-full h-[62px] md:h-auto pl-12 md:pl-9 pr-4 md:py-2.5 text-base md:text-sm font-medium border border-slate-200 rounded-2xl md:rounded-lg focus:outline-none focus:ring-4 md:focus:ring-2 focus:ring-blue-600/15 focus:border-blue-600 bg-slate-50 md:bg-white text-slate-900 placeholder:text-slate-400 transition">
                         </div>
                     </div>
 
@@ -269,8 +269,8 @@
                         <label for="login-password" class="block text-[13px] md:text-xs font-semibold text-slate-700 mb-2 md:mb-1.5">Kata Sandi</label>
                         <div class="relative">
                             <i class="fa-solid fa-lock text-slate-400 text-base md:text-xs absolute left-4 md:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                            <input type="password" id="login-password" required autocomplete="current-password" enterkeyhint="go" placeholder="Masukkan kata sandi..." class="w-full h-[64px] md:h-auto pl-12 md:pl-9 pr-14 md:pr-10 md:py-2.5 text-base md:text-sm font-medium border border-slate-200 rounded-2xl md:rounded-lg focus:outline-none focus:ring-4 md:focus:ring-2 focus:ring-blue-600/15 focus:border-blue-600 bg-slate-50 md:bg-white text-slate-900 placeholder:text-slate-400 transition">
-                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-[52px] h-[52px] md:w-8 md:h-8 rounded-xl md:rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/50 flex items-center justify-center cursor-pointer active:scale-95 transition" aria-label="Tampilkan atau sembunyikan password">
+                            <input type="password" id="login-password" required autocomplete="current-password" enterkeyhint="go" placeholder="Masukkan kata sandi..." class="w-full h-[62px] md:h-auto pl-12 md:pl-9 pr-14 md:pr-10 md:py-2.5 text-base md:text-sm font-medium border border-slate-200 rounded-2xl md:rounded-lg focus:outline-none focus:ring-4 md:focus:ring-2 focus:ring-blue-600/15 focus:border-blue-600 bg-slate-50 md:bg-white text-slate-900 placeholder:text-slate-400 transition">
+                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-[50px] h-[50px] md:w-8 md:h-8 rounded-xl md:rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/50 flex items-center justify-center cursor-pointer active:scale-95 transition" aria-label="Tampilkan atau sembunyikan password">
                                 <i id="login-eye-icon" class="fa-solid fa-eye text-base md:text-xs"></i>
                             </button>
                         </div>
@@ -281,11 +281,11 @@
                         <span id="login-error-text">Username atau kata sandi salah.</span>
                     </div>
 
-                    <div class="flex flex-col md:flex-row md:items-center md:justify-end gap-2.5 pt-2">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-end gap-2.5 pt-1">
                         <button type="button" onclick="closeLoginModal()" class="hidden md:inline-flex px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-lg transition cursor-pointer whitespace-nowrap">
                             Batal
                         </button>
-                        <button type="submit" id="login-submit-btn" class="w-full md:flex-1 h-[60px] md:h-auto md:py-2.5 px-5 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] disabled:opacity-70 text-white font-bold md:font-semibold text-base md:text-sm rounded-2xl md:rounded-lg shadow-lg shadow-blue-600/25 md:shadow-xs transition flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap">
+                        <button type="submit" id="login-submit-btn" class="w-full md:flex-1 h-[58px] md:h-auto md:py-2.5 px-5 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] disabled:opacity-70 text-white font-bold md:font-semibold text-base md:text-sm rounded-2xl md:rounded-lg shadow-lg shadow-blue-600/25 md:shadow-xs transition flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap">
                             <i id="login-submit-icon" class="fa-solid fa-right-to-bracket text-sm md:text-xs"></i>
                             <span id="login-submit-text">Masuk Pengurus</span>
                         </button>
@@ -293,12 +293,12 @@
                 </form>
 
                 <!-- Mobile Footer Link -->
-                <div class="pt-5 text-center md:hidden space-y-3">
-                    <button type="button" onclick="closeLoginModal()" class="w-full h-[56px] rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm active:scale-[0.98] transition cursor-pointer inline-flex items-center justify-center gap-2 shadow-xs">
+                <div class="pt-4 text-center md:hidden space-y-2.5">
+                    <button type="button" onclick="closeLoginModal()" class="w-full h-[54px] rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm active:scale-[0.98] transition cursor-pointer inline-flex items-center justify-center gap-2 shadow-xs">
                         <i class="fa-solid fa-arrow-left text-xs text-slate-500"></i>
                         <span>Kembali ke Mode Warga</span>
                     </button>
-                    <p class="text-[11px] text-slate-400">Perumahan Graha Gilang Purnama · RT 02 / RW 10</p>
+                    <p data-brand-footer class="text-[11px] text-slate-400">Perumahan Graha Gilang Purnama · RT 02 / RW 10</p>
                 </div>
             </div>
         </div>
@@ -316,12 +316,12 @@
             <!-- Brand Wordmark -->
             <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800/80 shrink-0">
                 <a href="#dashboard" onclick="switchTab('dashboard'); toggleMobileSidebar(false); return false;" class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-teal-600/20 border border-teal-500/30 text-teal-400 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-house-chimney text-sm"></i>
+                    <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                        <img data-brand-logo alt="Logo" class="w-full h-full object-contain rounded-lg">
                     </div>
                     <div class="min-w-0">
-                        <span class="block text-sm font-bold text-white tracking-tight truncate">GGP RT 02 / RW 10</span>
-                        <span class="block text-[11px] text-slate-400 truncate">Kedungrejo · Pakis · Malang</span>
+                        <span data-brand-short class="block text-sm font-bold text-white tracking-tight truncate">GGP RT 02 / RW 10</span>
+                        <span data-brand-subtitle class="block text-[11px] text-slate-400 truncate">Kedungrejo · Pakis · Malang</span>
                     </div>
                 </a>
                 <button type="button" onclick="toggleMobileSidebar(false)" class="w-11 h-11 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center cursor-pointer shrink-0 active:scale-95" aria-label="Tutup Menu">
@@ -376,6 +376,10 @@
                 <button onclick="switchTab('surat')" id="nav-surat" data-perm="surat" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
                     <i class="fa-solid fa-file-signature w-5 text-center shrink-0"></i>
                     <span class="truncate">Surat Pengantar</span>
+                </button>
+                <button onclick="switchTab('identitas')" id="nav-identitas" data-perm="identitas" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-building-user w-5 text-center shrink-0"></i>
+                    <span class="truncate">Identitas Wilayah</span>
                 </button>
                 <button onclick="switchTab('users')" id="nav-users" data-perm="users" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
                     <i class="fa-solid fa-user-shield w-5 text-center shrink-0"></i>
@@ -487,11 +491,11 @@
                 <div class="mobile-hero-blue bg-blue-600 rounded-[28px] p-3.5 space-y-3 shadow-lg shadow-blue-900/15">
                     <!-- Top White Identity Card -->
                     <div class="bg-white rounded-2xl p-3.5 flex items-center gap-3.5 shadow-sm">
-                        <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200/80 p-1.5 flex items-center justify-center shrink-0">
-                            <img src="/icon.svg" alt="GGP RT 02" class="w-full h-full object-contain rounded-xl">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                            <img data-brand-logo alt="Logo" class="w-full h-full object-contain rounded-xl">
                         </div>
                         <div class="min-w-0 flex-1">
-                            <p class="text-[14px] font-extrabold text-slate-900 truncate leading-snug">Graha Gilang Purnama</p>
+                            <p data-brand-name class="text-[14px] font-extrabold text-slate-900 truncate leading-snug">Perumahan Graha Gilang Purnama</p>
                             <p id="m-hero-role" class="text-[12px] font-medium text-slate-500 truncate mt-0.5">Mode Publik Warga</p>
                             <p id="m-hero-name" class="text-[13px] font-bold text-blue-600 truncate">Portal Transparansi RT 02</p>
                             <p id="m-hero-periode" class="text-[11px] text-slate-400 truncate mt-0.5">RT 02 / RW 10 · Kedungrejo</p>
@@ -621,6 +625,12 @@
                                 <i class="fa-solid fa-circle-plus text-[22px]"></i>
                             </span>
                             <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Kas Masuk</span>
+                        </button>
+                        <button type="button" id="m-tile-identitas" onclick="switchTab('identitas')" class="hidden flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-sm shadow-violet-600/25">
+                                <i class="fa-solid fa-building-user text-[22px]"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Identitas</span>
                         </button>
                         <button type="button" id="m-tile-auth" onclick="handleDrawerAuthAction()" class="flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-slate-800 text-white flex items-center justify-center shadow-sm shadow-slate-800/20">
@@ -2069,6 +2079,110 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             TAB 9: IDENTITAS WILAYAH (PERUM / KAMPUNG, BLOK, LOGO)
+        =========================================== -->
+        <section id="tab-identitas" class="tab-content hidden space-y-5">
+            <div class="bg-white rounded-2xl sm:rounded-xl p-5 sm:p-6 border border-slate-200 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Identitas Wilayah &amp; Aplikasi</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Atur nama perumahan atau kampung, alamat lengkap, daftar blok yang ada, serta logo aplikasi.</p>
+                    </div>
+                    <div class="flex items-center gap-2 self-start sm:self-center">
+                        <button type="button" onclick="resetIdentitasToDefault()" class="px-3.5 h-10 rounded-xl sm:rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer active:scale-95 transition whitespace-nowrap">
+                            Reset Default
+                        </button>
+                        <button type="button" onclick="saveIdentitasForm()" id="btn-save-identitas-top" class="px-4 h-10 rounded-xl sm:rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold cursor-pointer active:scale-95 transition inline-flex items-center gap-2 whitespace-nowrap shadow-xs">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Simpan Identitas</span>
+                        </button>
+                    </div>
+                </div>
+
+                <form id="form-identitas" onsubmit="saveIdentitasForm(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Kolom Logo -->
+                    <div class="lg:col-span-1 space-y-4">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center space-y-4">
+                            <div class="w-28 h-28 rounded-3xl bg-white border border-slate-200 shadow-xs p-2.5 flex items-center justify-center overflow-hidden">
+                                <img id="identitas-logo-preview" alt="Preview Logo" class="w-full h-full object-contain rounded-2xl">
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Logo Perumahan / Kampung</h3>
+                                <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">PNG/JPG/SVG. Otomatis diperkecil agar cepat dimuat &amp; tersimpan langsung di Supabase.</p>
+                            </div>
+                            <div class="w-full flex flex-col gap-2">
+                                <label class="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span>Upload Logo Baru</span>
+                                    <input type="file" id="identitas-logo-input" accept="image/*" onchange="handleIdentitasLogoUpload(event)" class="hidden">
+                                </label>
+                                <button type="button" onclick="clearCustomIdentitasLogo()" class="w-full h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer active:scale-[0.98] transition">
+                                    Gunakan Logo Bawaan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Form Detail & Blok -->
+                    <div class="lg:col-span-2 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="id-nama-perum" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Perumahan / Kampung *</label>
+                                <input type="text" id="id-nama-perum" required placeholder="Contoh: Perumahan Graha Gilang Purnama atau Kampung Sukamaju" class="w-full h-12 sm:h-11 px-3.5 text-base sm:text-sm border border-slate-200 rounded-xl sm:rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
+                            </div>
+                            <div>
+                                <label for="id-nama-singkat" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Singkat (Header / Login) *</label>
+                                <input type="text" id="id-nama-singkat" required placeholder="Contoh: GGP RT 02 / RW 10" class="w-full h-12 sm:h-11 px-3.5 text-base sm:text-sm border border-slate-200 rounded-xl sm:rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="id-nomor-rt" class="block text-xs font-semibold text-slate-700 mb-1.5">Nomor RT</label>
+                                    <input type="text" id="id-nomor-rt" placeholder="RT 02" class="w-full h-12 sm:h-11 px-3 text-base sm:text-sm border border-slate-200 rounded-xl sm:rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
+                                </div>
+                                <div>
+                                    <label for="id-nomor-rw" class="block text-xs font-semibold text-slate-700 mb-1.5">Nomor RW</label>
+                                    <input type="text" id="id-nomor-rw" placeholder="RW 10" class="w-full h-12 sm:h-11 px-3 text-base sm:text-sm border border-slate-200 rounded-xl sm:rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="id-subtitle" class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Singkat (Subjudul HP &amp; Sidebar)</label>
+                                <input type="text" id="id-subtitle" placeholder="Contoh: Kedungrejo · Pakis · Malang" class="w-full h-12 sm:h-11 px-3.5 text-base sm:text-sm border border-slate-200 rounded-xl sm:rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="id-alamat-lengkap" class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Lengkap (Kop Laporan &amp; Surat)</label>
+                                <textarea id="id-alamat-lengkap" rows="2" placeholder="Dsn. Baran Genitri, Desa Kedungrejo, Kec. Pakis, Kab. Malang, Jawa Timur 65154" class="w-full p-3.5 text-base sm:text-sm border border-slate-200 rounded-xl sm:rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Pengaturan Daftar Blok / RT yang Ada -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3.5">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Daftar Blok / RT yang Ada</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Tambahkan semua blok, gang, atau RT yang ada di lingkungan Anda (mis. Blok A, Blok B, Blok C, RT 01).</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <input type="text" id="id-blok-new-input" onkeydown="if(event.key==='Enter'){event.preventDefault();addIdentitasBlok();}" placeholder="Contoh: Blok A, Gang Mawar, RT 01..." class="flex-1 min-w-0 h-11 px-3.5 text-base sm:text-sm border border-slate-200 rounded-xl sm:rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
+                                <button type="button" onclick="addIdentitasBlok()" class="px-4 h-11 rounded-xl sm:rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer active:scale-95 transition shrink-0">
+                                    <i class="fa-solid fa-plus mr-1"></i> Tambah
+                                </button>
+                            </div>
+                            <div id="id-blok-chip-list" class="flex flex-wrap gap-2">
+                                <!-- Chips rendered by JS -->
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-1">
+                            <button type="submit" class="w-full sm:w-auto px-6 h-12 rounded-xl sm:rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition cursor-pointer active:scale-[0.98] inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Simpan &amp; Sinkron Identitas ke Supabase</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
     </main>
 
         <!-- MOBILE THUMB-ZONE BOTTOM NAVIGATION BAR (NATIVE APK STYLE) -->
@@ -3504,6 +3618,22 @@ end $$;</pre>
             { id: 'u_admin', fullname: 'Admin Utama RT 02', username: 'admin', password: '1234', role: 'Admin Utama', permissions: [...ROLE_DEFAULT_PERMISSIONS['Admin Utama']] }
         ];
 
+        const DEFAULT_LOGO_DATA_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e40af'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M26 62 L64 28 L102 62' fill='none' stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M38 56 V96 A4 4 0 0 0 42 100 H86 A4 4 0 0 0 90 96 V56' fill='%23ffffff'/%3E%3Crect x='54' y='72' width='20' height='28' rx='4' fill='%231d4ed8'/%3E%3Crect x='74' y='34' width='12' height='18' rx='2' fill='%2393c5fd'/%3E%3C/svg%3E";
+        const SUPABASE_IDENTITAS_DOC_ID = 'app_identitas';
+        const DEFAULT_IDENTITAS_CONFIG = {
+            namaPerum: 'Perumahan Graha Gilang Purnama',
+            namaSingkat: 'GGP RT 02 / RW 10',
+            nomorRT: 'RT 02',
+            nomorRW: 'RW 10',
+            subtitle: 'Kedungrejo · Pakis · Malang',
+            alamatLengkap: 'Dsn. Baran Genitri, Desa Kedungrejo, Kec. Pakis, Kab. Malang, Jawa Timur 65154',
+            daftarBlok: ['Blok B', 'Blok C'],
+            logoDataUrl: ''
+        };
+        let identitasConfig = JSON.parse(JSON.stringify(DEFAULT_IDENTITAS_CONFIG));
+        let identitasDraftBloks = [...DEFAULT_IDENTITAS_CONFIG.daftarBlok];
+        let identitasDraftLogo = '';
+
         // Struktur kosong awal — semua data diisi ulang langsung ke Supabase
         const DEFAULT_PENGURUS_RW = {
             nomorRW: 'RW 10',
@@ -4461,7 +4591,18 @@ end $$;</pre>
 
                     if (autoPull) {
                         applyNormalizedTablesToState(multiRes.dataMap);
+                        try {
+                            const { data: idRow } = await supabaseClient
+                                .from(SUPABASE_TABLE_NAME)
+                                .select('payload')
+                                .eq('id', SUPABASE_IDENTITAS_DOC_ID)
+                                .maybeSingle();
+                            if (idRow && idRow.payload && idRow.payload.identitas) {
+                                applyIdentitasPayload(idRow.payload.identitas);
+                            }
+                        } catch (_) {}
                         lastSupabasePullAt = Date.now();
+                        applyIdentitasToUI();
                         applyAuthStateUI({ skipRender: true });
                         refreshAllUI();
                         const sbModal = document.getElementById('modal-supabase');
@@ -4521,7 +4662,9 @@ end $$;</pre>
             if (Array.isArray(payload.pawPengurusList)) pawPengurusList = payload.pawPengurusList;
             if (Array.isArray(payload.userAccounts) && payload.userAccounts.length > 0) userAccounts = payload.userAccounts;
             if (Array.isArray(payload.suratLogList)) suratLogList = payload.suratLogList;
+            if (payload.identitas) applyIdentitasPayload(payload.identitas);
 
+            applyIdentitasToUI();
             persistLocalCacheOnly();
         }
 
@@ -4547,7 +4690,8 @@ end $$;</pre>
                         riwayatPengurusList,
                         pawPengurusList,
                         userAccounts,
-                        suratLogList
+                        suratLogList,
+                        identitas: identitasConfig
                     };
                     await supabaseClient.from(SUPABASE_TABLE_NAME).upsert({
                         id: SUPABASE_DOC_ID,
@@ -4862,6 +5006,13 @@ end $$;</pre>
             if (!currentUser) {
                 return PUBLIC_ALLOWED_TABS.includes(permKey);
             }
+            if (permKey === 'identitas') {
+                return Array.isArray(currentUser.permissions) && (
+                    currentUser.permissions.includes('identitas') ||
+                    currentUser.permissions.includes('users') ||
+                    currentUser.role === 'Admin Utama'
+                );
+            }
             return Array.isArray(currentUser.permissions) && currentUser.permissions.includes(permKey);
         }
 
@@ -4972,6 +5123,7 @@ end $$;</pre>
 
             toggleEl('m-tile-surat', isLoggedIn && hasPermission('surat'), 'flex');
             toggleEl('m-tile-masuk', canKeuangan, 'flex');
+            toggleEl('m-tile-identitas', isLoggedIn && hasPermission('identitas'), 'flex');
             const mTileAuthIcon = document.getElementById('m-tile-auth-icon');
             const mTileAuthLabel = document.getElementById('m-tile-auth-label');
             if (mTileAuthIcon && mTileAuthLabel) {
@@ -5014,6 +5166,7 @@ end $$;</pre>
             pengurus: 'Pengurus RT',
             laporan: 'Laporan RT',
             surat: 'Surat Pengantar',
+            identitas: 'Identitas',
             users: 'Pengaturan Role'
         };
 
@@ -5055,6 +5208,8 @@ end $$;</pre>
                 generateNextNomorSurat(false);
                 renderSuratLogList();
                 updateSuratPreview();
+            } else if (tabName === 'identitas') {
+                renderIdentitasForm();
             } else if (tabName === 'users') {
                 renderUsersTable();
             }
@@ -5160,8 +5315,212 @@ end $$;</pre>
 
         const DEFAULT_BLOK_LIST = ['Blok B', 'Blok C'];
 
+        function getActiveLogoSrc() {
+            return (identitasConfig && identitasConfig.logoDataUrl) ? identitasConfig.logoDataUrl : DEFAULT_LOGO_DATA_URI;
+        }
+
+        function applyIdentitasPayload(raw) {
+            if (!raw || typeof raw !== 'object') return;
+            identitasConfig = {
+                namaPerum: (raw.namaPerum || DEFAULT_IDENTITAS_CONFIG.namaPerum).trim(),
+                namaSingkat: (raw.namaSingkat || DEFAULT_IDENTITAS_CONFIG.namaSingkat).trim(),
+                nomorRT: (raw.nomorRT || DEFAULT_IDENTITAS_CONFIG.nomorRT).trim(),
+                nomorRW: (raw.nomorRW || DEFAULT_IDENTITAS_CONFIG.nomorRW).trim(),
+                subtitle: (raw.subtitle || DEFAULT_IDENTITAS_CONFIG.subtitle).trim(),
+                alamatLengkap: (raw.alamatLengkap || DEFAULT_IDENTITAS_CONFIG.alamatLengkap).trim(),
+                daftarBlok: Array.isArray(raw.daftarBlok) && raw.daftarBlok.length > 0
+                    ? [...new Set(raw.daftarBlok.map(b => String(b || '').trim()).filter(Boolean))]
+                    : [...DEFAULT_BLOK_LIST],
+                logoDataUrl: typeof raw.logoDataUrl === 'string' ? raw.logoDataUrl : ''
+            };
+        }
+
+        function applyIdentitasToUI() {
+            const logoSrc = getActiveLogoSrc();
+            document.querySelectorAll('img[data-brand-logo]').forEach(img => {
+                img.src = logoSrc;
+            });
+            document.querySelectorAll('[data-brand-name]').forEach(el => {
+                el.textContent = identitasConfig.namaPerum || DEFAULT_IDENTITAS_CONFIG.namaPerum;
+            });
+            document.querySelectorAll('[data-brand-short]').forEach(el => {
+                el.textContent = identitasConfig.namaSingkat || DEFAULT_IDENTITAS_CONFIG.namaSingkat;
+            });
+            document.querySelectorAll('[data-brand-subtitle]').forEach(el => {
+                el.textContent = identitasConfig.subtitle || DEFAULT_IDENTITAS_CONFIG.subtitle;
+            });
+            document.querySelectorAll('[data-brand-portal-label]').forEach(el => {
+                el.textContent = `Portal Pengurus ${identitasConfig.nomorRT || 'RT 02'} · ${identitasConfig.nomorRW || 'RW 10'}`;
+            });
+            document.querySelectorAll('[data-brand-footer]').forEach(el => {
+                el.textContent = `${identitasConfig.namaPerum} · ${identitasConfig.nomorRT || 'RT 02'} / ${identitasConfig.nomorRW || 'RW 10'}`;
+            });
+            if (identitasConfig.namaSingkat || identitasConfig.namaPerum) {
+                document.title = `${identitasConfig.namaSingkat} — ${identitasConfig.namaPerum}`;
+            }
+            const pageSubEl = document.getElementById('header-page-subtitle');
+            if (pageSubEl) {
+                pageSubEl.textContent = `${TAB_TITLES[activeTab] || 'Utama'} · ${identitasConfig.nomorRT || 'RT 02'} / ${identitasConfig.nomorRW || 'RW 10'}`;
+            }
+        }
+
+        function renderIdentitasBlokChips() {
+            const listEl = document.getElementById('id-blok-chip-list');
+            if (!listEl) return;
+            listEl.innerHTML = identitasDraftBloks.map((blok, idx) => {
+                const countWarga = wargaList.filter(w => w.blok === blok).length;
+                return `
+                    <span class="inline-flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-800 shadow-xs">
+                        <span>${escapeHTML(blok)}${countWarga > 0 ? ` <span class="text-slate-400 font-normal">(${countWarga})</span>` : ''}</span>
+                        <button type="button" onclick="removeIdentitasBlok(${idx})" class="w-5 h-5 rounded-full hover:bg-rose-100 text-slate-400 hover:text-rose-600 flex items-center justify-center cursor-pointer transition" title="Hapus Blok">
+                            <i class="fa-solid fa-xmark text-[10px]"></i>
+                        </button>
+                    </span>
+                `;
+            }).join('');
+        }
+
+        function renderIdentitasForm() {
+            identitasDraftBloks = [...getAvailableBlokList()];
+            identitasDraftLogo = identitasConfig.logoDataUrl || '';
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setVal('id-nama-perum', identitasConfig.namaPerum);
+            setVal('id-nama-singkat', identitasConfig.namaSingkat);
+            setVal('id-nomor-rt', identitasConfig.nomorRT);
+            setVal('id-nomor-rw', identitasConfig.nomorRW);
+            setVal('id-subtitle', identitasConfig.subtitle);
+            setVal('id-alamat-lengkap', identitasConfig.alamatLengkap);
+            const prevImg = document.getElementById('identitas-logo-preview');
+            if (prevImg) prevImg.src = identitasDraftLogo || DEFAULT_LOGO_DATA_URI;
+            renderIdentitasBlokChips();
+        }
+
+        function addIdentitasBlok() {
+            const input = document.getElementById('id-blok-new-input');
+            const val = (input?.value || '').trim();
+            if (!val) {
+                showToast('Ketik nama blok atau RT terlebih dahulu.', 'error');
+                input?.focus();
+                return;
+            }
+            if (identitasDraftBloks.some(b => b.toLowerCase() === val.toLowerCase())) {
+                showToast('Blok tersebut sudah ada dalam daftar.', 'error');
+                return;
+            }
+            identitasDraftBloks.push(val);
+            if (input) input.value = '';
+            renderIdentitasBlokChips();
+        }
+
+        function removeIdentitasBlok(idx) {
+            if (identitasDraftBloks.length <= 1) {
+                showToast('Minimal harus ada 1 blok terdaftar.', 'error');
+                return;
+            }
+            const target = identitasDraftBloks[idx];
+            identitasDraftBloks.splice(idx, 1);
+            renderIdentitasBlokChips();
+            const countWarga = wargaList.filter(w => w.blok === target).length;
+            if (countWarga > 0) {
+                showToast(`Catatan: ${countWarga} warga masih memakai ${target}, blok tetap muncul sampai data warganya diubah.`);
+            }
+        }
+
+        function handleIdentitasLogoUpload(e) {
+            const file = e.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxSize = 256;
+                    let { width, height } = img;
+                    if (width > maxSize || height > maxSize) {
+                        const scale = maxSize / Math.max(width, height);
+                        width = Math.round(width * scale);
+                        height = Math.round(height * scale);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    identitasDraftLogo = canvas.toDataURL('image/png');
+                    const prevImg = document.getElementById('identitas-logo-preview');
+                    if (prevImg) prevImg.src = identitasDraftLogo;
+                    showToast('Logo berhasil dimuat. Klik Simpan Identitas untuk menyimpan.');
+                };
+                img.onerror = () => showToast('File gambar tidak valid.', 'error');
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearCustomIdentitasLogo() {
+            identitasDraftLogo = '';
+            const input = document.getElementById('identitas-logo-input');
+            if (input) input.value = '';
+            const prevImg = document.getElementById('identitas-logo-preview');
+            if (prevImg) prevImg.src = DEFAULT_LOGO_DATA_URI;
+            showToast('Logo dikembalikan ke bawaan. Klik Simpan Identitas.');
+        }
+
+        function resetIdentitasToDefault() {
+            identitasConfig = JSON.parse(JSON.stringify(DEFAULT_IDENTITAS_CONFIG));
+            renderIdentitasForm();
+            applyIdentitasToUI();
+            syncBlokUIControls();
+            showToast('Form identitas direset ke default. Klik Simpan untuk menyinkronkan ke Supabase.');
+        }
+
+        async function saveIdentitasForm(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const namaPerum = (document.getElementById('id-nama-perum')?.value || '').trim();
+            const namaSingkat = (document.getElementById('id-nama-singkat')?.value || '').trim();
+            if (!namaPerum || !namaSingkat) {
+                showToast('Nama Perumahan/Kampung dan Nama Singkat wajib diisi.', 'error');
+                return;
+            }
+            identitasConfig = {
+                namaPerum,
+                namaSingkat,
+                nomorRT: (document.getElementById('id-nomor-rt')?.value || 'RT 02').trim(),
+                nomorRW: (document.getElementById('id-nomor-rw')?.value || 'RW 10').trim(),
+                subtitle: (document.getElementById('id-subtitle')?.value || '').trim(),
+                alamatLengkap: (document.getElementById('id-alamat-lengkap')?.value || '').trim(),
+                daftarBlok: identitasDraftBloks.length > 0 ? [...identitasDraftBloks] : [...DEFAULT_BLOK_LIST],
+                logoDataUrl: identitasDraftLogo || ''
+            };
+
+            applyIdentitasToUI();
+            syncBlokUIControls();
+            refreshAllUI();
+
+            if (isSupabaseConnected && supabaseClient) {
+                try {
+                    const { error } = await supabaseClient.from(SUPABASE_TABLE_NAME).upsert({
+                        id: SUPABASE_IDENTITAS_DOC_ID,
+                        payload: { identitas: identitasConfig },
+                        updated_at: new Date().toISOString()
+                    }, { onConflict: 'id' });
+                    if (error) {
+                        showToast(`Identitas diterapkan lokal, gagal simpan Supabase: ${error.message}`, 'error');
+                        return;
+                    }
+                    showToast('Identitas wilayah & logo berhasil disimpan ke Supabase!');
+                } catch (err) {
+                    showToast('Gagal menyimpan identitas ke Supabase.', 'error');
+                }
+            } else {
+                showToast('Identitas diterapkan. Hubungkan Supabase agar tersimpan permanen di semua perangkat.');
+            }
+        }
+
         function getAvailableBlokList() {
-            const set = new Set(DEFAULT_BLOK_LIST);
+            const configured = Array.isArray(identitasConfig?.daftarBlok) && identitasConfig.daftarBlok.length > 0
+                ? identitasConfig.daftarBlok
+                : DEFAULT_BLOK_LIST;
+            const set = new Set(configured);
             wargaList.forEach(w => {
                 const b = (w.blok || '').trim();
                 if (b) set.add(b);
@@ -9225,6 +9584,7 @@ end $$;</pre>
         // Initialize Application on Load (Frame-1 instant render + background Supabase auto-connect)
         window.addEventListener('DOMContentLoaded', () => {
             loadData();
+            applyIdentitasToUI();
             applyAuthStateUI({ skipRender: true });
             refreshAllUI();
             updatePWAInstallButtonVisibility();
