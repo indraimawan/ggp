@@ -258,11 +258,12 @@
             <div class="relative z-10 flex-1 flex flex-col justify-between px-4 sm:px-6 pt-5 md:pt-0 -mt-0 md:mt-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-6 w-full max-w-[440px] mx-auto">
                 <form onsubmit="handleLogin(event)" class="w-full bg-white rounded-3xl p-5 sm:p-6 shadow-md shadow-slate-900/5 border border-slate-200/80 md:bg-transparent md:p-0 md:shadow-none md:border-0 space-y-4 sm:space-y-5 md:space-y-4">
                     <div>
-                        <label for="login-username" class="block text-[13px] md:text-xs font-semibold text-slate-700 mb-2 md:mb-1.5">Username / ID Pengurus</label>
+                        <label for="login-username" class="block text-[13px] md:text-xs font-semibold text-slate-700 mb-2 md:mb-1.5">Username Pengurus / No. Blok Warga</label>
                         <div class="relative">
                             <i class="fa-solid fa-user text-slate-400 text-base md:text-xs absolute left-4 md:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                            <input type="text" id="login-username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Masukkan username..." class="w-full h-[62px] md:h-auto pl-12 md:pl-9 pr-4 md:py-2.5 text-base md:text-sm font-medium border border-slate-200 rounded-2xl md:rounded-lg focus:outline-none focus:ring-4 md:focus:ring-2 focus:ring-blue-600/15 focus:border-blue-600 bg-slate-50 md:bg-white text-slate-900 placeholder:text-slate-400 transition">
+                            <input type="text" id="login-username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Username atau no. blok (cth: c12a)" class="w-full h-[62px] md:h-auto pl-12 md:pl-9 pr-4 md:py-2.5 text-base md:text-sm font-medium border border-slate-200 rounded-2xl md:rounded-lg focus:outline-none focus:ring-4 md:focus:ring-2 focus:ring-blue-600/15 focus:border-blue-600 bg-slate-50 md:bg-white text-slate-900 placeholder:text-slate-400 transition">
                         </div>
+                        <p class="text-[11px] text-slate-500 mt-1.5">Warga: gunakan nomor blok tanpa spasi (cth: <span class="font-mono font-semibold text-slate-700">c12a</span>) · sandi awal <span class="font-mono font-semibold text-slate-700">1234</span>.</p>
                     </div>
 
                     <div>
@@ -393,6 +394,10 @@
                 <button onclick="switchTab('users')" id="nav-users" data-perm="users" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
                     <i class="fa-solid fa-user-shield w-5 text-center shrink-0"></i>
                     <span class="truncate">Pengaturan Role</span>
+                </button>
+                <button onclick="switchTab('warga_portal')" id="nav-warga-portal" data-perm="warga_portal" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-id-card w-5 text-center shrink-0"></i>
+                    <span class="truncate">Profil Saya</span>
                 </button>
             </nav>
 
@@ -634,6 +639,12 @@
                                 <i class="fa-solid fa-hands-praying text-[22px]"></i>
                             </span>
                             <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Tahlil</span>
+                        </button>
+                        <button type="button" id="m-tile-warga-portal" data-perm="warga_portal" onclick="switchTab('warga_portal')" class="hidden flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
+                            <span class="w-14 h-14 rounded-2xl bg-cyan-700 text-white flex items-center justify-center shadow-sm shadow-cyan-700/25">
+                                <i class="fa-solid fa-id-card text-[22px]"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Profil Saya</span>
                         </button>
                         <button type="button" id="m-tile-surat" onclick="switchTab('surat')" class="hidden flex-col items-center gap-2 cursor-pointer active:scale-95 transition">
                             <span class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/25">
@@ -896,6 +907,11 @@
                         <span>Riwayat Warga (Pendatang & Keluar)</span>
                         <span id="badge-count-warga-riwayat" class="text-xs font-mono tabular-nums opacity-80">0</span>
                     </button>
+                    <button onclick="switchWargaSubTab('dokumen')" id="warga-subbtn-dokumen" class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-folder-open text-xs"></i>
+                        <span>Rekap Dokumen (KTP/KK/KIA)</span>
+                        <span id="badge-count-warga-dokumen" class="text-xs font-mono tabular-nums opacity-80">0</span>
+                    </button>
                 </div>
 
                 <!-- PANEL A: WARGA AKTIF -->
@@ -1002,6 +1018,71 @@
                         </table>
                     </div>
                     <div id="pagination-riwayatWarga" class="mt-3"></div>
+                </div>
+
+                <!-- PANEL C: REKAP DOKUMEN PRIBADI & KELUARGA (HANYA ADMIN & PENGURUS) -->
+                <div id="warga-panel-dokumen" class="hidden space-y-4">
+                    <div class="px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-start gap-2.5">
+                        <i class="fa-solid fa-lock text-blue-600 mt-0.5 shrink-0"></i>
+                        <span><strong>Data Pribadi &amp; Terlindungi:</strong> Status pernikahan, data istri/anak, tanggal lahir, serta berkas KTP, KK, dan KIA Anak bersifat tidak wajib dan <strong>tidak ditampilkan di halaman publik</strong>. Hanya dapat dilihat oleh Admin, Pengurus, dan warga yang bersangkutan.</span>
+                    </div>
+
+                    <!-- KPI Rekap Pengumpulan Dokumen -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-medium text-slate-500 block">Total KK</span>
+                            <strong id="dok-stat-total" class="text-xl font-bold text-slate-900 tabular-nums mt-0.5 block">0 KK</strong>
+                            <span id="dok-stat-lengkap-sub" class="text-[11px] text-slate-500">0 sudah upload dokumen</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                            <span class="text-xs font-medium text-emerald-800 block">Sudah Upload KTP</span>
+                            <strong id="dok-stat-ktp" class="text-xl font-bold text-emerald-900 tabular-nums mt-0.5 block">0 KK</strong>
+                            <span id="dok-stat-ktp-belum" class="text-[11px] text-emerald-700">0 belum upload</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+                            <span class="text-xs font-medium text-teal-800 block">Sudah Upload KK</span>
+                            <strong id="dok-stat-kk" class="text-xl font-bold text-teal-900 tabular-nums mt-0.5 block">0 KK</strong>
+                            <span id="dok-stat-kk-belum" class="text-[11px] text-teal-700">0 belum upload</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
+                            <span class="text-xs font-medium text-indigo-800 block">Sudah Upload KIA</span>
+                            <strong id="dok-stat-kia" class="text-xl font-bold text-indigo-900 tabular-nums mt-0.5 block">0 KK</strong>
+                            <span id="dok-stat-kia-sub" class="text-[11px] text-indigo-700">0 anak tercatat</span>
+                        </div>
+                    </div>
+
+                    <!-- Filter Rekap Dokumen -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-lg self-start">
+                            <button type="button" onclick="filterDokumenWarga('SEMUA')" id="btn-dok-SEMUA" class="dok-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs cursor-pointer whitespace-nowrap">Semua</button>
+                            <button type="button" onclick="filterDokumenWarga('LENGKAP')" id="btn-dok-LENGKAP" class="dok-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Sudah Upload</button>
+                            <button type="button" onclick="filterDokumenWarga('BELUM')" id="btn-dok-BELUM" class="dok-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Belum Upload</button>
+                        </div>
+                        <div class="relative w-full sm:w-72">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="search-dokumen-warga" oninput="renderDokumenWargaTable()" placeholder="Cari nama KK, blok, istri, atau anak..." class="w-full pl-9 pr-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 bg-white">
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                                    <th class="py-3 px-4 whitespace-nowrap">Blok / No</th>
+                                    <th class="py-3 px-4">Kepala Keluarga &amp; Akun</th>
+                                    <th class="py-3 px-4 whitespace-nowrap">Status Nikah</th>
+                                    <th class="py-3 px-4">Istri &amp; Anak</th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap">KTP</th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap">KK</th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap">KIA</th>
+                                    <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dokumen-warga-table-body" class="divide-y divide-slate-100 text-sm">
+                                <!-- Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1242,38 +1323,19 @@
                 </div>
             </div>
 
-            <!-- Riwayat Pergantian Pengurus Tengah Jalan (PAW / Berhenti) -->
+            <!-- Riwayat Pengurus (Terpadu — tanpa coret & auto Periode 1, 2, dst.) -->
             <div class="bg-white rounded-xl p-5 sm:p-6 border border-slate-200">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
                     <div>
                         <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-user-clock text-rose-600"></i> Riwayat Pengurus Berhenti / PAW
+                            <i class="fa-solid fa-clock-rotate-left text-teal-700"></i> Riwayat Pengurus
                         </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Catatan resmi pengurus yang mengundurkan diri, pindah domisili, atau diganti di tengah masa bakti.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Catatan nama pengurus sebelumnya, tanggal berhenti, alasan (termasuk Habis Periode), serta penggantinya.</p>
                     </div>
-                    <span id="pengurus-paw-count" class="text-xs font-semibold text-rose-700 tabular-nums self-start sm:self-center">0 Catatan</span>
+                    <span id="pengurus-paw-count" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold tabular-nums self-start sm:self-center">0 Catatan</span>
                 </div>
 
-                <div id="pengurus-paw-list" class="space-y-2.5">
-                    <!-- Rendered dynamically by JS -->
-                </div>
-            </div>
-
-            <!-- Riwayat Kepengurusan Periode Sebelumnya -->
-            <div class="bg-white rounded-xl p-5 sm:p-6 border border-slate-200">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
-                    <div>
-                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-clock-rotate-left text-amber-600"></i> Arsip Kepengurusan Periode Terdahulu
-                        </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Arsip dokumentasi pengurus RT 02 Graha Gilang Purnama Kedungrejo dari masa bakti sebelumnya.</p>
-                    </div>
-                    <button id="btn-catat-riwayat-lama" onclick="openRiwayatManualModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition inline-flex items-center gap-2 whitespace-nowrap self-start sm:self-center cursor-pointer">
-                        <i class="fa-solid fa-folder-plus"></i> Catat Riwayat Periode Lama
-                    </button>
-                </div>
-
-                <div id="pengurus-riwayat-list" class="space-y-4">
+                <div id="pengurus-paw-list" class="space-y-3">
                     <!-- Rendered dynamically by JS -->
                 </div>
             </div>
@@ -2188,8 +2250,11 @@
                         <!-- Pemilihan Blok Wilayah RT Ini -->
                         <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3.5">
                             <div>
-                                <h3 class="text-sm font-bold text-slate-900">Pilih Blok Wilayah <span id="id-blok-rt-label" class="text-blue-700">RT 02</span></h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Centang blok mana saja yang termasuk wilayah RT ini (contoh: RT 02 → Blok B &amp; Blok C). Tambahkan blok baru jika belum tersedia.</p>
+                                <h3 class="text-sm font-bold text-slate-900">Setting Wilayah &amp; Blok <span id="id-blok-rt-label" class="text-blue-700">RT 02</span></h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Pilih RT yang ingin diatur lalu centang blok yang masuk ke area RT tersebut (misal: RT 01 → Blok A &amp; D; RT 02 → Blok B &amp; C; RT 03 → Blok D &amp; E; RT 04 → Blok F &amp; G; RT 05 → Blok H–L).</p>
+                            </div>
+                            <div id="id-rt-selector-pills" class="hidden flex-wrap gap-1.5 pb-2 border-b border-slate-200/80">
+                                <!-- RT quick switch pills rendered by JS for Super Admin -->
                             </div>
                             <div id="id-blok-master-picker" class="flex flex-wrap gap-2">
                                 <!-- Checkbox pills rendered by JS -->
@@ -2649,6 +2714,135 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             TAB 11: PORTAL PROFIL SAYA (KHUSUS WARGA LOGIN)
+        =========================================== -->
+        <section id="tab-warga-portal" class="tab-content hidden space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-cyan-50 border border-cyan-200 text-cyan-800 text-[11px] font-semibold">
+                            <i class="fa-solid fa-lock text-[10px]"></i> Data Pribadi (Tidak Ditampilkan Publik)
+                        </div>
+                        <h2 id="wp-heading-nama" class="text-lg font-bold text-slate-900 mt-1.5">Profil Keluarga Saya</h2>
+                        <p id="wp-subheading-unit" class="text-xs text-slate-500 mt-0.5">-</p>
+                    </div>
+                    <button type="button" onclick="saveWargaPortalProfile()" class="px-5 h-11 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold cursor-pointer active:scale-95 transition inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-xs">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Simpan Perubahan</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Kolom 1: Data Kepala Keluarga & Istri -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3.5">
+                            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-user text-teal-700"></i> Data Kepala Keluarga &amp; Status</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Lahir KK</label>
+                                    <input type="date" id="wp-tgl-lahir-kk" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP / WhatsApp</label>
+                                    <input type="tel" id="wp-hp" placeholder="0812xxxxxxxx" class="w-full h-10 text-sm font-mono border border-slate-200 rounded-lg px-3 bg-white">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Status Pernikahan (Pribadi)</label>
+                                <select id="wp-status-nikah" onchange="toggleSpouseFieldVisibility('wp')" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-medium">
+                                    <option value="">-- Pilih Status --</option>
+                                    <option value="Menikah">Menikah</option>
+                                    <option value="Belum Menikah">Belum Menikah</option>
+                                    <option value="Cerai Hidup">Cerai Hidup</option>
+                                    <option value="Cerai Mati">Cerai Mati</option>
+                                </select>
+                            </div>
+                            <div id="wp-spouse-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/80">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Istri / Pasangan</label>
+                                    <input type="text" id="wp-nama-istri" placeholder="Nama lengkap istri" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Lahir Istri</label>
+                                    <input type="date" id="wp-tgl-lahir-istri" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Anak + Upload KIA -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-children text-indigo-600"></i> Data Anak &amp; KIA</h3>
+                                <button type="button" onclick="addChildRow('wp')" class="px-3 h-8 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1 whitespace-nowrap">
+                                    <i class="fa-solid fa-plus"></i> Tambah Anak
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Isi nama, tanggal lahir anak, dan unggah foto KIA jika ada (opsional).</p>
+                            <div id="wp-anak-list" class="space-y-2.5">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom 2: Upload Dokumen Pribadi & Ubah Sandi -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-file-shield text-emerald-700"></i> Upload Berkas (Opsional)</h3>
+                            <p class="text-[11px] text-slate-500">Foto otomatis dikompres agar ringan. Hanya dapat dilihat oleh Anda, Admin, dan Pengurus RT.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-slate-800">Foto KTP</span>
+                                        <span id="wp-ktp-status" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">Belum</span>
+                                    </div>
+                                    <div id="wp-ktp-preview" class="h-28 rounded-lg bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center overflow-hidden text-slate-400 text-xs">
+                                        <span>Belum ada foto</span>
+                                    </div>
+                                    <div class="flex gap-1.5">
+                                        <label class="flex-1 h-9 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                                            <i class="fa-solid fa-upload"></i> Upload KTP
+                                            <input type="file" accept="image/*" class="hidden" onchange="handlePrivateDocUpload(event, 'wp', 'ktp')">
+                                        </label>
+                                        <button type="button" id="wp-ktp-clear" onclick="clearPrivateDoc('wp', 'ktp')" class="hidden w-9 h-9 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 items-center justify-center cursor-pointer" title="Hapus KTP">
+                                            <i class="fa-solid fa-trash-can text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-slate-800">Foto KK</span>
+                                        <span id="wp-kk-status" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">Belum</span>
+                                    </div>
+                                    <div id="wp-kk-preview" class="h-28 rounded-lg bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center overflow-hidden text-slate-400 text-xs">
+                                        <span>Belum ada foto</span>
+                                    </div>
+                                    <div class="flex gap-1.5">
+                                        <label class="flex-1 h-9 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                                            <i class="fa-solid fa-upload"></i> Upload KK
+                                            <input type="file" accept="image/*" class="hidden" onchange="handlePrivateDocUpload(event, 'wp', 'kk')">
+                                        </label>
+                                        <button type="button" id="wp-kk-clear" onclick="clearPrivateDoc('wp', 'kk')" class="hidden w-9 h-9 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 items-center justify-center cursor-pointer" title="Hapus KK">
+                                            <i class="fa-solid fa-trash-can text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-key text-amber-600"></i> Keamanan Akun Warga</h3>
+                            <p class="text-[11px] text-slate-500">Sandi default adalah <span class="font-mono font-semibold text-slate-700">1234</span>. Isi di bawah hanya jika ingin mengganti kata sandi.</p>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi Baru (Opsional)</label>
+                                <input type="password" id="wp-new-password" autocomplete="new-password" placeholder="Kosongkan jika tidak ingin mengubah..." class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
         <!-- APP FOOTER CREDIT -->
@@ -2726,11 +2920,17 @@
             </div>
             <form onsubmit="saveTahlilPengurus(event)" class="space-y-3">
                 <input type="hidden" id="tp-edit-id">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih dari Warga (Lintas RT 01 / RT 02)</label>
-                    <select id="tp-warga-pick" onchange="onPickTahlilPengurusWarga()" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
-                        <option value="">-- Isi Manual / Pilih Warga --</option>
-                    </select>
+                <div class="relative">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Cari &amp; Pilih dari Warga (Lintas RT)</label>
+                    <input type="hidden" id="tp-warga-pick" value="">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="text" id="tp-warga-search" autocomplete="off" oninput="filterCrossRtWargaSearch('tp')" onfocus="filterCrossRtWargaSearch('tp', true)" placeholder="Ketik nama, RT, blok, atau no. rumah..." class="w-full h-10 text-sm border border-slate-200 rounded-lg pl-9 pr-8 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600">
+                        <button type="button" onclick="clearCrossRtWargaSearch('tp')" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 w-6 h-6 flex items-center justify-center cursor-pointer" title="Bersihkan">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+                    <div id="tp-warga-results" class="hidden absolute left-0 right-0 top-full mt-1 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg z-50 divide-y divide-slate-100 text-xs"></div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pengurus *</label>
@@ -2752,6 +2952,9 @@
                         <select id="tp-rt" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-semibold">
                             <option value="RT 01">RT 01</option>
                             <option value="RT 02">RT 02</option>
+                            <option value="RT 03">RT 03</option>
+                            <option value="RT 04">RT 04</option>
+                            <option value="RT 05">RT 05</option>
                         </select>
                     </div>
                 </div>
@@ -2790,9 +2993,17 @@
                     </div>
                 </div>
                 <div id="tk-in-satuan-wrap" class="hidden space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Warga / KK</label>
-                        <select id="tk-in-warga" onchange="updateTahlilSplitPreview()" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white"></select>
+                    <div class="relative">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Cari Nama Warga / KK</label>
+                        <input type="hidden" id="tk-in-warga" value="">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="tk-warga-search" autocomplete="off" oninput="filterCrossRtWargaSearch('tk')" onfocus="filterCrossRtWargaSearch('tk', true)" placeholder="Ketik nama, RT, blok, atau no. rumah..." class="w-full h-10 text-sm border border-slate-200 rounded-lg pl-9 pr-8 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600">
+                            <button type="button" onclick="clearCrossRtWargaSearch('tk')" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 w-6 h-6 flex items-center justify-center cursor-pointer" title="Bersihkan">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        </div>
+                        <div id="tk-warga-results" class="hidden absolute left-0 right-0 top-full mt-1 max-h-52 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg z-50 divide-y divide-slate-100 text-xs"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
@@ -2875,9 +3086,17 @@
             </div>
             <form onsubmit="saveTahlilHost(event)" class="space-y-3">
                 <input type="hidden" id="th-edit-id">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Warga (RT 01 / RT 02)</label>
-                    <select id="th-warga-pick" onchange="onPickTahlilHostWarga()" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white"></select>
+                <div class="relative">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Cari &amp; Pilih Warga (Lintas RT)</label>
+                    <input type="hidden" id="th-warga-pick" value="">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="text" id="th-warga-search" autocomplete="off" oninput="filterCrossRtWargaSearch('th')" onfocus="filterCrossRtWargaSearch('th', true)" placeholder="Ketik nama, RT, blok, atau no. rumah..." class="w-full h-10 text-sm border border-slate-200 rounded-lg pl-9 pr-8 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600">
+                        <button type="button" onclick="clearCrossRtWargaSearch('th')" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 w-6 h-6 flex items-center justify-center cursor-pointer" title="Bersihkan">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+                    <div id="th-warga-results" class="hidden absolute left-0 right-0 top-full mt-1 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg z-50 divide-y divide-slate-100 text-xs"></div>
                 </div>
                 <div class="grid grid-cols-3 gap-3">
                     <div>
@@ -2899,6 +3118,9 @@
                         <select id="th-rt" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-2.5 bg-white font-semibold">
                             <option value="RT 01">RT 01</option>
                             <option value="RT 02">RT 02</option>
+                            <option value="RT 03">RT 03</option>
+                            <option value="RT 04">RT 04</option>
+                            <option value="RT 05">RT 05</option>
                         </select>
                     </div>
                 </div>
@@ -3038,9 +3260,12 @@
                 <input type="hidden" id="warga-edit-id">
                 <div id="warga-rt-field-wrap" class="hidden">
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Wilayah RT *</label>
-                    <select id="warga-rt" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    <select id="warga-rt" onchange="onChangeWargaModalRt()" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                         <option value="RT 01">RT 01</option>
                         <option value="RT 02">RT 02</option>
+                        <option value="RT 03">RT 03</option>
+                        <option value="RT 04">RT 04</option>
+                        <option value="RT 05">RT 05</option>
                     </select>
                 </div>
                 <div>
@@ -3102,6 +3327,123 @@
                     <button type="submit" class="px-5 py-2 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg transition cursor-pointer">Simpan Warga</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 1C: DATA PRIBADI KELUARGA & DOKUMEN (KTP / KK / KIA)
+    =========================================== -->
+    <div id="modal-warga-private" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-xl border border-slate-200 my-auto max-h-[92vh] overflow-y-auto space-y-4">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-800 text-[10px] font-semibold mb-1">
+                        <i class="fa-solid fa-lock"></i> Data Pribadi · Non-Publik
+                    </div>
+                    <h3 id="mp-modal-title" class="text-base font-bold text-slate-900">Data Keluarga &amp; Dokumen Warga</h3>
+                    <p id="mp-modal-subtitle" class="text-xs text-slate-500 mt-0.5">-</p>
+                </div>
+                <button type="button" onclick="closeWargaPrivateModal()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <input type="hidden" id="mp-warga-id">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Lahir Kepala Keluarga</label>
+                    <input type="date" id="mp-tgl-lahir-kk" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Status Pernikahan (Pribadi)</label>
+                    <select id="mp-status-nikah" onchange="toggleSpouseFieldVisibility('mp')" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white font-medium">
+                        <option value="">-- Pilih Status --</option>
+                        <option value="Menikah">Menikah</option>
+                        <option value="Belum Menikah">Belum Menikah</option>
+                        <option value="Cerai Hidup">Cerai Hidup</option>
+                        <option value="Cerai Mati">Cerai Mati</option>
+                    </select>
+                </div>
+            </div>
+            <div id="mp-spouse-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Istri / Pasangan</label>
+                    <input type="text" id="mp-nama-istri" placeholder="Nama lengkap istri" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Lahir Istri</label>
+                    <input type="date" id="mp-tgl-lahir-istri" class="w-full h-10 text-sm border border-slate-200 rounded-lg px-3 bg-white">
+                </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Daftar Anak &amp; Upload KIA</h4>
+                    <button type="button" onclick="addChildRow('mp')" class="px-2.5 h-8 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1">
+                        <i class="fa-solid fa-plus"></i> Tambah Anak
+                    </button>
+                </div>
+                <div id="mp-anak-list" class="space-y-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-800">Berkas KTP</span>
+                        <span id="mp-ktp-status" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-200 text-slate-600">Belum</span>
+                    </div>
+                    <div id="mp-ktp-preview" class="h-32 rounded-lg bg-white border border-dashed border-slate-300 flex items-center justify-center overflow-hidden text-slate-400 text-xs">
+                        <span>Belum ada foto</span>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <label class="flex-1 h-9 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-upload"></i> Upload KTP
+                            <input type="file" accept="image/*" class="hidden" onchange="handlePrivateDocUpload(event, 'mp', 'ktp')">
+                        </label>
+                        <button type="button" id="mp-ktp-clear" onclick="clearPrivateDoc('mp', 'ktp')" class="hidden w-9 h-9 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 items-center justify-center cursor-pointer" title="Hapus KTP">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-800">Berkas KK</span>
+                        <span id="mp-kk-status" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-200 text-slate-600">Belum</span>
+                    </div>
+                    <div id="mp-kk-preview" class="h-32 rounded-lg bg-white border border-dashed border-slate-300 flex items-center justify-center overflow-hidden text-slate-400 text-xs">
+                        <span>Belum ada foto</span>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <label class="flex-1 h-9 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-upload"></i> Upload KK
+                            <input type="file" accept="image/*" class="hidden" onchange="handlePrivateDocUpload(event, 'mp', 'kk')">
+                        </label>
+                        <button type="button" id="mp-kk-clear" onclick="clearPrivateDoc('mp', 'kk')" class="hidden w-9 h-9 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 items-center justify-center cursor-pointer" title="Hapus KK">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                <button type="button" onclick="resetWargaPasswordToDefault()" class="px-3 h-9 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100 rounded-lg cursor-pointer">
+                    Reset Sandi ke 1234
+                </button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeWargaPrivateModal()" class="px-4 h-10 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Tutup</button>
+                    <button type="button" onclick="saveWargaPrivateModal()" class="px-5 h-10 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg cursor-pointer">Simpan Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Preview Foto Dokumen Besar -->
+    <div id="modal-doc-lightbox" onclick="closeDocLightbox()" class="fixed inset-0 bg-slate-950/85 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center gap-3" onclick="event.stopPropagation()">
+            <div class="w-full flex items-center justify-between text-white">
+                <span id="doc-lightbox-title" class="text-sm font-semibold truncate">Pratinjau Dokumen</span>
+                <button type="button" onclick="closeDocLightbox()" class="w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <img id="doc-lightbox-img" alt="Pratinjau Dokumen" class="max-h-[80vh] w-auto max-w-full rounded-xl bg-white object-contain shadow-2xl">
         </div>
     </div>
 
@@ -3535,6 +3877,7 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Alasan Berhenti *</label>
                         <select id="paw-alasan" class="w-full text-sm border border-slate-200 rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                            <option value="Habis Periode">Habis Periode</option>
                             <option value="Mengundurkan Diri">Mengundurkan Diri</option>
                             <option value="Pindah Domisili / Keluar Perumahan">Pindah Domisili</option>
                             <option value="Mutasi Tugas / Pekerjaan">Mutasi Tugas / Kerja</option>
@@ -3926,6 +4269,9 @@
                             <option value="SEMUA">Semua RT (Super Admin)</option>
                             <option value="RT 01">Khusus RT 01</option>
                             <option value="RT 02">Khusus RT 02</option>
+                            <option value="RT 03">Khusus RT 03</option>
+                            <option value="RT 04">Khusus RT 04</option>
+                            <option value="RT 05">Khusus RT 05</option>
                         </select>
                     </div>
                 </div>
@@ -4447,7 +4793,15 @@ end $$;</pre>
         const SUPABASE_IDENTITAS_DOC_ID = 'app_identitas';
         const SUPABASE_RT_META_DOC_ID = 'app_rt_meta';
         const SUPABASE_TAHLIL_DOC_ID = 'app_tahlil';
-        const DEFAULT_RT_LIST = ['RT 01', 'RT 02'];
+        const SUPABASE_WARGA_PRIVATE_DOC_ID = 'app_warga_private';
+        const DEFAULT_RT_LIST = ['RT 01', 'RT 02', 'RT 03', 'RT 04', 'RT 05'];
+        const DEFAULT_RT_BLOK_ASSIGNMENT = {
+            'RT 01': ['Blok A', 'Blok D'],
+            'RT 02': ['Blok B', 'Blok C'],
+            'RT 03': ['Blok D', 'Blok E'],
+            'RT 04': ['Blok F', 'Blok G'],
+            'RT 05': ['Blok H', 'Blok I', 'Blok J', 'Blok K', 'Blok L']
+        };
         const RT_SCOPE_TOKEN_PREFIX = 'rt_scope:';
         const DEFAULT_TAHLIL_IURAN_NOMINAL = 5000;
 
@@ -4528,6 +4882,12 @@ end $$;</pre>
         let userAccounts = [];
         let suratLogList = [];
         let currentUser = null;
+        let wargaPrivateMap = {};
+        let activeDokumenFilter = 'SEMUA';
+        let wpAnakDraft = [];
+        let mpAnakDraft = [];
+        let wpDocDraft = { ktp: '', kk: '' };
+        let mpDocDraft = { ktp: '', kk: '' };
         let activeBlokFilter = 'SEMUA';
         let activeRiwayatWargaFilter = 'SEMUA';
         let confirmCallback = null;
@@ -4669,6 +5029,7 @@ end $$;</pre>
         function resetInMemoryDataToEmpty(keepCurrentUser = false) {
             tarifList = [];
             wargaList = [];
+            wargaPrivateMap = {};
             riwayatWargaList = [];
             transaksiList = [];
             pengurusAktif = JSON.parse(JSON.stringify(DEFAULT_PENGURUS_DATA));
@@ -4692,7 +5053,11 @@ end $$;</pre>
             if (savedSession) {
                 try {
                     const parsedSession = JSON.parse(savedSession);
-                    currentUser = userAccounts.find(u => u.id === parsedSession.id) || null;
+                    if (parsedSession && parsedSession.isWarga && parsedSession.wargaId) {
+                        currentUser = buildWargaSessionFallback(parsedSession.wargaId, parsedSession.username, parsedSession.fullname, parsedSession.rtScope);
+                    } else {
+                        currentUser = userAccounts.find(u => u.id === parsedSession.id) || null;
+                    }
                 } catch {
                     currentUser = null;
                 }
@@ -5373,6 +5738,16 @@ end $$;</pre>
                 }
             }
             wargaList = Array.isArray(dataMap.warga) ? dataMap.warga.map(mapWargaFromDb) : [];
+            // Refresh session warga jika sedang login sebagai warga
+            if (currentUser && currentUser.role === 'Warga' && currentUser.wargaId) {
+                const matchedW = wargaList.find(w => w.id === currentUser.wargaId);
+                if (matchedW) {
+                    currentUser = buildWargaUserObject(matchedW);
+                } else {
+                    currentUser = null;
+                    sessionStorage.removeItem(STORAGE_SESSION_KEY);
+                }
+            }
             riwayatWargaList = Array.isArray(dataMap.riwayat_warga)
                 ? dataMap.riwayat_warga.map(mapRiwayatWargaFromDb).sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''))
                 : [];
@@ -5477,7 +5852,7 @@ end $$;</pre>
                             const { data: metaRows } = await supabaseClient
                                 .from(SUPABASE_TABLE_NAME)
                                 .select('id, payload')
-                                .in('id', [SUPABASE_IDENTITAS_DOC_ID, SUPABASE_RT_META_DOC_ID, SUPABASE_TAHLIL_DOC_ID]);
+                                .in('id', [SUPABASE_IDENTITAS_DOC_ID, SUPABASE_RT_META_DOC_ID, SUPABASE_TAHLIL_DOC_ID, SUPABASE_WARGA_PRIVATE_DOC_ID]);
                             if (Array.isArray(metaRows)) {
                                 metaRows.forEach(r => {
                                     if (r.id === SUPABASE_IDENTITAS_DOC_ID && r.payload?.identitas) {
@@ -5486,6 +5861,8 @@ end $$;</pre>
                                         applyRtMetaPayload(r.payload.rtMeta);
                                     } else if (r.id === SUPABASE_TAHLIL_DOC_ID && r.payload?.tahlil) {
                                         applyTahlilPayload(r.payload.tahlil);
+                                    } else if (r.id === SUPABASE_WARGA_PRIVATE_DOC_ID && r.payload?.wargaPrivate && typeof r.payload.wargaPrivate === 'object') {
+                                        wargaPrivateMap = r.payload.wargaPrivate;
                                     }
                                 });
                             }
@@ -5843,16 +6220,72 @@ end $$;</pre>
             }).catch(() => {});
         }
 
+        function normalizeWargaLoginKey(val) {
+            return String(val || '').replace(/[\u200B-\u200D\uFEFF]/g, '').toLowerCase().replace(/^blok\s*/i, '').replace(/[^a-z0-9]/g, '');
+        }
+
+        function getWargaLoginUsername(w) {
+            if (!w) return '';
+            const blokClean = String(w.blok || '').replace(/^blok\s*/i, '').replace(/[^a-zA-Z0-9]/g, '');
+            const nomorRaw = String(w.nomor || '').trim();
+            const nomorNoLeadingZero = nomorRaw.replace(/^0+(?=\d)/, '') || nomorRaw;
+            return `${blokClean}${nomorNoLeadingZero}`.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+        }
+
+        function buildWargaUserObject(w) {
+            const code = getWargaLoginUsername(w);
+            return {
+                id: 'warga_' + w.id,
+                wargaId: w.id,
+                fullname: w.nama,
+                username: code,
+                role: 'Warga',
+                rtScope: getWargaRt(w),
+                permissions: ['dashboard', 'warga_portal', 'warga', 'iuran', 'keuangan', 'pengurus', 'tahlil', 'laporan']
+            };
+        }
+
+        function buildWargaSessionFallback(wargaId, username, fullname, rtScope) {
+            return {
+                id: 'warga_' + wargaId,
+                wargaId,
+                fullname: fullname || 'Warga',
+                username: username || '',
+                role: 'Warga',
+                rtScope: rtScope || 'RT 02',
+                permissions: ['dashboard', 'warga_portal', 'warga', 'iuran', 'keuangan', 'pengurus', 'tahlil', 'laporan']
+            };
+        }
+
+        function findMatchingWargaAccount(rawUsername, rawPassword) {
+            const key = normalizeWargaLoginKey(rawUsername);
+            if (!key) return null;
+            const rawPwd = String(rawPassword || '').trim();
+            const matchedW = wargaList.find(w => {
+                if (!w || w.status === 'Rumah Kosong') return false;
+                const canonical = getWargaLoginUsername(w);
+                const withRawNo = `${String(w.blok || '').replace(/^blok\s*/i, '')}${String(w.nomor || '')}`.toLowerCase().replace(/[^a-z0-9]/g, '');
+                return canonical === key || withRawNo === key;
+            });
+            if (!matchedW) return null;
+            const priv = wargaPrivateMap[matchedW.id] || {};
+            const expectedPwd = (priv.customPassword && String(priv.customPassword).trim()) ? String(priv.customPassword).trim() : '1234';
+            if (rawPwd !== expectedPwd) return null;
+            return buildWargaUserObject(matchedW);
+        }
+
         function findMatchingAccount(rawUsername, rawPassword) {
             const cleanUser = String(rawUsername || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim().toLowerCase();
             const rawPwd = String(rawPassword || '');
             const trimPwd = rawPwd.trim();
             if (!cleanUser) return null;
-            return userAccounts.find(u => {
+            const staff = userAccounts.find(u => {
                 const uName = String(u.username || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim().toLowerCase();
                 const uPwd = String(u.password || '');
                 return uName === cleanUser && (uPwd === rawPwd || uPwd.trim() === trimPwd);
-            }) || null;
+            });
+            if (staff) return staff;
+            return findMatchingWargaAccount(rawUsername, rawPassword);
         }
 
         async function handleLogin(e) {
@@ -5929,9 +6362,23 @@ end $$;</pre>
 
         function completeLogin(user) {
             currentUser = user;
-            sessionStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ id: user.id }));
+            if (user.role === 'Warga' && user.wargaId) {
+                sessionStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({
+                    id: user.id,
+                    isWarga: true,
+                    wargaId: user.wargaId,
+                    username: user.username,
+                    fullname: user.fullname,
+                    rtScope: user.rtScope
+                }));
+            } else {
+                sessionStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ id: user.id }));
+            }
             closeLoginModal();
-            applyAuthStateUI({ skipRender: true });
+            applyAuthStateUI({ skipRender: true, skipSwitchTab: user.role === 'Warga' });
+            if (user.role === 'Warga') {
+                switchTab('warga_portal', { skipRender: true });
+            }
             refreshAllUI();
             showToast(`Selamat datang, ${user.fullname} (${user.role})`);
         }
@@ -5952,14 +6399,27 @@ end $$;</pre>
             return !!currentUser;
         }
 
+        function canManageKeuangan() {
+            if (!currentUser) return false;
+            return ['Super Admin', 'Admin Utama', 'Admin RT', 'Bendahara'].includes(currentUser.role);
+        }
+
+        function canManageWargaData() {
+            return isPengurusLoggedIn() && currentUser.role !== 'Warga' && hasPermission('warga');
+        }
+
         function hasPermission(permKey) {
             if (!currentUser) {
                 return PUBLIC_ALLOWED_TABS.includes(permKey);
+            }
+            if (permKey === 'warga_portal') {
+                return currentUser.role === 'Warga';
             }
             if (isSuperAdmin()) return true;
             if (permKey === 'tahlil') return true; // Tahlil selalu bisa dilihat lintas RT
             if (permKey === 'tahlil_admin') return canManageTahlil();
             if (permKey === 'identitas') {
+                if (currentUser.role === 'Warga') return false;
                 return Array.isArray(currentUser.permissions) && (
                     currentUser.permissions.includes('identitas') ||
                     currentUser.permissions.includes('users') ||
@@ -5981,12 +6441,13 @@ end $$;</pre>
 
             const isLoggedIn = isPengurusLoggedIn();
             const isSA = isSuperAdmin();
+            const isWargaUser = isLoggedIn && currentUser.role === 'Warga';
             enforceUserRtScopeView();
             syncRtSwitcherUI();
-            const canKeuangan = isLoggedIn && hasPermission('keuangan');
-            const canWarga = isLoggedIn && hasPermission('warga');
-            const canIuran = isLoggedIn && hasPermission('iuran');
-            const canPengurus = isLoggedIn && hasPermission('pengurus');
+            const canKeuangan = isLoggedIn && canManageKeuangan() && hasPermission('keuangan');
+            const canWarga = canManageWargaData();
+            const canIuran = isLoggedIn && canManageKeuangan() && hasPermission('iuran');
+            const canPengurus = isLoggedIn && !isWargaUser && hasPermission('pengurus');
 
             if (btnLoginPengurus) btnLoginPengurus.classList.toggle('hidden', isLoggedIn);
             if (loggedInBox) {
@@ -6058,6 +6519,7 @@ end $$;</pre>
             toggleEl('btn-dash-tambah-warga', canWarga);
             toggleEl('warga-admin-actions', canWarga);
             toggleEl('warga-subbtn-riwayat', canWarga);
+            toggleEl('warga-subbtn-dokumen', canWarga);
             toggleEl('warga-th-aksi', canWarga);
             toggleEl('btn-tambah-tarif', canIuran);
             toggleEl('btn-input-bayar-lampau', canIuran);
@@ -6138,7 +6600,8 @@ end $$;</pre>
             laporan: 'Laporan RT',
             surat: 'Surat Pengantar',
             identitas: 'Profil',
-            users: 'Pengaturan Role'
+            users: 'Pengaturan Role',
+            warga_portal: 'Profil Saya'
         };
 
         const ALL_TABS = Object.keys(TAB_TITLES);
@@ -6164,6 +6627,7 @@ end $$;</pre>
             } else if (tabName === 'warga') {
                 renderWargaTable();
                 renderRiwayatWargaTable();
+                if (canManageWargaData()) renderDokumenWargaTable();
             } else if (tabName === 'iuran') {
                 renderMasterTarifGrid();
                 renderIuranWargaTable();
@@ -6185,6 +6649,8 @@ end $$;</pre>
                 renderIdentitasForm();
             } else if (tabName === 'users') {
                 renderUsersTable();
+            } else if (tabName === 'warga_portal') {
+                renderWargaPortal();
             }
             dirtyTabs.delete(tabName);
         }
@@ -6350,8 +6816,10 @@ end $$;</pre>
         }
 
         function getAllMasterBloks() {
+            const defaultAssignedBloks = Object.values(DEFAULT_RT_BLOK_ASSIGNMENT).flat();
             const set = new Set([
                 ...(Array.isArray(rtMeta?.allBloks) ? rtMeta.allBloks : []),
+                ...defaultAssignedBloks,
                 ...DEFAULT_BLOK_LIST,
                 ...(Array.isArray(identitasConfig?.daftarBlok) ? identitasConfig.daftarBlok : []),
                 ...(Array.isArray(identitasDraftBloks) ? identitasDraftBloks : [])
@@ -6382,7 +6850,20 @@ end $$;</pre>
             const listEl = document.getElementById('id-blok-chip-list');
             const masterEl = document.getElementById('id-blok-master-picker');
             const rtLbl = document.getElementById('id-blok-rt-label');
+            const rtPillsEl = document.getElementById('id-rt-selector-pills');
             if (rtLbl) rtLbl.textContent = activeRtView;
+            if (rtPillsEl) {
+                const showPills = isSuperAdmin();
+                rtPillsEl.classList.toggle('hidden', !showPills);
+                rtPillsEl.classList.toggle('flex', showPills);
+                if (showPills) {
+                    rtPillsEl.innerHTML = getRtList().map(rt => {
+                        const isAct = rt === activeRtView;
+                        const safeRt = rt.replace(/'/g, "\\'");
+                        return `<button type="button" onclick="onSwitchActiveRt('${safeRt}')" class="px-3 h-8 rounded-lg text-xs font-semibold border cursor-pointer transition whitespace-nowrap ${isAct ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">${escapeHTML(rt)}</button>`;
+                    }).join('');
+                }
+            }
             identitasDraftBloks.sort(compareBlokAlpha);
 
             if (masterEl) {
@@ -6889,13 +7370,13 @@ end $$;</pre>
                                         <i class="fa-solid ${isMasuk ? 'fa-arrow-down' : 'fa-arrow-up'} text-xs"></i>
                                     </div>
                                     <div class="min-w-0">
-                                        <p class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${trx.keterangan}</p>
+                                        <p class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${escapeHTML(formatShortTrxKeterangan(trx.keterangan))}</p>
                                         <div class="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
                                             <span class="tabular-nums">${formatTanggalID(trx.tanggal)}</span>
                                             <span>·</span>
                                             <span class="font-medium ${isIbu ? 'text-teal-700' : 'text-slate-700'}">${isIbu ? 'Kas Ibu2' : 'Kas Bapak2'}</span>
                                             <span>·</span>
-                                            <span class="truncate">${trx.pos || 'Umum'}</span>
+                                            <span class="truncate">${escapeHTML(trx.pos || 'Umum')}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -6922,29 +7403,32 @@ end $$;</pre>
         function switchWargaSubTab(subTab) {
             const panelAktif = document.getElementById('warga-panel-aktif');
             const panelRiwayat = document.getElementById('warga-panel-riwayat');
+            const panelDokumen = document.getElementById('warga-panel-dokumen');
             const btnAktif = document.getElementById('warga-subbtn-aktif');
             const btnRiwayat = document.getElementById('warga-subbtn-riwayat');
+            const btnDokumen = document.getElementById('warga-subbtn-dokumen');
+
+            const activeCls = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white transition cursor-pointer flex items-center gap-2 whitespace-nowrap';
+            const idleCls = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer flex items-center gap-2 whitespace-nowrap';
+
+            if (subTab === 'dokumen' && !canManageWargaData()) {
+                subTab = 'aktif';
+            }
+
+            if (panelAktif) panelAktif.classList.toggle('hidden', subTab !== 'aktif');
+            if (panelRiwayat) panelRiwayat.classList.toggle('hidden', subTab !== 'riwayat');
+            if (panelDokumen) panelDokumen.classList.toggle('hidden', subTab !== 'dokumen');
+
+            if (btnAktif) btnAktif.className = subTab === 'aktif' ? activeCls : idleCls;
+            if (btnRiwayat) btnRiwayat.className = subTab === 'riwayat' ? activeCls : idleCls;
+            if (btnDokumen) btnDokumen.className = subTab === 'dokumen' ? activeCls : idleCls;
 
             if (subTab === 'aktif') {
-                if (panelAktif) panelAktif.classList.remove('hidden');
-                if (panelRiwayat) panelRiwayat.classList.add('hidden');
-                if (btnAktif) {
-                    btnAktif.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white transition cursor-pointer flex items-center gap-2 whitespace-nowrap';
-                }
-                if (btnRiwayat) {
-                    btnRiwayat.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer flex items-center gap-2 whitespace-nowrap';
-                }
                 renderWargaTable();
-            } else {
-                if (panelAktif) panelAktif.classList.add('hidden');
-                if (panelRiwayat) panelRiwayat.classList.remove('hidden');
-                if (btnRiwayat) {
-                    btnRiwayat.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white transition cursor-pointer flex items-center gap-2 whitespace-nowrap';
-                }
-                if (btnAktif) {
-                    btnAktif.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer flex items-center gap-2 whitespace-nowrap';
-                }
+            } else if (subTab === 'riwayat') {
                 renderRiwayatWargaTable();
+            } else if (subTab === 'dokumen') {
+                renderDokumenWargaTable();
             }
         }
 
@@ -7027,7 +7511,8 @@ end $$;</pre>
             const pageMeta = paginateArray(filtered, 'warga');
             renderPaginationControls('warga', pageMeta, 'renderWargaTable');
 
-            const canManageWarga = isPengurusLoggedIn() && hasPermission('warga');
+            const canManageWarga = canManageWargaData();
+            const canToggleIuran = isPengurusLoggedIn() && canManageKeuangan() && hasPermission('iuran');
             const colSpanCount = canManageWarga ? 7 : 6;
 
             if (filtered.length === 0) {
@@ -7075,7 +7560,7 @@ end $$;</pre>
                             </span>
                         </td>
                         <td class="py-3.5 px-4 whitespace-nowrap">
-                            ${canManageWarga ? `
+                            ${canToggleIuran ? `
                                 <button onclick="toggleIuranWarga('${w.id}')" class="px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition ${isLunas ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'}" title="Klik untuk ubah status iuran">
                                     <i class="fa-solid ${isLunas ? 'fa-circle-check' : 'fa-clock'} mr-1"></i>${isLunas ? 'Lunas' : 'Belum'}
                                 </button>
@@ -7087,6 +7572,9 @@ end $$;</pre>
                         </td>
                         ${canManageWarga ? `
                             <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
+                                <button onclick="openWargaPrivateModal('${w.id}')" class="p-1.5 text-blue-700 hover:bg-blue-50 rounded-md cursor-pointer" title="Data Keluarga & Dokumen (KTP/KK/KIA)">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                </button>
                                 <button onclick="openRiwayatWargaModal('${w.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100 rounded-md cursor-pointer" title="Catat Warga Pindah / Keluar">
                                     <i class="fa-solid fa-right-from-bracket mr-1"></i>Keluar
                                 </button>
@@ -7200,7 +7688,38 @@ end $$;</pre>
             }
         }
 
+        function getBloksForRt(rtLabel) {
+            const norm = normalizeRtLabel(rtLabel);
+            const profBloks = rtMeta?.rtProfiles?.[norm]?.identitas?.daftarBlok;
+            if (Array.isArray(profBloks) && profBloks.length > 0) {
+                return [...new Set(profBloks)].sort(compareBlokAlpha);
+            }
+            if (Array.isArray(DEFAULT_RT_BLOK_ASSIGNMENT[norm]) && DEFAULT_RT_BLOK_ASSIGNMENT[norm].length > 0) {
+                return [...DEFAULT_RT_BLOK_ASSIGNMENT[norm]].sort(compareBlokAlpha);
+            }
+            return [...DEFAULT_BLOK_LIST];
+        }
+
+        function onChangeWargaModalRt(preferredBlok = '') {
+            const rtSelect = document.getElementById('warga-rt');
+            const blokSelect = document.getElementById('warga-blok');
+            if (!rtSelect || !blokSelect) return;
+            const selectedRt = normalizeRtLabel(rtSelect.value || activeRtView);
+            const bloks = getBloksForRt(selectedRt);
+            const target = preferredBlok || blokSelect.value || bloks[0] || 'Blok B';
+            blokSelect.innerHTML = bloks.map(b => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join('') +
+                `<option value="__CUSTOM__">+ Tambah Blok Lain...</option>`;
+            setBlokSelectValue('warga', target && bloks.includes(target) ? target : (preferredBlok || bloks[0] || 'Blok B'));
+            const titleEl = document.getElementById('modal-warga-title');
+            const isEdit = !!document.getElementById('warga-edit-id')?.value;
+            if (titleEl) titleEl.textContent = isEdit ? `Edit Data Warga ${selectedRt}` : `Tambah Data Warga ${selectedRt}`;
+        }
+
         function openWargaModal(editId = null) {
+            if (!canManageWargaData()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
             const modal = document.getElementById('modal-warga');
             if (!modal) return;
             syncBlokUIControls();
@@ -7217,10 +7736,11 @@ end $$;</pre>
             if (editId) {
                 const w = wargaList.find(item => item.id === editId);
                 if (w) {
-                    if (rtSelect) rtSelect.value = getWargaRt(w);
-                    document.getElementById('modal-warga-title').textContent = `Edit Data Warga ${getWargaRt(w)}`;
+                    const wRt = getWargaRt(w);
+                    if (rtSelect) rtSelect.value = wRt;
+                    onChangeWargaModalRt(w.blok);
+                    document.getElementById('modal-warga-title').textContent = `Edit Data Warga ${wRt}`;
                     document.getElementById('warga-nama').value = w.nama;
-                    setBlokSelectValue('warga', w.blok);
                     document.getElementById('warga-nomor').value = w.nomor;
                     document.getElementById('warga-hp').value = w.hp || '';
                     document.getElementById('warga-status').value = w.status;
@@ -7229,8 +7749,10 @@ end $$;</pre>
                     document.getElementById('warga-ket-masuk').value = w.ketMasuk || '';
                 }
             } else {
-                document.getElementById('modal-warga-title').textContent = `Tambah Data Warga ${activeRtView}`;
-                setBlokSelectValue('warga', activeBlokFilter !== 'SEMUA' ? activeBlokFilter : (getAvailableBlokList()[0] || 'Blok B'));
+                const defaultRt = activeRtView || 'RT 02';
+                if (rtSelect) rtSelect.value = defaultRt;
+                onChangeWargaModalRt(activeBlokFilter !== 'SEMUA' ? activeBlokFilter : (getBloksForRt(defaultRt)[0] || 'Blok B'));
+                document.getElementById('modal-warga-title').textContent = `Tambah Data Warga ${defaultRt}`;
             }
 
             modal.classList.remove('hidden');
@@ -7247,6 +7769,10 @@ end $$;</pre>
 
         function saveWarga(e) {
             e.preventDefault();
+            if (!canManageWargaData()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
             const editId = document.getElementById('warga-edit-id').value;
             const nama = document.getElementById('warga-nama').value.trim();
             const blok = resolveBlokValue('warga');
@@ -7312,6 +7838,10 @@ end $$;</pre>
         }
 
         function openRiwayatWargaModal(wargaId = '') {
+            if (!canManageWargaData()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
             const modal = document.getElementById('modal-riwayat-warga');
             if (!modal) return;
             syncBlokUIControls();
@@ -7383,6 +7913,10 @@ end $$;</pre>
 
         function saveRiwayatWarga(e) {
             e.preventDefault();
+            if (!canManageWargaData()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
             const jenis = document.getElementById('riw-jenis').value;
             const sourceId = document.getElementById('riw-warga-source-id').value;
             const nama = document.getElementById('riw-nama').value.trim();
@@ -7427,6 +7961,10 @@ end $$;</pre>
         }
 
         function deleteRiwayatWarga(id) {
+            if (!canManageWargaData()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
             openConfirmModal('Hapus Catatan Riwayat Warga?', 'Catatan riwayat mutasi warga ini akan dihapus permanen.', () => {
                 riwayatWargaList = riwayatWargaList.filter(r => r.id !== id);
                 saveDataToStorage();
@@ -7436,6 +7974,10 @@ end $$;</pre>
         }
 
         function deleteWarga(id) {
+            if (!canManageWargaData()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
             const w = wargaList.find(item => item.id === id);
             openConfirmModal('Hapus Data Warga?', `Hapus data kepala keluarga "${w ? w.nama : ''}" (${w ? w.blok + ' No. ' + w.nomor : ''})?`, () => {
                 wargaList = wargaList.filter(item => item.id !== id);
@@ -7446,6 +7988,10 @@ end $$;</pre>
         }
 
         function toggleIuranWarga(id) {
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mengubah status pembayaran iuran.', 'error');
+                return;
+            }
             const w = wargaList.find(item => item.id === id);
             if (!w) return;
             const nextLunas = !evaluateWargaLunasStatus(w);
@@ -7656,7 +8202,7 @@ end $$;</pre>
                 });
                 const tSaldo = tMasuk - tKeluar;
                 const safePosName = t.nama.replace(/'/g, "\\'");
-                const canManageIuran = isPengurusLoggedIn() && hasPermission('iuran');
+                const canManageIuran = isPengurusLoggedIn() && canManageKeuangan() && hasPermission('iuran');
 
                 return `
                     <div class="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between gap-3.5">
@@ -7720,6 +8266,10 @@ end $$;</pre>
         }
 
         function openTarifModal(editId = null) {
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mengelola tarif iuran.', 'error');
+                return;
+            }
             const modal = document.getElementById('modal-tarif');
             if (!modal) return;
             document.getElementById('form-tarif').reset();
@@ -7750,6 +8300,10 @@ end $$;</pre>
 
         function saveTarif(e) {
             e.preventDefault();
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mengubah tarif iuran.', 'error');
+                return;
+            }
             const editId = document.getElementById('tarif-edit-id').value;
             const nama = document.getElementById('tarif-nama').value.trim();
             const nominal = Number(document.getElementById('tarif-nominal').value) || 0;
@@ -7782,6 +8336,10 @@ end $$;</pre>
         }
 
         function deleteTarif(id) {
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat menghapus tarif iuran.', 'error');
+                return;
+            }
             const t = tarifList.find(item => item.id === id);
             openConfirmModal('Hapus Jenis Tarif?', `Hapus tarif "${t ? t.nama : ''}" dari master tarif RT 02?`, () => {
                 tarifList = tarifList.filter(item => item.id !== id);
@@ -7800,7 +8358,7 @@ end $$;</pre>
             const tbody = document.getElementById('iuran-table-body');
             if (!thead || !tbody) return;
 
-            const canManageIuran = isPengurusLoggedIn() && hasPermission('iuran');
+            const canManageIuran = isPengurusLoggedIn() && canManageKeuangan() && hasPermission('iuran');
             const blokFilter = document.getElementById('filter-iuran-blok')?.value || 'SEMUA';
             const filteredWarga = getVisibleWargaList()
                 .filter(w => blokFilter === 'SEMUA' || w.blok === blokFilter)
@@ -7887,6 +8445,10 @@ end $$;</pre>
         // PEMBAYARAN KOLEKTIF (SEMUA / BEBERAPA WARGA)
         // ==========================================
         function openBayarKolektifModal(useTableSelection = false) {
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mencatat pembayaran iuran.', 'error');
+                return;
+            }
             const modal = document.getElementById('modal-bayar-kolektif');
             if (!modal) return;
 
@@ -7986,6 +8548,10 @@ end $$;</pre>
 
         function submitBayarKolektif(e) {
             e.preventDefault();
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mencatat pembayaran iuran.', 'error');
+                return;
+            }
             const selectedWargaIds = [...document.querySelectorAll('.kol-warga-chk:checked')].map(c => c.value);
             const selectedTarifIds = [...document.querySelectorAll('.kol-tarif-chk:checked')].map(c => c.value);
 
@@ -8049,6 +8615,10 @@ end $$;</pre>
         }
 
         function openBayarIuranModal(wargaId) {
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mencatat pembayaran iuran.', 'error');
+                return;
+            }
             const w = wargaList.find(item => item.id === wargaId);
             if (!w) return;
             const modal = document.getElementById('modal-bayar-iuran');
@@ -8103,6 +8673,10 @@ end $$;</pre>
 
         function submitBayarIuran(e) {
             e.preventDefault();
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mencatat pembayaran iuran.', 'error');
+                return;
+            }
             const wargaId = document.getElementById('bayar-warga-id').value;
             const w = wargaList.find(item => item.id === wargaId);
             if (!w) return;
@@ -8177,8 +8751,8 @@ end $$;</pre>
             const pageMeta = paginateArray(filtered, 'transaksi');
             renderPaginationControls('transaksi', pageMeta, 'renderTransactionTable');
 
-            const canManageKeuangan = isPengurusLoggedIn() && hasPermission('keuangan');
-            const colSpanTrx = canManageKeuangan ? 6 : 5;
+            const canEditKeu = isPengurusLoggedIn() && canManageKeuangan() && hasPermission('keuangan');
+            const colSpanTrx = canEditKeu ? 6 : 5;
 
             if (filtered.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="${colSpanTrx}" class="py-8 text-center text-slate-400 text-xs">Belum ada transaksi sesuai filter.</td></tr>`;
@@ -8201,7 +8775,7 @@ end $$;</pre>
                         <td class="py-3 px-4 text-right font-bold whitespace-nowrap tabular-nums ${isMasuk ? 'text-emerald-700' : 'text-rose-600'}">
                             ${isMasuk ? '+' : '-'}${formatRupiah(trx.nominal)}
                         </td>
-                        ${canManageKeuangan ? `
+                        ${canEditKeu ? `
                             <td class="py-3 px-4 text-center whitespace-nowrap space-x-1">
                                 <button onclick="openKwitansiModal('${trx.id}')" class="px-2.5 py-1 text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-md cursor-pointer transition whitespace-nowrap" title="Cetak Kwitansi">
                                     <i class="fa-solid fa-print mr-1"></i>Kwitansi
@@ -8336,6 +8910,10 @@ end $$;</pre>
         }
 
         function openTransaksiModal(jenis = 'Pengeluaran') {
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat menambah transaksi kas.', 'error');
+                return;
+            }
             const modal = document.getElementById('modal-transaksi');
             if (!modal) return;
             document.getElementById('form-transaksi').reset();
@@ -8440,6 +9018,10 @@ end $$;</pre>
 
         function saveTransaksi(e) {
             e.preventDefault();
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mengubah data keuangan.', 'error');
+                return;
+            }
             const jenis = document.getElementById('trx-jenis').value;
             const kas = document.querySelector('input[name="trx-kas"]:checked')?.value || 'Kas Bapak2';
             const pos = document.getElementById('trx-pos').value;
@@ -8469,6 +9051,10 @@ end $$;</pre>
         }
 
         function deleteTransaksi(id) {
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat menghapus transaksi kas.', 'error');
+                return;
+            }
             openConfirmModal('Hapus Transaksi Kas?', 'Data transaksi ini akan dihapus permanen dari buku kas RT 02.', () => {
                 transaksiList = transaksiList.filter(t => t.id !== id);
                 saveDataToStorage();
@@ -8707,29 +9293,37 @@ end $$;</pre>
             if (pawListEl) {
                 const canManagePengurus = isPengurusLoggedIn() && hasPermission('pengurus');
                 if (pawPengurusList.length === 0) {
-                    pawListEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-4">Belum ada catatan pengurus yang berhenti di tengah jalan.</p>`;
+                    pawListEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-6 border border-dashed border-slate-200 rounded-xl">Belum ada catatan riwayat pengurus.</p>`;
                 } else {
-                    pawListEl.innerHTML = pawPengurusList.map(item => `
-                        <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="space-y-1">
+                    pawListEl.innerHTML = pawPengurusList.map((item, idx) => {
+                        const periodeTxt = (item.periode && String(item.periode).replace(/[–\-\s]/g, '') !== '') ? item.periode : `Periode ${Math.max(1, pawPengurusList.length - idx)}`;
+                        const alasanBadgeCls = item.alasan === 'Habis Periode'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : 'bg-slate-100 text-slate-700 border-slate-200';
+                        return `
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 hover:bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1.5 min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap text-[11px]">
-                                    <span class="px-2 py-0.5 rounded-md font-semibold bg-rose-50 text-rose-800 border border-rose-200 tabular-nums">Berhenti: ${formatTanggalID(item.tanggal)}</span>
-                                    <span class="px-2 py-0.5 rounded-md font-semibold bg-slate-100 text-slate-700 border border-slate-200">${item.alasan}</span>
-                                    <span class="font-semibold text-teal-700 tabular-nums">Periode ${item.periode}</span>
+                                    <span class="px-2 py-0.5 rounded-md font-bold bg-slate-900 text-white">${escapeHTML(periodeTxt)}</span>
+                                    <span class="px-2 py-0.5 rounded-md font-semibold bg-white text-slate-700 border border-slate-200 tabular-nums"><i class="fa-regular fa-calendar mr-1 text-slate-400"></i>Berhenti: ${formatTanggalID(item.tanggal)}</span>
+                                    <span class="px-2 py-0.5 rounded-md font-semibold border ${alasanBadgeCls}">${escapeHTML(item.alasan || '-')}</span>
                                 </div>
-                                <p class="text-xs sm:text-sm font-bold text-slate-900">
-                                    ${item.jabatan}: <span class="text-rose-700 line-through">${item.namaLama}</span> (${item.alamatLama})
-                                    ${item.namaPengganti ? ` <i class="fa-solid fa-arrow-right text-slate-400 mx-1"></i> <span class="text-emerald-700">${item.namaPengganti}</span>` : ' <span class="text-xs font-normal text-slate-500">(Belum ada pengganti)</span>'}
-                                </p>
-                                ${item.keterangan ? `<p class="text-xs text-slate-600">${item.keterangan}</p>` : ''}
+                                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm">
+                                    <span class="font-semibold text-teal-700">${escapeHTML(item.jabatan)}:</span>
+                                    <span class="font-bold text-slate-900">${escapeHTML(item.namaLama)}</span>
+                                    ${item.alamatLama ? `<span class="text-xs text-slate-500">(${escapeHTML(item.alamatLama)})</span>` : ''}
+                                    ${item.namaPengganti ? `<span class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold"><i class="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>${escapeHTML(item.namaPengganti)}</span>` : ''}
+                                </div>
+                                ${item.keterangan ? `<p class="text-[11px] text-slate-500">${escapeHTML(item.keterangan)}</p>` : ''}
                             </div>
                             ${canManagePengurus ? `
-                                <button onclick="deletePawPengurus('${item.id}')" class="text-xs font-medium text-rose-600 hover:underline self-start sm:self-center shrink-0 cursor-pointer whitespace-nowrap">
-                                    <i class="fa-solid fa-trash-can mr-1"></i>Hapus Log
+                                <button onclick="deletePawPengurus('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50 self-start sm:self-center shrink-0 cursor-pointer whitespace-nowrap transition">
+                                    <i class="fa-solid fa-trash-can mr-1"></i>Hapus
                                 </button>
                             ` : ''}
                         </div>
-                    `).join('');
+                    `;
+                    }).join('');
                 }
             }
 
@@ -9039,9 +9633,12 @@ end $$;</pre>
             const alamatPengganti = hasPengganti ? document.getElementById('paw-pengganti-alamat').value.trim() : '';
             const hpPengganti = hasPengganti ? document.getElementById('paw-pengganti-hp').value.trim() : '';
 
+            const rawPeriode = (pengurusAktif.tahunMulai || pengurusAktif.tahunSelesai)
+                ? `${pengurusAktif.tahunMulai || ''}${pengurusAktif.tahunSelesai ? ` – ${pengurusAktif.tahunSelesai}` : ''}`.trim()
+                : `Periode ${Math.max(1, (pawPengurusList.length > 0 ? 1 : 1))}`;
             pawPengurusList.unshift({
                 id: 'paw_' + Date.now(),
-                periode: `${pengurusAktif.tahunMulai} – ${pengurusAktif.tahunSelesai}`,
+                periode: rawPeriode,
                 jabatan: oldPengurus.jabatan,
                 namaLama: oldPengurus.nama,
                 alamatLama: oldPengurus.alamat,
@@ -10304,6 +10901,10 @@ end $$;</pre>
         // FITUR INPUT SALDO AWAL & PEMBAYARAN LAMPAU (2024+)
         // ==========================================
         function openSaldoAwalModal() {
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mengatur saldo awal.', 'error');
+                return;
+            }
             const modal = document.getElementById('modal-saldo-awal');
             if (!modal) return;
             document.getElementById('form-saldo-awal').reset();
@@ -10342,6 +10943,10 @@ end $$;</pre>
 
         function saveSaldoAwal(e) {
             e.preventDefault();
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mengatur saldo awal.', 'error');
+                return;
+            }
             const tanggal = document.getElementById('sa-tanggal').value;
             const pos = document.getElementById('sa-pos').value;
             const kas = document.querySelector('input[name="sa-kas"]:checked')?.value || 'Kas Bapak2';
@@ -10366,6 +10971,10 @@ end $$;</pre>
         }
 
         function openBayarLampauModal() {
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mencatat pembayaran iuran lampau.', 'error');
+                return;
+            }
             const modal = document.getElementById('modal-bayar-lampau');
             if (!modal) return;
 
@@ -10457,6 +11066,10 @@ end $$;</pre>
 
         function submitBayarLampau(e) {
             e.preventDefault();
+            if (!canManageKeuangan()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mencatat pembayaran iuran lampau.', 'error');
+                return;
+            }
             const selectedWargaIds = [...document.querySelectorAll('.lampau-warga-chk:checked')].map(c => c.value);
             const selectedTarifIds = [...document.querySelectorAll('.lampau-tarif-chk:checked')].map(c => c.value);
             const bulan = document.getElementById('lampau-bulan').value;
@@ -11115,8 +11728,560 @@ end $$;</pre>
             renderTahlilIuran();
         }
 
+        function formatShortTrxKeterangan(text) {
+            const raw = String(text || '').trim();
+            if (!raw) return '-';
+            // Hilangkan daftar blok setelah titik dua pada transaksi kolektif/lampau
+            const cleaned = raw.replace(/\s*:\s*(?:[A-Za-z0-9-]+\s*,\s*){1,}[A-Za-z0-9-,\s….]*\)\s*$/, ')')
+                .replace(/\s*:\s*(?:[A-Za-z]+\s*-?\s*\d+[A-Za-z]?\s*,\s*)+.*$/, '');
+            return cleaned.trim() || raw;
+        }
+
+        function isSafeImageDataUrl(src) {
+            if (typeof src !== 'string') return false;
+            return /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(src) || /^https:\/\//i.test(src);
+        }
+
+        function compressDocImageToDataUrl(file, maxDim = 1024, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                if (!file || !/^image\//i.test(file.type || '')) {
+                    reject(new Error('File harus berupa gambar (JPG/PNG/WebP).'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Gambar tidak valid atau rusak.'));
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            const scale = maxDim / Math.max(width, height);
+                            width = Math.round(width * scale);
+                            height = Math.round(height * scale);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function saveWargaPrivateToSupabase(notify = false) {
+            if (!isSupabaseConnected || !supabaseClient) {
+                if (notify) showToast('Supabase belum terhubung.', 'error');
+                return false;
+            }
+            const { error } = await supabaseClient.from(SUPABASE_TABLE_NAME).upsert({
+                id: SUPABASE_WARGA_PRIVATE_DOC_ID,
+                payload: { wargaPrivate: wargaPrivateMap },
+                updated_at: new Date().toISOString()
+            }, { onConflict: 'id' });
+            if (error) {
+                if (notify) showToast(`Gagal menyimpan data pribadi: ${error.message}`, 'error');
+                return false;
+            }
+            return true;
+        }
+
+        function openDocLightbox(src, title = 'Pratinjau Dokumen') {
+            if (!isSafeImageDataUrl(src)) return;
+            const modal = document.getElementById('modal-doc-lightbox');
+            const img = document.getElementById('doc-lightbox-img');
+            const tEl = document.getElementById('doc-lightbox-title');
+            if (!modal || !img) return;
+            img.src = src;
+            if (tEl) tEl.textContent = title;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDocLightbox() {
+            const modal = document.getElementById('modal-doc-lightbox');
+            const img = document.getElementById('doc-lightbox-img');
+            if (img) img.src = '';
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function toggleSpouseFieldVisibility(prefix) {
+            const status = document.getElementById(`${prefix}-status-nikah`)?.value || '';
+            const wrap = document.getElementById(`${prefix}-spouse-wrap`);
+            if (!wrap) return;
+            const hideSpouse = status === 'Belum Menikah';
+            wrap.classList.toggle('hidden', hideSpouse);
+        }
+
+        function getDraftRefs(prefix) {
+            return prefix === 'wp'
+                ? { anak: wpAnakDraft, docs: wpDocDraft }
+                : { anak: mpAnakDraft, docs: mpDocDraft };
+        }
+
+        function updateDocPreviewUI(prefix, docType, dataUrl) {
+            const prev = document.getElementById(`${prefix}-${docType}-preview`);
+            const st = document.getElementById(`${prefix}-${docType}-status`);
+            const clr = document.getElementById(`${prefix}-${docType}-clear`);
+            const safe = isSafeImageDataUrl(dataUrl);
+            if (prev) {
+                if (safe) {
+                    const label = docType === 'ktp' ? 'KTP' : 'KK';
+                    prev.innerHTML = `<img src="${dataUrl}" alt="Foto ${label}" onclick="openDocLightbox(this.src, 'Foto ${label}')" class="w-full h-full object-cover cursor-zoom-in rounded-lg">`;
+                } else {
+                    prev.innerHTML = `<span>Belum ada foto</span>`;
+                }
+            }
+            if (st) {
+                st.textContent = safe ? 'Sudah Upload' : 'Belum';
+                st.className = safe
+                    ? 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800'
+                    : 'text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500';
+            }
+            if (clr) {
+                clr.classList.toggle('hidden', !safe);
+                clr.classList.toggle('flex', safe);
+            }
+        }
+
+        async function handlePrivateDocUpload(event, prefix, docType) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            try {
+                const compressed = await compressDocImageToDataUrl(file, 1024, 0.72);
+                const refs = getDraftRefs(prefix);
+                refs.docs[docType] = compressed;
+                updateDocPreviewUI(prefix, docType, compressed);
+                showToast(`Foto ${docType.toUpperCase()} berhasil dimuat. Klik Simpan untuk mengunggah.`);
+            } catch (err) {
+                showToast(err?.message || 'Gagal memproses gambar.', 'error');
+            } finally {
+                if (event?.target) event.target.value = '';
+            }
+        }
+
+        function clearPrivateDoc(prefix, docType) {
+            const refs = getDraftRefs(prefix);
+            refs.docs[docType] = '';
+            updateDocPreviewUI(prefix, docType, '');
+        }
+
+        function syncChildDraftFromDom(prefix) {
+            const refs = getDraftRefs(prefix);
+            refs.anak.forEach((child, idx) => {
+                const nEl = document.getElementById(`${prefix}-anak-nama-${idx}`);
+                const dEl = document.getElementById(`${prefix}-anak-tgl-${idx}`);
+                if (nEl) child.nama = nEl.value.trim();
+                if (dEl) child.tglLahir = dEl.value;
+            });
+        }
+
+        function addChildRow(prefix) {
+            syncChildDraftFromDom(prefix);
+            const refs = getDraftRefs(prefix);
+            refs.anak.push({ id: 'ak_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), nama: '', tglLahir: '', kiaDataUrl: '' });
+            renderChildRows(prefix);
+        }
+
+        function removeChildRow(prefix, idx) {
+            syncChildDraftFromDom(prefix);
+            const refs = getDraftRefs(prefix);
+            refs.anak.splice(idx, 1);
+            renderChildRows(prefix);
+        }
+
+        async function handleChildKiaUpload(event, prefix, idx) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            syncChildDraftFromDom(prefix);
+            try {
+                const compressed = await compressDocImageToDataUrl(file, 960, 0.72);
+                const refs = getDraftRefs(prefix);
+                if (refs.anak[idx]) refs.anak[idx].kiaDataUrl = compressed;
+                renderChildRows(prefix);
+                showToast('Foto KIA anak berhasil dimuat. Klik Simpan untuk menyimpan.');
+            } catch (err) {
+                showToast(err?.message || 'Gagal memproses foto KIA.', 'error');
+            } finally {
+                if (event?.target) event.target.value = '';
+            }
+        }
+
+        function clearChildKia(prefix, idx) {
+            syncChildDraftFromDom(prefix);
+            const refs = getDraftRefs(prefix);
+            if (refs.anak[idx]) refs.anak[idx].kiaDataUrl = '';
+            renderChildRows(prefix);
+        }
+
+        function renderChildRows(prefix) {
+            const container = document.getElementById(`${prefix}-anak-list`);
+            if (!container) return;
+            const refs = getDraftRefs(prefix);
+            if (refs.anak.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic py-2 text-center">Belum ada data anak. Klik "+ Tambah Anak" bila ingin menambahkan.</p>`;
+                return;
+            }
+            container.innerHTML = refs.anak.map((child, idx) => {
+                const hasKia = isSafeImageDataUrl(child.kiaDataUrl);
+                return `
+                    <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold text-indigo-700">Anak ke-${idx + 1}</span>
+                            <button type="button" onclick="removeChildRow('${prefix}', ${idx})" class="text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer">Hapus</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" id="${prefix}-anak-nama-${idx}" value="${escapeHTML(child.nama || '')}" placeholder="Nama lengkap anak" class="w-full h-9 text-xs border border-slate-200 rounded-lg px-2.5 bg-white">
+                            <input type="date" id="${prefix}-anak-tgl-${idx}" value="${escapeHTML(child.tglLahir || '')}" class="w-full h-9 text-xs border border-slate-200 rounded-lg px-2.5 bg-white">
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                            <div class="flex items-center gap-2 min-w-0">
+                                ${hasKia
+                                    ? `<img src="${child.kiaDataUrl}" alt="KIA" data-doc-title="Foto KIA - ${escapeHTML(child.nama || `Anak ${idx + 1}`)}" onclick="openDocLightbox(this.src, this.dataset.docTitle)" class="w-9 h-9 rounded-md object-cover border border-emerald-200 cursor-zoom-in shrink-0">
+                                       <span class="text-[11px] font-semibold text-emerald-700 truncate">KIA sudah diupload</span>`
+                                    : `<span class="text-[11px] text-slate-400">KIA belum diupload (opsional)</span>`}
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <label class="px-2.5 h-8 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer">
+                                    <i class="fa-solid fa-upload text-[10px]"></i> KIA
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleChildKiaUpload(event, '${prefix}', ${idx})">
+                                </label>
+                                ${hasKia ? `<button type="button" onclick="clearChildKia('${prefix}', ${idx})" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 flex items-center justify-center cursor-pointer" title="Hapus KIA"><i class="fa-solid fa-trash-can text-[10px]"></i></button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderWargaPortal() {
+            if (!currentUser || currentUser.role !== 'Warga' || !currentUser.wargaId) return;
+            const w = wargaList.find(item => item.id === currentUser.wargaId);
+            const heading = document.getElementById('wp-heading-nama');
+            const sub = document.getElementById('wp-subheading-unit');
+            if (!w) {
+                if (heading) heading.textContent = 'Data warga belum dimuat';
+                return;
+            }
+            const priv = wargaPrivateMap[w.id] || {};
+            if (heading) heading.textContent = w.nama;
+            if (sub) sub.textContent = `${getWargaRt(w)} · ${w.blok} No. ${w.nomor} · Username login: ${getWargaLoginUsername(w)}`;
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setVal('wp-tgl-lahir-kk', priv.tglLahirKK);
+            setVal('wp-hp', w.hp);
+            setVal('wp-status-nikah', priv.statusNikah);
+            setVal('wp-nama-istri', priv.namaIstri);
+            setVal('wp-tgl-lahir-istri', priv.tglLahirIstri);
+            setVal('wp-new-password', '');
+            wpAnakDraft = Array.isArray(priv.anak) ? JSON.parse(JSON.stringify(priv.anak)) : [];
+            wpDocDraft = { ktp: priv.ktpDataUrl || '', kk: priv.kkDataUrl || '' };
+            toggleSpouseFieldVisibility('wp');
+            renderChildRows('wp');
+            updateDocPreviewUI('wp', 'ktp', wpDocDraft.ktp);
+            updateDocPreviewUI('wp', 'kk', wpDocDraft.kk);
+        }
+
+        async function saveWargaPortalProfile() {
+            if (!currentUser || currentUser.role !== 'Warga' || !currentUser.wargaId) return;
+            const w = wargaList.find(item => item.id === currentUser.wargaId);
+            if (!w) return;
+            syncChildDraftFromDom('wp');
+            const newHp = (document.getElementById('wp-hp')?.value || '').trim();
+            const newPwd = (document.getElementById('wp-new-password')?.value || '').trim();
+            const existing = wargaPrivateMap[w.id] || {};
+            wargaPrivateMap[w.id] = {
+                ...existing,
+                tglLahirKK: document.getElementById('wp-tgl-lahir-kk')?.value || '',
+                statusNikah: document.getElementById('wp-status-nikah')?.value || '',
+                namaIstri: (document.getElementById('wp-nama-istri')?.value || '').trim(),
+                tglLahirIstri: document.getElementById('wp-tgl-lahir-istri')?.value || '',
+                anak: wpAnakDraft.filter(a => (a.nama || '').trim() || a.tglLahir || a.kiaDataUrl),
+                ktpDataUrl: wpDocDraft.ktp || '',
+                kkDataUrl: wpDocDraft.kk || '',
+                ktpUploadedAt: wpDocDraft.ktp ? (existing.ktpUploadedAt || new Date().toISOString()) : '',
+                kkUploadedAt: wpDocDraft.kk ? (existing.kkUploadedAt || new Date().toISOString()) : '',
+                customPassword: newPwd ? newPwd : (existing.customPassword || ''),
+                updatedAt: new Date().toISOString()
+            };
+            const hpChanged = newHp !== (w.hp || '');
+            if (hpChanged) {
+                w.hp = newHp;
+                saveDataToStorage();
+            }
+            const ok = await saveWargaPrivateToSupabase(true);
+            const pwdInput = document.getElementById('wp-new-password');
+            if (pwdInput) pwdInput.value = '';
+            if (ok) showToast('Profil keluarga dan dokumen pribadi Anda berhasil disimpan!');
+        }
+
+        function filterDokumenWarga(mode) {
+            activeDokumenFilter = mode;
+            document.querySelectorAll('.dok-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-slate-900', 'shadow-xs', 'font-semibold');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900', 'font-medium');
+            });
+            const activeBtn = document.getElementById(`btn-dok-${mode}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'font-medium');
+                activeBtn.classList.add('bg-white', 'text-slate-900', 'shadow-xs', 'font-semibold');
+            }
+            renderDokumenWargaTable();
+        }
+
+        function renderDokumenWargaTable() {
+            if (!canManageWargaData()) return;
+            const tbody = document.getElementById('dokumen-warga-table-body');
+            const badge = document.getElementById('badge-count-warga-dokumen');
+            const visibleWarga = getVisibleWargaList().filter(w => w.status !== 'Rumah Kosong');
+
+            let ktpDone = 0, kkDone = 0, kiaDone = 0, anyDone = 0, totalAnak = 0;
+            visibleWarga.forEach(w => {
+                const p = wargaPrivateMap[w.id] || {};
+                const hasKtp = isSafeImageDataUrl(p.ktpDataUrl);
+                const hasKk = isSafeImageDataUrl(p.kkDataUrl);
+                const anakList = Array.isArray(p.anak) ? p.anak : [];
+                const hasKia = anakList.some(a => isSafeImageDataUrl(a.kiaDataUrl));
+                totalAnak += anakList.length;
+                if (hasKtp) ktpDone++;
+                if (hasKk) kkDone++;
+                if (hasKia) kiaDone++;
+                if (hasKtp || hasKk || hasKia) anyDone++;
+            });
+
+            if (badge) badge.textContent = `${ktpDone + kkDone}`;
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setTxt('dok-stat-total', `${visibleWarga.length} KK`);
+            setTxt('dok-stat-lengkap-sub', `${anyDone} KK sudah upload minimal 1 dokumen`);
+            setTxt('dok-stat-ktp', `${ktpDone} KK`);
+            setTxt('dok-stat-ktp-belum', `${Math.max(0, visibleWarga.length - ktpDone)} belum upload`);
+            setTxt('dok-stat-kk', `${kkDone} KK`);
+            setTxt('dok-stat-kk-belum', `${Math.max(0, visibleWarga.length - kkDone)} belum upload`);
+            setTxt('dok-stat-kia', `${kiaDone} KK`);
+            setTxt('dok-stat-kia-sub', `${totalAnak} anak tercatat`);
+
+            if (!tbody) return;
+            const kw = (document.getElementById('search-dokumen-warga')?.value || '').toLowerCase().trim();
+            const filtered = [...visibleWarga]
+                .sort((a, b) => a.blok.localeCompare(b.blok) || a.nomor.localeCompare(b.nomor))
+                .filter(w => {
+                    const p = wargaPrivateMap[w.id] || {};
+                    const hasAny = isSafeImageDataUrl(p.ktpDataUrl) || isSafeImageDataUrl(p.kkDataUrl) || (Array.isArray(p.anak) && p.anak.some(a => isSafeImageDataUrl(a.kiaDataUrl)));
+                    if (activeDokumenFilter === 'LENGKAP' && !hasAny) return false;
+                    if (activeDokumenFilter === 'BELUM' && hasAny) return false;
+                    if (!kw) return true;
+                    const anakNames = (Array.isArray(p.anak) ? p.anak : []).map(a => a.nama || '').join(' ').toLowerCase();
+                    return w.nama.toLowerCase().includes(kw) ||
+                        w.blok.toLowerCase().includes(kw) ||
+                        w.nomor.toLowerCase().includes(kw) ||
+                        getWargaLoginUsername(w).includes(kw) ||
+                        (p.namaIstri || '').toLowerCase().includes(kw) ||
+                        anakNames.includes(kw);
+                });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400 text-xs">Data tidak ditemukan.</td></tr>`;
+                return;
+            }
+
+            const checkIcon = (ok) => ok
+                ? '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs" title="Sudah Upload"><i class="fa-solid fa-check"></i></span>'
+                : '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-50 border border-slate-200 text-slate-300 text-xs" title="Belum Upload">—</span>';
+
+            tbody.innerHTML = filtered.map(w => {
+                const p = wargaPrivateMap[w.id] || {};
+                const hasKtp = isSafeImageDataUrl(p.ktpDataUrl);
+                const hasKk = isSafeImageDataUrl(p.kkDataUrl);
+                const anakList = Array.isArray(p.anak) ? p.anak : [];
+                const kiaCount = anakList.filter(a => isSafeImageDataUrl(a.kiaDataUrl)).length;
+                const loginId = getWargaLoginUsername(w);
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-100 text-slate-800 border border-slate-200">${escapeHTML(w.blok)} No. ${escapeHTML(w.nomor)}</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <p class="font-semibold text-slate-900">${escapeHTML(w.nama)}</p>
+                            <p class="text-[11px] text-slate-500 font-mono">Login: ${escapeHTML(loginId)}</p>
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-700">${escapeHTML(p.statusNikah || '-')}</td>
+                        <td class="py-3 px-4 text-xs text-slate-600">
+                            ${p.namaIstri ? `<p class="font-medium text-slate-800">Istri: ${escapeHTML(p.namaIstri)}</p>` : ''}
+                            ${anakList.length > 0 ? `<p class="text-[11px] text-indigo-700">${anakList.length} anak${kiaCount > 0 ? ` (${kiaCount} KIA)` : ''}</p>` : (!p.namaIstri ? '<span class="text-slate-400">-</span>' : '')}
+                        </td>
+                        <td class="py-3 px-3 text-center">${checkIcon(hasKtp)}</td>
+                        <td class="py-3 px-3 text-center">${checkIcon(hasKk)}</td>
+                        <td class="py-3 px-3 text-center">${anakList.length > 0 ? checkIcon(kiaCount > 0) : '<span class="text-xs text-slate-300">—</span>'}</td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                            <button type="button" onclick="openWargaPrivateModal('${w.id}')" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-semibold cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-eye mr-1"></i>Lihat / Edit
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openWargaPrivateModal(wargaId) {
+            if (!canManageWargaData()) {
+                showToast('Data keluarga dan dokumen hanya dapat dilihat oleh Admin & Pengurus.', 'error');
+                return;
+            }
+            const w = wargaList.find(item => item.id === wargaId);
+            if (!w) return;
+            const p = wargaPrivateMap[w.id] || {};
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setVal('mp-warga-id', w.id);
+            document.getElementById('mp-modal-title').textContent = w.nama;
+            document.getElementById('mp-modal-subtitle').textContent = `${getWargaRt(w)} · ${w.blok} No. ${w.nomor} · Login warga: ${getWargaLoginUsername(w)} (sandi: ${p.customPassword ? 'kustom' : '1234'})`;
+            setVal('mp-tgl-lahir-kk', p.tglLahirKK);
+            setVal('mp-status-nikah', p.statusNikah);
+            setVal('mp-nama-istri', p.namaIstri);
+            setVal('mp-tgl-lahir-istri', p.tglLahirIstri);
+            mpAnakDraft = Array.isArray(p.anak) ? JSON.parse(JSON.stringify(p.anak)) : [];
+            mpDocDraft = { ktp: p.ktpDataUrl || '', kk: p.kkDataUrl || '' };
+            toggleSpouseFieldVisibility('mp');
+            renderChildRows('mp');
+            updateDocPreviewUI('mp', 'ktp', mpDocDraft.ktp);
+            updateDocPreviewUI('mp', 'kk', mpDocDraft.kk);
+            const modal = document.getElementById('modal-warga-private');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeWargaPrivateModal() {
+            const modal = document.getElementById('modal-warga-private');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        async function saveWargaPrivateModal() {
+            if (!canManageWargaData()) return;
+            const wargaId = document.getElementById('mp-warga-id')?.value;
+            if (!wargaId) return;
+            syncChildDraftFromDom('mp');
+            const existing = wargaPrivateMap[wargaId] || {};
+            wargaPrivateMap[wargaId] = {
+                ...existing,
+                tglLahirKK: document.getElementById('mp-tgl-lahir-kk')?.value || '',
+                statusNikah: document.getElementById('mp-status-nikah')?.value || '',
+                namaIstri: (document.getElementById('mp-nama-istri')?.value || '').trim(),
+                tglLahirIstri: document.getElementById('mp-tgl-lahir-istri')?.value || '',
+                anak: mpAnakDraft.filter(a => (a.nama || '').trim() || a.tglLahir || a.kiaDataUrl),
+                ktpDataUrl: mpDocDraft.ktp || '',
+                kkDataUrl: mpDocDraft.kk || '',
+                ktpUploadedAt: mpDocDraft.ktp ? (existing.ktpUploadedAt || new Date().toISOString()) : '',
+                kkUploadedAt: mpDocDraft.kk ? (existing.kkUploadedAt || new Date().toISOString()) : '',
+                updatedAt: new Date().toISOString()
+            };
+            await saveWargaPrivateToSupabase(true);
+            closeWargaPrivateModal();
+            renderDokumenWargaTable();
+            showToast('Data keluarga & dokumen warga berhasil disimpan.');
+        }
+
+        async function resetWargaPasswordToDefault() {
+            if (!canManageWargaData()) return;
+            const wargaId = document.getElementById('mp-warga-id')?.value;
+            if (!wargaId) return;
+            const existing = wargaPrivateMap[wargaId] || {};
+            wargaPrivateMap[wargaId] = { ...existing, customPassword: '', updatedAt: new Date().toISOString() };
+            await saveWargaPrivateToSupabase(true);
+            showToast('Kata sandi warga direset ke default: 1234');
+        }
+
+        // --- Pencarian Warga Lintas RT (Combobox Ketik untuk Tahlil) ---
+        function filterCrossRtWargaSearch(prefix, showAll = false) {
+            const input = document.getElementById(`${prefix}-warga-search`);
+            const box = document.getElementById(`${prefix}-warga-results`);
+            if (!input || !box) return;
+            const kw = showAll && !input.value.trim() ? '' : input.value.toLowerCase().trim();
+            const sorted = [...wargaList]
+                .filter(w => w.status !== 'Rumah Kosong')
+                .sort((a, b) => getWargaRt(a).localeCompare(getWargaRt(b)) || a.nama.localeCompare(b.nama))
+                .filter(w => {
+                    if (!kw) return true;
+                    const rt = getWargaRt(w).toLowerCase();
+                    return w.nama.toLowerCase().includes(kw) ||
+                        rt.includes(kw) ||
+                        (w.blok || '').toLowerCase().includes(kw) ||
+                        (w.nomor || '').toLowerCase().includes(kw);
+                })
+                .slice(0, 40);
+
+            if (sorted.length === 0) {
+                box.innerHTML = `<div class="p-3 text-slate-400 text-center">Warga tidak ditemukan. Anda tetap bisa mengisi nama manual.</div>`;
+            } else {
+                box.innerHTML = sorted.map(w => {
+                    const rt = getWargaRt(w);
+                    const safeId = w.id.replace(/'/g, "\\'");
+                    return `<button type="button" onmousedown="event.preventDefault(); selectCrossRtWarga('${prefix}', '${safeId}')" class="w-full text-left px-3 py-2 hover:bg-emerald-50 flex items-center justify-between gap-2 cursor-pointer transition">
+                        <span class="font-semibold text-slate-800 truncate">${escapeHTML(w.nama)}</span>
+                        <span class="text-[11px] font-mono text-slate-500 shrink-0">${escapeHTML(rt)} · ${escapeHTML(w.blok)} ${escapeHTML(w.nomor)}</span>
+                    </button>`;
+                }).join('');
+            }
+            box.classList.remove('hidden');
+        }
+
+        function clearCrossRtWargaSearch(prefix) {
+            const input = document.getElementById(`${prefix}-warga-search`);
+            const hidden = document.getElementById(prefix === 'tk' ? 'tk-in-warga' : `${prefix}-warga-pick`);
+            const box = document.getElementById(`${prefix}-warga-results`);
+            if (input) input.value = '';
+            if (hidden) hidden.value = '';
+            if (box) box.classList.add('hidden');
+            if (prefix === 'tk') updateTahlilSplitPreview();
+        }
+
+        function selectCrossRtWarga(prefix, wargaId) {
+            const w = wargaList.find(item => item.id === wargaId);
+            const input = document.getElementById(`${prefix}-warga-search`);
+            const hidden = document.getElementById(prefix === 'tk' ? 'tk-in-warga' : `${prefix}-warga-pick`);
+            const box = document.getElementById(`${prefix}-warga-results`);
+            if (!w) return;
+            const rt = getWargaRt(w);
+            if (input) input.value = `${w.nama} (${rt} · ${w.blok} No. ${w.nomor})`;
+            if (hidden) hidden.value = w.id;
+            if (box) box.classList.add('hidden');
+
+            if (prefix === 'tp') {
+                const n = document.getElementById('tp-nama'); if (n) n.value = w.nama;
+                const r = document.getElementById('tp-rt'); if (r) r.value = rt;
+                const h = document.getElementById('tp-hp'); if (h) h.value = w.hp || '';
+            } else if (prefix === 'th') {
+                const n = document.getElementById('th-nama'); if (n) n.value = w.nama;
+                const r = document.getElementById('th-rt'); if (r) r.value = rt;
+                const a = document.getElementById('th-alamat'); if (a) a.value = `${w.blok} No. ${w.nomor}`;
+            } else if (prefix === 'tk') {
+                updateTahlilSplitPreview();
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            ['tp', 'th', 'tk'].forEach(prefix => {
+                const box = document.getElementById(`${prefix}-warga-results`);
+                const input = document.getElementById(`${prefix}-warga-search`);
+                if (box && !box.classList.contains('hidden') && !box.contains(e.target) && e.target !== input) {
+                    box.classList.add('hidden');
+                }
+            });
+        });
+
         function populateCrossRtWargaSelect(selectEl, includeManual = true) {
-            if (!selectEl) return;
+            if (!selectEl || selectEl.tagName !== 'SELECT') return;
             const sorted = [...wargaList].sort((a, b) => getWargaRt(a).localeCompare(getWargaRt(b)) || a.nama.localeCompare(b.nama));
             selectEl.innerHTML = (includeManual ? '<option value="">-- Isi Manual / Pilih Warga --</option>' : '') +
                 sorted.map(w => `<option value="${w.id}">${escapeHTML(w.nama)} (${escapeHTML(getWargaRt(w))} · ${escapeHTML(w.blok)} No. ${escapeHTML(w.nomor)})</option>`).join('');
@@ -11233,7 +12398,7 @@ end $$;</pre>
 
         function openTahlilPengurusModal(editId = null) {
             if (!canManageTahlil()) return;
-            populateCrossRtWargaSelect(document.getElementById('tp-warga-pick'), true);
+            clearCrossRtWargaSearch('tp');
             document.getElementById('tp-edit-id').value = editId || '';
             if (editId) {
                 const p = (tahlilData.pengurusAktif || []).find(item => item.id === editId);
@@ -11415,7 +12580,7 @@ end $$;</pre>
             document.getElementById('tk-in-tanggal').value = new Date().toISOString().split('T')[0];
             document.getElementById('tk-in-nominal').value = '';
             document.getElementById('tk-in-ket').value = '';
-            populateCrossRtWargaSelect(document.getElementById('tk-in-warga'), false);
+            clearCrossRtWargaSearch('tk');
             setTahlilKasInMode(mode);
             openTahlilModal('modal-tahlil-kas-in');
         }
@@ -11435,10 +12600,11 @@ end $$;</pre>
             }
             let keterangan = ketRaw;
             if (mode === 'satuan') {
-                const wSel = document.getElementById('tk-in-warga');
-                const wName = wSel?.options[wSel.selectedIndex]?.text || '';
-                if (wName && !ketRaw.includes(wName.split(' (')[0])) {
-                    keterangan = `${wName.split(' (')[0]} — ${ketRaw}`;
+                const wId = document.getElementById('tk-in-warga')?.value || '';
+                const matchedW = wargaList.find(item => item.id === wId);
+                const wName = matchedW ? matchedW.nama : (document.getElementById('tk-warga-search')?.value || '').split(' (')[0].trim();
+                if (wName && !ketRaw.includes(wName)) {
+                    keterangan = `${wName} — ${ketRaw}`;
                 }
             }
             const s = splitTahlilNominal(nominal);
@@ -11917,7 +13083,7 @@ end $$;</pre>
 
         function openTahlilHostModal(editId = null) {
             if (!canManageTahlil()) return;
-            populateCrossRtWargaSelect(document.getElementById('th-warga-pick'), true);
+            clearCrossRtWargaSearch('th');
             document.getElementById('th-edit-id').value = editId || '';
             if (editId) {
                 const h = (tahlilData.tuanRumah || []).find(item => item.id === editId);
