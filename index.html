@@ -3591,9 +3591,9 @@ end $$;</pre>
         const SUPABASE_TABLE_NAME = 'rt02_ggp_store';
         const SUPABASE_DOC_ID = 'main_state_rt02_rw10';
 
-        // Opsional: Isi langsung kredensial Supabase di bawah ini jika ingin otomatis terhubung tanpa input manual saat deploy ke Vercel
-        const PRESET_SUPABASE_URL = '';
-        const PRESET_SUPABASE_ANON_KEY = '';
+        // Preset kredensial publik Supabase (Project URL & publishable key) agar otomatis terhubung di semua perangkat & Vercel
+        const PRESET_SUPABASE_URL = 'https://bsejtjnruolwdqjglcee.supabase.co';
+        const PRESET_SUPABASE_ANON_KEY = 'sb_publishable_b0e-gHie_NiHE0a-2sEo3w_YDeRCdWv';
 
         let supabaseClient = null;
         let isSupabaseConnected = false;
