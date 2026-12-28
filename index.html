@@ -430,7 +430,7 @@
                         <span id="header-rt-rw-label" class="text-slate-400 hidden sm:inline whitespace-nowrap text-sm">RT 02 / RW 10</span>
                         <span class="text-slate-300 hidden sm:inline text-sm" aria-hidden="true">/</span>
                         <h1 id="header-page-title" class="text-[16px] sm:text-sm font-extrabold sm:font-bold text-slate-900 truncate">Dashboard Utama</h1>
-                        <span id="header-page-subtitle" class="text-[11px] font-medium text-slate-500 truncate sm:hidden">Utama · RT 02 / RW 10</span>
+                        <span id="header-page-subtitle" class="text-[11px] font-medium text-slate-500 truncate sm:hidden">Beranda RT · RT 02 / RW 10</span>
                     </div>
                 </div>
 
@@ -532,7 +532,6 @@
                             </div>
                             <div class="mt-2">
                                 <p id="m-stat-total-kk" class="text-[22px] font-extrabold text-slate-900 tracking-tight tabular-nums leading-none">0</p>
-                                <p id="m-stat-blok-mini" class="text-[11px] text-slate-500 truncate mt-1.5">Total unit terdaftar</p>
                             </div>
                             <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mt-2.5">
                                 <div id="m-bar-warga" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 100%"></div>
@@ -589,16 +588,10 @@
                     </div>
                 </div>
 
-                <!-- Horizontal Category Chips -->
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-3.5 px-3.5 py-0.5">
-                    <button type="button" onclick="switchTab('dashboard')" data-chip="dashboard" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-blue-600 text-white shadow-sm whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Utama</button>
-                    <button type="button" onclick="switchTab('warga')" data-chip="warga" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Warga</button>
-                    <button type="button" onclick="switchTab('iuran')" data-chip="iuran" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Iuran</button>
-                    <button type="button" onclick="switchTab('keuangan')" data-chip="keuangan" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Keuangan</button>
-                    <button type="button" onclick="switchTab('laporan')" data-chip="laporan" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Laporan</button>
-                    <button type="button" onclick="switchTab('pengurus')" data-chip="pengurus" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Pengurus</button>
+                <!-- Horizontal Category Chips (Khusus Super Admin: hanya Beranda RT & Tahlil) -->
+                <div id="m-chip-bar" class="hidden items-center gap-2 overflow-x-auto no-scrollbar -mx-3.5 px-3.5 py-0.5">
+                    <button type="button" onclick="switchTab('dashboard')" data-chip="dashboard" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-blue-600 text-white shadow-sm whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Beranda RT</button>
                     <button type="button" onclick="switchTab('tahlil')" data-chip="tahlil" class="m-chip px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Tahlil</button>
-                    <button type="button" onclick="switchTab('surat')" data-chip="surat" data-perm="surat" class="m-chip hidden px-5 h-10 rounded-full text-[13px] font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 transition">Surat</button>
                 </div>
 
                 <!-- 4-Column Quick Action Icon Tile Card -->
@@ -676,7 +669,6 @@
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-semibold">
                                 <i class="fa-solid fa-users text-[10px]"></i> Kependudukan
                             </span>
-                            <span id="dash-blok-badge-list" class="text-xs text-slate-400">Wilayah RT 02</span>
                         </div>
                         <h2 id="dash-warga-heading" class="text-base sm:text-lg font-bold text-slate-900 mt-1.5 headline-balance">Data Jumlah &amp; Status Warga RT 02</h2>
                         <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi warga tetap, warga kontrak, dan rumah kosong</p>
@@ -701,9 +693,6 @@
                             <i class="fa-solid fa-house-user text-teal-400 text-sm"></i>
                         </div>
                         <p id="stat-total-kk" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums mt-2.5">0 Unit</p>
-                        <p id="stat-blok-summary" class="text-[11px] text-slate-400 mt-3 pt-2.5 border-t border-slate-800 tabular-nums">
-                            Seluruh unit terdaftar pada RT aktif
-                        </p>
                     </div>
 
                     <!-- Warga Tetap -->
@@ -2181,20 +2170,26 @@
                             </div>
                         </div>
 
-                        <!-- Pengaturan Daftar Blok / RT yang Ada -->
+                        <!-- Pemilihan Blok Wilayah RT Ini -->
                         <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3.5">
                             <div>
-                                <h3 class="text-sm font-bold text-slate-900">Daftar Blok / RT yang Ada</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Tambahkan semua blok, gang, atau RT yang ada di lingkungan Anda (mis. Blok A, Blok B, Blok C, RT 01).</p>
+                                <h3 class="text-sm font-bold text-slate-900">Pilih Blok Wilayah <span id="id-blok-rt-label" class="text-blue-700">RT 02</span></h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Centang blok mana saja yang termasuk wilayah RT ini (contoh: RT 02 → Blok B &amp; Blok C). Tambahkan blok baru jika belum tersedia.</p>
                             </div>
-                            <div class="flex gap-2">
-                                <input type="text" id="id-blok-new-input" onkeydown="if(event.key==='Enter'){event.preventDefault();addIdentitasBlok();}" placeholder="Contoh: Blok A, Gang Mawar, RT 01..." class="flex-1 min-w-0 h-11 px-3.5 text-base sm:text-sm border border-slate-200 rounded-xl sm:rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
+                            <div id="id-blok-master-picker" class="flex flex-wrap gap-2">
+                                <!-- Checkbox pills rendered by JS -->
+                            </div>
+                            <div class="flex gap-2 pt-2 border-t border-slate-200/80">
+                                <input type="text" id="id-blok-new-input" onkeydown="if(event.key==='Enter'){event.preventDefault();addIdentitasBlok();}" placeholder="Tambah blok baru (mis. Blok A, Gang Mawar)..." class="flex-1 min-w-0 h-11 px-3.5 text-base sm:text-sm border border-slate-200 rounded-xl sm:rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
                                 <button type="button" onclick="addIdentitasBlok()" class="px-4 h-11 rounded-xl sm:rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer active:scale-95 transition shrink-0">
                                     <i class="fa-solid fa-plus mr-1"></i> Tambah
                                 </button>
                             </div>
-                            <div id="id-blok-chip-list" class="flex flex-wrap gap-2">
-                                <!-- Chips rendered by JS -->
+                            <div>
+                                <p class="text-[11px] font-semibold text-slate-500 mb-1.5">Blok terpilih untuk wilayah ini (urut abjad):</p>
+                                <div id="id-blok-chip-list" class="flex flex-wrap gap-2">
+                                    <!-- Selected chips rendered by JS -->
+                                </div>
                             </div>
                         </div>
 
@@ -4254,6 +4249,7 @@ end $$;</pre>
         let activeRtView = 'RT 02';
         let rtMeta = {
             rtList: [...DEFAULT_RT_LIST],
+            allBloks: [],
             wargaRtMap: {},
             riwayatRtMap: {},
             trxRtMap: {},
@@ -4472,7 +4468,7 @@ end $$;</pre>
             riwayatPengurusList = [];
             pawPengurusList = [];
             suratLogList = [];
-            rtMeta = { rtList: [...DEFAULT_RT_LIST], wargaRtMap: {}, riwayatRtMap: {}, trxRtMap: {}, rtProfiles: {} };
+            rtMeta = { rtList: [...DEFAULT_RT_LIST], allBloks: [], wargaRtMap: {}, riwayatRtMap: {}, trxRtMap: {}, rtProfiles: {} };
             rt02BackingProfile = null;
             tahlilData = { periode: { tahunMulai: '', tahunSelesai: '', noSK: '' }, pengurusAktif: [], riwayatPengurus: [], mutasiKas: [], tuanRumah: [], peserta: [], sesiAbsensi: [] };
             if (!keepCurrentUser) {
@@ -5876,6 +5872,11 @@ end $$;</pre>
                 btn.classList.toggle('flex', allowed);
             });
 
+            const chipBar = document.getElementById('m-chip-bar');
+            if (chipBar) {
+                chipBar.classList.toggle('hidden', !isSA);
+                chipBar.classList.toggle('flex', isSA);
+            }
             document.querySelectorAll('.m-chip[data-perm]').forEach(btn => {
                 btn.classList.toggle('hidden', !hasPermission(btn.dataset.perm));
             });
@@ -5991,7 +5992,7 @@ end $$;</pre>
             const pageTitleEl = document.getElementById('header-page-title');
             if (pageTitleEl) pageTitleEl.textContent = tabName === 'dashboard' ? 'Dashboard Utama' : (TAB_TITLES[tabName] || 'Dashboard');
             const pageSubEl = document.getElementById('header-page-subtitle');
-            if (pageSubEl) pageSubEl.textContent = `${TAB_TITLES[tabName] || 'Utama'} · RT 02 / RW 10`;
+            if (pageSubEl) pageSubEl.textContent = `${tabName === 'dashboard' ? 'Beranda RT' : (TAB_TITLES[tabName] || 'Beranda RT')} · ${activeRtView} / ${identitasConfig.nomorRW || 'RW 10'}`;
 
             document.querySelectorAll('.m-chip').forEach(chip => {
                 const isActive = chip.dataset.chip === tabName;
@@ -6118,7 +6119,7 @@ end $$;</pre>
             }
             const pageSubEl = document.getElementById('header-page-subtitle');
             if (pageSubEl) {
-                pageSubEl.textContent = `${TAB_TITLES[activeTab] || 'Utama'} · ${activeRtLabel} / ${rwLabel}`;
+                pageSubEl.textContent = `${activeTab === 'dashboard' ? 'Beranda RT' : (TAB_TITLES[activeTab] || 'Beranda RT')} · ${activeRtLabel} / ${rwLabel}`;
             }
         }
 
@@ -6126,16 +6127,63 @@ end $$;</pre>
             return String(a || '').localeCompare(String(b || ''), 'id', { numeric: true, sensitivity: 'base' });
         }
 
+        function getAllMasterBloks() {
+            const set = new Set([
+                ...(Array.isArray(rtMeta?.allBloks) ? rtMeta.allBloks : []),
+                ...DEFAULT_BLOK_LIST,
+                ...(Array.isArray(identitasConfig?.daftarBlok) ? identitasConfig.daftarBlok : []),
+                ...(Array.isArray(identitasDraftBloks) ? identitasDraftBloks : [])
+            ]);
+            Object.values(rtMeta?.rtProfiles || {}).forEach(prof => {
+                (prof?.identitas?.daftarBlok || []).forEach(b => { if (b) set.add(String(b).trim()); });
+            });
+            wargaList.forEach(w => { const b = (w.blok || '').trim(); if (b) set.add(b); });
+            return [...set].filter(Boolean).sort(compareBlokAlpha);
+        }
+
+        function toggleIdentitasBlokPick(blokName) {
+            const idx = identitasDraftBloks.findIndex(b => b.toLowerCase() === String(blokName).toLowerCase());
+            if (idx !== -1) {
+                if (identitasDraftBloks.length <= 1) {
+                    showToast('Minimal harus ada 1 blok dipilih untuk RT ini.', 'error');
+                    return;
+                }
+                identitasDraftBloks.splice(idx, 1);
+            } else {
+                identitasDraftBloks.push(blokName);
+            }
+            identitasDraftBloks.sort(compareBlokAlpha);
+            renderIdentitasBlokChips();
+        }
+
         function renderIdentitasBlokChips() {
             const listEl = document.getElementById('id-blok-chip-list');
-            if (!listEl) return;
+            const masterEl = document.getElementById('id-blok-master-picker');
+            const rtLbl = document.getElementById('id-blok-rt-label');
+            if (rtLbl) rtLbl.textContent = activeRtView;
             identitasDraftBloks.sort(compareBlokAlpha);
+
+            if (masterEl) {
+                const masterBloks = getAllMasterBloks();
+                masterEl.innerHTML = masterBloks.map(blok => {
+                    const checked = identitasDraftBloks.some(b => b.toLowerCase() === blok.toLowerCase());
+                    const safeJs = blok.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    return `
+                        <button type="button" onclick="toggleIdentitasBlokPick('${safeJs}')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer active:scale-95 transition ${checked ? 'bg-blue-600 border-blue-600 text-white shadow-xs' : 'bg-white border-slate-200 text-slate-700 hover:border-blue-300'}">
+                            <i class="fa-solid ${checked ? 'fa-square-check' : 'fa-square'} text-xs ${checked ? 'text-white' : 'text-slate-300'}"></i>
+                            <span>${escapeHTML(blok)}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            if (!listEl) return;
             listEl.innerHTML = identitasDraftBloks.map((blok, idx) => {
-                const countWarga = wargaList.filter(w => w.blok === blok).length;
+                const countWarga = getVisibleWargaList().filter(w => w.blok === blok).length;
                 return `
                     <span class="inline-flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-800 shadow-xs">
                         <span>${escapeHTML(blok)}${countWarga > 0 ? ` <span class="text-slate-400 font-normal">(${countWarga})</span>` : ''}</span>
-                        <button type="button" onclick="removeIdentitasBlok(${idx})" class="w-5 h-5 rounded-full hover:bg-rose-100 text-slate-400 hover:text-rose-600 flex items-center justify-center cursor-pointer transition" title="Hapus Blok">
+                        <button type="button" onclick="removeIdentitasBlok(${idx})" class="w-5 h-5 rounded-full hover:bg-rose-100 text-slate-400 hover:text-rose-600 flex items-center justify-center cursor-pointer transition" title="Keluarkan dari wilayah ${escapeHTML(activeRtView)}">
                             <i class="fa-solid fa-xmark text-[10px]"></i>
                         </button>
                     </span>
@@ -6144,12 +6192,15 @@ end $$;</pre>
         }
 
         function renderIdentitasForm() {
-            identitasDraftBloks = [...getAvailableBlokList()];
+            const configured = Array.isArray(identitasConfig?.daftarBlok) && identitasConfig.daftarBlok.length > 0
+                ? identitasConfig.daftarBlok
+                : [...DEFAULT_BLOK_LIST];
+            identitasDraftBloks = [...configured].sort(compareBlokAlpha);
             identitasDraftLogo = identitasConfig.logoDataUrl || '';
             const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
             setVal('id-nama-perum', identitasConfig.namaPerum);
             setVal('id-nama-singkat', identitasConfig.namaSingkat);
-            setVal('id-nomor-rt', identitasConfig.nomorRT);
+            setVal('id-nomor-rt', activeRtView || identitasConfig.nomorRT);
             setVal('id-nomor-rw', identitasConfig.nomorRW);
             setVal('id-subtitle', identitasConfig.subtitle);
             setVal('id-alamat-lengkap', identitasConfig.alamatLengkap);
@@ -6162,16 +6213,21 @@ end $$;</pre>
             const input = document.getElementById('id-blok-new-input');
             const val = (input?.value || '').trim();
             if (!val) {
-                showToast('Ketik nama blok atau RT terlebih dahulu.', 'error');
+                showToast('Ketik nama blok terlebih dahulu.', 'error');
                 input?.focus();
                 return;
             }
-            if (identitasDraftBloks.some(b => b.toLowerCase() === val.toLowerCase())) {
-                showToast('Blok tersebut sudah ada dalam daftar.', 'error');
-                return;
+            if (!Array.isArray(rtMeta.allBloks)) rtMeta.allBloks = [];
+            if (!rtMeta.allBloks.some(b => b.toLowerCase() === val.toLowerCase())) {
+                rtMeta.allBloks.push(val);
+                rtMeta.allBloks.sort(compareBlokAlpha);
             }
-            identitasDraftBloks.push(val);
-            identitasDraftBloks.sort(compareBlokAlpha);
+            if (!identitasDraftBloks.some(b => b.toLowerCase() === val.toLowerCase())) {
+                identitasDraftBloks.push(val);
+                identitasDraftBloks.sort(compareBlokAlpha);
+            } else {
+                showToast('Blok tersebut sudah terpilih untuk RT ini.');
+            }
             if (input) input.value = '';
             renderIdentitasBlokChips();
         }
@@ -6184,9 +6240,9 @@ end $$;</pre>
             const target = identitasDraftBloks[idx];
             identitasDraftBloks.splice(idx, 1);
             renderIdentitasBlokChips();
-            const countWarga = wargaList.filter(w => w.blok === target).length;
+            const countWarga = getVisibleWargaList().filter(w => w.blok === target).length;
             if (countWarga > 0) {
-                showToast(`Catatan: ${countWarga} warga masih memakai ${target}, blok tetap muncul sampai data warganya diubah.`);
+                showToast(`Catatan: ${countWarga} warga ${activeRtView} masih memakai ${target}.`);
             }
         }
 
@@ -6286,11 +6342,12 @@ end $$;</pre>
                 ? identitasConfig.daftarBlok
                 : DEFAULT_BLOK_LIST;
             const set = new Set(configured);
-            wargaList.forEach(w => {
+            // Hanya tambahkan blok yang dipakai oleh warga RT aktif (tidak mencampur blok RT lain)
+            getVisibleWargaList().forEach(w => {
                 const b = (w.blok || '').trim();
                 if (b) set.add(b);
             });
-            riwayatWargaList.forEach(r => {
+            getVisibleRiwayatWargaList().forEach(r => {
                 const b = (r.blok || '').trim();
                 if (b) set.add(b);
             });
@@ -10536,6 +10593,7 @@ end $$;</pre>
             if (!raw || typeof raw !== 'object') return;
             rtMeta = {
                 rtList: Array.isArray(raw.rtList) && raw.rtList.length ? raw.rtList : [...DEFAULT_RT_LIST],
+                allBloks: Array.isArray(raw.allBloks) ? raw.allBloks : [],
                 wargaRtMap: raw.wargaRtMap && typeof raw.wargaRtMap === 'object' ? raw.wargaRtMap : {},
                 riwayatRtMap: raw.riwayatRtMap && typeof raw.riwayatRtMap === 'object' ? raw.riwayatRtMap : {},
                 trxRtMap: raw.trxRtMap && typeof raw.trxRtMap === 'object' ? raw.trxRtMap : {},
@@ -10544,7 +10602,16 @@ end $$;</pre>
         }
 
         function enforceUserRtScopeView() {
-            if (currentUser && !isSuperAdmin() && !isRoleTahlil(currentUser.role)) {
+            // Halaman publik & non-SuperAdmin dikunci: Publik hanya tampil RT 02; Admin RT hanya RT miliknya
+            if (!currentUser) {
+                if (activeRtView !== 'RT 02') {
+                    saveCurrentRtIntoProfile();
+                    activeRtView = 'RT 02';
+                    applyRtProfileToState(rtMeta.rtProfiles['RT 02'] || rt02BackingProfile || createEmptyRtProfile('RT 02'), 'RT 02');
+                }
+                return;
+            }
+            if (!isSuperAdmin() && !isRoleTahlil(currentUser.role)) {
                 const lockedRt = normalizeRtLabel(currentUser.rtScope || 'RT 02');
                 if (lockedRt && lockedRt !== 'SEMUA' && activeRtView !== lockedRt) {
                     saveCurrentRtIntoProfile();
@@ -10559,7 +10626,8 @@ end $$;</pre>
             const select = document.getElementById('header-rt-select');
             const lockedBadge = document.getElementById('header-rt-locked-badge');
             const lockedText = document.getElementById('header-rt-locked-text');
-            const canSwitch = !currentUser || isSuperAdmin() || isRoleTahlil(currentUser.role);
+            // Hanya Super Admin yang dapat berpindah RT di header; publik dikunci ke RT 02
+            const canSwitch = isSuperAdmin();
 
             if (select) {
                 const rts = getRtList();
@@ -10571,12 +10639,12 @@ end $$;</pre>
                 lockedBadge.classList.toggle('hidden', canSwitch);
                 lockedBadge.classList.toggle('flex', !canSwitch);
             }
-            if (lockedText) lockedText.textContent = activeRtView;
+            if (lockedText) lockedText.textContent = !currentUser ? 'RT 02' : activeRtView;
         }
 
         function onSwitchActiveRt(newRt) {
-            if (currentUser && !isSuperAdmin() && !isRoleTahlil(currentUser.role)) {
-                showToast('Anda hanya dapat mengakses data wilayah RT Anda sendiri.', 'error');
+            if (!isSuperAdmin()) {
+                showToast('Anda hanya dapat mengakses data wilayah RT yang diizinkan.', 'error');
                 syncRtSwitcherUI();
                 return;
             }
