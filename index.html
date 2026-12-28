@@ -2315,13 +2315,13 @@
                 <!-- Sub-Tab Navigasi Tahlil -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1 bg-slate-100 rounded-xl">
                     <button type="button" id="tahlil-subbtn-pengurus" onclick="switchTahlilSubTab('pengurus')" class="tahlil-subbtn flex-1 min-w-fit px-3.5 h-9 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs whitespace-nowrap cursor-pointer transition inline-flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-users-gear"></i> Pengurus &amp; Periode
+                        <i class="fa-solid fa-users-gear"></i> Pengurus
                     </button>
                     <button type="button" id="tahlil-subbtn-kas" onclick="switchTahlilSubTab('kas')" class="tahlil-subbtn flex-1 min-w-fit px-3.5 h-9 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer transition inline-flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-wallet"></i> Kas (50/25/25)
+                        <i class="fa-solid fa-wallet"></i> Kas
                     </button>
                     <button type="button" id="tahlil-subbtn-tuan-rumah" onclick="switchTahlilSubTab('tuan-rumah')" class="tahlil-subbtn flex-1 min-w-fit px-3.5 h-9 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer transition inline-flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-house-chimney"></i> Tuan Rumah
+                        <i class="fa-solid fa-house-chimney"></i> Jadwal Tuan Rumah
                     </button>
                     <button type="button" id="tahlil-subbtn-iuran" onclick="switchTahlilSubTab('iuran')" class="tahlil-subbtn flex-1 min-w-fit px-3.5 h-9 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer transition inline-flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-calendar-check"></i> Iuran &amp; Kehadiran
@@ -2553,7 +2553,10 @@
                                 <i class="fa-solid fa-user-group text-teal-700"></i> Ambil dari Peserta
                             </button>
                             <button type="button" onclick="openTahlilKopyokModal('shuffle_current')" class="tahlil-admin-only hidden px-3.5 h-9 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-xs">
-                                <i class="fa-solid fa-shuffle"></i> Acak / Kopyok Urutan
+                                <i class="fa-solid fa-shuffle"></i> Kocok Urutan Tuan Rumah
+                            </button>
+                            <button type="button" onclick="openTahlilKopyokModal('new_periode')" class="tahlil-admin-only hidden px-3.5 h-9 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-xs">
+                                <i class="fa-solid fa-box-archive"></i> Simpan untuk Periode Berikutnya
                             </button>
                             <button type="button" onclick="openTahlilHostModal()" class="tahlil-admin-only hidden px-3.5 h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
                                 <i class="fa-solid fa-plus"></i> Tambah Tuan Rumah
@@ -3174,8 +3177,8 @@
                 <label class="flex items-start gap-2.5 p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 cursor-pointer hover:bg-emerald-50 transition">
                     <input type="radio" name="kopyok-mode" value="new_periode" onchange="onChangeKopyokMode()" class="mt-0.5">
                     <div class="text-xs">
-                        <p class="font-bold text-emerald-900">Arsipkan &amp; mulai <span id="kopyok-next-label">Periode 2</span></p>
-                        <p class="text-emerald-700 mt-0.5">Simpan daftar putaran ini ke riwayat, reset status jadi Menunggu, lalu kopyok ulang semua tuan rumah.</p>
+                        <p class="font-bold text-emerald-900">Simpan untuk Periode Berikutnya (<span id="kopyok-next-label">Periode 2</span>)</p>
+                        <p class="text-emerald-700 mt-0.5">Arsipkan daftar putaran ini ke riwayat, reset status jadi Menunggu, lalu kocok urutan baru untuk periode berikutnya.</p>
                     </div>
                 </label>
             </div>
@@ -12925,7 +12928,7 @@ end $$;</pre>
             saveTahlilToSupabase(false);
             renderTahlilHosts();
             renderTahlilPengurus();
-            showToast(`${added} tuan rumah berhasil ditambahkan. Klik Acak / Kopyok Urutan untuk mengundi giliran!`);
+            showToast(`${added} tuan rumah berhasil ditambahkan. Klik Kocok Urutan Tuan Rumah untuk mengundi giliran!`);
         }
 
         function openTahlilKopyokModal(defaultMode = 'shuffle_current') {
