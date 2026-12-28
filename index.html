@@ -2,11 +2,19 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Administrasi & Keuangan RT 02 RW 10 — Perumahan Graha Gilang Purnama</title>
     <meta name="description" content="Aplikasi administrasi warga, iuran, kas, laporan keuangan, dan surat pengantar RT 02 RW 10 Perumahan Graha Gilang Purnama.">
     <meta property="og:title" content="Administrasi & Keuangan RT 02 RW 10 — Perumahan Graha Gilang Purnama">
     <meta property="og:description" content="Aplikasi administrasi warga, iuran, kas, laporan keuangan, dan surat pengantar RT 02 RW 10 Perumahan Graha Gilang Purnama.">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GGP RT 02">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Supabase JS Client (CDN untuk Hosting Statis / Vercel) -->
@@ -30,6 +38,12 @@
             background-color: var(--surface-canvas);
             color: #0f172a;
             -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: contain;
+        }
+        button, a, select, input, textarea, label {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
         }
         .font-mono, code, pre {
             font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -44,8 +58,88 @@
             outline: 2px solid #0d9488;
             outline-offset: 2px;
         }
-        button, a, select, input, textarea {
-            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Native APK micro-animations (compositor-only, <= 180ms) */
+        @keyframes tabEnter {
+            from { opacity: 0.4; transform: translate3d(0, 6px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes sheetUp {
+            from { opacity: 0.85; transform: translate3d(0, 28px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes loginEnter {
+            from { opacity: 0.6; transform: translate3d(0, 14px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .tab-animate {
+            animation: tabEnter 150ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #app-sidebar {
+            will-change: transform;
+        }
+        #app-header.is-scrolled {
+            box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.12);
+        }
+        /* Mobile APK Native Styling */
+        @media (max-width: 767px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+            .overflow-x-auto {
+                -webkit-overflow-scrolling: touch;
+            }
+            #login-screen > .apk-login-card {
+                animation: loginEnter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            /* Transform all data/action modals into native rounded Bottom Sheets on mobile */
+            [id^="modal-"]:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0 !important;
+                overflow-y: hidden !important;
+            }
+            [id^="modal-"] > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                border-radius: 24px 24px 0 0 !important;
+                max-height: 92dvh !important;
+                overflow-y: auto !important;
+                border-left: 0 !important;
+                border-right: 0 !important;
+                border-bottom: 0 !important;
+                padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)) !important;
+                animation: sheetUp 180ms cubic-bezier(0.16, 1, 0.3, 1);
+                -webkit-overflow-scrolling: touch;
+            }
+            [id^="modal-"] > div::before {
+                content: '';
+                display: block;
+                width: 40px;
+                height: 4px;
+                border-radius: 9999px;
+                background: #cbd5e1;
+                margin: -4px auto 12px auto;
+            }
+            .mobile-nav-btn {
+                position: relative;
+            }
+            .mobile-nav-btn.is-active-tab::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 24%;
+                right: 24%;
+                height: 3px;
+                border-radius: 0 0 9999px 9999px;
+                background: #0f766e;
+            }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -117,55 +211,83 @@
     <!-- ==========================================
          MODAL LOGIN PENGURUS (PORTAL KHUSUS PENGURUS)
     =========================================== -->
-    <div id="login-screen" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
-        <div class="max-w-md w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200 my-auto relative">
-            <div class="px-6 pt-6 pb-5 border-b border-slate-100 flex items-start justify-between gap-4">
-                <div>
-                    <p class="text-xs font-semibold text-teal-700">Portal Pengurus RT 02 · RW 10</p>
-                    <h2 id="login-modal-title" class="text-lg font-bold tracking-tight text-slate-900 mt-1 headline-balance">Masuk Pengurus Graha Gilang Purnama</h2>
-                    <p class="text-xs text-slate-500 mt-1">Kelola data warga, buku kas, master tarif, dan surat pengantar.</p>
+    <div id="login-screen" class="fixed inset-0 bg-slate-50 md:bg-slate-950/60 md:backdrop-blur-xs z-50 hidden flex-col md:items-center md:justify-center md:p-4 overflow-y-auto no-print" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+        <div class="apk-login-card w-full min-h-[100dvh] md:min-h-0 md:max-w-md bg-slate-50 md:bg-white md:rounded-2xl md:shadow-xl overflow-hidden md:border md:border-slate-200 md:my-auto relative flex flex-col">
+            <!-- Header Native APK (Mobile Hero Curve / Desktop Clean Header) -->
+            <div class="bg-slate-900 text-white px-6 pt-[calc(1.75rem+env(safe-area-inset-top))] pb-10 md:pt-6 md:pb-5 md:bg-white md:text-slate-900 md:border-b md:border-slate-100 rounded-b-[28px] md:rounded-none relative shrink-0">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-center gap-3 md:hidden">
+                        <div class="w-11 h-11 rounded-2xl bg-teal-500/20 border border-teal-400/30 text-teal-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-house-chimney text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold text-teal-300 tracking-wide">GGP RT 02 · RW 10</p>
+                            <p class="text-[11px] text-slate-400">Kedungrejo · Pakis · Malang</p>
+                        </div>
+                    </div>
+                    <div class="hidden md:block">
+                        <p class="text-xs font-semibold text-teal-700">Portal Pengurus RT 02 · RW 10</p>
+                        <h2 id="login-modal-title" class="text-lg font-bold tracking-tight text-slate-900 mt-1 headline-balance">Masuk Pengurus Graha Gilang Purnama</h2>
+                        <p class="text-xs text-slate-500 mt-1">Kelola data warga, buku kas, master tarif, dan surat pengantar.</p>
+                    </div>
+                    <button type="button" onclick="closeLoginModal()" class="w-11 h-11 md:w-9 md:h-9 -mr-2 -mt-1 md:m-0 rounded-xl md:rounded-lg text-slate-300 md:text-slate-400 hover:text-white md:hover:text-slate-700 hover:bg-slate-800 md:hover:bg-slate-100 flex items-center justify-center transition cursor-pointer shrink-0 active:scale-95" aria-label="Tutup">
+                        <i class="fa-solid fa-xmark text-lg md:text-base"></i>
+                    </button>
                 </div>
-                <button type="button" onclick="closeLoginModal()" class="w-9 h-9 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer shrink-0" title="Tutup">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
+
+                <!-- Mobile Hero Copy -->
+                <div class="mt-7 md:hidden">
+                    <h2 class="text-2xl font-bold tracking-tight text-white headline-balance">Selamat Datang</h2>
+                    <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">Masuk untuk mengelola data warga, iuran, kas, laporan, dan surat pengantar RT 02.</p>
+                </div>
             </div>
 
-            <div class="p-6 space-y-5">
-                <form onsubmit="handleLogin(event)" class="space-y-4">
+            <!-- Form Sheet -->
+            <div class="flex-1 flex flex-col justify-between px-5 -mt-6 md:mt-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-6">
+                <form onsubmit="handleLogin(event)" class="bg-white rounded-2xl p-5 shadow-lg shadow-slate-900/5 border border-slate-200/80 md:bg-transparent md:p-0 md:shadow-none md:border-0 space-y-4">
                     <div>
                         <label for="login-username" class="block text-xs font-semibold text-slate-700 mb-1.5">Username / ID Pengurus</label>
                         <div class="relative">
-                            <i class="fa-solid fa-user text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="login-username" required placeholder="Masukkan username..." class="w-full pl-9 pr-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 bg-white text-slate-900">
+                            <i class="fa-solid fa-user text-slate-400 text-sm md:text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="login-username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Masukkan username..." class="w-full h-12 md:h-auto pl-10 md:pl-9 pr-3.5 md:py-2.5 text-base md:text-sm border border-slate-200 rounded-xl md:rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 bg-slate-50/70 md:bg-white text-slate-900 transition">
                         </div>
                     </div>
 
                     <div>
                         <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
                         <div class="relative">
-                            <i class="fa-solid fa-lock text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                            <input type="password" id="login-password" required placeholder="Masukkan password..." class="w-full pl-9 pr-10 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 bg-white text-slate-900">
-                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md text-slate-400 hover:text-slate-600 flex items-center justify-center cursor-pointer" aria-label="Tampilkan atau sembunyikan password">
-                                <i id="login-eye-icon" class="fa-solid fa-eye text-xs"></i>
+                            <i class="fa-solid fa-lock text-slate-400 text-sm md:text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="password" id="login-password" required autocomplete="current-password" enterkeyhint="go" placeholder="Masukkan kata sandi..." class="w-full h-12 md:h-auto pl-10 md:pl-9 pr-12 md:pr-10 md:py-2.5 text-base md:text-sm border border-slate-200 rounded-xl md:rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 bg-slate-50/70 md:bg-white text-slate-900 transition">
+                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 md:w-8 md:h-8 rounded-lg text-slate-400 hover:text-slate-700 flex items-center justify-center cursor-pointer active:scale-95" aria-label="Tampilkan atau sembunyikan password">
+                                <i id="login-eye-icon" class="fa-solid fa-eye text-sm md:text-xs"></i>
                             </button>
                         </div>
                     </div>
 
-                    <div id="login-error-box" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
+                    <div id="login-error-box" class="hidden p-3 rounded-xl md:rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
                         <i class="fa-solid fa-circle-exclamation shrink-0"></i>
-                        <span id="login-error-text">Username atau password salah.</span>
+                        <span id="login-error-text">Username atau kata sandi salah.</span>
                     </div>
 
                     <div class="flex items-center justify-end gap-2 pt-2">
-                        <button type="button" onclick="closeLoginModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-lg transition cursor-pointer whitespace-nowrap">
+                        <button type="button" onclick="closeLoginModal()" class="hidden md:inline-flex px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-lg transition cursor-pointer whitespace-nowrap">
                             Batal
                         </button>
-                        <button type="submit" class="flex-1 py-2.5 px-4 bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm rounded-lg shadow-xs transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
-                            <i class="fa-solid fa-right-to-bracket text-xs"></i>
-                            <span>Masuk Pengurus</span>
+                        <button type="submit" id="login-submit-btn" class="w-full md:flex-1 h-12 md:h-auto md:py-2.5 px-4 bg-teal-700 hover:bg-teal-800 active:scale-[0.98] disabled:opacity-70 text-white font-semibold text-sm rounded-xl md:rounded-lg shadow-sm transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+                            <i id="login-submit-icon" class="fa-solid fa-right-to-bracket text-xs"></i>
+                            <span id="login-submit-text">Masuk Pengurus</span>
                         </button>
                     </div>
                 </form>
+
+                <!-- Mobile Footer Link -->
+                <div class="pt-6 text-center md:hidden space-y-3">
+                    <button type="button" onclick="closeLoginModal()" class="w-full h-11 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm active:scale-[0.98] transition cursor-pointer inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-left text-xs text-slate-500"></i>
+                        <span>Kembali ke Mode Warga</span>
+                    </button>
+                    <p class="text-[11px] text-slate-400">Perumahan Graha Gilang Purnama · Blok B &amp; Blok C</p>
+                </div>
             </div>
         </div>
     </div>
@@ -178,11 +300,11 @@
         <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px] z-30 hidden no-print"></div>
 
         <!-- AUTO-HIDE SIDEBAR NAVIGATION (Off-Canvas Drawer for Desktop & Mobile) -->
-        <aside id="app-sidebar" class="fixed top-0 left-0 z-40 h-screen w-[272px] shrink-0 bg-slate-900 text-slate-200 flex flex-col border-r border-slate-800 -translate-x-full transition-transform duration-200 shadow-2xl no-print">
+        <aside id="app-sidebar" class="fixed top-0 left-0 z-40 h-[100dvh] w-[280px] max-w-[84vw] shrink-0 bg-slate-900 text-slate-200 flex flex-col border-r border-slate-800 -translate-x-full transition-transform duration-200 ease-out shadow-2xl no-print pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
             <!-- Brand Wordmark -->
-            <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800/80 shrink-0">
+            <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800/80 shrink-0">
                 <a href="#dashboard" onclick="switchTab('dashboard'); toggleMobileSidebar(false); return false;" class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-lg bg-teal-600/20 border border-teal-500/30 text-teal-400 flex items-center justify-center shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-teal-600/20 border border-teal-500/30 text-teal-400 flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-house-chimney text-sm"></i>
                     </div>
                     <div class="min-w-0">
@@ -190,93 +312,116 @@
                         <span class="block text-[11px] text-slate-400 truncate">Kedungrejo · Pakis · Malang</span>
                     </div>
                 </a>
-                <button type="button" onclick="toggleMobileSidebar(false)" class="w-9 h-9 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center cursor-pointer shrink-0" aria-label="Tutup Menu">
-                    <i class="fa-solid fa-xmark"></i>
+                <button type="button" onclick="toggleMobileSidebar(false)" class="w-11 h-11 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center cursor-pointer shrink-0 active:scale-95" aria-label="Tutup Menu">
+                    <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
 
+            <!-- Active Account Card inside Drawer -->
+            <div class="px-3 pt-3 pb-1 shrink-0">
+                <div id="drawer-user-card" class="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-teal-600/25 border border-teal-500/30 text-teal-300 flex items-center justify-center shrink-0">
+                            <i id="drawer-user-icon" class="fa-solid fa-user text-xs"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p id="drawer-user-name" class="text-xs font-bold text-white truncate">Mode Publik Warga</p>
+                            <p id="drawer-user-role" class="text-[11px] text-slate-400 truncate">Tampilan transparansi RT 02</p>
+                        </div>
+                    </div>
+                    <button type="button" id="drawer-auth-btn" onclick="handleDrawerAuthAction()" class="px-2.5 h-8 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-[11px] font-semibold cursor-pointer shrink-0 active:scale-95 whitespace-nowrap">
+                        Masuk
+                    </button>
+                </div>
+            </div>
+
             <!-- Navigation Links -->
-            <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="Menu Utama">
-                <button onclick="switchTab('dashboard'); toggleMobileSidebar(false)" id="nav-dashboard" data-perm="dashboard" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-teal-600 text-white">
-                    <i class="fa-solid fa-chart-pie w-4 text-center shrink-0"></i>
+            <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-1" aria-label="Menu Utama">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" data-perm="dashboard" class="nav-btn active w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-teal-600 text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-chart-pie w-5 text-center shrink-0"></i>
                     <span class="truncate">Dashboard</span>
                 </button>
-                <button onclick="switchTab('warga'); toggleMobileSidebar(false)" id="nav-warga" data-perm="warga" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white">
-                    <i class="fa-solid fa-users w-4 text-center shrink-0"></i>
+                <button onclick="switchTab('warga')" id="nav-warga" data-perm="warga" class="nav-btn w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-users w-5 text-center shrink-0"></i>
                     <span class="truncate">Data Warga</span>
                 </button>
-                <button onclick="switchTab('iuran'); toggleMobileSidebar(false)" id="nav-iuran" data-perm="iuran" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white">
-                    <i class="fa-solid fa-receipt w-4 text-center shrink-0"></i>
+                <button onclick="switchTab('iuran')" id="nav-iuran" data-perm="iuran" class="nav-btn w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-receipt w-5 text-center shrink-0"></i>
                     <span class="truncate">Iuran & Tarif</span>
                 </button>
-                <button onclick="switchTab('keuangan'); toggleMobileSidebar(false)" id="nav-keuangan" data-perm="keuangan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white">
-                    <i class="fa-solid fa-wallet w-4 text-center shrink-0"></i>
+                <button onclick="switchTab('keuangan')" id="nav-keuangan" data-perm="keuangan" class="nav-btn w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-wallet w-5 text-center shrink-0"></i>
                     <span class="truncate">Kas & Biaya</span>
                 </button>
-                <button onclick="switchTab('pengurus'); toggleMobileSidebar(false)" id="nav-pengurus" data-perm="pengurus" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white">
-                    <i class="fa-solid fa-sitemap w-4 text-center shrink-0"></i>
+                <button onclick="switchTab('pengurus')" id="nav-pengurus" data-perm="pengurus" class="nav-btn w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-sitemap w-5 text-center shrink-0"></i>
                     <span class="truncate">Pengurus RT</span>
                 </button>
-                <button onclick="switchTab('laporan'); toggleMobileSidebar(false)" id="nav-laporan" data-perm="laporan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white">
-                    <i class="fa-solid fa-file-invoice w-4 text-center shrink-0"></i>
+                <button onclick="switchTab('laporan')" id="nav-laporan" data-perm="laporan" class="nav-btn w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-file-invoice w-5 text-center shrink-0"></i>
                     <span class="truncate">Laporan RT</span>
                 </button>
-                <button onclick="switchTab('surat'); toggleMobileSidebar(false)" id="nav-surat" data-perm="surat" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white">
-                    <i class="fa-solid fa-file-signature w-4 text-center shrink-0"></i>
+                <button onclick="switchTab('surat')" id="nav-surat" data-perm="surat" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-file-signature w-5 text-center shrink-0"></i>
                     <span class="truncate">Surat Pengantar</span>
                 </button>
-                <button onclick="switchTab('users'); toggleMobileSidebar(false)" id="nav-users" data-perm="users" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white">
-                    <i class="fa-solid fa-user-shield w-4 text-center shrink-0"></i>
+                <button onclick="switchTab('users')" id="nav-users" data-perm="users" class="nav-btn hidden w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98]">
+                    <i class="fa-solid fa-user-shield w-5 text-center shrink-0"></i>
                     <span class="truncate">Pengaturan Role</span>
                 </button>
             </nav>
 
-            <!-- Sidebar Footer: Cloud Sync & Wilayah Info -->
-            <div class="p-4 border-t border-slate-800/80 space-y-3 shrink-0">
-                <button onclick="openSupabaseModal(); toggleMobileSidebar(false)" id="header-supabase-badge" class="hidden w-full bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-200 text-xs font-medium px-3 py-2.5 rounded-lg transition items-center justify-between gap-2 cursor-pointer" title="Pengaturan Koneksi Database Supabase & Deploy Vercel">
+            <!-- Sidebar Footer: Cloud Sync, Install APK & Wilayah Info -->
+            <div class="p-4 border-t border-slate-800/80 space-y-2.5 shrink-0">
+                <button type="button" id="btn-pwa-install" onclick="triggerPWAInstall()" class="hidden w-full bg-teal-700 hover:bg-teal-600 text-white text-xs font-semibold px-3 min-h-[44px] rounded-xl transition items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span>Pasang Aplikasi ke HP</span>
+                </button>
+                <button onclick="openSupabaseModal(); toggleMobileSidebar(false)" id="header-supabase-badge" class="hidden w-full bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-200 text-xs font-medium px-3 min-h-[44px] rounded-xl transition items-center justify-between gap-2 cursor-pointer active:scale-[0.98]" title="Pengaturan Koneksi Database Supabase">
                     <span class="flex items-center gap-2 min-w-0">
                         <span id="supabase-status-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
                         <span id="supabase-status-text" class="truncate">Hubungkan Supabase</span>
                     </span>
                     <i class="fa-solid fa-database text-slate-400 shrink-0"></i>
                 </button>
-                <div class="text-[11px] text-slate-400 leading-relaxed">
+                <div class="text-[11px] text-slate-400 leading-relaxed pt-1">
                     <p class="font-semibold text-slate-300">Perumahan Graha Gilang Purnama</p>
-                    <p>Blok B & Blok C · Dsn. Baran Genitri</p>
+                    <p>Blok B &amp; Blok C · Dsn. Baran Genitri</p>
                 </div>
             </div>
         </aside>
 
         <!-- RIGHT WORKSPACE COLUMN -->
         <div class="flex-1 min-w-0 flex flex-col">
-            <!-- TOP BAR (ONE-ROW, 3-ZONE CONTRACT) -->
-            <header class="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur-sm border-b border-slate-200 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 no-print">
-                <!-- Zone 1: Menu Trigger (Desktop & Mobile) + Breadcrumb -->
-                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-                    <button id="header-menu-btn" type="button" onclick="toggleMobileSidebar()" class="inline-flex items-center justify-center gap-2 px-2.5 h-10 -ml-1 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 active:bg-slate-200 transition cursor-pointer shrink-0" aria-label="Buka Menu Navigasi" aria-expanded="false">
+            <!-- TOP BAR (NATIVE COMPACT APP BAR ON MOBILE, 3-ZONE ON DESKTOP) -->
+            <header id="app-header" class="sticky top-0 z-20 min-h-[56px] md:h-16 pt-[env(safe-area-inset-top)] bg-white/95 backdrop-blur-md border-b border-slate-200 px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-shadow duration-150 no-print">
+                <!-- Zone 1: Menu Trigger + Active Title -->
+                <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+                    <button id="header-menu-btn" type="button" onclick="toggleMobileSidebar()" class="inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] sm:min-w-0 sm:px-2.5 sm:h-10 rounded-xl sm:rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 active:bg-slate-200 active:scale-95 transition cursor-pointer shrink-0" aria-label="Buka Menu Navigasi" aria-expanded="false">
                         <i class="fa-solid fa-bars text-base"></i>
                         <span class="hidden sm:inline text-xs font-semibold">Menu</span>
                     </button>
                     <div class="flex items-center gap-2 text-sm min-w-0">
                         <span class="text-slate-400 hidden sm:inline whitespace-nowrap">RT 02 / RW 10</span>
                         <span class="text-slate-300 hidden sm:inline" aria-hidden="true">/</span>
-                        <h1 id="header-page-title" class="font-bold text-slate-900 truncate">Dashboard</h1>
+                        <h1 id="header-page-title" class="text-[15px] sm:text-sm font-bold text-slate-900 truncate">Dashboard</h1>
                     </div>
                 </div>
 
                 <!-- Zone 2: Primary Action / Active User -->
-                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                    <button id="header-btn-login-pengurus" onclick="openLoginModal()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg shadow-xs transition flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                    <button id="header-btn-login-pengurus" onclick="openLoginModal()" class="bg-teal-700 hover:bg-teal-800 active:scale-95 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 h-10 md:h-auto md:py-2 rounded-xl md:rounded-lg shadow-xs transition flex items-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-user-lock text-xs"></i>
-                        <span>Login Pengurus</span>
+                        <span class="sm:hidden">Masuk</span>
+                        <span class="hidden sm:inline">Login Pengurus</span>
                     </button>
 
-                    <div id="header-logged-in-box" class="hidden items-center gap-2 sm:gap-3 pl-2 sm:pl-3 border-l border-slate-200">
+                    <div id="header-logged-in-box" class="hidden items-center gap-2 sm:gap-3 pl-1 sm:pl-3 sm:border-l sm:border-slate-200">
                         <div class="text-right min-w-0">
-                            <p id="active-user-name" class="text-xs font-bold text-slate-900 leading-tight whitespace-nowrap truncate max-w-[110px] sm:max-w-none">Admin Utama</p>
-                            <p id="active-user-role" class="text-[11px] font-medium text-teal-700 whitespace-nowrap truncate max-w-[110px] sm:max-w-none">Admin Utama</p>
+                            <p id="active-user-name" class="text-xs font-bold text-slate-900 leading-tight whitespace-nowrap truncate max-w-[96px] sm:max-w-none">Admin Utama</p>
+                            <p id="active-user-role" class="text-[10px] sm:text-[11px] font-medium text-teal-700 whitespace-nowrap truncate max-w-[96px] sm:max-w-none">Admin Utama</p>
                         </div>
-                        <button onclick="logoutUser()" class="w-9 h-9 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 text-xs transition flex items-center justify-center cursor-pointer shrink-0" title="Keluar ke Mode Warga">
+                        <button onclick="logoutUser()" class="w-10 h-10 md:w-9 md:h-9 rounded-xl md:rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 text-xs transition flex items-center justify-center cursor-pointer shrink-0 active:scale-95" title="Keluar ke Mode Warga" aria-label="Keluar">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
@@ -286,31 +431,31 @@
             <!-- ==========================================
                  MAIN CONTENT AREA
             =========================================== -->
-            <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 pb-24 md:pb-8 space-y-6">
+            <main class="flex-1 max-w-[1280px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-8 space-y-4 sm:space-y-6">
                 <!-- Banner Info Mode Warga / Publik -->
-                <div id="public-viewer-banner" class="px-4 py-3 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 no-print">
+                <div id="public-viewer-banner" class="px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl md:rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 no-print">
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-shield-halved text-teal-700 shrink-0"></i>
-                        <span><strong class="text-slate-900">Mode Publik Warga RT 02</strong> · Transparansi saldo kas, tarif iuran, status pembayaran, dan pengurus aktif.</span>
+                        <span><strong class="text-slate-900">Mode Publik Warga RT 02</strong> · Transparansi saldo kas, tarif iuran, dan pengurus aktif.</span>
                     </div>
                     <button onclick="openLoginModal()" class="text-teal-700 hover:text-teal-900 font-semibold hover:underline cursor-pointer whitespace-nowrap self-start sm:self-center">Masuk Portal Pengurus →</button>
                 </div>
 
-                <!-- Workspace Toolbar Aksi Cepat (Khusus Pengurus Login) -->
-                <div id="pengurus-quick-toolbar" class="flex flex-wrap items-center gap-2 empty:hidden no-print">
-                    <button id="header-btn-biaya" onclick="openTransaksiModal('Pengeluaran')" class="hidden bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-rose-700 text-xs font-semibold px-3.5 py-2 rounded-lg transition items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                <!-- Workspace Toolbar Aksi Cepat (Scrollable horizontal strip on mobile like native app) -->
+                <div id="pengurus-quick-toolbar" class="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar items-center gap-2 -mx-3.5 px-3.5 md:mx-0 md:px-0 pb-0.5 md:pb-0 empty:hidden no-print">
+                    <button id="header-btn-biaya" onclick="openTransaksiModal('Pengeluaran')" class="hidden bg-white hover:bg-rose-50 active:scale-95 border border-slate-200 hover:border-rose-200 text-rose-700 text-xs font-semibold px-3.5 min-h-[42px] md:min-h-0 md:py-2 rounded-xl md:rounded-lg transition items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-minus-circle"></i>
                         <span>Tambah Biaya</span>
                     </button>
-                    <button id="header-btn-masuk" onclick="openTransaksiModal('Pemasukan')" class="hidden bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-xs transition items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                    <button id="header-btn-masuk" onclick="openTransaksiModal('Pemasukan')" class="hidden bg-teal-700 hover:bg-teal-800 active:scale-95 text-white text-xs font-semibold px-3.5 min-h-[42px] md:min-h-0 md:py-2 rounded-xl md:rounded-lg shadow-xs transition items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-plus-circle"></i>
                         <span>Kas Masuk</span>
                     </button>
-                    <button id="header-btn-saldo-awal" onclick="openSaldoAwalModal()" class="hidden bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-200 text-amber-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                    <button id="header-btn-saldo-awal" onclick="openSaldoAwalModal()" class="hidden bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 hover:border-amber-200 text-amber-800 text-xs font-semibold px-3.5 min-h-[42px] md:min-h-0 md:py-2 rounded-xl md:rounded-lg transition items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-piggy-bank"></i>
                         <span>Saldo Awal</span>
                     </button>
-                    <button id="header-btn-bayar-lampau" onclick="openBayarLampauModal()" class="hidden bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-2 rounded-lg transition items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                    <button id="header-btn-bayar-lampau" onclick="openBayarLampauModal()" class="hidden bg-white hover:bg-slate-100 active:scale-95 border border-slate-200 text-slate-700 text-xs font-semibold px-3.5 min-h-[42px] md:min-h-0 md:py-2 rounded-xl md:rounded-lg transition items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-clock-rotate-left"></i>
                         <span>Bayar Lampau</span>
                     </button>
@@ -328,7 +473,7 @@
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-semibold">
                                 <i class="fa-solid fa-users text-[10px]"></i> Kependudukan
                             </span>
-                            <span class="text-xs text-slate-400">Blok B &amp; Blok C</span>
+                            <span id="dash-blok-badge-list" class="text-xs text-slate-400">Blok B &amp; Blok C</span>
                         </div>
                         <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5 headline-balance">Data Jumlah &amp; Status Warga RT 02</h2>
                         <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi warga tetap, warga kontrak, rumah kosong, dan sebaran blok hunian</p>
@@ -353,7 +498,7 @@
                             <i class="fa-solid fa-house-user text-teal-400 text-sm"></i>
                         </div>
                         <p id="stat-total-kk" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums mt-2.5">0 Unit</p>
-                        <p class="text-[11px] text-slate-400 mt-3 pt-2.5 border-t border-slate-800 tabular-nums">
+                        <p id="stat-blok-summary" class="text-[11px] text-slate-400 mt-3 pt-2.5 border-t border-slate-800 tabular-nums">
                             Blok B: <strong id="stat-blok-b" class="text-slate-200">0 Unit</strong> · Blok C: <strong id="stat-blok-c" class="text-slate-200">0 Unit</strong>
                         </p>
                     </div>
@@ -555,7 +700,7 @@
                 <div id="warga-panel-aktif">
                     <!-- Filter Blok & Pencarian -->
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-4">
-                        <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-lg self-start">
+                        <div id="warga-blok-filter-group" class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-lg self-start overflow-x-auto max-w-full no-scrollbar">
                             <button onclick="filterBlokWarga('SEMUA')" id="btn-blok-SEMUA" class="blok-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs cursor-pointer whitespace-nowrap">Semua Blok</button>
                             <button onclick="filterBlokWarga('Blok B')" id="btn-blok-Blok B" class="blok-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Blok B</button>
                             <button onclick="filterBlokWarga('Blok C')" id="btn-blok-Blok C" class="blok-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Blok C</button>
@@ -687,7 +832,7 @@
             <div class="bg-white rounded-xl p-6 border border-slate-200">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-4 border-b border-slate-100">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900">Checklist Pembayaran Iuran Warga (Blok B & Blok C)</h3>
+                        <h3 class="text-lg font-bold text-slate-900">Checklist Pembayaran Iuran Warga</h3>
                         <p class="text-xs text-slate-500 mt-0.5">Centang beberapa rumah untuk bayar kolektif atau catat pembayaran periode lampau.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 self-start lg:self-center">
@@ -700,7 +845,7 @@
                             <span>Bayar Kolektif</span>
                         </button>
                         <select id="filter-iuran-blok" onchange="resetPageAndRender('iuran')" class="text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-medium text-slate-700">
-                            <option value="SEMUA">Semua Blok (B & C)</option>
+                            <option value="SEMUA">Semua Blok</option>
                             <option value="Blok B">Khusus Blok B</option>
                             <option value="Blok C">Khusus Blok C</option>
                         </select>
@@ -1045,7 +1190,7 @@
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="text-xs font-semibold text-slate-700">Filter Laporan Warga:</span>
                         <select id="lap-warga-blok" onchange="renderLaporanWarga()" class="text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-1.5 bg-white font-medium text-slate-800">
-                            <option value="SEMUA">Semua Wilayah (Blok B & Blok C)</option>
+                            <option value="SEMUA">Semua Wilayah / Blok</option>
                             <option value="Blok B">Khusus Blok B</option>
                             <option value="Blok C">Khusus Blok C</option>
                         </select>
@@ -1086,7 +1231,7 @@
                             <strong id="lap-warga-total" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums">0 Unit</strong>
                         </div>
                         <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                            <span class="text-[11px] font-medium text-slate-500 block">Blok B / Blok C</span>
+                            <span id="lap-warga-blok-split-label" class="text-[11px] font-medium text-slate-500 block">Blok B / Blok C</span>
                             <strong id="lap-warga-blok-split" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums">0 / 0 Unit</strong>
                         </div>
                         <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
@@ -1759,31 +1904,59 @@
 
     </main>
 
-        <!-- MOBILE THUMB-ZONE BOTTOM NAVIGATION BAR -->
-        <nav id="mobile-bottom-nav" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_-4px_rgba(15,23,42,0.08)] md:hidden no-print pb-[env(safe-area-inset-bottom)]" aria-label="Navigasi Cepat HP">
-            <div class="grid grid-flow-col auto-cols-fr items-stretch h-16 max-w-lg mx-auto px-1">
-                <button type="button" onclick="switchTab('dashboard')" data-perm="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-semibold text-teal-700 whitespace-nowrap cursor-pointer transition active:scale-95">
-                    <i class="fa-solid fa-chart-pie text-base"></i>
-                    <span>Dashboard</span>
+        <!-- MOBILE THUMB-ZONE BOTTOM NAVIGATION BAR (NATIVE APK STYLE) -->
+        <nav id="mobile-bottom-nav" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-6px_24px_-8px_rgba(15,23,42,0.12)] md:hidden no-print pb-[env(safe-area-inset-bottom)]" aria-label="Navigasi Cepat HP">
+            <div class="grid grid-flow-col auto-cols-fr items-stretch h-[60px] max-w-lg mx-auto px-1">
+                <button type="button" onclick="switchTab('dashboard')" data-perm="dashboard" class="mobile-nav-btn is-active-tab flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[10px] font-semibold text-teal-700 whitespace-nowrap cursor-pointer transition active:scale-95">
+                    <i class="fa-solid fa-chart-pie text-[18px]"></i>
+                    <span>Beranda</span>
                 </button>
-                <button type="button" onclick="switchTab('warga')" data-perm="warga" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition active:scale-95">
-                    <i class="fa-solid fa-users text-base"></i>
+                <button type="button" onclick="switchTab('warga')" data-perm="warga" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[10px] font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition active:scale-95">
+                    <i class="fa-solid fa-users text-[18px]"></i>
                     <span>Warga</span>
                 </button>
-                <button type="button" onclick="switchTab('iuran')" data-perm="iuran" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition active:scale-95">
-                    <i class="fa-solid fa-receipt text-base"></i>
+                <button type="button" onclick="switchTab('iuran')" data-perm="iuran" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[10px] font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition active:scale-95">
+                    <i class="fa-solid fa-receipt text-[18px]"></i>
                     <span>Iuran</span>
                 </button>
-                <button type="button" onclick="switchTab('keuangan')" data-perm="keuangan" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition active:scale-95">
-                    <i class="fa-solid fa-wallet text-base"></i>
+                <button type="button" onclick="switchTab('keuangan')" data-perm="keuangan" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[10px] font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition active:scale-95">
+                    <i class="fa-solid fa-wallet text-[18px]"></i>
                     <span>Kas</span>
                 </button>
-                <button type="button" id="mobile-nav-more" onclick="toggleMobileSidebar()" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition active:scale-95">
-                    <i class="fa-solid fa-bars text-base"></i>
-                    <span>Menu</span>
+                <button type="button" id="mobile-nav-more" onclick="toggleMobileSidebar()" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[10px] font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition active:scale-95">
+                    <i class="fa-solid fa-bars text-[18px]"></i>
+                    <span>Lainnya</span>
                 </button>
             </div>
         </nav>
+
+        <!-- MODAL PANDUAN PASANG APLIKASI DI iOS SAFARI -->
+        <div id="modal-ios-install" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+            <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Pasang di iPhone / iPad</h3>
+                            <p class="text-xs text-slate-500">Buka layar penuh seperti aplikasi</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeIOSInstallModal()" class="w-9 h-9 rounded-lg text-slate-400 hover:bg-slate-100 flex items-center justify-center cursor-pointer" aria-label="Tutup">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <ol class="text-sm text-slate-700 space-y-2.5 list-decimal ml-5 leading-relaxed">
+                    <li>Ketuk ikon <strong>Bagikan (Share)</strong> di bilah bawah Safari.</li>
+                    <li>Gulir ke bawah lalu pilih <strong>Tambahkan ke Layar Utama</strong>.</li>
+                    <li>Ketuk <strong>Tambah</strong> — aplikasi siap dibuka seperti APK dari beranda HP.</li>
+                </ol>
+                <button type="button" onclick="closeIOSInstallModal()" class="w-full h-11 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold cursor-pointer active:scale-[0.98] transition">
+                    Mengerti
+                </button>
+            </div>
+        </div>
     </div>
     </div>
 
@@ -1807,10 +1980,15 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Blok *</label>
-                        <select id="warga-blok" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <select id="warga-blok" onchange="onBlokSelectChange('warga')" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                             <option value="Blok B">Blok B</option>
                             <option value="Blok C">Blok C</option>
+                            <option value="__CUSTOM__">+ Tambah Blok Lain...</option>
                         </select>
+                        <div id="warga-blok-custom-wrap" class="hidden mt-2">
+                            <input type="text" id="warga-blok-custom" placeholder="Contoh: Blok A, Blok D, RT 01 / Blok A" class="w-full text-sm border border-teal-300 rounded-lg px-3 py-2 bg-teal-50/40 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                            <p class="text-[11px] text-slate-500 mt-1">Bisa diisi blok lain atau RT lain (mis. untuk pengurus RW).</p>
+                        </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Rumah *</label>
@@ -1890,9 +2068,10 @@
                 <div class="grid grid-cols-3 gap-2.5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Blok *</label>
-                        <select id="riw-blok" class="w-full text-sm border border-slate-200 rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <select id="riw-blok" onchange="onBlokSelectChange('riw')" class="w-full text-sm border border-slate-200 rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                             <option value="Blok B">Blok B</option>
                             <option value="Blok C">Blok C</option>
+                            <option value="__CUSTOM__">+ Blok Lain...</option>
                         </select>
                     </div>
                     <div>
@@ -1907,6 +2086,10 @@
                             <option value="Rumah Kosong">Rumah Kosong</option>
                         </select>
                     </div>
+                </div>
+                <div id="riw-blok-custom-wrap" class="hidden">
+                    <label class="block text-xs font-semibold text-teal-800 mb-1">Nama Blok / RT Lain *</label>
+                    <input type="text" id="riw-blok-custom" placeholder="Contoh: Blok A, Blok D, RT 01 / Blok A" class="w-full text-sm border border-teal-300 rounded-lg px-3 py-2 bg-teal-50/40 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                 </div>
                 <div>
                     <label id="lbl-riw-tanggal" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Keluar / Pindah *</label>
@@ -2204,10 +2387,10 @@
                     <input type="text" id="rw-wilayah" placeholder="Dsn. Baran Genitri, Desa Kedungrejo" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                 </div>
                 <div id="rw-warga-picker-box" class="space-y-1.5">
-                    <label class="block text-xs font-semibold text-slate-700">Cari Ketua RW dari Data Warga (Opsional — Ketik Nama / Blok)</label>
+                    <label class="block text-xs font-semibold text-slate-700">Cari Ketua RW dari Data Warga (Opsional — bisa juga isi manual dari RT / blok lain)</label>
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="rw-warga-search" oninput="filterWargaAutocomplete('rw')" onfocus="filterWargaAutocomplete('rw', true)" placeholder="Ketik nama warga jika Ketua RW berdomisili di RT 02..." autocomplete="off" class="w-full text-sm border border-slate-200 rounded-lg pl-9 pr-8 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <input type="text" id="rw-warga-search" oninput="filterWargaAutocomplete('rw')" onfocus="filterWargaAutocomplete('rw', true)" placeholder="Ketik nama warga, blok, atau RT lain..." autocomplete="off" class="w-full text-sm border border-slate-200 rounded-lg pl-9 pr-8 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                         <button type="button" onclick="clearWargaAutocomplete('rw')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 w-5 h-5 flex items-center justify-center cursor-pointer" title="Bersihkan Pencarian">
                             <i class="fa-solid fa-xmark text-xs"></i>
                         </button>
@@ -2237,8 +2420,8 @@
                         <input type="tel" id="rw-hp" placeholder="0812xxxxxxxx" class="w-full text-sm font-mono border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat / Sekretariat</label>
-                        <input type="text" id="rw-alamat" placeholder="Perumahan Graha Gilang Purnama" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat / Blok / Sekretariat</label>
+                        <input type="text" id="rw-alamat" placeholder="Contoh: Blok A No. 05 / RT 01" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                     </div>
                 </div>
 
@@ -4360,16 +4543,31 @@ end $$;</pre>
         // ==========================================
         const PUBLIC_ALLOWED_TABS = ['dashboard', 'warga', 'iuran', 'keuangan', 'pengurus', 'laporan'];
 
+        let isLoginBusy = false;
+
+        function setLoginBusy(busy) {
+            isLoginBusy = busy;
+            const btn = document.getElementById('login-submit-btn');
+            const icon = document.getElementById('login-submit-icon');
+            const text = document.getElementById('login-submit-text');
+            if (btn) btn.disabled = busy;
+            if (icon) icon.className = busy ? 'fa-solid fa-circle-notch fa-spin text-xs' : 'fa-solid fa-right-to-bracket text-xs';
+            if (text) text.textContent = busy ? 'Memeriksa...' : 'Masuk Pengurus';
+        }
+
         function openLoginModal() {
             const loginScreen = document.getElementById('login-screen');
             const errorBox = document.getElementById('login-error-box');
             if (errorBox) errorBox.classList.add('hidden');
+            setLoginBusy(false);
+            toggleMobileSidebar(false);
             if (loginScreen) {
                 loginScreen.classList.remove('hidden');
                 loginScreen.classList.add('flex');
-                setTimeout(() => {
-                    document.getElementById('login-username')?.focus();
-                }, 100);
+                // Hindari auto-focus di layar sentuh agar keyboard tidak meloncat & animasi mulus
+                if (window.innerWidth >= 768) {
+                    requestAnimationFrame(() => document.getElementById('login-username')?.focus());
+                }
             }
         }
 
@@ -4379,6 +4577,13 @@ end $$;</pre>
                 loginScreen.classList.add('hidden');
                 loginScreen.classList.remove('flex');
             }
+            setLoginBusy(false);
+        }
+
+        function handleDrawerAuthAction() {
+            toggleMobileSidebar(false);
+            if (isPengurusLoggedIn()) logoutUser();
+            else openLoginModal();
         }
 
         function togglePasswordVisibility() {
@@ -4387,35 +4592,60 @@ end $$;</pre>
             if (!pwdInput) return;
             if (pwdInput.type === 'password') {
                 pwdInput.type = 'text';
-                if (eyeIcon) eyeIcon.className = 'fa-solid fa-eye-slash text-xs';
+                if (eyeIcon) eyeIcon.className = 'fa-solid fa-eye-slash text-sm md:text-xs';
             } else {
                 pwdInput.type = 'password';
-                if (eyeIcon) eyeIcon.className = 'fa-solid fa-eye text-xs';
+                if (eyeIcon) eyeIcon.className = 'fa-solid fa-eye text-sm md:text-xs';
             }
+        }
+
+        function refreshUsersSilentlyFromSupabase() {
+            if (!isSupabaseConnected || !supabaseClient || supabaseSyncMode !== 'multi_table') return;
+            supabaseClient.from('pengguna').select('*').then(({ data, error }) => {
+                if (!error && Array.isArray(data) && data.length > 0) {
+                    userAccounts = data.map(mapUserFromDb);
+                    if (currentUser) {
+                        const updated = userAccounts.find(u => u.id === currentUser.id);
+                        if (updated) currentUser = updated;
+                    }
+                    dirtyTabs.add('users');
+                }
+            }).catch(() => {});
         }
 
         async function handleLogin(e) {
             e.preventDefault();
+            if (isLoginBusy) return;
+
             const username = document.getElementById('login-username').value.trim().toLowerCase();
             const password = document.getElementById('login-password').value;
             const errorBox = document.getElementById('login-error-box');
             const errorText = document.getElementById('login-error-text');
 
-            // Sinkronkan tabel pengguna terbaru dari Supabase sebelum validasi login
-            if (isSupabaseConnected && supabaseClient && supabaseSyncMode === 'multi_table') {
-                try {
-                    const { data: latestUsers, error } = await supabaseClient.from('pengguna').select('*');
-                    if (!error && Array.isArray(latestUsers) && latestUsers.length > 0) {
-                        userAccounts = latestUsers.map(mapUserFromDb);
-                    }
-                } catch (err) {
-                    console.warn('Skip live user refresh during login:', err);
-                }
-            }
-
-            const matchedUser = userAccounts.find(
+            // 1. Cek langsung di memori terlebih dahulu -> LOGIN INSTAN (0ms delay!)
+            let matchedUser = userAccounts.find(
                 u => u.username.toLowerCase() === username && u.password === password
             );
+
+            // 2. Hanya query Supabase jika belum cocok (mis. akun baru dibuat dari HP/PC lain) dengan batas waktu 2.5 detik
+            if (!matchedUser && isSupabaseConnected && supabaseClient && supabaseSyncMode === 'multi_table') {
+                setLoginBusy(true);
+                try {
+                    const fetchPromise = supabaseClient.from('pengguna').select('*');
+                    const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2500));
+                    const { data: latestUsers, error } = await Promise.race([fetchPromise, timeoutPromise]);
+                    if (!error && Array.isArray(latestUsers) && latestUsers.length > 0) {
+                        userAccounts = latestUsers.map(mapUserFromDb);
+                        matchedUser = userAccounts.find(
+                            u => u.username.toLowerCase() === username && u.password === password
+                        );
+                    }
+                } catch (err) {
+                    console.warn('Live user refresh timed out or skipped:', err);
+                } finally {
+                    setLoginBusy(false);
+                }
+            }
 
             if (!matchedUser) {
                 if (errorBox && errorText) {
@@ -4427,13 +4657,15 @@ end $$;</pre>
 
             if (errorBox) errorBox.classList.add('hidden');
             completeLogin(matchedUser);
+            // Sinkron ulang daftar akun terbaru di latar belakang tanpa memblokir login
+            refreshUsersSilentlyFromSupabase();
         }
 
         function completeLogin(user) {
             currentUser = user;
             sessionStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ id: user.id }));
             closeLoginModal();
-            applyAuthStateUI();
+            applyAuthStateUI({ skipRender: true });
             refreshAllUI();
             showToast(`Selamat datang, ${user.fullname} (${user.role})`);
         }
@@ -4441,9 +4673,11 @@ end $$;</pre>
         function logoutUser() {
             currentUser = null;
             sessionStorage.removeItem(STORAGE_SESSION_KEY);
-            document.getElementById('login-username').value = '';
-            document.getElementById('login-password').value = '';
-            applyAuthStateUI();
+            const uEl = document.getElementById('login-username');
+            const pEl = document.getElementById('login-password');
+            if (uEl) uEl.value = '';
+            if (pEl) pEl.value = '';
+            applyAuthStateUI({ skipRender: true });
             refreshAllUI();
             showToast('Anda keluar ke Mode Tampilan Warga.');
         }
@@ -4459,11 +4693,15 @@ end $$;</pre>
             return Array.isArray(currentUser.permissions) && currentUser.permissions.includes(permKey);
         }
 
-        function applyAuthStateUI() {
+        function applyAuthStateUI(options = {}) {
             const btnLoginPengurus = document.getElementById('header-btn-login-pengurus');
             const loggedInBox = document.getElementById('header-logged-in-box');
             const publicBanner = document.getElementById('public-viewer-banner');
             const supabaseBadge = document.getElementById('header-supabase-badge');
+            const drawerName = document.getElementById('drawer-user-name');
+            const drawerRole = document.getElementById('drawer-user-role');
+            const drawerAuthBtn = document.getElementById('drawer-auth-btn');
+            const drawerIcon = document.getElementById('drawer-user-icon');
 
             const isLoggedIn = isPengurusLoggedIn();
             const canKeuangan = isLoggedIn && hasPermission('keuangan');
@@ -4487,6 +4725,21 @@ end $$;</pre>
                 const roleEl = document.getElementById('active-user-role');
                 if (nameEl) nameEl.textContent = currentUser.fullname;
                 if (roleEl) roleEl.textContent = currentUser.role;
+                if (drawerName) drawerName.textContent = currentUser.fullname;
+                if (drawerRole) drawerRole.textContent = currentUser.role;
+                if (drawerAuthBtn) {
+                    drawerAuthBtn.textContent = 'Keluar';
+                    drawerAuthBtn.className = 'px-2.5 h-8 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-200 hover:bg-rose-600 hover:text-white text-[11px] font-semibold cursor-pointer shrink-0 active:scale-95 whitespace-nowrap';
+                }
+                if (drawerIcon) drawerIcon.className = 'fa-solid fa-user-check text-xs';
+            } else {
+                if (drawerName) drawerName.textContent = 'Mode Publik Warga';
+                if (drawerRole) drawerRole.textContent = 'Tampilan transparansi RT 02';
+                if (drawerAuthBtn) {
+                    drawerAuthBtn.textContent = 'Masuk';
+                    drawerAuthBtn.className = 'px-2.5 h-8 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-[11px] font-semibold cursor-pointer shrink-0 active:scale-95 whitespace-nowrap';
+                }
+                if (drawerIcon) drawerIcon.className = 'fa-solid fa-user text-xs';
             }
 
             // Tampilkan/sembunyikan tombol aksi edit/tambah sesuai status login & hak akses
@@ -4541,7 +4794,10 @@ end $$;</pre>
                 btn.classList.toggle('flex', allowed);
             });
 
-            switchTab(firstAllowedTab || 'dashboard');
+            if (!options.skipSwitchTab) {
+                const nextTab = hasPermission(activeTab) ? activeTab : (firstAllowedTab || 'dashboard');
+                switchTab(nextTab, { skipRender: Boolean(options.skipRender) });
+            }
         }
 
         const TAB_TITLES = {
@@ -4555,6 +4811,10 @@ end $$;</pre>
             users: 'Pengaturan Role'
         };
 
+        const ALL_TABS = Object.keys(TAB_TITLES);
+        let activeTab = 'dashboard';
+        const dirtyTabs = new Set(ALL_TABS);
+
         function toggleMobileSidebar(forceOpen = null) {
             const sidebar = document.getElementById('app-sidebar');
             const backdrop = document.getElementById('mobile-sidebar-backdrop');
@@ -4562,20 +4822,60 @@ end $$;</pre>
             if (!sidebar || !backdrop) return;
             const currentlyOpen = !sidebar.classList.contains('-translate-x-full');
             const shouldOpen = forceOpen === null ? !currentlyOpen : Boolean(forceOpen);
+            if (shouldOpen === currentlyOpen) return;
             sidebar.classList.toggle('-translate-x-full', !shouldOpen);
             backdrop.classList.toggle('hidden', !shouldOpen);
             if (menuBtn) menuBtn.setAttribute('aria-expanded', String(shouldOpen));
         }
 
-        // Tab Navigation
-        function switchTab(tabName) {
+        function renderTabContent(tabName) {
+            if (tabName === 'dashboard') {
+                renderDashboard();
+            } else if (tabName === 'warga') {
+                renderWargaTable();
+                renderRiwayatWargaTable();
+            } else if (tabName === 'iuran') {
+                renderMasterTarifGrid();
+                renderIuranWargaTable();
+            } else if (tabName === 'keuangan') {
+                renderTransactionTable();
+            } else if (tabName === 'pengurus') {
+                renderPengurusSection();
+            } else if (tabName === 'laporan') {
+                renderAllLaporan();
+            } else if (tabName === 'surat') {
+                populateSuratWargaDropdown();
+                syncKetuaToSurat();
+                generateNextNomorSurat(false);
+                renderSuratLogList();
+                updateSuratPreview();
+            } else if (tabName === 'users') {
+                renderUsersTable();
+            }
+            dirtyTabs.delete(tabName);
+        }
+
+        // Tab Navigation (Instant switch + Lazy dirty rendering = zero lag)
+        function switchTab(tabName, options = {}) {
             if (!hasPermission(tabName)) {
-                showToast('Menu ini khusus Pengurus RT. Silakan klik Login Pengurus.', 'error');
+                showToast('Menu ini khusus Pengurus RT. Silakan masuk terlebih dahulu.', 'error');
                 return;
             }
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const prevTab = activeTab;
+            activeTab = tabName;
+
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('tab-animate');
+            });
             const targetTab = document.getElementById(`tab-${tabName}`);
-            if (targetTab) targetTab.classList.remove('hidden');
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+                if (prevTab !== tabName) {
+                    targetTab.classList.add('tab-animate');
+                    if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: 'auto' });
+                }
+            }
 
             const pageTitleEl = document.getElementById('header-page-title');
             if (pageTitleEl) pageTitleEl.textContent = TAB_TITLES[tabName] || 'Dashboard';
@@ -4592,38 +4892,25 @@ end $$;</pre>
             }
 
             document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-                btn.classList.remove('text-teal-700', 'font-semibold');
+                btn.classList.remove('is-active-tab', 'text-teal-700', 'font-semibold');
                 btn.classList.add('text-slate-500', 'hover:text-slate-900', 'font-medium');
             });
             const activeMobileBtn = document.querySelector(`.mobile-nav-btn[data-perm="${tabName}"]`);
             if (activeMobileBtn) {
                 activeMobileBtn.classList.remove('text-slate-500', 'hover:text-slate-900', 'font-medium');
-                activeMobileBtn.classList.add('text-teal-700', 'font-semibold');
+                activeMobileBtn.classList.add('is-active-tab', 'text-teal-700', 'font-semibold');
             } else {
                 const moreBtn = document.getElementById('mobile-nav-more');
                 if (moreBtn) {
                     moreBtn.classList.remove('text-slate-500', 'hover:text-slate-900', 'font-medium');
-                    moreBtn.classList.add('text-teal-700', 'font-semibold');
+                    moreBtn.classList.add('is-active-tab', 'text-teal-700', 'font-semibold');
                 }
             }
 
             toggleMobileSidebar(false);
 
-            if (tabName === 'surat') {
-                populateSuratWargaDropdown();
-                syncKetuaToSurat();
-                generateNextNomorSurat(false);
-                renderSuratLogList();
-                updateSuratPreview();
-            } else if (tabName === 'iuran') {
-                renderMasterTarifGrid();
-                renderIuranWargaTable();
-            } else if (tabName === 'pengurus') {
-                renderPengurusSection();
-            } else if (tabName === 'laporan') {
-                renderAllLaporan();
-            } else if (tabName === 'users') {
-                renderUsersTable();
+            if (!options.skipRender && dirtyTabs.has(tabName)) {
+                renderTabContent(tabName);
             }
         }
 
@@ -4652,21 +4939,138 @@ end $$;</pre>
             }
         }
 
-        // Render All Views
-        function refreshAllUI() {
+        const DEFAULT_BLOK_LIST = ['Blok B', 'Blok C'];
+
+        function getAvailableBlokList() {
+            const set = new Set(DEFAULT_BLOK_LIST);
+            wargaList.forEach(w => {
+                const b = (w.blok || '').trim();
+                if (b) set.add(b);
+            });
+            riwayatWargaList.forEach(r => {
+                const b = (r.blok || '').trim();
+                if (b) set.add(b);
+            });
+            return [...set].sort((a, b) => a.localeCompare(b, 'id'));
+        }
+
+        function onBlokSelectChange(prefix) {
+            const sel = document.getElementById(`${prefix}-blok`);
+            const wrap = document.getElementById(`${prefix}-blok-custom-wrap`);
+            const input = document.getElementById(`${prefix}-blok-custom`);
+            if (!sel || !wrap || !input) return;
+            const isCustom = sel.value === '__CUSTOM__';
+            wrap.classList.toggle('hidden', !isCustom);
+            input.required = isCustom;
+            if (isCustom) {
+                setTimeout(() => input.focus(), 20);
+            } else {
+                input.value = '';
+            }
+        }
+
+        function resolveBlokValue(prefix) {
+            const sel = document.getElementById(`${prefix}-blok`);
+            const input = document.getElementById(`${prefix}-blok-custom`);
+            if (!sel) return 'Blok B';
+            if (sel.value === '__CUSTOM__') {
+                return (input?.value || '').trim();
+            }
+            return (sel.value || 'Blok B').trim();
+        }
+
+        function setBlokSelectValue(prefix, blokValue) {
+            const sel = document.getElementById(`${prefix}-blok`);
+            const wrap = document.getElementById(`${prefix}-blok-custom-wrap`);
+            const input = document.getElementById(`${prefix}-blok-custom`);
+            if (!sel) return;
+            const target = (blokValue || 'Blok B').trim();
+            const exists = [...sel.options].some(o => o.value === target);
+            if (!exists && target) {
+                const customOpt = [...sel.options].find(o => o.value === '__CUSTOM__');
+                const opt = document.createElement('option');
+                opt.value = target;
+                opt.textContent = target;
+                if (customOpt) sel.insertBefore(opt, customOpt);
+                else sel.appendChild(opt);
+            }
+            sel.value = target || 'Blok B';
+            if (wrap) wrap.classList.add('hidden');
+            if (input) {
+                input.required = false;
+                input.value = '';
+            }
+        }
+
+        function syncBlokUIControls() {
+            const bloks = getAvailableBlokList();
+            if (activeBlokFilter !== 'SEMUA' && !bloks.includes(activeBlokFilter)) {
+                activeBlokFilter = 'SEMUA';
+            }
+
+            // 1. Update badge ringkasan blok di Dashboard
+            const dashBadge = document.getElementById('dash-blok-badge-list');
+            if (dashBadge) {
+                dashBadge.textContent = bloks.length <= 2
+                    ? bloks.join(' & ')
+                    : `${bloks.length} Blok (${bloks.slice(0, 3).join(', ')}${bloks.length > 3 ? ', ...' : ''})`;
+            }
+
+            // 2. Update tombol filter blok pada Data Warga
+            const filterGroup = document.getElementById('warga-blok-filter-group');
+            if (filterGroup) {
+                const btnCls = (isActive) => isActive
+                    ? 'blok-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs cursor-pointer whitespace-nowrap'
+                    : 'blok-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap';
+                filterGroup.innerHTML = [
+                    `<button type="button" data-blok="SEMUA" onclick="filterBlokWarga('SEMUA')" class="${btnCls(activeBlokFilter === 'SEMUA')}">Semua Blok</button>`,
+                    ...bloks.map(b => {
+                        const safeAttr = escapeHTML(b);
+                        const safeJs = b.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                        return `<button type="button" data-blok="${safeAttr}" onclick="filterBlokWarga('${safeJs}')" class="${btnCls(activeBlokFilter === b)}">${safeAttr}</button>`;
+                    })
+                ].join('');
+            }
+
+            // 3. Update dropdown filter Iuran & Laporan Warga
+            const populateFilterSelect = (id, allLabel) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const prev = el.value || 'SEMUA';
+                el.innerHTML = `<option value="SEMUA">${escapeHTML(allLabel)}</option>` +
+                    bloks.map(b => `<option value="${escapeHTML(b)}">Khusus ${escapeHTML(b)}</option>`).join('');
+                el.value = (prev === 'SEMUA' || bloks.includes(prev)) ? prev : 'SEMUA';
+            };
+            populateFilterSelect('filter-iuran-blok', 'Semua Blok');
+            populateFilterSelect('lap-warga-blok', 'Semua Wilayah / Blok');
+
+            // 4. Update dropdown blok di Modal Warga & Modal Riwayat Warga
+            const populateModalBlokSelect = (prefix, addLabel) => {
+                const sel = document.getElementById(`${prefix}-blok`);
+                if (!sel) return;
+                const prev = sel.value || 'Blok B';
+                sel.innerHTML = bloks.map(b => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join('') +
+                    `<option value="__CUSTOM__">${escapeHTML(addLabel)}</option>`;
+                if (prev === '__CUSTOM__' || bloks.includes(prev)) {
+                    sel.value = prev;
+                } else {
+                    sel.value = bloks[0] || 'Blok B';
+                }
+            };
+            populateModalBlokSelect('warga', '+ Tambah Blok Lain...');
+            populateModalBlokSelect('riw', '+ Blok Lain...');
+        }
+
+        // Render Views (Lazy: only render active tab immediately, mark others dirty for instant switching)
+        function refreshAllUI(forceAll = false) {
             populatePosDropdowns();
-            renderDashboard();
-            renderWargaTable();
-            renderRiwayatWargaTable();
-            renderMasterTarifGrid();
-            renderIuranWargaTable();
-            renderTransactionTable();
-            renderPengurusSection();
-            renderAllLaporan();
-            renderUsersTable();
-            syncKetuaToSurat();
-            populateSuratWargaDropdown();
-            renderSuratLogList();
+            syncBlokUIControls();
+            ALL_TABS.forEach(t => dirtyTabs.add(t));
+            if (forceAll) {
+                ALL_TABS.forEach(t => renderTabContent(t));
+            } else {
+                renderTabContent(activeTab || 'dashboard');
+            }
         }
 
         // ==========================================
@@ -4738,10 +5142,17 @@ end $$;</pre>
                 }).join('');
             }
 
-            // Statistik Hunian Warga Blok B & Blok C
+            // Statistik Hunian Warga per Blok (mendukung blok tambahan / RT lain)
             const totalWarga = wargaList.length;
-            const blokBCount = wargaList.filter(w => w.blok === 'Blok B').length;
-            const blokCCount = wargaList.filter(w => w.blok === 'Blok C').length;
+            const activeBloks = getAvailableBlokList();
+            const blokSummaryEl = document.getElementById('stat-blok-summary');
+            if (blokSummaryEl) {
+                const blokItems = activeBloks.map(b => {
+                    const cnt = wargaList.filter(w => w.blok === b).length;
+                    return `${escapeHTML(b)}: <strong class="text-slate-200">${cnt} Unit</strong>`;
+                });
+                blokSummaryEl.innerHTML = blokItems.join(' · ');
+            }
             const tetapCount = wargaList.filter(w => w.status === 'Tetap').length;
             const kontrakCount = wargaList.filter(w => w.status === 'Kontrak').length;
             const kosongCount = wargaList.filter(w => w.status === 'Rumah Kosong').length;
@@ -4753,8 +5164,6 @@ end $$;</pre>
             const kontrakPct = totalWarga ? Math.round((kontrakCount / totalWarga) * 100) : 0;
             const lunasPct = totalWarga ? Math.round((lunasCount / totalWarga) * 100) : 0;
 
-            setText('stat-blok-b', `${blokBCount} Unit`);
-            setText('stat-blok-c', `${blokCCount} Unit`);
             setText('stat-tetap', `${tetapCount} Rumah`);
             setText('stat-tetap-pct', `${tetapPct}% dari total unit`);
             setText('stat-kontrak', `${kontrakCount} Rumah`);
@@ -4896,14 +5305,15 @@ end $$;</pre>
             activeBlokFilter = blok;
             if (paginationState.warga) paginationState.warga.page = 1;
             document.querySelectorAll('.blok-filter-btn').forEach(btn => {
-                btn.classList.remove('bg-white', 'text-slate-900', 'shadow-xs', 'font-semibold');
-                btn.classList.add('text-slate-600', 'hover:text-slate-900', 'font-medium');
+                const isActive = (btn.dataset.blok || '') === blok;
+                btn.classList.toggle('bg-white', isActive);
+                btn.classList.toggle('text-slate-900', isActive);
+                btn.classList.toggle('shadow-xs', isActive);
+                btn.classList.toggle('font-semibold', isActive);
+                btn.classList.toggle('text-slate-600', !isActive);
+                btn.classList.toggle('hover:text-slate-900', !isActive);
+                btn.classList.toggle('font-medium', !isActive);
             });
-            const activeBtn = document.getElementById(`btn-blok-${blok}`);
-            if (activeBtn) {
-                activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'font-medium');
-                activeBtn.classList.add('bg-white', 'text-slate-900', 'shadow-xs', 'font-semibold');
-            }
             renderWargaTable();
         }
 
@@ -4949,8 +5359,8 @@ end $$;</pre>
                 return `
                     <tr class="hover:bg-slate-50/80 transition ${isKosong ? 'bg-slate-50/60' : ''}">
                         <td class="py-3.5 px-4 whitespace-nowrap">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold border ${w.blok === 'Blok B' ? 'bg-slate-50 text-slate-800 border-slate-200' : 'bg-teal-50/70 text-teal-800 border-teal-200'}">
-                                ${w.blok} No. ${w.nomor}
+                            <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold border ${w.blok === 'Blok B' ? 'bg-slate-50 text-slate-800 border-slate-200' : (w.blok === 'Blok C' ? 'bg-teal-50/70 text-teal-800 border-teal-200' : 'bg-indigo-50/70 text-indigo-800 border-indigo-200')}">
+                                ${escapeHTML(w.blok)} No. ${escapeHTML(w.nomor)}
                             </span>
                         </td>
                         <td class="py-3.5 px-4">
@@ -5101,16 +5511,18 @@ end $$;</pre>
         function openWargaModal(editId = null) {
             const modal = document.getElementById('modal-warga');
             if (!modal) return;
+            syncBlokUIControls();
             document.getElementById('form-warga').reset();
             document.getElementById('warga-edit-id').value = editId || '';
             document.getElementById('warga-tgl-masuk').value = new Date().toISOString().split('T')[0];
+            onBlokSelectChange('warga');
 
             if (editId) {
                 const w = wargaList.find(item => item.id === editId);
                 if (w) {
                     document.getElementById('modal-warga-title').textContent = 'Edit Data Warga RT 02';
                     document.getElementById('warga-nama').value = w.nama;
-                    document.getElementById('warga-blok').value = w.blok;
+                    setBlokSelectValue('warga', w.blok);
                     document.getElementById('warga-nomor').value = w.nomor;
                     document.getElementById('warga-hp').value = w.hp || '';
                     document.getElementById('warga-status').value = w.status;
@@ -5120,6 +5532,7 @@ end $$;</pre>
                 }
             } else {
                 document.getElementById('modal-warga-title').textContent = 'Tambah Data Warga / Unit Rumah';
+                setBlokSelectValue('warga', activeBlokFilter !== 'SEMUA' ? activeBlokFilter : 'Blok B');
             }
 
             modal.classList.remove('hidden');
@@ -5138,7 +5551,12 @@ end $$;</pre>
             e.preventDefault();
             const editId = document.getElementById('warga-edit-id').value;
             const nama = document.getElementById('warga-nama').value.trim();
-            const blok = document.getElementById('warga-blok').value;
+            const blok = resolveBlokValue('warga');
+            if (!blok) {
+                showToast('Masukkan nama blok atau RT terlebih dahulu.', 'error');
+                document.getElementById('warga-blok-custom')?.focus();
+                return;
+            }
             const nomor = document.getElementById('warga-nomor').value.trim().padStart(2, '0');
             const hp = document.getElementById('warga-hp').value.trim();
             const status = document.getElementById('warga-status').value;
@@ -5189,7 +5607,9 @@ end $$;</pre>
         function openRiwayatWargaModal(wargaId = '') {
             const modal = document.getElementById('modal-riwayat-warga');
             if (!modal) return;
+            syncBlokUIControls();
             document.getElementById('form-riwayat-warga').reset();
+            onBlokSelectChange('riw');
             document.getElementById('riw-tanggal').value = new Date().toISOString().split('T')[0];
 
             const picker = document.getElementById('riw-warga-picker');
@@ -5249,7 +5669,7 @@ end $$;</pre>
             const w = wargaList.find(item => item.id === id);
             if (!w) return;
             document.getElementById('riw-nama').value = w.nama;
-            document.getElementById('riw-blok').value = w.blok;
+            setBlokSelectValue('riw', w.blok);
             document.getElementById('riw-nomor').value = w.nomor;
             document.getElementById('riw-status').value = w.status;
         }
@@ -5259,7 +5679,12 @@ end $$;</pre>
             const jenis = document.getElementById('riw-jenis').value;
             const sourceId = document.getElementById('riw-warga-source-id').value;
             const nama = document.getElementById('riw-nama').value.trim();
-            const blok = document.getElementById('riw-blok').value;
+            const blok = resolveBlokValue('riw');
+            if (!blok) {
+                showToast('Masukkan nama blok atau RT terlebih dahulu.', 'error');
+                document.getElementById('riw-blok-custom')?.focus();
+                return;
+            }
             const nomor = document.getElementById('riw-nomor').value.trim().padStart(2, '0');
             const tanggal = document.getElementById('riw-tanggal').value;
             const status = document.getElementById('riw-status').value;
@@ -7398,15 +7823,18 @@ end $$;</pre>
             const countBadge = document.getElementById('lap-warga-count-badge');
             if (countBadge) countBadge.textContent = `${filtered.length} Unit Terdaftar`;
 
-            const blokB = filtered.filter(w => w.blok === 'Blok B').length;
-            const blokC = filtered.filter(w => w.blok === 'Blok C').length;
+            const reportBloks = getAvailableBlokList().filter(b => filtered.some(w => w.blok === b));
+            const displayBloks = reportBloks.length > 0 ? reportBloks : DEFAULT_BLOK_LIST;
+            const blokSplitLabel = document.getElementById('lap-warga-blok-split-label');
+            if (blokSplitLabel) blokSplitLabel.textContent = displayBloks.join(' / ');
+            const blokSplitCounts = displayBloks.map(b => filtered.filter(w => w.blok === b).length).join(' / ');
             const kosongCount = filtered.filter(w => w.status === 'Rumah Kosong').length;
             const pindahKK = filtered.filter(w => (w.statusKK || 'Sudah Pindah KK Perumahan') === 'Sudah Pindah KK Perumahan').length;
             const domisiliKK = filtered.filter(w => w.statusKK === 'KK Domisili').length;
             const lunas = filtered.filter(w => evaluateWargaLunasStatus(w)).length;
 
             document.getElementById('lap-warga-total').textContent = `${filtered.length} Unit`;
-            document.getElementById('lap-warga-blok-split').textContent = `${blokB} / ${blokC} Unit`;
+            document.getElementById('lap-warga-blok-split').textContent = `${blokSplitCounts} Unit`;
             const lapKosongEl = document.getElementById('lap-warga-kosong-count');
             if (lapKosongEl) lapKosongEl.textContent = `${kosongCount} Rumah`;
             document.getElementById('lap-warga-kk-split').textContent = `${pindahKK} / ${domisiliKK} KK`;
@@ -8434,17 +8862,18 @@ end $$;</pre>
             if (!toast) {
                 toast = document.createElement('div');
                 toast.id = 'app-toast';
-                toast.className = 'fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-50 px-4 py-3 rounded-lg shadow-lg text-xs sm:text-sm font-semibold text-white transition-all duration-300 flex items-center justify-center md:justify-start gap-2 no-print';
                 document.body.appendChild(toast);
             }
             const isError = type === 'error';
-            toast.className = `fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-50 px-4 py-3 rounded-lg shadow-lg text-xs sm:text-sm font-semibold text-white transition-all duration-300 flex items-center justify-center md:justify-start gap-2 no-print ${isError ? 'bg-rose-600' : 'bg-slate-900 border border-slate-700'}`;
-            toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation text-white' : 'fa-circle-check text-emerald-400'}"></i><span>${message}</span>`;
+            toast.className = `fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-5 left-3.5 right-3.5 md:left-auto md:right-5 z-50 px-4 py-3 rounded-xl md:rounded-lg shadow-lg text-xs sm:text-sm font-semibold text-white transition-all duration-200 flex items-center justify-center md:justify-start gap-2 pointer-events-none no-print ${isError ? 'bg-rose-600' : 'bg-slate-900 border border-slate-700'}`;
+            toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation text-white' : 'fa-circle-check text-emerald-400'} shrink-0"></i><span>${message}</span>`;
             toast.style.opacity = '1';
+            toast.style.transform = 'translate3d(0, 0, 0)';
             clearTimeout(window.__toastTimer);
             window.__toastTimer = setTimeout(() => {
                 toast.style.opacity = '0';
-            }, 3200);
+                toast.style.transform = 'translate3d(0, 8px, 0)';
+            }, 2600);
         }
 
         // Outside click closes warga autocomplete dropdowns
@@ -8484,12 +8913,82 @@ end $$;</pre>
             pullFromSupabase(false);
         });
 
-        // Initialize Application on Load (Auto-Connect ke Supabase)
-        window.addEventListener('DOMContentLoaded', async () => {
+        // PWA / APK Install Prompt Support
+        let deferredInstallPrompt = null;
+        const isIOSDevice = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+
+        function isStandaloneMode() {
+            return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        }
+
+        function updatePWAInstallButtonVisibility() {
+            const btn = document.getElementById('btn-pwa-install');
+            if (!btn) return;
+            const show = !isStandaloneMode() && (Boolean(deferredInstallPrompt) || isIOSDevice);
+            btn.classList.toggle('hidden', !show);
+            btn.classList.toggle('flex', show);
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            updatePWAInstallButtonVisibility();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            updatePWAInstallButtonVisibility();
+            showToast('Aplikasi berhasil dipasang di layar utama!');
+        });
+
+        async function triggerPWAInstall() {
+            toggleMobileSidebar(false);
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                if (choice.outcome === 'accepted') {
+                    deferredInstallPrompt = null;
+                    updatePWAInstallButtonVisibility();
+                }
+                return;
+            }
+            if (isIOSDevice) {
+                const modal = document.getElementById('modal-ios-install');
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            }
+        }
+
+        function closeIOSInstallModal() {
+            const modal = document.getElementById('modal-ios-install');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Native header elevation shadow on scroll
+        window.addEventListener('scroll', () => {
+            const hdr = document.getElementById('app-header');
+            if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 8);
+        }, { passive: true });
+
+        // Initialize Application on Load (Frame-1 instant render + background Supabase auto-connect)
+        window.addEventListener('DOMContentLoaded', () => {
             loadData();
-            applyAuthStateUI();
+            applyAuthStateUI({ skipRender: true });
             refreshAllUI();
-            await initSupabaseConnection(true, false, true);
+            updatePWAInstallButtonVisibility();
+
+            // Register lightweight network-first service worker for APK installability
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            }
+
+            // Connect & pull Supabase in background so UI never freezes waiting for network
+            initSupabaseConnection(true, false, true);
         });
     </script>
 </body>

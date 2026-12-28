@@ -31,6 +31,8 @@ app.get('/api/supabase-config', (_req, res) => {
   });
 });
 
+app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore' }));
+
 app.get('/', (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });

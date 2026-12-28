@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "Administrasi & Keuangan RT 02 RW 10 — GGP",
+  "short_name": "GGP RT 02",
+  "description": "Aplikasi administrasi warga, iuran, kas, laporan keuangan, dan surat pengantar RT 02 RW 10 Perumahan Graha Gilang Purnama.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0f766e",
+  "background_color": "#0f172a",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
