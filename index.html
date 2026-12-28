@@ -2770,7 +2770,7 @@
                                     <th class="py-3 px-3">Nama Tuan Rumah</th>
                                     <th class="py-3 px-3">Alamat / Blok</th>
                                     <th class="py-3 px-3 text-center whitespace-nowrap">Status</th>
-                                    <th class="tahlil-admin-only hidden py-3 px-3 text-right whitespace-nowrap">Aksi</th>
+                                    <th class="tahlil-kas-only hidden py-3 px-3 text-right whitespace-nowrap">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="tahlil-hosts-tbody" class="divide-y divide-slate-100">
@@ -6289,6 +6289,10 @@ end $$;</pre>
                 showToast('Hanya Super Admin yang dapat melakukan sinkronisasi paksa ke Supabase.', 'error');
                 return;
             }
+            if (notify && !isSuperAdmin()) {
+                showToast('Hanya Super Admin yang dapat melakukan sinkronisasi paksa ke Supabase.', 'error');
+                return;
+            }
 
             if (supabaseSyncMode === 'multi_table') {
                 const entries = getTableSyncEntries();
@@ -6369,6 +6373,10 @@ end $$;</pre>
 
         async function pullFromSupabase(notify = true) {
             if (!supabaseClient) return;
+            if (notify && !isSuperAdmin()) {
+                showToast('Hanya Super Admin yang dapat menarik ulang database penuh dari Supabase.', 'error');
+                return;
+            }
             if (notify && !isSuperAdmin()) {
                 showToast('Hanya Super Admin yang dapat menarik ulang database penuh dari Supabase.', 'error');
                 return;
@@ -7018,6 +7026,16 @@ end $$;</pre>
             toggleEl('trx-th-aksi', canKeuangan);
             toggleEl('pengurus-admin-actions', canPengurus);
             toggleEl('btn-catat-riwayat-lama', canPengurus);
+            toggleEl('btn-users-add', canUsers);
+            toggleEl('btn-surat-simpan-next', canSurat, 'inline-flex');
+            document.querySelectorAll('.identitas-admin-only').forEach(el => {
+                el.classList.toggle('hidden', !canIdentitas);
+            });
+            document.querySelectorAll('#form-identitas input, #form-identitas textarea').forEach(inp => {
+                inp.disabled = !canIdentitas;
+                inp.classList.toggle('bg-slate-50', !canIdentitas);
+                inp.classList.toggle('text-slate-500', !canIdentitas);
+            });
             toggleEl('btn-users-add', canUsers);
             toggleEl('btn-surat-simpan-next', canSurat, 'inline-flex');
             document.querySelectorAll('.identitas-admin-only').forEach(el => {
