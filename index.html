@@ -1409,6 +1409,9 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
                         <span id="pengurus-riwayat-rw-count" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold tabular-nums">0 Catatan</span>
+                        <button type="button" id="btn-edit-riwayat-rw-menu" onclick="openEditLatestRiwayatRw()" class="hidden px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold transition items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Riwayat RW
+                        </button>
                         <div id="pengurus-riwayat-rw-actions" class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="archiveCurrentPengurusRw()" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
                                 <i class="fa-solid fa-box-archive"></i> Arsipkan RW Aktif
@@ -4501,8 +4504,8 @@
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 my-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-4">
                 <div>
-                    <h3 class="text-base font-bold text-slate-900">Catat Riwayat Pengurus RW</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Tambahkan arsip kepengurusan RW periode terdahulu</p>
+                    <h3 id="modal-riwayat-rw-title" class="text-base font-bold text-slate-900">Catat Riwayat Pengurus RW</h3>
+                    <p id="modal-riwayat-rw-subtitle" class="text-xs text-slate-500 mt-0.5">Tambahkan arsip kepengurusan RW periode terdahulu</p>
                 </div>
                 <button type="button" onclick="closeRiwayatRwModal()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer" aria-label="Tutup">
                     <i class="fa-solid fa-xmark text-base"></i>
@@ -4510,6 +4513,7 @@
             </div>
 
             <form id="form-riwayat-rw" onsubmit="saveRiwayatRw(event)" class="space-y-3">
+                <input type="hidden" id="riw-rw-edit-id" value="">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor / Nama RW *</label>
@@ -4531,22 +4535,47 @@
                             <option value="Habis Periode">Habis Periode</option>
                             <option value="Pergantian Pengurus">Pergantian Pengurus</option>
                             <option value="PAW / Berhenti Tengah Periode">PAW / Berhenti Tengah Periode</option>
+                            <option value="Mengundurkan Diri">Mengundurkan Diri</option>
+                            <option value="Pindah Domisili">Pindah Domisili</option>
                             <option value="Arsip Periode Lama">Arsip Periode Lama</option>
                         </select>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ketua RW *</label>
-                    <input type="text" id="riw-rw-ketua" required placeholder="Nama Ketua RW" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div id="riw-rw-paw-fields" class="hidden space-y-3 p-3 rounded-xl bg-amber-50/60 border border-amber-200">
+                    <p class="text-[11px] font-semibold text-amber-800"><i class="fa-solid fa-arrows-rotate mr-1"></i> Detail Pergantian / PAW Pengurus RW</p>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sekretaris RW</label>
-                        <input type="text" id="riw-rw-sekretaris" placeholder="Nama Sekretaris RW" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jabatan RW *</label>
+                        <input type="text" id="riw-rw-jabatan" placeholder="Contoh: Ketua RW 10" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Pengurus Lama *</label>
+                            <input type="text" id="riw-rw-nama-lama" placeholder="Nama pengurus sebelumnya" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat / Blok Lama</label>
+                            <input type="text" id="riw-rw-alamat-lama" placeholder="Opsional" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Bendahara RW</label>
-                        <input type="text" id="riw-rw-bendahara" placeholder="Nama Bendahara RW" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pengganti</label>
+                        <input type="text" id="riw-rw-nama-pengganti" placeholder="Kosongkan jika jabatan dikosongkan" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    </div>
+                </div>
+                <div id="riw-rw-periode-fields" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Ketua RW *</label>
+                        <input type="text" id="riw-rw-ketua" required placeholder="Nama Ketua RW" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Sekretaris RW</label>
+                            <input type="text" id="riw-rw-sekretaris" placeholder="Nama Sekretaris RW" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Bendahara RW</label>
+                            <input type="text" id="riw-rw-bendahara" placeholder="Nama Bendahara RW" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        </div>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -4561,7 +4590,7 @@
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closeRiwayatRwModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">Batal</button>
-                    <button type="submit" class="px-4 py-2 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg shadow-xs transition cursor-pointer">Simpan Riwayat RW</button>
+                    <button type="submit" id="btn-save-riwayat-rw" class="px-4 py-2 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg shadow-xs transition cursor-pointer">Simpan Riwayat RW</button>
                 </div>
             </form>
         </div>
@@ -7611,6 +7640,11 @@ end $$;</pre>
             return isPengurusLoggedIn() && (isSuperAdmin() || isAdminRt() || isSekretarisRt());
         }
 
+        function canEditRiwayatRw() {
+            // Edit arsip Riwayat Pengurus RW khusus Admin (Super Admin & Admin RT)
+            return isPengurusLoggedIn() && (isSuperAdmin() || isAdminRt());
+        }
+
         function canManageSurat() {
             // Simpan nomor / hapus log surat pengantar HANYA Sekretaris & Admin
             return isPengurusLoggedIn() && (isSuperAdmin() || isAdminRt() || isSekretarisRt());
@@ -7744,6 +7778,7 @@ end $$;</pre>
             toggleEl('trx-th-aksi', canKeuangan);
             toggleEl('pengurus-admin-actions', canPengurus);
             toggleEl('pengurus-riwayat-rw-actions', canPengurus);
+            toggleEl('btn-edit-riwayat-rw-menu', canEditRiwayatRw(), 'inline-flex');
             toggleEl('btn-catat-riwayat-lama', canPengurus);
             toggleEl('btn-users-add', canUsers);
             toggleEl('btn-surat-simpan-next', canSurat, 'inline-flex');
@@ -10933,6 +10968,7 @@ end $$;</pre>
             if (!listEl) return;
 
             const canManagePengurus = canManagePengurusData();
+            const canEditRw = canEditRiwayatRw();
             if (list.length === 0) {
                 listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-6 border border-dashed border-slate-200 rounded-xl">Belum ada arsip riwayat kepengurusan RW.</p>`;
                 return;
@@ -10952,10 +10988,19 @@ end $$;</pre>
                                 ${item.tanggal ? `<span class="px-2 py-0.5 rounded-md font-semibold bg-white text-slate-700 border border-slate-200 tabular-nums"><i class="fa-regular fa-calendar mr-1 text-slate-400"></i>${formatTanggalID(item.tanggal)}</span>` : ''}
                                 <span class="px-2 py-0.5 rounded-md font-semibold border ${alasanBadgeCls}">${escapeHTML(item.alasan || 'Arsip Periode Lama')}</span>
                             </div>
-                            ${canManagePengurus ? `
-                                <button type="button" onclick="deleteRiwayatRw('${item.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50 self-start sm:self-center shrink-0 cursor-pointer whitespace-nowrap transition">
-                                    <i class="fa-solid fa-trash-can mr-1"></i>Hapus
-                                </button>
+                            ${(canEditRw || canManagePengurus) ? `
+                                <div class="flex items-center gap-1 self-start sm:self-center shrink-0">
+                                    ${canEditRw ? `
+                                        <button type="button" onclick="openRiwayatRwModal('${escapeHTML(item.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-teal-700 hover:bg-teal-50 cursor-pointer whitespace-nowrap transition">
+                                            <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
+                                        </button>
+                                    ` : ''}
+                                    ${canManagePengurus ? `
+                                        <button type="button" onclick="deleteRiwayatRw('${escapeHTML(item.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50 cursor-pointer whitespace-nowrap transition">
+                                            <i class="fa-solid fa-trash-can mr-1"></i>Hapus
+                                        </button>
+                                    ` : ''}
+                                </div>
                             ` : ''}
                         </div>
                         ${item.jabatan && item.namaLama ? `
@@ -11714,19 +11759,100 @@ end $$;</pre>
             );
         }
 
-        function openRiwayatRwModal() {
-            if (!canManagePengurusData()) {
+        function openEditLatestRiwayatRw() {
+            if (!canEditRiwayatRw()) {
+                showToast('Menu edit riwayat pengurus RW hanya khusus untuk Admin.', 'error');
+                return;
+            }
+            const list = getRiwayatRwList();
+            if (!list.length) {
+                showToast('Belum ada catatan riwayat pengurus RW untuk diedit.', 'error');
+                return;
+            }
+            openRiwayatRwModal(list[0].id);
+        }
+
+        function openRiwayatRwModal(editId = null) {
+            const isEdit = !!editId;
+            if (isEdit) {
+                if (!canEditRiwayatRw()) {
+                    showToast('Menu edit riwayat pengurus RW hanya khusus untuk Admin.', 'error');
+                    return;
+                }
+            } else if (!canManagePengurusData()) {
                 showToast('Hanya Sekretaris dan Admin yang dapat mencatat riwayat pengurus RW.', 'error');
                 return;
             }
             const modal = document.getElementById('modal-riwayat-rw');
             const form = document.getElementById('form-riwayat-rw');
+            const titleEl = document.getElementById('modal-riwayat-rw-title');
+            const subEl = document.getElementById('modal-riwayat-rw-subtitle');
+            const saveBtn = document.getElementById('btn-save-riwayat-rw');
+            const editIdEl = document.getElementById('riw-rw-edit-id');
+            const pawBox = document.getElementById('riw-rw-paw-fields');
+            const perBox = document.getElementById('riw-rw-periode-fields');
+            const ketuaInp = document.getElementById('riw-rw-ketua');
+            const jabatanInp = document.getElementById('riw-rw-jabatan');
+            const namaLamaInp = document.getElementById('riw-rw-nama-lama');
+            const alamatLamaInp = document.getElementById('riw-rw-alamat-lama');
+            const penggantiInp = document.getElementById('riw-rw-nama-pengganti');
             if (!modal || !form) return;
+
             form.reset();
             const rw = pengurusAktif?.rw || DEFAULT_PENGURUS_RW;
-            document.getElementById('riw-rw-nomor').value = rw.nomorRW || 'RW 10';
-            document.getElementById('riw-rw-tanggal').value = new Date().toISOString().split('T')[0];
-            document.getElementById('riw-rw-alasan').value = 'Arsip Periode Lama';
+            const targetItem = isEdit ? getRiwayatRwList().find(r => r.id === editId) : null;
+            if (isEdit && !targetItem) {
+                showToast('Data riwayat pengurus RW tidak ditemukan.', 'error');
+                return;
+            }
+
+            const isPawRecord = !!(targetItem && targetItem.jabatan && targetItem.namaLama);
+            if (editIdEl) editIdEl.value = isEdit ? targetItem.id : '';
+            if (pawBox) pawBox.classList.toggle('hidden', !isPawRecord);
+            if (perBox) perBox.classList.toggle('hidden', isPawRecord);
+            if (ketuaInp) ketuaInp.required = !isPawRecord;
+            if (jabatanInp) jabatanInp.required = isPawRecord;
+            if (namaLamaInp) namaLamaInp.required = isPawRecord;
+
+            if (isEdit && targetItem) {
+                if (titleEl) titleEl.textContent = 'Edit Riwayat Pengurus RW';
+                if (subEl) subEl.textContent = isPawRecord ? 'Perbarui catatan pergantian / PAW pengurus RW' : 'Perbarui arsip kepengurusan RW periode ini';
+                if (saveBtn) saveBtn.textContent = 'Simpan Perubahan';
+                document.getElementById('riw-rw-nomor').value = targetItem.nomorRW || rw.nomorRW || 'RW 10';
+                document.getElementById('riw-rw-periode').value = targetItem.periode || '';
+                document.getElementById('riw-rw-tanggal').value = targetItem.tanggal || '';
+                const alasanSel = document.getElementById('riw-rw-alasan');
+                if (alasanSel) {
+                    const alasanVal = targetItem.alasan || 'Arsip Periode Lama';
+                    if (![...alasanSel.options].some(o => o.value === alasanVal)) {
+                        const opt = document.createElement('option');
+                        opt.value = alasanVal;
+                        opt.textContent = alasanVal;
+                        alasanSel.appendChild(opt);
+                    }
+                    alasanSel.value = alasanVal;
+                }
+                if (isPawRecord) {
+                    if (jabatanInp) jabatanInp.value = targetItem.jabatan || '';
+                    if (namaLamaInp) namaLamaInp.value = targetItem.namaLama || '';
+                    if (alamatLamaInp) alamatLamaInp.value = targetItem.alamatLama || '';
+                    if (penggantiInp) penggantiInp.value = targetItem.namaPengganti || '';
+                } else {
+                    document.getElementById('riw-rw-ketua').value = targetItem.ketua && targetItem.ketua !== '-' ? targetItem.ketua : '';
+                    document.getElementById('riw-rw-sekretaris').value = targetItem.sekretaris && targetItem.sekretaris !== '-' ? targetItem.sekretaris : '';
+                    document.getElementById('riw-rw-bendahara').value = targetItem.bendahara && targetItem.bendahara !== '-' ? targetItem.bendahara : '';
+                }
+                document.getElementById('riw-rw-alamat').value = targetItem.alamat || '';
+                document.getElementById('riw-rw-catatan').value = targetItem.catatan || '';
+            } else {
+                if (titleEl) titleEl.textContent = 'Catat Riwayat Pengurus RW';
+                if (subEl) subEl.textContent = 'Tambahkan arsip kepengurusan RW periode terdahulu';
+                if (saveBtn) saveBtn.textContent = 'Simpan Riwayat RW';
+                document.getElementById('riw-rw-nomor').value = rw.nomorRW || 'RW 10';
+                document.getElementById('riw-rw-tanggal').value = new Date().toISOString().split('T')[0];
+                document.getElementById('riw-rw-alasan').value = 'Arsip Periode Lama';
+            }
+
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
@@ -11741,27 +11867,91 @@ end $$;</pre>
 
         function saveRiwayatRw(e) {
             e.preventDefault();
-            if (!canManagePengurusData()) {
+            const editId = (document.getElementById('riw-rw-edit-id')?.value || '').trim();
+            if (editId) {
+                if (!canEditRiwayatRw()) {
+                    showToast('Menu edit riwayat pengurus RW hanya khusus untuk Admin.', 'error');
+                    return;
+                }
+            } else if (!canManagePengurusData()) {
                 showToast('Hanya Sekretaris dan Admin yang dapat menyimpan riwayat pengurus RW.', 'error');
                 return;
             }
-            const ketua = document.getElementById('riw-rw-ketua').value.trim();
+
+            const nomorRW = document.getElementById('riw-rw-nomor').value.trim() || 'RW 10';
             const periode = document.getElementById('riw-rw-periode').value.trim();
-            if (!ketua || !periode) {
+            const tanggal = document.getElementById('riw-rw-tanggal').value || '';
+            const alasan = document.getElementById('riw-rw-alasan').value || 'Arsip Periode Lama';
+            const alamat = document.getElementById('riw-rw-alamat').value.trim();
+            const catatan = document.getElementById('riw-rw-catatan').value.trim();
+
+            if (!periode) {
+                showToast('Periode RW wajib diisi.', 'error');
+                return;
+            }
+
+            if (editId) {
+                const list = getRiwayatRwList();
+                const idx = list.findIndex(r => r.id === editId);
+                if (idx === -1) {
+                    showToast('Data riwayat pengurus RW tidak ditemukan.', 'error');
+                    return;
+                }
+                const existing = list[idx];
+                const isPawRecord = !!(existing.jabatan && existing.namaLama);
+                if (isPawRecord) {
+                    const jabatan = (document.getElementById('riw-rw-jabatan')?.value || '').trim();
+                    const namaLama = (document.getElementById('riw-rw-nama-lama')?.value || '').trim();
+                    const alamatLama = (document.getElementById('riw-rw-alamat-lama')?.value || '').trim();
+                    const namaPengganti = (document.getElementById('riw-rw-nama-pengganti')?.value || '').trim();
+                    if (!jabatan || !namaLama) {
+                        showToast('Jabatan dan Nama Pengurus Lama wajib diisi.', 'error');
+                        return;
+                    }
+                    list[idx] = {
+                        ...existing,
+                        nomorRW, periode, tanggal, alasan,
+                        jabatan, namaLama, alamatLama, namaPengganti,
+                        alamat, catatan
+                    };
+                } else {
+                    const ketua = document.getElementById('riw-rw-ketua').value.trim();
+                    if (!ketua) {
+                        showToast('Nama Ketua RW wajib diisi.', 'error');
+                        return;
+                    }
+                    list[idx] = {
+                        ...existing,
+                        nomorRW, periode, tanggal, alasan,
+                        ketua,
+                        sekretaris: document.getElementById('riw-rw-sekretaris').value.trim() || '-',
+                        bendahara: document.getElementById('riw-rw-bendahara').value.trim() || '-',
+                        alamat, catatan
+                    };
+                }
+                saveDataToStorage();
+                closeRiwayatRwModal();
+                refreshAllUI();
+                showToast('Riwayat Pengurus RW berhasil diperbarui.');
+                return;
+            }
+
+            const ketua = document.getElementById('riw-rw-ketua').value.trim();
+            if (!ketua) {
                 showToast('Periode RW dan Nama Ketua RW wajib diisi.', 'error');
                 return;
             }
             getRiwayatRwList().unshift({
                 id: 'riw_rw_' + Date.now(),
-                nomorRW: document.getElementById('riw-rw-nomor').value.trim() || 'RW 10',
+                nomorRW,
                 periode,
-                tanggal: document.getElementById('riw-rw-tanggal').value || '',
-                alasan: document.getElementById('riw-rw-alasan').value || 'Arsip Periode Lama',
+                tanggal,
+                alasan,
                 ketua,
                 sekretaris: document.getElementById('riw-rw-sekretaris').value.trim() || '-',
                 bendahara: document.getElementById('riw-rw-bendahara').value.trim() || '-',
-                alamat: document.getElementById('riw-rw-alamat').value.trim(),
-                catatan: document.getElementById('riw-rw-catatan').value.trim()
+                alamat,
+                catatan
             });
             saveDataToStorage();
             closeRiwayatRwModal();
