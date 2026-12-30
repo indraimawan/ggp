@@ -247,6 +247,59 @@
             .no-print {
                 display: none !important;
             }
+            /* Cetak Struktur Organisasi: Fix 1 Halaman A4 Proporsional */
+            #printable-struktur-a4.print-area {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                overflow: hidden !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            #printable-struktur-a4.print-area.a4-sheet-portrait {
+                width: 210mm !important;
+                height: 297mm !important;
+                max-width: 210mm !important;
+                max-height: 297mm !important;
+            }
+            #printable-struktur-a4.print-area.a4-sheet-landscape {
+                width: 297mm !important;
+                height: 210mm !important;
+                max-width: 297mm !important;
+                max-height: 210mm !important;
+            }
+            #printable-struktur-a4.print-area * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+        /* Preview Canvas A4 Tetap di Layar */
+        #printable-struktur-a4.a4-sheet-portrait {
+            width: 210mm;
+            height: 297mm;
+        }
+        #printable-struktur-a4.a4-sheet-landscape {
+            width: 297mm;
+            height: 210mm;
+        }
+        #printable-struktur-a4 {
+            box-sizing: border-box;
+            position: relative;
+            background: #ffffff;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     </style>
 </head>
@@ -1358,7 +1411,20 @@
                         </h3>
                         <p class="text-xs text-slate-500 mt-0.5">Hierarki kepengurusan wilayah tingkat RW 10 dan RT 02 Perumahan Graha Gilang Purnama</p>
                     </div>
-                    <span id="pengurus-rw-badge" class="text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-md self-start sm:self-center">RW 10 · RT 02</span>
+                    <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+                        <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 gap-0.5 no-print" role="group" aria-label="Cetak Struktur Organisasi A4">
+                            <button type="button" onclick="openCetakStrukturModal('rt')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-700 hover:bg-white hover:text-teal-800 hover:shadow-2xs transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer" title="Cetak Struktur Organisasi RT (A4)">
+                                <i class="fa-solid fa-print text-teal-700 text-[11px]"></i> Cetak RT
+                            </button>
+                            <button type="button" onclick="openCetakStrukturModal('rw')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-700 hover:bg-white hover:text-teal-800 hover:shadow-2xs transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer" title="Cetak Struktur Organisasi RW (A4)">
+                                <i class="fa-solid fa-print text-teal-700 text-[11px]"></i> Cetak RW
+                            </button>
+                            <button type="button" onclick="openCetakStrukturModal('rtrw')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer" title="Cetak Struktur Organisasi RT & RW (A4)">
+                                <i class="fa-solid fa-print text-[11px]"></i> Cetak RT &amp; RW
+                            </button>
+                        </div>
+                        <span id="pengurus-rw-badge" class="text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-md">RW 10 · RT 02</span>
+                    </div>
                 </div>
 
                 <div id="pengurus-org-chart" class="space-y-4">
@@ -4593,6 +4659,64 @@
                     <button type="submit" id="btn-save-riwayat-rw" class="px-4 py-2 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg shadow-xs transition cursor-pointer">Simpan Riwayat RW</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 5A-3: PRATINJAU & CETAK STRUKTUR ORGANISASI (FIX A4)
+    =========================================== -->
+    <div id="modal-cetak-struktur" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-4 overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-cetak-struktur-title">
+        <div class="bg-white rounded-2xl w-full max-w-6xl h-[94vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <!-- Toolbar Modal -->
+            <div class="no-print px-4 sm:px-6 py-3.5 border-b border-slate-200 bg-slate-50 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h3 id="modal-cetak-struktur-title" class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-sitemap text-teal-700"></i> Cetak Struktur Organisasi (A4 Fix)
+                        </h3>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Otomatis disesuaikan &amp; proporsional pada 1 lembar kertas A4 penuh</p>
+                    </div>
+                    <button type="button" onclick="closeCetakStrukturModal()" class="lg:hidden text-slate-400 hover:text-slate-700 hover:bg-slate-200 w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer shrink-0" aria-label="Tutup">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Pilihan Mode: RT / RW / RT & RW -->
+                    <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5" role="group" aria-label="Pilih Jenis Struktur">
+                        <button type="button" id="btn-struktur-mode-rt" onclick="setCetakStrukturMode('rt')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap">Struktur RT</button>
+                        <button type="button" id="btn-struktur-mode-rw" onclick="setCetakStrukturMode('rw')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap">Struktur RW</button>
+                        <button type="button" id="btn-struktur-mode-rtrw" onclick="setCetakStrukturMode('rtrw')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap">RT &amp; RW</button>
+                    </div>
+                    <!-- Pilihan Orientasi: Portrait / Landscape -->
+                    <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5" role="group" aria-label="Orientasi Kertas A4">
+                        <button type="button" id="btn-struktur-orient-portrait" onclick="setCetakStrukturOrient('portrait')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap inline-flex items-center gap-1">
+                            <i class="fa-regular fa-file text-[11px]"></i> Portrait
+                        </button>
+                        <button type="button" id="btn-struktur-orient-landscape" onclick="setCetakStrukturOrient('landscape')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap inline-flex items-center gap-1">
+                            <i class="fa-regular fa-image text-[11px]"></i> Landscape
+                        </button>
+                    </div>
+                    <span id="struktur-a4-scale-badge" class="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold tabular-nums whitespace-nowrap">A4 · 100%</span>
+                    <button type="button" onclick="printStrukturOrganisasiA4()" class="px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition inline-flex items-center gap-2 cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-print"></i> Cetak A4
+                    </button>
+                    <button type="button" onclick="closeCetakStrukturModal()" class="hidden lg:flex text-slate-400 hover:text-slate-700 hover:bg-slate-200 w-8 h-8 rounded-lg items-center justify-center transition cursor-pointer" aria-label="Tutup">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Pratinjau A4 Skalabel -->
+            <div id="struktur-preview-viewport" class="flex-1 bg-slate-200/80 overflow-auto flex items-center justify-center p-4 sm:p-6">
+                <div id="struktur-preview-stage" class="relative shrink-0 shadow-xl ring-1 ring-slate-300 bg-white">
+                    <div id="printable-struktur-a4" class="a4-sheet-portrait bg-white text-slate-900">
+                        <div id="struktur-a4-scaler" class="origin-center flex items-center justify-center">
+                            <div id="struktur-a4-content" class="bg-white"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -10823,6 +10947,550 @@ end $$;</pre>
                 </div>
             `;
         }
+
+        // ==========================================
+        // CETAK STRUKTUR ORGANISASI (RT, RW, RT & RW) — FIX 1 HALAMAN A4 PROPORSIONAL
+        // ==========================================
+        let cetakStrukturMode = 'rtrw';
+        let cetakStrukturOrient = 'portrait';
+
+        function openCetakStrukturModal(mode = 'rtrw') {
+            cetakStrukturMode = ['rt', 'rw', 'rtrw'].includes(mode) ? mode : 'rtrw';
+            const modal = document.getElementById('modal-cetak-struktur');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateCetakStrukturControls();
+            renderCetakStrukturPreview();
+        }
+
+        function closeCetakStrukturModal() {
+            const modal = document.getElementById('modal-cetak-struktur');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setCetakStrukturMode(mode) {
+            cetakStrukturMode = ['rt', 'rw', 'rtrw'].includes(mode) ? mode : 'rtrw';
+            updateCetakStrukturControls();
+            renderCetakStrukturPreview();
+        }
+
+        function setCetakStrukturOrient(orient) {
+            cetakStrukturOrient = orient === 'landscape' ? 'landscape' : 'portrait';
+            updateCetakStrukturControls();
+            renderCetakStrukturPreview();
+        }
+
+        function updateCetakStrukturControls() {
+            const setActive = (id, active) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = active
+                    ? 'px-3 py-1.5 rounded-md text-xs font-semibold bg-teal-700 text-white shadow-2xs transition cursor-pointer whitespace-nowrap inline-flex items-center gap-1'
+                    : 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer whitespace-nowrap inline-flex items-center gap-1';
+            };
+            setActive('btn-struktur-mode-rt', cetakStrukturMode === 'rt');
+            setActive('btn-struktur-mode-rw', cetakStrukturMode === 'rw');
+            setActive('btn-struktur-mode-rtrw', cetakStrukturMode === 'rtrw');
+            setActive('btn-struktur-orient-portrait', cetakStrukturOrient === 'portrait');
+            setActive('btn-struktur-orient-landscape', cetakStrukturOrient === 'landscape');
+        }
+
+        function getStrukturPrintDateLabel() {
+            const customDateEl = document.getElementById('lap-custom-print-date');
+            const rawDate = (customDateEl && customDateEl.value) ? customDateEl.value : new Date().toISOString().split('T')[0];
+            if (typeof formatTanggalID === 'function') return formatTanggalID(rawDate);
+            return rawDate;
+        }
+
+        function buildCetakStrukturHTML() {
+            const rw = pengurusAktif?.rw || DEFAULT_PENGURUS_RW;
+            const anggota = Array.isArray(pengurusAktif?.anggota) ? pengurusAktif.anggota : [];
+            const activeRt = (typeof getActiveRtLabel === 'function') ? getActiveRtLabel() : (activeRtView || 'RT 02');
+            const rwLabel = rw.nomorRW || identitasConfig?.nomorRW || 'RW 10';
+            const namaPerum = identitasConfig?.namaPerum || 'Perumahan Graha Gilang Purnama';
+            const alamatPerum = identitasConfig?.alamatLengkap || rw.wilayah || 'Kedungrejo · Pakis · Malang';
+            const rawLogoUrl = (typeof getBrandLogoUrl === 'function') ? getBrandLogoUrl() : '';
+            const logoUrl = rawLogoUrl || (typeof DEFAULT_LOGO_DATA_URI === 'string' ? DEFAULT_LOGO_DATA_URI : '');
+
+            const cleanStr = (v) => String(v || '').trim();
+            const rawMulai = cleanStr(pengurusAktif?.tahunMulai);
+            const rawSelesai = cleanStr(pengurusAktif?.tahunSelesai);
+            const periodeRt = (rawMulai && rawSelesai)
+                ? `${rawMulai} – ${rawSelesai}`
+                : (rawMulai || rawSelesai || cleanStr(rw.periode) || 'AKTIF');
+            const periodeRw = cleanStr(rw.periode) || periodeRt || 'AKTIF';
+            const noSk = cleanStr(pengurusAktif?.noSK);
+
+            const pimpinanList = [];
+            const intiList = [];
+            const seksiList = [];
+            anggota.forEach(p => {
+                const j = String(p.jabatan || '').toLowerCase();
+                if ((j.includes('ketua rt') || j.includes('wakil ketua')) && !j.includes('seksi')) {
+                    pimpinanList.push(p);
+                } else if (j.includes('sekretaris') || j.includes('bendahara')) {
+                    intiList.push(p);
+                } else {
+                    seksiList.push(p);
+                }
+            });
+
+            const rtWarga = (typeof getVisibleWargaList === 'function') ? getVisibleWargaList() : [];
+            const totalWarga = rtWarga.length;
+            const tetapCount = rtWarga.filter(w => w.status === 'Tetap').length;
+            const kontrakCount = rtWarga.filter(w => w.status === 'Kontrak').length;
+            const rtListMeta = (rtMeta && Array.isArray(rtMeta.rtList) && rtMeta.rtList.length > 0)
+                ? rtMeta.rtList
+                : ['RT 01', 'RT 02', 'RT 03', 'RT 04', 'RT 05'];
+
+            const isLandscape = cetakStrukturOrient === 'landscape';
+            const headerTitle = cetakStrukturMode === 'rt'
+                ? `STRUKTUR ORGANISASI ${activeRt}`
+                : (cetakStrukturMode === 'rw'
+                    ? `STRUKTUR ORGANISASI ${rwLabel}`
+                    : `STRUKTUR ORGANISASI ${rwLabel} & ${activeRt}`);
+            const headerSubPeriode = cetakStrukturMode === 'rw'
+                ? `Periode ${periodeRw}`
+                : (cetakStrukturMode === 'rt'
+                    ? `Periode ${periodeRt}${noSk ? ` · No. SK: ${noSk}` : ''}`
+                    : `Periode RW ${periodeRw} · RT ${periodeRt}${noSk ? ` · SK: ${noSk}` : ''}`);
+
+            const LINE_COLOR = '#334155';
+            const LINE_TEAL = '#0f766e';
+
+            const renderPrintNode = (p, accent = 'seksi') => {
+                const boxStyle = accent === 'ketua'
+                    ? 'background:#f0fdfa; border:2px solid #0f766e;'
+                    : accent === 'inti'
+                        ? 'background:#ffffff; border:1.8px solid #1e293b;'
+                        : (accent === 'rw-ketua'
+                            ? 'background:#f8fafc; border:2px solid #0f172a;'
+                            : 'background:#f8fafc; border:1.5px solid #475569;');
+                const headStyle = accent === 'ketua'
+                    ? 'background:#0f766e; color:#ffffff;'
+                    : accent === 'inti'
+                        ? 'background:#1e293b; color:#ffffff;'
+                        : (accent === 'rw-ketua'
+                            ? 'background:#0f172a; color:#fcd34d;'
+                            : 'background:#e2e8f0; color:#0f172a;');
+                const ibuRole = (typeof getOfficerIbuRoleName === 'function') ? getOfficerIbuRoleName(p.jabatan) : '';
+                const spouseName = (ibuRole && typeof getSpouseNameForOfficer === 'function') ? getSpouseNameForOfficer(p) : '';
+                const tugasText = cleanStr(p.tugas);
+                const isSparse = (cetakStrukturMode === 'rt' && anggota.length <= 6) || cetakStrukturMode === 'rw';
+                const initials = cleanStr(p.nama || '-').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+                const avatarStyle = accent === 'ketua'
+                    ? 'background:#0f766e;color:#ffffff;'
+                    : accent === 'inti'
+                        ? 'background:#1e293b;color:#ffffff;'
+                        : (accent === 'rw-ketua'
+                            ? 'background:#0f172a;color:#fcd34d;'
+                            : 'background:#475569;color:#ffffff;');
+                return `
+                    <div style="${boxStyle}" class="rounded-xl overflow-hidden text-center flex flex-col justify-between h-full w-full shadow-[0_2px_5px_rgba(15,23,42,0.08)]">
+                        <div style="${headStyle}" class="${isSparse ? 'px-3 py-2.5 text-[11.5px]' : 'px-2.5 py-1.5 text-[10px]'} font-extrabold uppercase tracking-wider leading-tight">${escapeHTML(p.jabatan || '-')}</div>
+                        <div class="${isSparse ? 'px-4 py-5 gap-1.5' : 'px-3 py-2.5 gap-0.5'} flex-1 flex flex-col items-center justify-center">
+                            ${isSparse ? `<div style="${avatarStyle}" class="w-12 h-12 rounded-full flex items-center justify-center text-base font-black tracking-wide mb-1 shadow-xs">${escapeHTML(initials)}</div>` : ''}
+                            <p class="${isSparse ? 'text-[17px]' : 'text-[13.5px]'} font-extrabold text-slate-900 leading-snug">${escapeHTML(p.nama || '-')}</p>
+                            ${ibuRole && spouseName ? `<p class="${isSparse ? 'text-[11.5px]' : 'text-[9.5px]'} font-bold text-pink-700 leading-snug">${escapeHTML(ibuRole)}: ${escapeHTML(spouseName)}</p>` : ''}
+                            ${(p.alamat || p.hp) ? `<p class="${isSparse ? 'text-[12px]' : 'text-[10px]'} font-semibold text-slate-600 leading-snug">${escapeHTML(p.alamat || '-')}${p.hp ? ` · ${escapeHTML(p.hp)}` : ''}</p>` : ''}
+                            ${tugasText ? `<p class="${isSparse ? 'text-[11px] mt-2 pt-2' : 'text-[9.5px] mt-1 pt-1'} text-slate-500 border-t border-slate-200/90 w-full leading-snug">${escapeHTML(tugasText)}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+            };
+
+            const isSparseRt = cetakStrukturMode === 'rt' && anggota.length <= 6;
+            const rtBlokMap = {
+                'RT 01': 'Blok A & D',
+                'RT 02': 'Blok B & C',
+                'RT 03': 'Blok E & F',
+                'RT 04': 'Blok G & H',
+                'RT 05': 'Blok I – L'
+            };
+            const activeBlokText = rtBlokMap[activeRt] || (typeof getBloksForRt === 'function' ? (getBloksForRt(activeRt).length ? `Blok ${getBloksForRt(activeRt).join(', ')}` : '-') : '-');
+
+            // Helper: pixel-perfect orthogonal tree connector bus (0px offset regardless of column count or gap)
+            const renderBusRow = (cols, count, position = 'top', color = LINE_COLOR, stemHeight = 16) => {
+                if (count <= 0) return '';
+                const activeCols = Math.min(cols, count);
+                if (activeCols === 1) {
+                    return `<div class="flex justify-center"><div style="width:2.5px;height:${stemHeight}px;background:${color};"></div></div>`;
+                }
+                const cells = Array.from({ length: activeCols }).map((_, idx) => {
+                    const isFirst = idx === 0;
+                    const isLast = idx === activeCols - 1;
+                    const barLeft = isFirst ? '50%' : '-9px';
+                    const barRight = isLast ? '50%' : '-9px';
+                    const barPos = position === 'top' ? 'top:0;' : 'bottom:0;';
+                    return `
+                        <div style="position:relative;height:${stemHeight}px;" class="flex justify-center">
+                            <div style="position:absolute;${barPos}left:${barLeft};right:${barRight};height:2.5px;background:${color};"></div>
+                            <div style="width:2.5px;height:${stemHeight}px;background:${color};"></div>
+                        </div>
+                    `;
+                }).join('');
+                if (position === 'top') {
+                    return `
+                        <div class="w-full">
+                            <div class="flex justify-center"><div style="width:2.5px;height:${Math.max(12, stemHeight - 4)}px;background:${color};"></div></div>
+                            <div style="display:grid;grid-template-columns:repeat(${activeCols},minmax(0,1fr));" class="gap-x-4 w-full">${cells}</div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="w-full">
+                        <div style="display:grid;grid-template-columns:repeat(${activeCols},minmax(0,1fr));" class="gap-x-4 w-full">${cells}</div>
+                        <div class="flex justify-center"><div style="width:2.5px;height:${Math.max(12, stemHeight - 4)}px;background:${color};"></div></div>
+                    </div>
+                `;
+            };
+
+            const renderLinkedGrid = (items, cols, accent, widthPx, opts = {}) => {
+                if (!items.length) return '';
+                const { connectTop = false, connectBottom = false, lineColor = LINE_COLOR, stemHeight = 16, topLabel = '' } = opts;
+                const rows = [];
+                for (let i = 0; i < items.length; i += cols) rows.push(items.slice(i, i + cols));
+                const firstRowLen = rows[0].length;
+                const lastRowLen = rows[rows.length - 1].length;
+                return `
+                    <div style="width:${widthPx}px;" class="mx-auto flex flex-col items-center">
+                        ${topLabel ? `<span class="mb-2 px-3.5 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-[10px] font-bold uppercase tracking-widest text-slate-700">${escapeHTML(topLabel)}</span>` : ''}
+                        ${connectTop ? renderBusRow(Math.min(cols, firstRowLen), firstRowLen, 'top', lineColor, stemHeight) : ''}
+                        <div class="w-full space-y-3">
+                            ${rows.map(row => {
+                                const rowCols = row.length < cols ? row.length : cols;
+                                const rowWidthStyle = row.length < cols ? `width:${Math.round((row.length / cols) * 100)}%;margin:0 auto;` : 'width:100%;';
+                                return `<div style="display:grid;grid-template-columns:repeat(${rowCols},minmax(0,1fr));${rowWidthStyle}" class="gap-4 items-stretch">${row.map(p => renderPrintNode(p, accent)).join('')}</div>`;
+                            }).join('')}
+                        </div>
+                        ${connectBottom ? renderBusRow(Math.min(cols, lastRowLen), lastRowLen, 'bottom', lineColor, stemHeight) : ''}
+                    </div>
+                `;
+            };
+
+            // Maximize design width inside exact A4 frame
+            const chartBaseW = isLandscape ? 990 : 684;
+
+            const renderRwBlock = (expanded = false) => {
+                const rwW = expanded ? (isLandscape ? 960 : 680) : (isLandscape ? 820 : 650);
+                const rwKetuaCard = [{
+                    jabatan: `Ketua ${rwLabel}`,
+                    nama: rw.ketua || '-',
+                    alamat: rw.alamatSekretariat || namaPerum,
+                    hp: rw.hpKetua || ''
+                }];
+                const rwStafCards = [
+                    { jabatan: `Sekretaris ${rwLabel}`, nama: rw.sekretaris || '-', alamat: '' },
+                    { jabatan: `Bendahara ${rwLabel}`, nama: rw.bendahara || '-', alamat: '' }
+                ];
+                return `
+                    <div style="width:${rwW}px;" class="mx-auto rounded-xl border-2 border-slate-900 overflow-hidden bg-white shadow-[0_2px_8px_rgba(15,23,42,0.08)]">
+                        <div class="bg-slate-900 text-white px-5 ${expanded ? 'py-3' : 'py-2'} flex items-center justify-between gap-3">
+                            <span class="${expanded ? 'text-[12px]' : 'text-[10.5px]'} font-bold uppercase tracking-widest text-teal-300">Pengurus Tingkat ${escapeHTML(rwLabel)}</span>
+                            <span class="${expanded ? 'text-[11px]' : 'text-[10px]'} text-slate-300 font-semibold">Periode ${escapeHTML(periodeRw)}</span>
+                        </div>
+                        <div class="${expanded ? 'p-7' : 'p-4'} flex flex-col items-center">
+                            <div style="width:${expanded ? 380 : 310}px;">${renderPrintNode(rwKetuaCard[0], 'rw-ketua')}</div>
+                            ${renderLinkedGrid(rwStafCards, 2, 'inti', expanded ? (isLandscape ? 700 : 590) : (isLandscape ? 600 : 540), { connectTop: true, connectBottom: expanded, lineColor: '#0f172a', stemHeight: expanded ? (isLandscape ? 22 : 34) : 14 })}
+                            ${expanded ? `
+                                <div class="w-full rounded-xl border-2 border-teal-700/80 bg-teal-50/70 p-4 text-center">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-widest text-teal-900 mb-3">Wilayah Koordinasi ${escapeHTML(rwLabel)} · ${escapeHTML(namaPerum)}</p>
+                                    <div style="display:grid;grid-template-columns:repeat(${Math.min(5, Math.max(1, rtListMeta.length))},minmax(0,1fr));" class="gap-2.5">
+                                        ${rtListMeta.map(rt => `
+                                            <div class="px-2 py-2.5 rounded-lg bg-white border border-teal-400 shadow-2xs">
+                                                <p class="text-sm font-black text-teal-900">${escapeHTML(rt)}</p>
+                                                <p class="text-[10px] font-semibold text-slate-500 mt-0.5">${escapeHTML(rtBlokMap[rt] || '-')}</p>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                    ${cleanStr(rw.wilayah) ? `<p class="text-[11px] font-medium text-slate-600 mt-3">${escapeHTML(rw.wilayah)}</p>` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            };
+
+            const renderRtBlock = () => {
+                const pCols = Math.min(2, Math.max(1, pimpinanList.length));
+                const pW = pCols === 1 ? (isSparseRt ? 390 : 320) : chartBaseW;
+                const iCols = Math.min(3, Math.max(1, intiList.length));
+                const iW = iCols === 1 ? (isSparseRt ? 390 : 320) : chartBaseW;
+                const sCols = seksiList.length <= 1 ? 1
+                    : (seksiList.length === 2 ? 2
+                        : (isLandscape && seksiList.length >= 4 ? 4
+                            : (seksiList.length === 4 ? 2 : 3)));
+                const sW = sCols === 1 ? 320 : chartBaseW;
+                const rtStem = isSparseRt ? (isLandscape ? 22 : 34) : 16;
+
+                return `
+                    <div style="width:${chartBaseW}px;" class="mx-auto flex flex-col items-center">
+                        ${cetakStrukturMode === 'rtrw' ? `
+                            <div class="flex flex-col items-center">
+                                <div style="width:2.5px;height:18px;background:${LINE_TEAL};"></div>
+                                <span class="px-4 py-1 rounded-full bg-teal-700 text-white text-[10px] font-extrabold uppercase tracking-widest shadow-2xs">Koordinasi Wilayah ${escapeHTML(activeRt)} · ${escapeHTML(activeBlokText)}</span>
+                                <div style="width:2.5px;height:18px;background:${LINE_TEAL};"></div>
+                            </div>
+                        ` : ''}
+
+                        ${pimpinanList.length > 0
+                            ? renderLinkedGrid(pimpinanList, pCols, 'ketua', pW, { connectTop: false, connectBottom: true, lineColor: LINE_TEAL, stemHeight: rtStem })
+                            : `<div style="width:360px;" class="p-4 rounded-xl border-2 border-dashed border-slate-400 text-center text-sm text-slate-500">Belum ada Ketua ${escapeHTML(activeRt)} terdaftar.</div>`}
+
+                        ${intiList.length > 0
+                            ? renderLinkedGrid(intiList, iCols, 'inti', iW, { connectTop: true, connectBottom: true, lineColor: LINE_COLOR, stemHeight: rtStem })
+                            : ''}
+
+                        ${seksiList.length > 0
+                            ? renderLinkedGrid(seksiList, sCols, 'seksi', sW, { connectTop: true, connectBottom: true, lineColor: '#64748b', stemHeight: isSparseRt ? 22 : 14, topLabel: `Seksi & Bidang Pelaksana ${activeRt}` })
+                            : ''}
+
+                        <!-- Basis Warga & Cakupan Blok -->
+                        <div style="width:${chartBaseW}px;" class="mx-auto rounded-xl bg-teal-50 border-2 border-teal-700 overflow-hidden shadow-[0_2px_6px_rgba(15,23,42,0.06)]">
+                            <div class="bg-teal-700 text-white px-4 ${isSparseRt ? 'py-2' : 'py-1.5'} text-center">
+                                <p class="${isSparseRt ? 'text-[13.5px]' : 'text-[12px]'} font-black tracking-wider uppercase">WARGA ${escapeHTML(activeRt)} / ${escapeHTML(rwLabel)}</p>
+                            </div>
+                            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));" class="divide-x divide-teal-200 text-center ${isSparseRt ? 'py-3.5 px-3' : 'py-2 px-3'} bg-teal-50/70">
+                                <div>
+                                    <p class="text-[9.5px] font-bold uppercase tracking-wider text-teal-700">Cakupan Wilayah</p>
+                                    <p class="${isSparseRt ? 'text-sm mt-0.5' : 'text-xs'} font-extrabold text-slate-900">${escapeHTML(activeBlokText)}</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9.5px] font-bold uppercase tracking-wider text-teal-700">Total Unit / KK</p>
+                                    <p class="${isSparseRt ? 'text-sm mt-0.5' : 'text-xs'} font-extrabold text-slate-900 tabular-nums">${totalWarga} Unit</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9.5px] font-bold uppercase tracking-wider text-teal-700">Status Hunian</p>
+                                    <p class="${isSparseRt ? 'text-sm mt-0.5' : 'text-xs'} font-extrabold text-slate-900 tabular-nums">${tetapCount} Tetap · ${kontrakCount} Kontrak</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+
+            const ketuaRtObj = pimpinanList.find(p => String(p.jabatan || '').toLowerCase().includes('ketua rt')) || pimpinanList[0];
+            const sekretarisRtObj = intiList.find(p => String(p.jabatan || '').toLowerCase().includes('sekretaris'));
+            const printDateLabel = getStrukturPrintDateLabel();
+
+            const signatureHTML = cetakStrukturMode === 'rw'
+                ? `
+                    <div class="grid grid-cols-2 gap-10 text-center text-[12px]">
+                        <div>
+                            <p class="text-slate-600">Mengetahui,</p>
+                            <p class="font-bold text-slate-900 mt-0.5">Ketua ${escapeHTML(rwLabel)}</p>
+                            <div class="h-14"></div>
+                            <p class="font-extrabold text-slate-900 underline underline-offset-2">${escapeHTML(rw.ketua || '............................')}</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-600">Kedungrejo, ${escapeHTML(printDateLabel)}</p>
+                            <p class="font-bold text-slate-900 mt-0.5">Sekretaris ${escapeHTML(rwLabel)}</p>
+                            <div class="h-14"></div>
+                            <p class="font-extrabold text-slate-900 underline underline-offset-2">${escapeHTML(rw.sekretaris || '............................')}</p>
+                        </div>
+                    </div>
+                `
+                : `
+                    <div class="grid grid-cols-2 gap-10 text-center text-[12px]">
+                        <div>
+                            <p class="text-slate-600">Mengetahui,</p>
+                            <p class="font-bold text-slate-900 mt-0.5">${cetakStrukturMode === 'rtrw' ? `Ketua ${escapeHTML(rwLabel)}` : `Ketua ${escapeHTML(activeRt)} / ${escapeHTML(rwLabel)}`}</p>
+                            <div class="h-14"></div>
+                            <p class="font-extrabold text-slate-900 underline underline-offset-2">${escapeHTML(cetakStrukturMode === 'rtrw' ? (rw.ketua || '............................') : (ketuaRtObj?.nama || '............................'))}</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-600">Kedungrejo, ${escapeHTML(printDateLabel)}</p>
+                            <p class="font-bold text-slate-900 mt-0.5">${cetakStrukturMode === 'rtrw' ? `Ketua ${escapeHTML(activeRt)}` : `Sekretaris ${escapeHTML(activeRt)}`}</p>
+                            <div class="h-14"></div>
+                            <p class="font-extrabold text-slate-900 underline underline-offset-2">${escapeHTML(cetakStrukturMode === 'rtrw' ? (ketuaRtObj?.nama || '............................') : (sekretarisRtObj?.nama || '............................'))}</p>
+                        </div>
+                    </div>
+                `;
+
+            // Tighter full-bleed A4 poster frame (≈4mm crisp margin on all 4 sides)
+            const frameW = isLandscape ? 1090 : 762;
+            const frameH = isLandscape ? 762 : 1090;
+            const logoFallbackAttr = (typeof DEFAULT_LOGO_DATA_URI === 'string') ? `onerror="this.onerror=null;this.src=DEFAULT_LOGO_DATA_URI;"` : '';
+
+            return `
+                <div id="struktur-a4-frame" style="width:${frameW}px;height:${frameH}px;" class="bg-white border-[2.5px] border-slate-900 rounded-md overflow-hidden flex flex-col justify-between relative">
+                    <!-- Garis Aksen Atas & Bingkai Dalam Formal -->
+                    <div class="h-3 w-full bg-gradient-to-r from-slate-900 via-teal-700 to-slate-900 shrink-0"></div>
+                    <div style="inset:9px;border:1px solid #cbd5e1;pointer-events:none;" class="absolute rounded-xs"></div>
+
+                    <div class="flex-1 min-h-0 px-7 pt-5 pb-4 flex flex-col justify-between relative z-10">
+                        <!-- ZONE 1: KOP RESMI -->
+                        <div class="shrink-0">
+                            <div style="display:grid;grid-template-columns:72px 1fr 72px;align-items:center;" class="gap-3 pb-3.5">
+                                <div class="flex items-center justify-center">
+                                    ${logoUrl ? `<img src="${logoUrl}" ${logoFallbackAttr} alt="Logo" class="w-16 h-16 object-contain rounded-lg p-0.5 bg-white">` : ''}
+                                </div>
+                                <div class="text-center px-2">
+                                    <h1 class="${isLandscape ? 'text-[24px]' : 'text-[23px]'} font-black tracking-wide text-slate-900 leading-tight uppercase">${escapeHTML(headerTitle)}</h1>
+                                    <p class="text-[14px] font-extrabold text-teal-800 uppercase tracking-wider mt-0.5">${escapeHTML(namaPerum)}</p>
+                                    <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">${escapeHTML(alamatPerum)}</p>
+                                    <span class="inline-block mt-2 px-4 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-bold tracking-widest uppercase">${escapeHTML(headerSubPeriode)}</span>
+                                </div>
+                                <div></div>
+                            </div>
+                            <div class="border-t-[3px] border-slate-900"></div>
+                            <div class="border-t border-slate-900 mt-[2px]"></div>
+                        </div>
+
+                        <!-- ZONE 2: BAGAN HIERARKI (AUTO-SCALED MEMAKSIMALKAN KERTAS A4) -->
+                        <div id="struktur-a4-chart-slot" class="flex-1 min-h-0 w-full flex items-center justify-center py-3 overflow-hidden">
+                            <div id="struktur-a4-chart-inner" class="origin-center flex flex-col items-center justify-center">
+                                ${cetakStrukturMode === 'rw' ? renderRwBlock(true) : ''}
+                                ${cetakStrukturMode === 'rt' ? renderRtBlock() : ''}
+                                ${cetakStrukturMode === 'rtrw' ? `${renderRwBlock(false)}${renderRtBlock()}` : ''}
+                            </div>
+                        </div>
+
+                        <!-- ZONE 3: TANDA TANGAN & FOOTER -->
+                        <div class="shrink-0 pt-3 border-t border-slate-300">
+                            ${signatureHTML}
+                            <div class="flex items-center justify-between text-[9.5px] text-slate-400 mt-3 pt-2 border-t border-slate-200/80">
+                                <span class="font-medium">${escapeHTML(namaPerum)} · ${escapeHTML(cetakStrukturMode === 'rw' ? rwLabel : `${activeRt} / ${rwLabel}`)}</span>
+                                <span>Dicetak pada ${escapeHTML(printDateLabel)}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function fitStrukturToA4() {
+            const sheet = document.getElementById('printable-struktur-a4');
+            const scaler = document.getElementById('struktur-a4-scaler');
+            const content = document.getElementById('struktur-a4-content');
+            const viewport = document.getElementById('struktur-preview-viewport');
+            const stage = document.getElementById('struktur-preview-stage');
+            const scaleBadge = document.getElementById('struktur-a4-scale-badge');
+            const chartSlot = document.getElementById('struktur-a4-chart-slot');
+            const chartInner = document.getElementById('struktur-a4-chart-inner');
+            if (!sheet || !scaler || !content) return;
+
+            const isLandscape = cetakStrukturOrient === 'landscape';
+            sheet.classList.toggle('a4-sheet-landscape', isLandscape);
+            sheet.classList.toggle('a4-sheet-portrait', !isLandscape);
+
+            // Outer frame fills exact full A4 printable area uniformly (7mm border on all sides)
+            const a4W = isLandscape ? 1122.5 : 793.7;
+            const a4H = isLandscape ? 793.7 : 1122.5;
+            scaler.style.transform = 'scale(1)';
+
+            // Step 1: Auto-fit & proportionally scale ONLY the org chart inside the middle slot
+            // so the outer A4 frame stays 100% edge-to-edge on paper while sparse charts scale UP nicely
+            // and dense charts scale DOWN smoothly with zero clipping!
+            let appliedScale = 1;
+            if (chartSlot && chartInner) {
+                chartInner.style.transform = 'scale(1)';
+                const slotW = Math.max(120, chartSlot.clientWidth - 16);
+                const slotH = Math.max(120, chartSlot.clientHeight - 16);
+                const natW = chartInner.scrollWidth || chartInner.offsetWidth || 560;
+                const natH = chartInner.scrollHeight || chartInner.offsetHeight || 400;
+                const maxUpscale = cetakStrukturMode === 'rtrw' ? 1.12 : (isLandscape ? 1.16 : 1.18);
+                appliedScale = Math.min(slotW / natW, slotH / natH, maxUpscale);
+                chartInner.style.transform = `scale(${appliedScale.toFixed(4)})`;
+            }
+
+            if (scaleBadge) {
+                scaleBadge.textContent = `A4 ${isLandscape ? 'Landscape' : 'Portrait'} · Auto ${Math.round(appliedScale * 100)}%`;
+            }
+
+            // Step 2: Scale the full A4 sheet preview to fit cleanly inside the modal viewport
+            if (viewport && stage) {
+                const vpW = Math.max(240, viewport.clientWidth - 40);
+                const vpH = Math.max(240, viewport.clientHeight - 40);
+                const prevScale = Math.min(vpW / a4W, vpH / a4H, 1);
+                stage.style.width = `${Math.round(a4W * prevScale)}px`;
+                stage.style.height = `${Math.round(a4H * prevScale)}px`;
+                sheet.style.transformOrigin = 'top left';
+                sheet.style.transform = `scale(${prevScale.toFixed(4)})`;
+            }
+        }
+
+        function renderCetakStrukturPreview() {
+            const content = document.getElementById('struktur-a4-content');
+            if (!content) return;
+            content.innerHTML = buildCetakStrukturHTML();
+            requestAnimationFrame(() => {
+                fitStrukturToA4();
+                setTimeout(fitStrukturToA4, 80);
+                const imgs = content.querySelectorAll('img');
+                imgs.forEach(img => {
+                    if (!img.complete) img.addEventListener('load', fitStrukturToA4, { once: true });
+                });
+            });
+        }
+
+        function printStrukturOrganisasiA4() {
+            const sheet = document.getElementById('printable-struktur-a4');
+            const stage = document.getElementById('struktur-preview-stage');
+            if (!sheet) return;
+
+            // Ensure latest HTML & internal A4 fit scale are computed
+            const content = document.getElementById('struktur-a4-content');
+            if (content) content.innerHTML = buildCetakStrukturHTML();
+            fitStrukturToA4();
+
+            // Temporarily mount directly on <body> with transform: none so backdrop-blur/overflow never clip the fixed A4 sheet
+            const prevParent = sheet.parentNode;
+            const prevNext = sheet.nextSibling;
+            const prevTransform = sheet.style.transform;
+            const prevOrigin = sheet.style.transformOrigin;
+            document.body.appendChild(sheet);
+            sheet.style.transform = 'none';
+            sheet.style.transformOrigin = 'top left';
+
+            // Inject dynamic @page rule matching selected orientation
+            let dynStyle = document.getElementById('dynamic-print-page-style');
+            if (!dynStyle) {
+                dynStyle = document.createElement('style');
+                dynStyle.id = 'dynamic-print-page-style';
+                document.head.appendChild(dynStyle);
+            }
+            const isLandscape = cetakStrukturOrient === 'landscape';
+            dynStyle.textContent = `@media print { @page { size: A4 ${isLandscape ? 'landscape' : 'portrait'}; margin: 0 !important; } }`;
+
+            document.querySelectorAll('.print-area').forEach(el => el.classList.remove('print-area'));
+            sheet.classList.add('print-area');
+
+            let cleanedUp = false;
+            const cleanup = () => {
+                if (cleanedUp) return;
+                cleanedUp = true;
+                sheet.classList.remove('print-area');
+                if (prevParent) {
+                    if (prevNext && prevNext.parentNode === prevParent) prevParent.insertBefore(sheet, prevNext);
+                    else prevParent.appendChild(sheet);
+                } else if (stage) {
+                    stage.appendChild(sheet);
+                }
+                sheet.style.transform = prevTransform;
+                sheet.style.transformOrigin = prevOrigin;
+                if (dynStyle) dynStyle.textContent = '';
+                const suratEl = document.getElementById('printable-surat');
+                if (suratEl) suratEl.classList.add('print-area');
+                fitStrukturToA4();
+            };
+
+            window.addEventListener('afterprint', cleanup, { once: true });
+            setTimeout(() => {
+                window.print();
+                setTimeout(cleanup, 1200);
+            }, 80);
+        }
+
+        window.addEventListener('resize', () => {
+            const modal = document.getElementById('modal-cetak-struktur');
+            if (modal && !modal.classList.contains('hidden')) {
+                fitStrukturToA4();
+            }
+        });
 
         function renderPengurusSection() {
             if (!pengurusAktif) return;
