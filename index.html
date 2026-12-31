@@ -1630,15 +1630,23 @@
                             </select>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-teal-900 bg-teal-50/70 border border-teal-200 rounded-lg px-2 py-1" title="Tanggal pada tanda tangan & footer cetak BKU">
-                                <i class="fa-regular fa-calendar-check text-teal-700"></i>
-                                <span class="whitespace-nowrap">Tgl Laporan:</span>
-                                <input type="date" id="keu-bku-print-date" onchange="setReportPrintDate('keu-bku', this.value)" oninput="setReportPrintDate('keu-bku', this.value)" class="text-[11px] bg-white border border-teal-200 rounded px-1.5 py-0.5 font-semibold text-slate-800 focus:outline-none">
-                                <button type="button" onclick="resetReportPrintDateToEndOfMonth('keu-bku')" class="px-1.5 py-0.5 rounded bg-white hover:bg-teal-100 border border-teal-200 text-[10px] font-semibold text-teal-800 cursor-pointer whitespace-nowrap" title="Set ke tanggal akhir bulan laporan">Akhir Bulan</button>
-                            </label>
                             <button type="button" onclick="printKeuanganSubPanel('bku')" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
                                 <i class="fa-solid fa-print"></i> Cetak BKU
                             </button>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Tanggal Cetak BKU (default: tanggal akhir bulan laporan) -->
+                    <div class="no-print p-3 rounded-lg bg-teal-50/60 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-teal-900">
+                            <i class="fa-regular fa-calendar-check text-teal-700 text-sm"></i>
+                            <span>Tanggal Cetak / Laporan <span class="font-normal text-teal-700">(Default: tanggal akhir bulan laporan)</span></span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="date" id="keu-bku-print-date" onchange="setReportPrintDate('keu-bku', this.value)" oninput="setReportPrintDate('keu-bku', this.value)" class="text-xs border border-teal-200 rounded-lg px-2.5 py-1.5 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                            <button type="button" onclick="resetReportPrintDateToEndOfMonth('keu-bku')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-teal-100 border border-teal-200 text-[11px] font-semibold text-teal-800 cursor-pointer whitespace-nowrap transition" title="Kembalikan ke tanggal akhir bulan laporan">Akhir Bulan</button>
+                            <button type="button" onclick="setReportPrintDate('keu-bku', getLocalTodayISO())" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 cursor-pointer whitespace-nowrap transition" title="Gunakan tanggal hari ini">Hari Ini</button>
+                            <span id="keu-bku-print-date-preview" class="px-2.5 py-1 rounded-md bg-white border border-teal-200 text-[11px] font-bold text-slate-700 whitespace-nowrap">-</span>
                         </div>
                     </div>
 
@@ -1751,15 +1759,23 @@
                             </select>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-teal-900 bg-teal-50/70 border border-teal-200 rounded-lg px-2 py-1" title="Tanggal pada tanda tangan & footer cetak Detail Iuran">
-                                <i class="fa-regular fa-calendar-check text-teal-700"></i>
-                                <span class="whitespace-nowrap">Tgl Laporan:</span>
-                                <input type="date" id="keu-detail-print-date" onchange="setReportPrintDate('keu-detail', this.value)" oninput="setReportPrintDate('keu-detail', this.value)" class="text-[11px] bg-white border border-teal-200 rounded px-1.5 py-0.5 font-semibold text-slate-800 focus:outline-none">
-                                <button type="button" onclick="resetReportPrintDateToEndOfMonth('keu-detail')" class="px-1.5 py-0.5 rounded bg-white hover:bg-teal-100 border border-teal-200 text-[10px] font-semibold text-teal-800 cursor-pointer whitespace-nowrap" title="Set ke tanggal akhir bulan laporan">Akhir Bulan</button>
-                            </label>
                             <button type="button" onclick="printKeuanganSubPanel('detail')" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
                                 <i class="fa-solid fa-print"></i> Cetak Detail
                             </button>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Tanggal Cetak Detail Iuran (default: tanggal akhir bulan laporan) -->
+                    <div class="no-print p-3 rounded-lg bg-teal-50/60 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-teal-900">
+                            <i class="fa-regular fa-calendar-check text-teal-700 text-sm"></i>
+                            <span>Tanggal Cetak / Laporan <span class="font-normal text-teal-700">(Default: tanggal akhir bulan laporan)</span></span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="date" id="keu-detail-print-date" onchange="setReportPrintDate('keu-detail', this.value)" oninput="setReportPrintDate('keu-detail', this.value)" class="text-xs border border-teal-200 rounded-lg px-2.5 py-1.5 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                            <button type="button" onclick="resetReportPrintDateToEndOfMonth('keu-detail')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-teal-100 border border-teal-200 text-[11px] font-semibold text-teal-800 cursor-pointer whitespace-nowrap transition" title="Kembalikan ke tanggal akhir bulan laporan">Akhir Bulan</button>
+                            <button type="button" onclick="setReportPrintDate('keu-detail', getLocalTodayISO())" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 cursor-pointer whitespace-nowrap transition" title="Gunakan tanggal hari ini">Hari Ini</button>
+                            <span id="keu-detail-print-date-preview" class="px-2.5 py-1 rounded-md bg-white border border-teal-200 text-[11px] font-bold text-slate-700 whitespace-nowrap">-</span>
                         </div>
                     </div>
 
@@ -8024,10 +8040,31 @@ end $$;</pre>
         function normalizePersonNameForMatch(val) {
             return String(val || '')
                 .toLowerCase()
-                .replace(/\b(h|hj|bpk|bapak|pak|ibu|bu|sdr|sdri|ust|ustadz|kh|drs|dra|ir|prof)\.?\s+/g, ' ')
+                .replace(/\b(h|hj|bpk|bapak|pak|ibu|bu|sdr|sdri|ust|ustadz|kh|drs|dra|ir|prof)(\.|\s+)+/g, ' ')
                 .replace(/[^a-z0-9\s]/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
+        }
+
+        function canonIdNameToken(tok) {
+            let s = String(tok || '').toLowerCase().trim();
+            s = s.replace(/oe/g, 'u').replace(/ie/g, 'i').replace(/dj/g, 'j').replace(/tj/g, 'c').replace(/ph/g, 'f').replace(/sy/g, 's');
+            // Variasi akhir k/h umum di Jawa/Indonesia (misal Antok <-> Anto, Slamet/Slameth)
+            if (s.length >= 4) s = s.replace(/[kh]$/g, '');
+            // Double consonant folding (misal Nuruddin <-> Nurudin, Mohammad <-> Mohamad)
+            s = s.replace(/([a-z])\1+/g, '$1');
+            return s;
+        }
+
+        function nameTokensSoftMatch(a, b) {
+            if (!a || !b) return false;
+            if (a === b) return true;
+            const ca = canonIdNameToken(a);
+            const cb = canonIdNameToken(b);
+            if (ca.length >= 3 && ca === cb) return true;
+            // Prefix/ekor tipis untuk nama panggilan dekat (misal "anto" <-> "antok" / "antoko")
+            if (a.length >= 4 && b.length >= 4 && Math.abs(a.length - b.length) <= 2 && (b.startsWith(a) || a.startsWith(b))) return true;
+            return false;
         }
 
         function normalizePhoneTailForMatch(val) {
@@ -8057,22 +8094,26 @@ end $$;</pre>
                 if (pPhoneTail && wPhoneTail && pPhoneTail === wPhoneTail) return true;
                 const pNameNorm = normalizePersonNameForMatch(item.nama);
                 if (pNameNorm && wNameNorm && pNameNorm === wNameNorm) return true;
-                // Pencocokan nama panggilan aman (misal "Anto" <-> "Bpk. Anto" / "Anto Wijaya", "Nurudin" <-> "H. Nurudin")
+                // Pencocokan nama panggilan & ejaan lokal aman (misal "Anto" <-> "Antok Yuono", "Nurudin" <-> "H. Nuruddin")
                 if (pNameNorm && wNameNorm) {
                     const pTokens = pNameNorm.split(' ').filter(Boolean);
                     const wTokens = wNameNorm.split(' ').filter(Boolean);
                     const scopeRt = options.checkRt && item.rt ? normalizeRtLabel(item.rt) : '';
                     const rtMatches = !scopeRt || scopeRt === rt;
-                    if (rtMatches && pTokens.length === 1 && pTokens[0].length >= 4 && wTokens.includes(pTokens[0])) {
+                    if (rtMatches && pTokens.length === 1 && pTokens[0].length >= 4 && wTokens.some(wt => nameTokensSoftMatch(wt, pTokens[0]))) {
                         // Pastikan tidak ambigu di wilayah RT tersebut
                         const candidateCount = (Array.isArray(wargaList) ? wargaList : []).filter(cw => {
                             if (!cw || cw.status === 'Rumah Kosong') return false;
                             if (scopeRt && getWargaRt(cw) !== scopeRt) return false;
-                            return normalizePersonNameForMatch(cw.nama).split(' ').includes(pTokens[0]);
+                            return normalizePersonNameForMatch(cw.nama).split(' ').some(wt => nameTokensSoftMatch(wt, pTokens[0]));
                         }).length;
                         if (candidateCount === 1) return true;
                     }
-                    if (rtMatches && wTokens.length === 1 && wTokens[0].length >= 4 && pTokens.includes(wTokens[0])) {
+                    if (rtMatches && wTokens.length === 1 && wTokens[0].length >= 4 && pTokens.some(pt => nameTokensSoftMatch(pt, wTokens[0]))) {
+                        return true;
+                    }
+                    // Multi-kata: semua kata nama pengurus cocok lunak dengan nama warga (misal "Anto Yuono" <-> "Antok Yuono")
+                    if (rtMatches && pTokens.length >= 2 && wTokens.length >= 2 && pTokens.every(pt => wTokens.some(wt => nameTokensSoftMatch(wt, pt)))) {
                         return true;
                     }
                 }
@@ -8390,19 +8431,22 @@ end $$;</pre>
         }
 
         function hasPermission(permKey) {
+            // Semua menu transparansi publik tetap ditampilkan (hanya melihat) baik sebelum maupun sesudah warga/pengurus login
+            if (PUBLIC_ALLOWED_TABS.includes(permKey)) {
+                return true;
+            }
             if (!currentUser) {
-                return PUBLIC_ALLOWED_TABS.includes(permKey);
+                return false;
             }
             if (permKey === 'warga_portal') {
                 return !!currentUser.wargaId;
             }
             if (isSuperAdmin()) return true;
             if (currentUser.role === 'Warga') {
-                // Warga tanpa jabatan hanya bisa mengakses profil, pembayaran/tunggakan & surat pengantar pribadi
-                return permKey === 'warga_portal';
+                // Warga tanpa jabatan hanya bisa mengakses menu publik (lihat saja) + profil/pembayaran/surat pribadi
+                return false;
             }
             if (permKey === 'users') return false; // Pengaturan role hanya Super Admin
-            if (permKey === 'tahlil') return true; // Pengurus RT & Pengurus Tahlil selalu bisa melihat Tahlil lintas RT
             if (permKey === 'tahlil_kas') return canManageTahlilKas();
             if (permKey === 'tahlil_admin') return canManageTahlilData();
             if (permKey === 'identitas') {
@@ -8545,7 +8589,7 @@ end $$;</pre>
             });
             const wargaSubNav = document.getElementById('nav-warga-submenus');
             if (wargaSubNav) {
-                wargaSubNav.classList.toggle('hidden', !isWargaUser);
+                wargaSubNav.classList.toggle('hidden', !(isLoggedIn && currentUser.wargaId));
             }
 
             document.querySelectorAll('.mobile-nav-btn[data-perm]').forEach(btn => {
@@ -11209,9 +11253,12 @@ end $$;</pre>
             else if (activeKeuanganSubTab === 'detail') renderKeuanganDetailIuran();
         }
 
+        const DEFAULT_REPORT_YEAR = '2024';
+        const DEFAULT_REPORT_MONTH = '06';
+
         function populateKeuanganPeriodeDropdowns() {
             const cur = getCurrentYearMonth();
-            const yearsSet = new Set([cur.tahun, '2026', '2025', '2024']);
+            const yearsSet = new Set([cur.tahun, DEFAULT_REPORT_YEAR, '2026', '2025', '2024']);
             getVisibleTransaksiList().forEach(t => {
                 if (t.tanggal && t.tanggal.length >= 4) yearsSet.add(t.tanggal.slice(0, 4));
             });
@@ -11226,10 +11273,11 @@ end $$;</pre>
                 if (thnEl) {
                     const prev = thnEl.value;
                     thnEl.innerHTML = sortedYears.map(y => `<option value="${y}">Tahun ${y}</option>`).join('');
-                    thnEl.value = sortedYears.includes(prev) ? prev : cur.tahun;
+                    thnEl.value = (thnEl.dataset.initialized && sortedYears.includes(prev)) ? prev : DEFAULT_REPORT_YEAR;
+                    thnEl.dataset.initialized = '1';
                 }
                 if (blnEl && !blnEl.dataset.initialized) {
-                    blnEl.value = cur.bulan;
+                    blnEl.value = DEFAULT_REPORT_MONTH;
                     blnEl.dataset.initialized = '1';
                 }
             });
@@ -11275,9 +11323,8 @@ end $$;</pre>
             const tfoot = document.getElementById('keu-bku-tfoot');
             if (!tbody || !tfoot) return;
 
-            const cur = getCurrentYearMonth();
-            const bulan = document.getElementById('keu-bku-bulan')?.value || cur.bulan;
-            const tahun = document.getElementById('keu-bku-tahun')?.value || cur.tahun;
+            const bulan = document.getElementById('keu-bku-bulan')?.value || DEFAULT_REPORT_MONTH;
+            const tahun = document.getElementById('keu-bku-tahun')?.value || DEFAULT_REPORT_YEAR;
             const kantong = document.getElementById('keu-bku-kantong')?.value || 'SEMUA';
             const prefix = `${tahun}-${bulan}`;
             const namaBulan = NAMA_BULAN_ID[bulan] || bulan;
@@ -11372,10 +11419,9 @@ end $$;</pre>
             const tfoot = document.getElementById('keu-detail-tfoot');
             if (!thead || !tbody || !tfoot) return;
 
-            const cur = getCurrentYearMonth();
             const data = computeLaporanDetailData({
-                bulan: document.getElementById('keu-detail-bulan')?.value || cur.bulan,
-                tahun: document.getElementById('keu-detail-tahun')?.value || cur.tahun,
+                bulan: document.getElementById('keu-detail-bulan')?.value || DEFAULT_REPORT_MONTH,
+                tahun: document.getElementById('keu-detail-tahun')?.value || DEFAULT_REPORT_YEAR,
                 blokFilter: document.getElementById('keu-detail-blok')?.value || 'SEMUA',
                 statusFilter: document.getElementById('keu-detail-status')?.value || 'SEMUA'
             });
@@ -13815,8 +13861,9 @@ end $$;</pre>
             const blnTabBulanSelect = document.getElementById('lap-bulanan-bulan');
 
             const currentYear = String(new Date().getFullYear());
-            const currentMonth = String(new Date().getMonth() + 1).padStart(2, '0');
-            const yearsSet = new Set([currentYear, '2026', '2025', '2024']);
+            const defYear = (typeof DEFAULT_REPORT_YEAR === 'string' ? DEFAULT_REPORT_YEAR : '2024');
+            const defMonth = (typeof DEFAULT_REPORT_MONTH === 'string' ? DEFAULT_REPORT_MONTH : '06');
+            const yearsSet = new Set([currentYear, defYear, '2026', '2025', '2024']);
             getVisibleTransaksiList().forEach(t => {
                 if (t.tanggal && t.tanggal.length >= 4) {
                     yearsSet.add(t.tanggal.slice(0, 4));
@@ -13827,20 +13874,22 @@ end $$;</pre>
             if (tahunSelect) {
                 const prevYear = tahunSelect.value;
                 tahunSelect.innerHTML = sortedYears.map(y => `<option value="${y}">Tahun ${y}</option>`).join('');
-                tahunSelect.value = sortedYears.includes(prevYear) ? prevYear : currentYear;
+                tahunSelect.value = (tahunSelect.dataset.initialized && sortedYears.includes(prevYear)) ? prevYear : defYear;
+                tahunSelect.dataset.initialized = '1';
             }
             if (bulanSelect && !bulanSelect.dataset.initialized) {
-                bulanSelect.value = currentMonth;
+                bulanSelect.value = defMonth;
                 bulanSelect.dataset.initialized = '1';
             }
 
             if (blnTabTahunSelect) {
                 const prevBlnYear = blnTabTahunSelect.value;
                 blnTabTahunSelect.innerHTML = sortedYears.map(y => `<option value="${y}">Tahun ${y}</option>`).join('');
-                blnTabTahunSelect.value = sortedYears.includes(prevBlnYear) ? prevBlnYear : currentYear;
+                blnTabTahunSelect.value = (blnTabTahunSelect.dataset.initialized && sortedYears.includes(prevBlnYear)) ? prevBlnYear : defYear;
+                blnTabTahunSelect.dataset.initialized = '1';
             }
             if (blnTabBulanSelect && !blnTabBulanSelect.dataset.initialized) {
-                blnTabBulanSelect.value = currentMonth;
+                blnTabBulanSelect.value = defMonth;
                 blnTabBulanSelect.dataset.initialized = '1';
             }
 
@@ -13849,10 +13898,11 @@ end $$;</pre>
             if (detTahunSelect) {
                 const prevDetYear = detTahunSelect.value;
                 detTahunSelect.innerHTML = sortedYears.map(y => `<option value="${y}">Tahun ${y}</option>`).join('');
-                detTahunSelect.value = sortedYears.includes(prevDetYear) ? prevDetYear : currentYear;
+                detTahunSelect.value = (detTahunSelect.dataset.initialized && sortedYears.includes(prevDetYear)) ? prevDetYear : defYear;
+                detTahunSelect.dataset.initialized = '1';
             }
             if (detBulanSelect && !detBulanSelect.dataset.initialized) {
-                detBulanSelect.value = currentMonth;
+                detBulanSelect.value = defMonth;
                 detBulanSelect.dataset.initialized = '1';
             }
 
@@ -13861,10 +13911,11 @@ end $$;</pre>
             if (wgrTahunSelect) {
                 const prevWgrYear = wgrTahunSelect.value;
                 wgrTahunSelect.innerHTML = sortedYears.map(y => `<option value="${y}">Tahun ${y}</option>`).join('');
-                wgrTahunSelect.value = sortedYears.includes(prevWgrYear) ? prevWgrYear : currentYear;
+                wgrTahunSelect.value = (wgrTahunSelect.dataset.initialized && sortedYears.includes(prevWgrYear)) ? prevWgrYear : defYear;
+                wgrTahunSelect.dataset.initialized = '1';
             }
             if (wgrBulanSelect && !wgrBulanSelect.dataset.initialized) {
-                wgrBulanSelect.value = currentMonth;
+                wgrBulanSelect.value = defMonth;
                 wgrBulanSelect.dataset.initialized = '1';
             }
 
@@ -13900,46 +13951,47 @@ end $$;</pre>
         }
 
         function getDefaultPrintDateForContext(ctx) {
-            const cur = getCurrentYearMonth();
+            const defY = (typeof DEFAULT_REPORT_YEAR === 'string' ? DEFAULT_REPORT_YEAR : '2024');
+            const defM = (typeof DEFAULT_REPORT_MONTH === 'string' ? DEFAULT_REPORT_MONTH : '06');
             if (ctx === 'keu-bku') {
                 return getLastDayOfMonthISO(
-                    document.getElementById('keu-bku-tahun')?.value || cur.tahun,
-                    document.getElementById('keu-bku-bulan')?.value || cur.bulan
+                    document.getElementById('keu-bku-tahun')?.value || defY,
+                    document.getElementById('keu-bku-bulan')?.value || defM
                 );
             }
             if (ctx === 'keu-detail') {
                 return getLastDayOfMonthISO(
-                    document.getElementById('keu-detail-tahun')?.value || cur.tahun,
-                    document.getElementById('keu-detail-bulan')?.value || cur.bulan
+                    document.getElementById('keu-detail-tahun')?.value || defY,
+                    document.getElementById('keu-detail-bulan')?.value || defM
                 );
             }
             if (ctx === 'warga') {
                 return getLastDayOfMonthISO(
-                    document.getElementById('lap-warga-tahun')?.value || cur.tahun,
-                    document.getElementById('lap-warga-bulan')?.value || cur.bulan
+                    document.getElementById('lap-warga-tahun')?.value || defY,
+                    document.getElementById('lap-warga-bulan')?.value || defM
                 );
             }
             if (ctx === 'kas-bulanan') {
                 return getLastDayOfMonthISO(
-                    document.getElementById('lap-bulanan-tahun')?.value || cur.tahun,
-                    document.getElementById('lap-bulanan-bulan')?.value || cur.bulan
+                    document.getElementById('lap-bulanan-tahun')?.value || defY,
+                    document.getElementById('lap-bulanan-bulan')?.value || defM
                 );
             }
             if (ctx === 'detail') {
                 return getLastDayOfMonthISO(
-                    document.getElementById('lap-detail-tahun')?.value || cur.tahun,
-                    document.getElementById('lap-detail-bulan')?.value || cur.bulan
+                    document.getElementById('lap-detail-tahun')?.value || defY,
+                    document.getElementById('lap-detail-bulan')?.value || defM
                 );
             }
             if (ctx === 'saldo-total' || ctx === 'kas-tarif') {
                 const mode = document.getElementById('lap-periode-mode')?.value || 'SEMUA';
-                const fTahun = document.getElementById('lap-filter-tahun')?.value || cur.tahun;
-                const fBulan = document.getElementById('lap-filter-bulan')?.value || cur.bulan;
+                const fTahun = document.getElementById('lap-filter-tahun')?.value || defY;
+                const fBulan = document.getElementById('lap-filter-bulan')?.value || defM;
                 if (mode === 'BULANAN') return getLastDayOfMonthISO(fTahun, fBulan);
                 if (mode === 'TAHUNAN') return `${fTahun}-12-31`;
-                return getLastDayOfMonthISO(cur.tahun, cur.bulan);
+                return getLastDayOfMonthISO(defY, defM);
             }
-            return getLastDayOfMonthISO(cur.tahun, cur.bulan);
+            return getLastDayOfMonthISO(defY, defM);
         }
 
         function getReportPrintDate(ctx = null) {
@@ -13969,9 +14021,13 @@ end $$;</pre>
             if (ctx === 'keu-bku') {
                 const inp = document.getElementById('keu-bku-print-date');
                 if (inp && inp.value !== iso) inp.value = iso;
+                const prevBadge = document.getElementById('keu-bku-print-date-preview');
+                if (prevBadge) prevBadge.textContent = label;
             } else if (ctx === 'keu-detail') {
                 const inp = document.getElementById('keu-detail-print-date');
                 if (inp && inp.value !== iso) inp.value = iso;
+                const prevBadge = document.getElementById('keu-detail-print-date-preview');
+                if (prevBadge) prevBadge.textContent = label;
             } else if (ctx === 'struktur') {
                 const inp = document.getElementById('struktur-custom-print-date');
                 if (inp && inp.value !== iso) inp.value = iso;
@@ -14167,8 +14223,8 @@ end $$;</pre>
 
         function computeLaporanDetailData(opts = {}) {
             const cur = getCurrentYearMonth();
-            const bulan = opts.bulan || document.getElementById('lap-detail-bulan')?.value || cur.bulan;
-            const tahun = opts.tahun || document.getElementById('lap-detail-tahun')?.value || cur.tahun;
+            const bulan = opts.bulan || document.getElementById('lap-detail-bulan')?.value || DEFAULT_REPORT_MONTH;
+            const tahun = opts.tahun || document.getElementById('lap-detail-tahun')?.value || DEFAULT_REPORT_YEAR;
             const blokFilter = opts.blokFilter || document.getElementById('lap-detail-blok')?.value || 'SEMUA';
             const statusFilter = opts.statusFilter || document.getElementById('lap-detail-status')?.value || 'SEMUA';
             const namaBulan = NAMA_BULAN_ID[bulan] || bulan;
@@ -14697,6 +14753,7 @@ end $$;</pre>
             const shortRtRw = `${data.activeRtLabel} / ${rwLabel}`;
             if (ttdRt) ttdRt.textContent = shortRtRw;
             if (ttdBen) ttdBen.textContent = shortRtRw;
+            if (typeof applyContextPrintDate === 'function') applyContextPrintDate('detail');
 
             const infoNote = document.getElementById('lap-detail-info-note');
             if (infoNote) infoNote.textContent = `Menampilkan ${data.showAllRt ? 'semua RT & semua blok' : `data ${data.activeRtLabel}`} (${data.activeTarifs.length} komponen iuran aktif)`;
@@ -14796,6 +14853,7 @@ end $$;</pre>
 
             const subEl = document.getElementById('lap-bulanan-subtitle');
             if (subEl) subEl.textContent = `Periode: ${namaBulan} ${tahun} • Kantong Kas: ${kantongLabel}`;
+            if (typeof applyContextPrintDate === 'function') applyContextPrintDate('kas-bulanan');
 
             const filteredByKantong = getVisibleTransaksiList().filter(t => kantong === 'SEMUA' || t.kas === kantong);
 
@@ -14955,12 +15013,12 @@ end $$;</pre>
             const thHp = document.getElementById('lap-warga-th-hp');
             if (!tbody) return;
 
-            const cur = getCurrentYearMonth();
-            const selBulan = document.getElementById('lap-warga-bulan')?.value || cur.bulan;
-            const selTahun = document.getElementById('lap-warga-tahun')?.value || cur.tahun;
+            const selBulan = document.getElementById('lap-warga-bulan')?.value || DEFAULT_REPORT_MONTH;
+            const selTahun = document.getElementById('lap-warga-tahun')?.value || DEFAULT_REPORT_YEAR;
             const namaBulan = NAMA_BULAN_ID[selBulan] || selBulan;
 
-            const canSeePrivateWarga = isPengurusLoggedIn() && hasPermission('warga');
+            const canSeePrivateWarga = isPengurusLoggedIn() && currentUser.role !== 'Warga' && !isRoleTahlil(currentUser.role) && hasPermission('warga');
+            if (typeof applyContextPrintDate === 'function') applyContextPrintDate('warga');
             const showIuranCol = document.getElementById('lap-warga-show-iuran')?.checked !== false;
             if (thHp) thHp.classList.toggle('hidden', !canSeePrivateWarga);
             const thKk = document.getElementById('lap-warga-th-kk');
@@ -15056,6 +15114,7 @@ end $$;</pre>
             if (subEl) {
                 subEl.textContent = `Periode: ${labelPeriode}`;
             }
+            if (typeof applyContextPrintDate === 'function') applyContextPrintDate('saldo-total');
 
             let masukBapak = 0, keluarBapak = 0;
             let masukIbu = 0, keluarIbu = 0;
@@ -15202,6 +15261,7 @@ end $$;</pre>
             if (subEl) {
                 subEl.textContent = `Pos: ${selectedTarif === 'SEMUA' ? 'Semua Jenis Tarif' : selectedTarif} · Periode: ${labelPeriode}`;
             }
+            if (typeof applyContextPrintDate === 'function') applyContextPrintDate('kas-tarif');
 
             const targetTarifs = selectedTarif === 'SEMUA'
                 ? tarifList
@@ -15333,11 +15393,10 @@ end $$;</pre>
                     ]);
                 });
             } else if (activeLaporanSubTab === 'warga') {
-                const canSeePrivateWarga = isPengurusLoggedIn() && hasPermission('warga');
+                const canSeePrivateWarga = isPengurusLoggedIn() && currentUser.role !== 'Warga' && !isRoleTahlil(currentUser.role) && hasPermission('warga');
                 const showIuranCol = document.getElementById('lap-warga-show-iuran')?.checked !== false;
-                const cur = getCurrentYearMonth();
-                const selBulan = document.getElementById('lap-warga-bulan')?.value || cur.bulan;
-                const selTahun = document.getElementById('lap-warga-tahun')?.value || cur.tahun;
+                const selBulan = document.getElementById('lap-warga-bulan')?.value || DEFAULT_REPORT_MONTH;
+                const selTahun = document.getElementById('lap-warga-tahun')?.value || DEFAULT_REPORT_YEAR;
                 filename = `laporan_data_warga_${rtCodeSlug}_${selTahun}_${selBulan}_ggp.csv`;
                 const headerCols = ['No', 'Blok', 'Nomor Rumah', 'Nama Kepala Keluarga'];
                 if (canSeePrivateWarga) headerCols.push('No HP');
