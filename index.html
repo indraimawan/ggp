@@ -995,6 +995,10 @@
                         <p class="text-xs text-slate-500 mt-0.5">Kelola data kepala keluarga (KK), status hunian, status administrasi KK, serta riwayat mutasi warga</p>
                     </div>
                     <div id="warga-admin-actions" class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+                        <button type="button" onclick="bulkSetRt02TanggalMasukMay2024()" class="bg-white hover:bg-teal-50 border border-slate-200 hover:border-teal-200 text-teal-800 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap" title="Set tanggal masuk seluruh warga RT 02 saat ini menjadi 1 Mei 2024">
+                            <i class="fa-solid fa-calendar-check text-teal-700"></i>
+                            <span>Set Masuk 1 Mei 2024</span>
+                        </button>
                         <button onclick="openRiwayatWargaModal()" class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
                             <i class="fa-solid fa-clock-rotate-left text-amber-600"></i>
                             <span>Catat Mutasi / Keluar</span>
@@ -1284,18 +1288,23 @@
              TAB 4: KAS & KAS KELUAR (BUKU KAS RT)
         =========================================== -->
         <section id="tab-keuangan" class="tab-content hidden space-y-5">
-            <!-- Ringkasan 3 Kartu Kas -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Ringkasan 4 Kartu Kas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white border border-slate-200 rounded-xl p-5">
                     <span class="text-xs font-medium text-slate-500">Saldo Kas Bapak-bapak</span>
                     <p id="fin-saldo-bapak" class="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums mt-1.5">Rp 0</p>
+                </div>
+                <div class="bg-teal-50/60 border border-teal-200 rounded-xl p-5">
+                    <span class="text-xs font-semibold text-teal-800">Saldo Kas RT</span>
+                    <p id="fin-saldo-kas-rt" class="text-xl sm:text-2xl font-bold text-teal-900 tabular-nums mt-1.5">Rp 0</p>
+                    <p id="fin-saldo-kas-rt-sub" class="text-[11px] text-teal-700/90 tabular-nums mt-1">Masuk: Rp 0 · Keluar: Rp 0</p>
                 </div>
                 <div class="bg-white border border-slate-200 rounded-xl p-5">
                     <span class="text-xs font-medium text-slate-500">Saldo Kas Ibu-ibu / PKK</span>
                     <p id="fin-saldo-ibu" class="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums mt-1.5">Rp 0</p>
                 </div>
                 <div class="bg-slate-900 text-white border border-slate-800 rounded-xl p-5">
-                    <span class="text-xs font-medium text-slate-300">Total Gabungan Kas RT 02</span>
+                    <span id="fin-saldo-total-label" class="text-xs font-medium text-slate-300">Total Gabungan Kas RT 02</span>
                     <p id="fin-saldo-total" class="text-xl sm:text-2xl font-bold text-teal-400 tabular-nums mt-1.5">Rp 0</p>
                 </div>
             </div>
@@ -4221,8 +4230,9 @@
                         <input type="tel" id="warga-hp" placeholder="0812xxxxxxxx" class="w-full text-sm font-mono border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Masuk *</label>
-                        <input type="date" id="warga-tgl-masuk" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Masuk <span class="font-normal text-slate-400">(opsional)</span></label>
+                        <input type="date" id="warga-tgl-masuk" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <p id="warga-tgl-masuk-hint" class="text-[11px] text-slate-500 mt-1 leading-snug"></p>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -5895,6 +5905,74 @@ end $$;</pre>
     </div>
 
     <!-- ==========================================
+         MODAL 15: EDIT DETAIL IURAN WARGA (BENDAHARA & ADMIN)
+    =========================================== -->
+    <div id="modal-edit-detail-iuran" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl border border-slate-200 my-auto max-h-[92vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-pen-to-square text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Edit Detail Iuran Warga</h3>
+                        <p id="edi-periode-label" class="text-xs text-slate-500">Periode: -</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeEditDetailIuranModal()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveEditDetailIuran(event)" class="space-y-4">
+                <input type="hidden" id="edi-warga-id">
+                <input type="hidden" id="edi-tahun">
+                <input type="hidden" id="edi-bulan">
+
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="block text-[11px] font-medium text-slate-500">Kepala Keluarga</span>
+                        <span id="edi-warga-nama" class="block text-sm font-bold text-slate-900 truncate">-</span>
+                    </div>
+                    <span id="edi-warga-blok" class="px-2.5 py-1 rounded-md bg-white border border-slate-200 font-mono text-xs font-bold text-slate-800 shrink-0">-</span>
+                </div>
+
+                <div id="edi-collective-note" class="hidden p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
+                    <i class="fa-solid fa-circle-info mr-1 text-amber-600"></i>
+                    Sebagian/seluruh pembayaran ini tercatat dalam transaksi <strong>Setor Massal / Kolektif</strong>. Saat disimpan, hanya data warga ini yang diperbarui; warga lain tetap aman dan nominal transaksi massal otomatis disesuaikan.
+                </div>
+
+                <div>
+                    <label for="edi-tanggal" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Bayar *</label>
+                    <input type="date" id="edi-tanggal" required class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-semibold text-slate-700">Rincian Nominal Per Pos Iuran</label>
+                        <span class="text-[11px] text-slate-400">Isi 0 jika tidak bayar</span>
+                    </div>
+                    <div id="edi-tarif-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-lg bg-slate-900 text-white flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-300 font-medium">Total Pembayaran Warga</span>
+                    <span id="edi-total-preview" class="text-base font-bold text-emerald-400 tabular-nums">Rp 0</span>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeEditDetailIuranModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
          JAVASCRIPT LOGIC
     =========================================== -->
     <script>
@@ -7364,6 +7442,7 @@ end $$;</pre>
                         rt02BackingProfile = captureCurrentRtProfile();
                         rtMeta.rtProfiles['RT 02'] = JSON.parse(JSON.stringify(rt02BackingProfile));
                         refreshActiveWargaSessionRole();
+                        maybeMigrateRt02TanggalMasukMay2024();
                         enforceUserRtScopeView();
                         lastSupabasePullAt = Date.now();
                         applyIdentitasToUI();
@@ -7430,6 +7509,7 @@ end $$;</pre>
             if (payload.rtMeta) applyRtMetaPayload(payload.rtMeta);
             if (payload.tahlilData) applyTahlilPayload(payload.tahlilData);
             refreshActiveWargaSessionRole();
+            maybeMigrateRt02TanggalMasukMay2024();
             enforceUserRtScopeView();
 
             applyIdentitasToUI();
@@ -8032,6 +8112,7 @@ end $$;</pre>
             } else if (hasPermission('dashboard')) {
                 switchTab('dashboard', { skipRender: true });
             }
+            maybeMigrateRt02TanggalMasukMay2024();
             refreshAllUI();
             const roleDisp = user.jabatanLabel || ((user.role === 'Admin RT' && activeRtView && activeRtView !== 'SEMUA') ? `Admin ${activeRtView}` : user.role);
             showToast(`Selamat datang, ${user.fullname} (${roleDisp})`);
@@ -9575,7 +9656,9 @@ end $$;</pre>
             syncBlokUIControls();
             document.getElementById('form-warga').reset();
             document.getElementById('warga-edit-id').value = editId || '';
-            document.getElementById('warga-tgl-masuk').value = new Date().toISOString().split('T')[0];
+            const tglMasukEl = document.getElementById('warga-tgl-masuk');
+            const tglMasukHint = document.getElementById('warga-tgl-masuk-hint');
+            if (tglMasukEl) tglMasukEl.value = '';
 
             const rtWrap = document.getElementById('warga-rt-field-wrap');
             const rtSelect = document.getElementById('warga-rt');
@@ -9595,7 +9678,12 @@ end $$;</pre>
                     document.getElementById('warga-hp').value = w.hp || '';
                     document.getElementById('warga-status').value = w.status;
                     document.getElementById('warga-status-kk').value = w.statusKK || (w.status === 'Rumah Kosong' ? 'Tidak Ada Penghuni (Kosong)' : 'Sudah Pindah KK Perumahan');
-                    document.getElementById('warga-tgl-masuk').value = w.tglMasuk || new Date().toISOString().split('T')[0];
+                    // Sengaja dikosongkan saat edit agar tanggal masuk lama tidak berubah tanpa disengaja
+                    if (tglMasukEl) tglMasukEl.value = '';
+                    if (tglMasukHint) {
+                        const savedLabel = w.tglMasuk ? formatTanggalID(w.tglMasuk) : 'Belum diisi';
+                        tglMasukHint.textContent = `Tersimpan: ${savedLabel}. Biarkan kosong jika tidak ingin mengubah.`;
+                    }
                     document.getElementById('warga-ket-masuk').value = w.ketMasuk || '';
                 }
             } else {
@@ -9613,11 +9701,64 @@ end $$;</pre>
                 if (rtSelect) rtSelect.value = initRt;
                 onChangeWargaModalRt(initBlok);
                 document.getElementById('modal-warga-title').textContent = `Tambah Data Warga ${initRt}`;
+                if (tglMasukHint) {
+                    tglMasukHint.textContent = 'Kosongkan jika tanggal masuk belum ditentukan.';
+                }
             }
             onBlokSelectChange('warga');
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+        }
+
+        function maybeMigrateRt02TanggalMasukMay2024() {
+            if (!rtMeta) return;
+            if (rtMeta.rt02TglMasukMigrated20240501) return;
+            if (!isSupabaseConnected || !supabaseClient || !canManageWargaData()) return;
+            const rt02Warga = (Array.isArray(wargaList) ? wargaList : []).filter(w => w && getWargaRt(w) === 'RT 02');
+            if (rt02Warga.length === 0) return;
+            const targetDate = '2024-05-01';
+            let updatedCount = 0;
+            rt02Warga.forEach(w => {
+                if (w.tglMasuk !== targetDate) {
+                    w.tglMasuk = targetDate;
+                    updatedCount++;
+                }
+            });
+            rtMeta.rt02TglMasukMigrated20240501 = true;
+            if (updatedCount > 0) {
+                saveDataToStorage();
+            }
+            saveRtMetaToSupabase(false);
+        }
+
+        function bulkSetRt02TanggalMasukMay2024() {
+            if (!canManageWargaData()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
+            const rt02Warga = (Array.isArray(wargaList) ? wargaList : []).filter(w => w && getWargaRt(w) === 'RT 02');
+            if (rt02Warga.length === 0) {
+                showToast('Tidak ada data warga RT 02 untuk diperbarui.', 'error');
+                return;
+            }
+            openConfirmModal(
+                'Set Tanggal Masuk RT 02 ke 1 Mei 2024?',
+                `Seluruh ${rt02Warga.length} data warga RT 02 saat ini akan diatur tanggal masuknya ke 01 Mei 2024.`,
+                () => {
+                    const targetDate = '2024-05-01';
+                    let count = 0;
+                    rt02Warga.forEach(w => {
+                        w.tglMasuk = targetDate;
+                        count++;
+                    });
+                    if (rtMeta) rtMeta.rt02TglMasukMigrated20240501 = true;
+                    saveDataToStorage();
+                    saveRtMetaToSupabase(false);
+                    refreshAllUI();
+                    showToast(`${count} warga RT 02 berhasil diset tanggal masuk 01 Mei 2024.`);
+                }
+            );
         }
 
         function closeWargaModal() {
@@ -9664,7 +9805,10 @@ end $$;</pre>
             if (editId) {
                 const idx = wargaList.findIndex(w => w.id === editId);
                 if (idx !== -1) {
-                    wargaList[idx] = { ...wargaList[idx], nama, blok, nomor, hp, status, statusKK, tglMasuk, ketMasuk };
+                    const existing = wargaList[idx];
+                    // Jika input tanggal masuk dibiarkan kosong saat edit, pertahankan tanggal masuk lama
+                    const finalTglMasuk = tglMasuk ? tglMasuk : (existing.tglMasuk || '');
+                    wargaList[idx] = { ...existing, nama, blok, nomor, hp, status, statusKK, tglMasuk: finalTglMasuk, ketMasuk };
                     rtMeta.wargaRtMap[editId] = targetRt;
                 }
                 showToast(`Data warga ${targetRt} berhasil diperbarui.`);
@@ -9679,7 +9823,7 @@ end $$;</pre>
                     hp,
                     status,
                     statusKK,
-                    tglMasuk,
+                    tglMasuk: tglMasuk || '',
                     ketMasuk,
                     iuran: 'Belum',
                     bayarDetail: {}
@@ -9690,7 +9834,7 @@ end $$;</pre>
                 riwayatWargaList.unshift({
                     id: newRiwId,
                     jenis: 'Pendatang / Masuk',
-                    tanggal: tglMasuk,
+                    tanggal: tglMasuk || new Date().toISOString().split('T')[0],
                     blok,
                     nomor,
                     nama,
@@ -10731,8 +10875,13 @@ end $$;</pre>
         function renderTransactionTable() {
             const visibleTrx = getVisibleTransaksiList();
             let masukBapak = 0, keluarBapak = 0, masukIbu = 0, keluarIbu = 0;
+            let masukKasRt = 0, keluarKasRt = 0;
             visibleTrx.forEach(trx => {
                 const nom = Number(trx.nominal) || 0;
+                const posKey = String(trx.pos || '').trim().toLowerCase();
+                if (posKey === 'kas rt') {
+                    if (trx.jenis === 'Pemasukan') masukKasRt += nom; else keluarKasRt += nom;
+                }
                 if (trx.kas === 'Kas Bapak2') {
                     if (trx.jenis === 'Pemasukan') masukBapak += nom; else keluarBapak += nom;
                 } else {
@@ -10741,11 +10890,17 @@ end $$;</pre>
             });
 
             const finBpk = document.getElementById('fin-saldo-bapak');
+            const finKasRt = document.getElementById('fin-saldo-kas-rt');
+            const finKasRtSub = document.getElementById('fin-saldo-kas-rt-sub');
             const finIbu = document.getElementById('fin-saldo-ibu');
             const finTot = document.getElementById('fin-saldo-total');
+            const finTotLabel = document.getElementById('fin-saldo-total-label');
             if (finBpk) finBpk.textContent = formatRupiah(masukBapak - keluarBapak);
+            if (finKasRt) finKasRt.textContent = formatRupiah(masukKasRt - keluarKasRt);
+            if (finKasRtSub) finKasRtSub.textContent = `Masuk: ${formatRupiah(masukKasRt)} · Keluar: ${formatRupiah(keluarKasRt)}`;
             if (finIbu) finIbu.textContent = formatRupiah(masukIbu - keluarIbu);
             if (finTot) finTot.textContent = formatRupiah((masukBapak - keluarBapak) + (masukIbu - keluarIbu));
+            if (finTotLabel) finTotLabel.textContent = `Total Gabungan Kas ${getActiveRtLabel()}`;
 
             const tbody = document.getElementById('transaksi-table-body');
             if (!tbody) return;
@@ -11039,6 +11194,7 @@ end $$;</pre>
                 }
             }
 
+            const canEditDetail = canEditDetailIuranReport();
             thead.innerHTML = `
                 <tr class="bg-amber-100/90 border-b border-slate-300 text-slate-900 font-bold">
                     <th class="py-2.5 px-2.5 border-r border-slate-300 w-10 text-center">No</th>
@@ -11049,11 +11205,12 @@ end $$;</pre>
                         const isNewNonTgg = isTarifNonTanggunganInPeriod(t, data.tahun, data.bulan);
                         return `<th class="py-2.5 px-2.5 border-r border-slate-300 text-center whitespace-nowrap leading-tight">${escapeHTML(t.nama)}${isNewNonTgg ? '<br><span class="text-[9px] font-bold text-amber-800 bg-amber-200/80 px-1 rounded">Baru · Non-tgg</span>' : ''}</th>`;
                     }).join('')}
-                    <th class="py-2.5 px-3 text-right whitespace-nowrap">Jumlah</th>
+                    <th class="py-2.5 px-3 text-right whitespace-nowrap ${canEditDetail ? 'border-r border-slate-300' : ''}">Jumlah</th>
+                    ${canEditDetail ? '<th class="py-2.5 px-2.5 text-center whitespace-nowrap no-print">Aksi</th>' : ''}
                 </tr>
             `;
 
-            const totalCols = 5 + data.activeTarifs.length;
+            const totalCols = 5 + data.activeTarifs.length + (canEditDetail ? 1 : 0);
             if (data.rows.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="${totalCols}" class="py-8 px-4 text-center text-slate-400">Tidak ada data warga sesuai filter blok/status pada periode ini.</td></tr>`;
                 tfoot.innerHTML = '';
@@ -11072,7 +11229,19 @@ end $$;</pre>
                         const val = Number(r.amountsByTarif[t.id]) || 0;
                         return `<td class="py-2 px-2.5 border-r border-slate-200 text-right tabular-nums whitespace-nowrap ${val > 0 ? 'text-slate-900 font-medium' : 'text-slate-300'}">${val > 0 ? escapeHTML(formatRupiahPlainCell(val)) : ''}</td>`;
                     }).join('')}
-                    <td class="py-2 px-3 text-right tabular-nums whitespace-nowrap font-bold ${r.total > 0 ? 'text-slate-950' : 'text-slate-500'}">${r.total > 0 ? escapeHTML(formatRupiahPlainCell(r.total)) : 'Rp -'}</td>
+                    <td class="py-2 px-3 text-right tabular-nums whitespace-nowrap font-bold ${canEditDetail ? 'border-r border-slate-200 ' : ''}${r.total > 0 ? 'text-slate-950' : 'text-slate-500'}">${r.total > 0 ? escapeHTML(formatRupiahPlainCell(r.total)) : 'Rp -'}</td>
+                    ${canEditDetail ? `
+                    <td class="py-1.5 px-2 text-center whitespace-nowrap no-print">
+                        <div class="inline-flex items-center gap-1">
+                            <button type="button" onclick="openEditDetailIuranModal('${escapeHTML(r.warga.id)}', '${escapeHTML(data.tahun)}', '${escapeHTML(data.bulan)}')" title="Edit pembayaran" class="px-2 py-1 rounded-md bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition">
+                                <i class="fa-solid fa-pen-to-square"></i><span>Edit</span>
+                            </button>
+                            ${r.total > 0 ? `
+                            <button type="button" onclick="deleteDetailIuranRow('${escapeHTML(r.warga.id)}', '${escapeHTML(data.tahun)}', '${escapeHTML(data.bulan)}')" title="Hapus pembayaran" class="px-2 py-1 rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition">
+                                <i class="fa-solid fa-trash-can"></i><span>Hapus</span>
+                            </button>` : ''}
+                        </div>
+                    </td>` : ''}
                 </tr>
             `).join('');
 
@@ -11083,7 +11252,8 @@ end $$;</pre>
                         const sum = Number(data.colTotals[t.id]) || 0;
                         return `<td class="py-2.5 px-2.5 border-r border-slate-700 text-right tabular-nums whitespace-nowrap text-xs">${sum > 0 ? escapeHTML(formatRupiahPlainCell(sum)) : 'Rp -'}</td>`;
                     }).join('')}
-                    <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap text-xs">${escapeHTML(formatRupiahPlainCell(data.grandTotal) || 'Rp -')}</td>
+                    <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap text-xs ${canEditDetail ? 'border-r border-slate-700' : ''}">${escapeHTML(formatRupiahPlainCell(data.grandTotal) || 'Rp -')}</td>
+                    ${canEditDetail ? '<td class="py-2.5 px-2.5 no-print"></td>' : ''}
                 </tr>
             `;
         }
@@ -13733,6 +13903,404 @@ end $$;</pre>
             };
         }
 
+        function canEditDetailIuranReport() {
+            return isPengurusLoggedIn() && canManageKeuangan();
+        }
+
+        function isDetailHouseTokenMatch(tok, normShort, normNoZero) {
+            const tClean = String(tok || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            const tNoZero = tClean.replace(/([a-z])0+(\d)/, '$1$2');
+            return tClean === normShort || tNoZero === normNoZero;
+        }
+
+        function getDetailIuranTargetTarifs(wRt, tahun, bulan) {
+            const src = (isAllRtView() && Array.isArray(rtMeta?.rtProfiles?.[wRt]?.tarifList))
+                ? rtMeta.rtProfiles[wRt].tarifList
+                : (Array.isArray(tarifList) ? tarifList : []);
+            return src.filter(t => isTarifActiveForPeriod(t, tahun, bulan));
+        }
+
+        function getDetailIuranRowState(wargaId, tahun, bulan) {
+            const w = wargaList.find(item => item.id === wargaId);
+            if (!w) return null;
+            const cur = getCurrentYearMonth();
+            const thnStr = String(tahun || cur.tahun);
+            const blnStr = String(bulan || cur.bulan).padStart(2, '0');
+            const namaBulan = NAMA_BULAN_ID[blnStr] || blnStr;
+            const prefix = `${thnStr}-${blnStr}`;
+            const periodNeedle = `${namaBulan.toLowerCase()} ${thnStr}`;
+            const isCurrentPeriod = (thnStr === cur.tahun && blnStr === cur.bulan);
+            const wRt = getWargaRt(w);
+            const wNameLow = String(w.nama || '').trim().toLowerCase();
+            const wShortCode = formatShortBlokCode(w.blok, w.nomor);
+            const wAddrKey = normalizeWargaLoginKey(`${w.blok || ''}${w.nomor || ''}`);
+            const wAddrRe = wAddrKey && wAddrKey.length >= 3
+                ? new RegExp(`${wAddrKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![0-9])`)
+                : null;
+            const activeTarifs = getDetailIuranTargetTarifs(wRt, thnStr, blnStr);
+
+            const periodIncomeTrx = (transaksiList || []).filter(trx => {
+                if (trx.jenis !== 'Pemasukan') return false;
+                if (getTrxRt(trx) !== wRt) return false;
+                const ketLow = String(trx.keterangan || '').toLowerCase();
+                if (ketLow.includes(periodNeedle)) return true;
+                return String(trx.tanggal || '').startsWith(prefix);
+            });
+
+            const amountsByTarif = {};
+            const matchedTrxIds = new Set();
+            let hasCollective = false;
+            let latestDate = '';
+            let total = 0;
+
+            activeTarifs.forEach(t => {
+                const posLow = String(t.nama || '').trim().toLowerCase();
+                let cellAmt = 0;
+                periodIncomeTrx.forEach(trx => {
+                    if (String(trx.pos || '').trim().toLowerCase() !== posLow) return;
+                    const res = matchTrxToSingleWarga(trx, w, wRt, wNameLow, wShortCode, wAddrRe, false);
+                    if (res.matched && res.amount > 0) {
+                        cellAmt += res.amount;
+                        matchedTrxIds.add(trx.id);
+                        const saved = rtMeta?.trxHouseMap?.[trx.id];
+                        if (Array.isArray(saved) && saved.length > 1) hasCollective = true;
+                        else {
+                            const kkM = String(trx.keterangan || '').match(/KK:\s*(.+)$/i);
+                            if (kkM && kkM[1].split(',').map(s => s.trim()).filter(Boolean).length > 1) hasCollective = true;
+                        }
+                        if (trx.tanggal && (!latestDate || trx.tanggal > latestDate)) {
+                            latestDate = trx.tanggal;
+                        }
+                    }
+                });
+                if (cellAmt === 0 && isCurrentPeriod && w.bayarDetail && w.bayarDetail[t.id]) {
+                    cellAmt = Number(t.nominal) || 0;
+                }
+                amountsByTarif[t.id] = cellAmt;
+                total += cellAmt;
+            });
+
+            return {
+                warga: w,
+                wRt,
+                wShortCode,
+                wNameLow,
+                wAddrRe,
+                tahun: thnStr,
+                bulan: blnStr,
+                namaBulan,
+                prefix,
+                periodNeedle,
+                isCurrentPeriod,
+                activeTarifs,
+                amountsByTarif,
+                matchedTrxIds: [...matchedTrxIds],
+                hasCollective,
+                tanggal: latestDate,
+                total
+            };
+        }
+
+        function removeWargaFromDetailTrx(trx, w, wShortCode, wNameLow, wAddrRe, wRt) {
+            const match = matchTrxToSingleWarga(trx, w, wRt, wNameLow, wShortCode, wAddrRe, false);
+            if (!match.matched) return { changed: false, removedAmount: 0, deletedTrx: false };
+
+            if (!rtMeta) rtMeta = { rtList: [...DEFAULT_RT_LIST], allBloks: [], wargaRtMap: {}, riwayatRtMap: {}, trxRtMap: {}, trxHouseMap: {}, rtProfiles: {} };
+            if (!rtMeta.trxHouseMap) rtMeta.trxHouseMap = {};
+            if (!rtMeta.trxRtMap) rtMeta.trxRtMap = {};
+
+            const normShort = wShortCode.toLowerCase().replace(/[^a-z0-9]/g, '');
+            const normNoZero = normShort.replace(/([a-z])0+(\d)/, '$1$2');
+            const nom = Number(trx.nominal) || 0;
+            const ket = String(trx.keterangan || '');
+
+            // 1. Mapping rumah di rtMeta.trxHouseMap
+            const savedHouses = Array.isArray(rtMeta.trxHouseMap[trx.id]) ? rtMeta.trxHouseMap[trx.id] : null;
+            if (savedHouses && savedHouses.length > 0) {
+                const remaining = savedHouses.filter(tok => !isDetailHouseTokenMatch(tok, normShort, normNoZero));
+                if (remaining.length === savedHouses.length) {
+                    return { changed: false, removedAmount: 0, deletedTrx: false };
+                }
+                const removedCount = savedHouses.length - remaining.length;
+                const unitAmt = Math.round(nom / savedHouses.length);
+                const removedAmt = Math.min(nom, unitAmt * removedCount);
+                const nextNom = Math.max(0, nom - removedAmt);
+
+                if (remaining.length === 0 || nextNom <= 0) {
+                    transaksiList = transaksiList.filter(item => item.id !== trx.id);
+                    delete rtMeta.trxHouseMap[trx.id];
+                    delete rtMeta.trxRtMap[trx.id];
+                    return { changed: true, removedAmount: nom, deletedTrx: true };
+                }
+                rtMeta.trxHouseMap[trx.id] = remaining;
+                trx.nominal = nextNom;
+                let updatedKet = ket.replace(/(\d+)\s*KK\b/i, `${remaining.length} KK`);
+                if (/KK:\s*(.+)$/i.test(updatedKet)) {
+                    updatedKet = updatedKet.replace(/KK:\s*(.+)$/i, `KK: ${remaining.join(', ')}`);
+                }
+                trx.keterangan = updatedKet;
+                return { changed: true, removedAmount: removedAmt, deletedTrx: false };
+            }
+
+            // 2. Legacy "KK: B-1, B-2, ..." di keterangan
+            const kkMatch = ket.match(/KK:\s*(.+)$/i);
+            if (kkMatch) {
+                const tokens = kkMatch[1].split(',').map(s => s.trim()).filter(Boolean);
+                const remaining = tokens.filter(tok => !isDetailHouseTokenMatch(tok, normShort, normNoZero));
+                if (remaining.length === tokens.length) {
+                    return { changed: false, removedAmount: 0, deletedTrx: false };
+                }
+                const removedCount = tokens.length - remaining.length;
+                const unitAmt = Math.round(nom / tokens.length);
+                const removedAmt = Math.min(nom, unitAmt * removedCount);
+                const nextNom = Math.max(0, nom - removedAmt);
+
+                if (remaining.length === 0 || nextNom <= 0) {
+                    transaksiList = transaksiList.filter(item => item.id !== trx.id);
+                    delete rtMeta.trxHouseMap[trx.id];
+                    delete rtMeta.trxRtMap[trx.id];
+                    return { changed: true, removedAmount: nom, deletedTrx: true };
+                }
+                rtMeta.trxHouseMap[trx.id] = remaining;
+                trx.nominal = nextNom;
+                let updatedKet = ket.replace(/(\d+)\s*KK\b/i, `${remaining.length} KK`);
+                updatedKet = updatedKet.replace(/KK:\s*(.+)$/i, `KK: ${remaining.join(', ')}`);
+                trx.keterangan = updatedKet;
+                return { changed: true, removedAmount: removedAmt, deletedTrx: false };
+            }
+
+            // 3. Transaksi satuan 1 KK
+            transaksiList = transaksiList.filter(item => item.id !== trx.id);
+            delete rtMeta.trxHouseMap[trx.id];
+            delete rtMeta.trxRtMap[trx.id];
+            return { changed: true, removedAmount: nom, deletedTrx: true };
+        }
+
+        function openEditDetailIuranModal(wargaId, tahun, bulan) {
+            if (!canEditDetailIuranReport()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mengedit laporan detail iuran.', 'error');
+                return;
+            }
+            const state = getDetailIuranRowState(wargaId, tahun, bulan);
+            if (!state) {
+                showToast('Data warga tidak ditemukan.', 'error');
+                return;
+            }
+            const modal = document.getElementById('modal-edit-detail-iuran');
+            if (!modal) return;
+
+            document.getElementById('edi-warga-id').value = state.warga.id;
+            document.getElementById('edi-tahun').value = state.tahun;
+            document.getElementById('edi-bulan').value = state.bulan;
+            document.getElementById('edi-warga-nama').textContent = state.warga.nama || '-';
+            document.getElementById('edi-warga-blok').textContent = state.wShortCode || '-';
+            document.getElementById('edi-periode-label').textContent = `Periode: ${state.namaBulan} ${state.tahun} · ${state.wRt}`;
+
+            const defaultDate = state.tanggal || `${state.tahun}-${state.bulan}-01`;
+            document.getElementById('edi-tanggal').value = defaultDate;
+
+            const noteEl = document.getElementById('edi-collective-note');
+            if (noteEl) noteEl.classList.toggle('hidden', !state.hasCollective);
+
+            const listEl = document.getElementById('edi-tarif-list');
+            if (listEl) {
+                if (state.activeTarifs.length === 0) {
+                    listEl.innerHTML = '<div class="text-xs text-slate-400 py-3 text-center">Tidak ada komponen tarif iuran aktif pada periode ini.</div>';
+                } else {
+                    listEl.innerHTML = state.activeTarifs.map(t => {
+                        const val = Number(state.amountsByTarif[t.id]) || 0;
+                        const kasLabel = t.kas === 'Kas Ibu2' ? 'Kas Ibu-ibu' : 'Kas Bapak-bapak';
+                        return `
+                            <div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                                <div class="min-w-0">
+                                    <span class="block text-xs font-semibold text-slate-800 truncate">${escapeHTML(t.nama)}</span>
+                                    <span class="block text-[10px] text-slate-500">${escapeHTML(kasLabel)} · Tarif standar ${escapeHTML(formatRupiah(Number(t.nominal) || 0))}</span>
+                                </div>
+                                <div class="relative w-36 shrink-0">
+                                    <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400">Rp</span>
+                                    <input type="number" min="0" step="500" data-tarif-id="${escapeHTML(t.id)}" value="${val}" oninput="recalcEditDetailIuranTotal()" class="edi-tarif-input w-full text-right text-sm font-semibold tabular-nums border border-slate-200 bg-white rounded-lg pl-8 pr-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            recalcEditDetailIuranTotal();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditDetailIuranModal() {
+            const modal = document.getElementById('modal-edit-detail-iuran');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function recalcEditDetailIuranTotal() {
+            const totalEl = document.getElementById('edi-total-preview');
+            if (!totalEl) return;
+            let total = 0;
+            document.querySelectorAll('#edi-tarif-list .edi-tarif-input').forEach(inp => {
+                total += Math.max(0, Math.round(Number(inp.value) || 0));
+            });
+            totalEl.textContent = formatRupiah(total);
+        }
+
+        function saveEditDetailIuran(e) {
+            e.preventDefault();
+            if (!canEditDetailIuranReport()) {
+                showToast('Hanya Bendahara dan Admin yang dapat mengubah data iuran.', 'error');
+                return;
+            }
+            const wargaId = document.getElementById('edi-warga-id')?.value || '';
+            const tahun = document.getElementById('edi-tahun')?.value || '';
+            const bulan = document.getElementById('edi-bulan')?.value || '';
+            const chosenDate = document.getElementById('edi-tanggal')?.value || '';
+            const state = getDetailIuranRowState(wargaId, tahun, bulan);
+            if (!state) {
+                showToast('Data warga tidak ditemukan.', 'error');
+                return;
+            }
+            if (!chosenDate) {
+                showToast('Tanggal bayar wajib diisi.', 'error');
+                return;
+            }
+
+            const newAmounts = {};
+            let hasDiff = (state.tanggal && chosenDate !== state.tanggal) || (!state.tanggal && false);
+            document.querySelectorAll('#edi-tarif-list .edi-tarif-input').forEach(inp => {
+                const tid = inp.getAttribute('data-tarif-id');
+                const val = Math.max(0, Math.round(Number(inp.value) || 0));
+                newAmounts[tid] = val;
+                if (val !== (Number(state.amountsByTarif[tid]) || 0)) {
+                    hasDiff = true;
+                }
+            });
+            const newTotal = Object.values(newAmounts).reduce((s, v) => s + v, 0);
+            if (!hasDiff && newTotal === state.total) {
+                closeEditDetailIuranModal();
+                showToast('Tidak ada perubahan yang disimpan.');
+                return;
+            }
+
+            if (!rtMeta) rtMeta = { rtList: [...DEFAULT_RT_LIST], allBloks: [], wargaRtMap: {}, riwayatRtMap: {}, trxRtMap: {}, trxHouseMap: {}, rtProfiles: {} };
+            if (!rtMeta.trxRtMap) rtMeta.trxRtMap = {};
+            if (!rtMeta.trxHouseMap) rtMeta.trxHouseMap = {};
+
+            const houseCleanBlok = String(state.warga.blok || '').replace(/^\s*blok\s*/i, '').trim();
+            const houseCleanNo = String(state.warga.nomor || '').trim();
+            const houseLabel = `${houseCleanBlok}-${houseCleanNo}`;
+            const cur = getCurrentYearMonth();
+
+            // 1. Lepaskan kontribusi warga ini dari seluruh transaksi periode tersebut untuk pos aktif
+            const activePosSet = new Set(state.activeTarifs.map(t => String(t.nama || '').trim().toLowerCase()));
+            const candidateTrx = [...transaksiList].filter(trx => {
+                if (trx.jenis !== 'Pemasukan') return false;
+                if (getTrxRt(trx) !== state.wRt) return false;
+                const posLow = String(trx.pos || '').trim().toLowerCase();
+                if (!activePosSet.has(posLow)) return false;
+                const ketLow = String(trx.keterangan || '').toLowerCase();
+                return ketLow.includes(state.periodNeedle) || String(trx.tanggal || '').startsWith(state.prefix);
+            });
+            candidateTrx.forEach(trx => {
+                removeWargaFromDetailTrx(trx, state.warga, state.wShortCode, state.wNameLow, state.wAddrRe, state.wRt);
+            });
+
+            // 2. Buat transaksi satuan baru untuk setiap pos bernilai > 0
+            const stamp = Date.now();
+            state.activeTarifs.forEach((t, idx) => {
+                const newNom = Number(newAmounts[t.id]) || 0;
+                if (newNom > 0) {
+                    const newId = `trx_${stamp}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
+                    transaksiList.unshift({
+                        id: newId,
+                        tanggal: chosenDate,
+                        kas: t.kas || 'Kas Bapak2',
+                        jenis: 'Pemasukan',
+                        pos: t.nama,
+                        keterangan: `${t.nama} ${state.namaBulan} ${state.tahun} - ${state.warga.blok} No. ${state.warga.nomor} (${state.warga.nama})`,
+                        nominal: newNom,
+                        isSaldoAwal: false
+                    });
+                    rtMeta.trxRtMap[newId] = state.wRt;
+                    rtMeta.trxHouseMap[newId] = [houseLabel];
+                }
+                if (state.isCurrentPeriod) {
+                    if (!state.warga.bayarDetail || typeof state.warga.bayarDetail !== 'object') state.warga.bayarDetail = {};
+                    state.warga.bayarDetail[t.id] = (newNom > 0);
+                }
+            });
+
+            if (state.isCurrentPeriod) {
+                const rtTarifs = isAllRtView() && Array.isArray(rtMeta?.rtProfiles?.[state.wRt]?.tarifList)
+                    ? rtMeta.rtProfiles[state.wRt].tarifList
+                    : tarifList;
+                state.warga.iuran = evaluateWargaLunasStatus(state.warga, cur.tahun, cur.bulan, rtTarifs) ? 'Lunas' : 'Belum';
+            }
+
+            transaksiList.sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (b.id || '').localeCompare(a.id || ''));
+            saveDataToStorage();
+            if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
+            closeEditDetailIuranModal();
+            refreshAllUI();
+            showToast(`Detail iuran ${state.warga.nama} (${state.namaBulan} ${state.tahun}) diperbarui menjadi ${formatRupiah(newTotal)}.`);
+        }
+
+        function deleteDetailIuranRow(wargaId, tahun, bulan) {
+            if (!canEditDetailIuranReport()) {
+                showToast('Hanya Bendahara dan Admin yang dapat menghapus data iuran.', 'error');
+                return;
+            }
+            const state = getDetailIuranRowState(wargaId, tahun, bulan);
+            if (!state) {
+                showToast('Data warga tidak ditemukan.', 'error');
+                return;
+            }
+            if (state.total <= 0) {
+                showToast('Tidak ada data pembayaran untuk dihapus pada periode ini.');
+                return;
+            }
+            const msg = state.hasCollective
+                ? `Hapus catatan pembayaran ${state.warga.nama} (${state.wShortCode}) periode ${state.namaBulan} ${state.tahun} sebesar ${formatRupiah(state.total)}? Data warga lain di transaksi Setor Massal/Kolektif tidak akan terhapus.`
+                : `Hapus catatan pembayaran ${state.warga.nama} (${state.wShortCode}) periode ${state.namaBulan} ${state.tahun} sebesar ${formatRupiah(state.total)}?`;
+
+            openConfirmModal('Hapus Pembayaran Iuran?', msg, () => {
+                if (!canEditDetailIuranReport()) return;
+                const activePosSet = new Set(state.activeTarifs.map(t => String(t.nama || '').trim().toLowerCase()));
+                const candidateTrx = [...transaksiList].filter(trx => {
+                    if (trx.jenis !== 'Pemasukan') return false;
+                    if (getTrxRt(trx) !== state.wRt) return false;
+                    const posLow = String(trx.pos || '').trim().toLowerCase();
+                    if (!activePosSet.has(posLow)) return false;
+                    const ketLow = String(trx.keterangan || '').toLowerCase();
+                    return ketLow.includes(state.periodNeedle) || String(trx.tanggal || '').startsWith(state.prefix);
+                });
+                candidateTrx.forEach(trx => {
+                    removeWargaFromDetailTrx(trx, state.warga, state.wShortCode, state.wNameLow, state.wAddrRe, state.wRt);
+                });
+
+                if (state.isCurrentPeriod) {
+                    if (!state.warga.bayarDetail || typeof state.warga.bayarDetail !== 'object') state.warga.bayarDetail = {};
+                    state.activeTarifs.forEach(t => {
+                        state.warga.bayarDetail[t.id] = false;
+                    });
+                    const cur = getCurrentYearMonth();
+                    const rtTarifs = isAllRtView() && Array.isArray(rtMeta?.rtProfiles?.[state.wRt]?.tarifList)
+                        ? rtMeta.rtProfiles[state.wRt].tarifList
+                        : tarifList;
+                    state.warga.iuran = evaluateWargaLunasStatus(state.warga, cur.tahun, cur.bulan, rtTarifs) ? 'Lunas' : 'Belum';
+                }
+
+                saveDataToStorage();
+                if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
+                refreshAllUI();
+                showToast(`Pembayaran ${state.warga.nama} (${state.namaBulan} ${state.tahun}) berhasil dihapus.`);
+            });
+        }
+
         function renderLaporanDetail() {
             const thead = document.getElementById('lap-detail-thead');
             const tbody = document.getElementById('lap-detail-tbody');
@@ -13774,6 +14342,7 @@ end $$;</pre>
                 }
             }
 
+            const canEditDetail = canEditDetailIuranReport();
             thead.innerHTML = `
                 <tr class="bg-amber-100/90 border-b border-slate-300 text-slate-900 font-bold">
                     <th class="py-2.5 px-2.5 border-r border-slate-300 w-10 text-center">No</th>
@@ -13784,11 +14353,12 @@ end $$;</pre>
                         const isNewNonTgg = isTarifNonTanggunganInPeriod(t, data.tahun, data.bulan);
                         return `<th class="py-2.5 px-2.5 border-r border-slate-300 text-center whitespace-nowrap leading-tight">${escapeHTML(t.nama)}${isNewNonTgg ? '<br><span class="text-[9px] font-bold text-amber-800 bg-amber-200/80 px-1 rounded">Baru · Non-tgg</span>' : ''}</th>`;
                     }).join('')}
-                    <th class="py-2.5 px-3 text-right whitespace-nowrap">Jumlah</th>
+                    <th class="py-2.5 px-3 text-right whitespace-nowrap ${canEditDetail ? 'border-r border-slate-300' : ''}">Jumlah</th>
+                    ${canEditDetail ? '<th class="py-2.5 px-2.5 text-center whitespace-nowrap no-print">Aksi</th>' : ''}
                 </tr>
             `;
 
-            const totalCols = 5 + data.activeTarifs.length;
+            const totalCols = 5 + data.activeTarifs.length + (canEditDetail ? 1 : 0);
             if (data.rows.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="${totalCols}" class="py-8 px-4 text-center text-slate-400">Tidak ada data warga sesuai filter blok/status pada periode ini.</td></tr>`;
                 tfoot.innerHTML = '';
@@ -13807,7 +14377,19 @@ end $$;</pre>
                         const val = Number(r.amountsByTarif[t.id]) || 0;
                         return `<td class="py-2 px-2.5 border-r border-slate-200 text-right tabular-nums whitespace-nowrap ${val > 0 ? 'text-slate-900 font-medium' : 'text-slate-300'}">${val > 0 ? escapeHTML(formatRupiahPlainCell(val)) : ''}</td>`;
                     }).join('')}
-                    <td class="py-2 px-3 text-right tabular-nums whitespace-nowrap font-bold ${r.total > 0 ? 'text-slate-950' : 'text-slate-500'}">${r.total > 0 ? escapeHTML(formatRupiahPlainCell(r.total)) : 'Rp -'}</td>
+                    <td class="py-2 px-3 text-right tabular-nums whitespace-nowrap font-bold ${canEditDetail ? 'border-r border-slate-200 ' : ''}${r.total > 0 ? 'text-slate-950' : 'text-slate-500'}">${r.total > 0 ? escapeHTML(formatRupiahPlainCell(r.total)) : 'Rp -'}</td>
+                    ${canEditDetail ? `
+                    <td class="py-1.5 px-2 text-center whitespace-nowrap no-print">
+                        <div class="inline-flex items-center gap-1">
+                            <button type="button" onclick="openEditDetailIuranModal('${escapeHTML(r.warga.id)}', '${escapeHTML(data.tahun)}', '${escapeHTML(data.bulan)}')" title="Edit pembayaran" class="px-2 py-1 rounded-md bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition">
+                                <i class="fa-solid fa-pen-to-square"></i><span>Edit</span>
+                            </button>
+                            ${r.total > 0 ? `
+                            <button type="button" onclick="deleteDetailIuranRow('${escapeHTML(r.warga.id)}', '${escapeHTML(data.tahun)}', '${escapeHTML(data.bulan)}')" title="Hapus pembayaran" class="px-2 py-1 rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition">
+                                <i class="fa-solid fa-trash-can"></i><span>Hapus</span>
+                            </button>` : ''}
+                        </div>
+                    </td>` : ''}
                 </tr>
             `).join('');
 
@@ -13818,7 +14400,8 @@ end $$;</pre>
                         const sum = Number(data.colTotals[t.id]) || 0;
                         return `<td class="py-2.5 px-2.5 border-r border-slate-700 text-right tabular-nums whitespace-nowrap text-xs">${sum > 0 ? escapeHTML(formatRupiahPlainCell(sum)) : 'Rp -'}</td>`;
                     }).join('')}
-                    <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap text-xs">${escapeHTML(formatRupiahPlainCell(data.grandTotal) || 'Rp -')}</td>
+                    <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap text-xs ${canEditDetail ? 'border-r border-slate-700' : ''}">${escapeHTML(formatRupiahPlainCell(data.grandTotal) || 'Rp -')}</td>
+                    ${canEditDetail ? '<td class="py-2.5 px-2.5 no-print"></td>' : ''}
                 </tr>
             `;
         }
