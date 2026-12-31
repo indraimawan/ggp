@@ -211,7 +211,7 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 15mm;
+                margin: 12mm;
             }
             html, body {
                 background: #ffffff !important;
@@ -219,14 +219,200 @@
                 padding: 0 !important;
                 height: auto !important;
                 min-height: 0 !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
-            body * {
+            /* Mode Cetak Normal-Flow (Multi-halaman rapi, tidak terpotong, warna 100% sesuai layar) */
+            body.is-printing-flow *:not(.print-flow-target):not(.print-flow-target *):not(.print-flow-ancestor) {
+                display: none !important;
+            }
+            body.is-printing-flow .print-flow-ancestor {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: transparent !important;
+                overflow: visible !important;
+                min-height: 0 !important;
+                height: auto !important;
+                transform: none !important;
+            }
+            body.is-printing-flow .print-flow-target {
+                display: block !important;
+                visibility: visible !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body.is-printing-flow .print-flow-target *,
+            .print-area, .print-area * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body.is-printing-flow .print-flow-target .no-print {
+                display: none !important;
+            }
+            body.is-printing-flow .print-flow-target > * + * {
+                margin-top: 10px !important;
+            }
+            /* Pastikan tabel tidak terpotong horizontal & pas di lebar kertas A4 */
+            body.is-printing-flow .print-flow-target .overflow-x-auto {
+                overflow: visible !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                border: none !important;
+                border-radius: 0 !important;
+            }
+            body.is-printing-flow .print-flow-target:not(#printable-surat):not(#printable-kwitansi) table {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                border-collapse: collapse !important;
+                border: 1px solid #cbd5e1 !important;
+                font-size: 9px !important;
+                line-height: 1.3 !important;
+            }
+            body.is-printing-flow .print-flow-target thead {
+                display: table-header-group !important;
+            }
+            body.is-printing-flow .print-flow-target tfoot {
+                display: table-row-group !important;
+            }
+            body.is-printing-flow .print-flow-target tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            body.is-printing-flow .print-flow-target:not(#printable-surat):not(#printable-kwitansi) th,
+            body.is-printing-flow .print-flow-target:not(#printable-surat):not(#printable-kwitansi) td {
+                padding: 4px 6px !important;
+                font-size: 9px !important;
+                border-color: #cbd5e1 !important;
+            }
+            body.is-printing-flow .print-flow-target:not(#printable-surat):not(#printable-kwitansi) thead th {
+                border-bottom: 1.5px solid #94a3b8 !important;
+            }
+            body.is-printing-flow .print-flow-target:not(#printable-surat):not(#printable-kwitansi) tfoot td {
+                border-color: #334155 !important;
+            }
+            /* Jaga warna header, zebra & footer persis seperti tampilan aplikasi */
+            body.is-printing-flow #print-lap-detail thead tr,
+            body.is-printing-flow #print-keu-detail thead tr {
+                background-color: #fef3c7 !important;
+                color: #0f172a !important;
+            }
+            body.is-printing-flow #print-lap-detail tbody tr:nth-child(even),
+            body.is-printing-flow #print-keu-detail tbody tr:nth-child(even) {
+                background-color: #f0f9ff !important;
+            }
+            body.is-printing-flow #print-lap-detail tbody tr:nth-child(odd),
+            body.is-printing-flow #print-keu-detail tbody tr:nth-child(odd) {
+                background-color: #ffffff !important;
+            }
+            body.is-printing-flow .print-flow-target tfoot.bg-slate-900 tr,
+            body.is-printing-flow .print-flow-target tfoot tr.bg-slate-900 {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+            }
+            body.is-printing-flow .print-flow-target tfoot.bg-slate-900 td,
+            body.is-printing-flow .print-flow-target tfoot tr.bg-slate-900 td {
+                color: #ffffff !important;
+            }
+            body.is-printing-flow .print-flow-target thead tr.bg-slate-50 {
+                background-color: #f8fafc !important;
+                color: #334155 !important;
+            }
+            body.is-printing-flow .print-flow-target thead tr.bg-slate-100 {
+                background-color: #f1f5f9 !important;
+                color: #1e293b !important;
+            }
+            body.is-printing-flow .print-flow-target tfoot.bg-slate-100 tr,
+            body.is-printing-flow .print-flow-target tfoot tr.bg-slate-100 {
+                background-color: #f1f5f9 !important;
+                color: #0f172a !important;
+            }
+            /* Ringkasan kartu statistik selalu sejajar 1 baris rapi di hasil cetak */
+            body.is-printing-flow .print-flow-target .grid.grid-cols-2.lg\:grid-cols-4,
+            body.is-printing-flow .print-flow-target .grid.grid-cols-2.sm\:grid-cols-4 {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+            }
+            body.is-printing-flow .print-flow-target #lap-warga-stats-grid {
+                display: grid !important;
+                gap: 6px !important;
+            }
+            body.is-printing-flow .print-flow-target #lap-warga-stats-grid.sm\:grid-cols-5 {
+                grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+            }
+            body.is-printing-flow .print-flow-target #lap-warga-stats-grid.sm\:grid-cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            }
+            body.is-printing-flow .print-flow-target #lap-warga-stat-iuran-card {
+                grid-column: span 1 / span 1 !important;
+            }
+            body.is-printing-flow .print-flow-target .grid > div.rounded-lg {
+                padding: 6px 8px !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            body.is-printing-flow .print-flow-target .grid > div.rounded-lg strong {
+                font-size: 11px !important;
+                line-height: 1.25 !important;
+            }
+            body.is-printing-flow .print-flow-target .grid > div.rounded-lg span {
+                font-size: 9px !important;
+            }
+            /* Pastikan blok tanda tangan & kop tidak terbelah antar halaman */
+            body.is-printing-flow .print-flow-target .grid.grid-cols-2.gap-4.text-xs.text-center,
+            body.is-printing-flow .print-flow-target .grid.grid-cols-3.gap-4.text-xs.text-center {
+                display: grid !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                padding-top: 14px !important;
+            }
+            body.is-printing-flow .print-flow-target .grid.grid-cols-2.gap-4.text-xs.text-center {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+            body.is-printing-flow .print-flow-target .grid.grid-cols-3.gap-4.text-xs.text-center {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            }
+            body.is-printing-flow .print-flow-target .border-b-4.border-double {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+                padding-bottom: 8px !important;
+            }
+            body.is-printing-flow .print-flow-target#printable-kwitansi {
+                border: 2px solid #0f172a !important;
+                padding: 16px !important;
+            }
+            body.is-printing-flow .print-flow-target#printable-surat {
+                font-size: 12px !important;
+                line-height: 1.5 !important;
+            }
+            /* Fallback mode cetak lama untuk Struktur Organisasi A4 */
+            body:not(.is-printing-flow) * {
                 visibility: hidden !important;
             }
-            .print-area, .print-area * {
+            body:not(.is-printing-flow) .print-area,
+            body:not(.is-printing-flow) .print-area * {
                 visibility: visible !important;
             }
-            .print-area {
+            body:not(.is-printing-flow) .print-area {
                 position: fixed !important;
                 left: 0 !important;
                 top: 0 !important;
@@ -11258,19 +11444,57 @@ end $$;</pre>
             `;
         }
 
+        function executeFlowPrint(targetEl, orientation = 'portrait', margin = '12mm') {
+            if (!targetEl) return;
+            // Bersihkan state cetak sebelumnya
+            document.body.classList.remove('is-printing-flow');
+            document.querySelectorAll('.print-flow-target').forEach(el => el.classList.remove('print-flow-target'));
+            document.querySelectorAll('.print-flow-ancestor').forEach(el => el.classList.remove('print-flow-ancestor'));
+            document.querySelectorAll('.print-area').forEach(el => el.classList.remove('print-area'));
+
+            // Tandai target & seluruh ancestor hingga <body> agar tampil dalam normal flow multi-halaman
+            targetEl.classList.add('print-flow-target', 'print-area');
+            let p = targetEl.parentElement;
+            while (p && p !== document.body && p !== document.documentElement) {
+                p.classList.add('print-flow-ancestor');
+                p = p.parentElement;
+            }
+            document.body.classList.add('is-printing-flow');
+
+            // Atur orientasi & margin @page dinamis per jenis laporan
+            let dynStyle = document.getElementById('dynamic-report-print-page');
+            if (!dynStyle) {
+                dynStyle = document.createElement('style');
+                dynStyle.id = 'dynamic-report-print-page';
+                document.head.appendChild(dynStyle);
+            }
+            const safeOrient = orientation === 'landscape' ? 'landscape' : 'portrait';
+            dynStyle.textContent = `@media print { @page { size: A4 ${safeOrient}; margin: ${margin}; } }`;
+
+            let cleaned = false;
+            const cleanup = () => {
+                if (cleaned) return;
+                cleaned = true;
+                window.removeEventListener('afterprint', cleanup);
+                document.body.classList.remove('is-printing-flow');
+                targetEl.classList.remove('print-flow-target', 'print-area');
+                document.querySelectorAll('.print-flow-ancestor').forEach(el => el.classList.remove('print-flow-ancestor'));
+                const ds = document.getElementById('dynamic-report-print-page');
+                if (ds) ds.remove();
+                const suratEl = document.getElementById('printable-surat');
+                if (suratEl) suratEl.classList.add('print-area');
+            };
+            window.addEventListener('afterprint', cleanup);
+            window.print();
+            setTimeout(cleanup, 1200);
+        }
+
         function printKeuanganSubPanel(mode) {
             if (mode === 'bku') renderKeuanganBkuBulanan();
             else renderKeuanganDetailIuran();
             syncLaporanSignatories();
-            document.querySelectorAll('.print-area').forEach(el => el.classList.remove('print-area'));
             const targetEl = document.getElementById(mode === 'bku' ? 'print-keu-bku' : 'print-keu-detail');
-            if (targetEl) targetEl.classList.add('print-area');
-            window.print();
-            setTimeout(() => {
-                if (targetEl) targetEl.classList.remove('print-area');
-                const suratEl = document.getElementById('printable-surat');
-                if (suratEl) suratEl.classList.add('print-area');
-            }, 500);
+            executeFlowPrint(targetEl, 'landscape', '10mm');
         }
 
         // ==========================================
@@ -11385,17 +11609,8 @@ end $$;</pre>
         }
 
         function printKwitansiDocument() {
-            document.querySelectorAll('.print-area').forEach(el => el.classList.remove('print-area'));
             const kwEl = document.getElementById('printable-kwitansi');
-            if (kwEl) kwEl.classList.add('print-area');
-
-            window.print();
-
-            setTimeout(() => {
-                if (kwEl) kwEl.classList.remove('print-area');
-                const suratEl = document.getElementById('printable-surat');
-                if (suratEl) suratEl.classList.add('print-area');
-            }, 500);
+            executeFlowPrint(kwEl, 'portrait', '12mm');
         }
 
         function openTransaksiModal(jenis = 'Pengeluaran') {
@@ -14892,24 +15107,17 @@ end $$;</pre>
         }
 
         function printActiveLaporan() {
-            document.querySelectorAll('.print-area').forEach(el => el.classList.remove('print-area'));
-            const targetId = activeLaporanSubTab === 'warga'
-                ? 'print-lap-warga'
-                : (activeLaporanSubTab === 'kas-bulanan'
-                    ? 'print-lap-kas-bulanan'
-                    : (activeLaporanSubTab === 'saldo-total'
-                        ? 'print-lap-saldo-total'
-                        : (activeLaporanSubTab === 'detail' ? 'print-lap-detail' : 'print-lap-kas-tarif')));
-            const targetEl = document.getElementById(targetId);
-            if (targetEl) targetEl.classList.add('print-area');
-
-            window.print();
-
-            setTimeout(() => {
-                if (targetEl) targetEl.classList.remove('print-area');
-                const suratEl = document.getElementById('printable-surat');
-                if (suratEl) suratEl.classList.add('print-area');
-            }, 500);
+            syncLaporanSignatories();
+            const map = {
+                'warga': { id: 'print-lap-warga', orientation: 'portrait', margin: '10mm' },
+                'kas-bulanan': { id: 'print-lap-kas-bulanan', orientation: 'landscape', margin: '10mm' },
+                'saldo-total': { id: 'print-lap-saldo-total', orientation: 'landscape', margin: '10mm' },
+                'detail': { id: 'print-lap-detail', orientation: 'landscape', margin: '10mm' },
+                'kas-tarif': { id: 'print-lap-kas-tarif', orientation: 'landscape', margin: '10mm' }
+            };
+            const cfg = map[activeLaporanSubTab] || map['kas-tarif'];
+            const targetEl = document.getElementById(cfg.id);
+            executeFlowPrint(targetEl, cfg.orientation, cfg.margin);
         }
 
         function exportActiveLaporanCSV() {
@@ -15392,10 +15600,8 @@ end $$;</pre>
         }
 
         function printSuratDocument() {
-            document.querySelectorAll('.print-area').forEach(el => el.classList.remove('print-area'));
             const suratEl = document.getElementById('printable-surat');
-            if (suratEl) suratEl.classList.add('print-area');
-            window.print();
+            executeFlowPrint(suratEl, 'portrait', '14mm');
             // Hanya Sekretaris & Admin yang otomatis mencatat ke log surat & memajukan nomor urut berikutnya
             if (canManageSurat()) {
                 setTimeout(() => {
