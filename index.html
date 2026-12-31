@@ -6654,7 +6654,7 @@ end $$;</pre>
             return result.sort((a, b) =>
                 (showAllRt ? compareBlokAlpha(getWargaRt(a), getWargaRt(b)) : 0) ||
                 compareBlokAlpha(a.blok || '', b.blok || '') ||
-                String(a.nomor || '').localeCompare(String(b.nomor || ''), undefined, { numeric: true })
+                compareBlokAlpha(a.nomor || '', b.nomor || '')
             );
         }
 
@@ -8538,7 +8538,8 @@ end $$;</pre>
 
             const quickToolbar = document.getElementById('pengurus-quick-toolbar');
             if (quickToolbar) {
-                const showToolbar = canKeuangan || canIuran;
+                quickToolbar.dataset.allowed = (canKeuangan || canIuran) ? '1' : '0';
+                const showToolbar = (canKeuangan || canIuran) && activeTab !== 'keuangan';
                 quickToolbar.classList.toggle('hidden', !showToolbar);
                 quickToolbar.classList.toggle('grid', showToolbar);
                 quickToolbar.classList.toggle('md:flex', showToolbar);
@@ -8714,6 +8715,15 @@ end $$;</pre>
             }
             const prevTab = activeTab;
             activeTab = tabName;
+
+            const quickToolbar = document.getElementById('pengurus-quick-toolbar');
+            if (quickToolbar) {
+                const toolbarAllowed = quickToolbar.dataset.allowed === '1';
+                const showToolbar = toolbarAllowed && tabName !== 'keuangan';
+                quickToolbar.classList.toggle('hidden', !showToolbar);
+                quickToolbar.classList.toggle('grid', showToolbar);
+                quickToolbar.classList.toggle('md:flex', showToolbar);
+            }
 
             document.querySelectorAll('.tab-content').forEach(el => {
                 el.classList.add('hidden');
@@ -9611,7 +9621,7 @@ end $$;</pre>
                     w.blok.toLowerCase().includes(keyword) ||
                     getWargaRt(w).toLowerCase().includes(keyword)
                 )
-                .sort((a, b) => (showAllRt ? compareBlokAlpha(getWargaRt(a), getWargaRt(b)) : 0) || a.blok.localeCompare(b.blok) || a.nomor.localeCompare(b.nomor));
+                .sort((a, b) => (showAllRt ? compareBlokAlpha(getWargaRt(a), getWargaRt(b)) : 0) || compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''));
 
             const pageMeta = paginateArray(filtered, 'warga');
             renderPaginationControls('warga', pageMeta, 'renderWargaTable');
@@ -10114,7 +10124,7 @@ end $$;</pre>
             if (picker) {
                 picker.innerHTML = `<option value="">-- Pilih Warga Aktif atau Isi Manual --</option>` +
                     [...wargaList]
-                        .sort((a, b) => a.blok.localeCompare(b.blok) || a.nomor.localeCompare(b.nomor))
+                        .sort((a, b) => compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''))
                         .map(w => `<option value="${w.id}">${w.blok} No. ${w.nomor} - ${w.nama}</option>`)
                         .join('');
             }
@@ -10748,7 +10758,7 @@ end $$;</pre>
             const showAllRt = isAllRtView();
             const filteredWarga = getVisibleWargaList()
                 .filter(w => blokFilter === 'SEMUA' || w.blok === blokFilter)
-                .sort((a, b) => (showAllRt ? compareBlokAlpha(getWargaRt(a), getWargaRt(b)) : 0) || a.blok.localeCompare(b.blok) || a.nomor.localeCompare(b.nomor));
+                .sort((a, b) => (showAllRt ? compareBlokAlpha(getWargaRt(a), getWargaRt(b)) : 0) || compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''));
 
             const pageMeta = paginateArray(filteredWarga, 'iuran');
             renderPaginationControls('iuran', pageMeta, 'renderIuranWargaTable');
@@ -10850,7 +10860,7 @@ end $$;</pre>
                 [...document.querySelectorAll('.iuran-warga-chk:checked')].map(c => c.value)
             );
 
-            const sortedWarga = [...getVisibleWargaList()].sort((a, b) => a.blok.localeCompare(b.blok) || a.nomor.localeCompare(b.nomor));
+            const sortedWarga = [...getVisibleWargaList()].sort((a, b) => compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''));
             const wargaContainer = document.getElementById('kolektif-warga-list');
             wargaContainer.innerHTML = sortedWarga.map(w => {
                 const isLunas = evaluateWargaLunasStatus(w);
@@ -12847,9 +12857,9 @@ end $$;</pre>
                 : getVisibleWargaList().filter(w => w && w.status !== 'Rumah Kosong');
 
             const pool = basePool.sort((a, b) => {
-                const rtCmp = getWargaRt(a).localeCompare(getWargaRt(b));
+                const rtCmp = compareBlokAlpha(getWargaRt(a), getWargaRt(b));
                 if (rtCmp !== 0) return rtCmp;
-                return (a.blok || '').localeCompare(b.blok || '') || (a.nomor || '').localeCompare(b.nomor || '');
+                return compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || '');
             });
 
             const matches = q
@@ -15776,7 +15786,7 @@ end $$;</pre>
             const select = document.getElementById('surat-warga-select');
             if (!select) return;
             const prevVal = select.value;
-            const sorted = [...getVisibleWargaList()].sort((a, b) => a.blok.localeCompare(b.blok) || a.nomor.localeCompare(b.nomor));
+            const sorted = [...getVisibleWargaList()].sort((a, b) => compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''));
             select.innerHTML = sorted.map(w => `<option value="${w.id}">${w.blok} No. ${w.nomor} - ${w.nama}</option>`).join('');
             if (sorted.some(w => w.id === prevVal)) {
                 select.value = prevVal;
@@ -15922,7 +15932,7 @@ end $$;</pre>
             const targetRt = getLampauTargetRt();
             const sortedWarga = [...wargaList]
                 .filter(w => getWargaRt(w) === targetRt)
-                .sort((a, b) => (a.blok || '').localeCompare(b.blok || '') || (a.nomor || '').localeCompare(b.nomor || ''));
+                .sort((a, b) => compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''));
             const wargaContainer = document.getElementById('lampau-warga-list');
             if (wargaContainer) {
                 wargaContainer.innerHTML = sortedWarga.length === 0
@@ -17445,7 +17455,7 @@ end $$;</pre>
             if (!tbody) return;
             const kw = (document.getElementById('search-dokumen-warga')?.value || '').toLowerCase().trim();
             const filtered = [...visibleWarga]
-                .sort((a, b) => a.blok.localeCompare(b.blok) || a.nomor.localeCompare(b.nomor))
+                .sort((a, b) => compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''))
                 .filter(w => {
                     const p = wargaPrivateMap[w.id] || {};
                     const hasAny = isSafeImageDataUrl(p.ktpDataUrl) || isSafeImageDataUrl(p.kkDataUrl) || (Array.isArray(p.anak) && p.anak.some(a => isSafeImageDataUrl(a.kiaDataUrl)));
