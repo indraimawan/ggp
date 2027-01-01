@@ -4800,8 +4800,8 @@
     <!-- ==========================================
          MODAL 1D: ALIH HUNIAN / KONTRAK / USAHA / PINDAH RUMAH
     =========================================== -->
-    <div id="modal-alih-hunian" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
-        <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-xl border border-slate-200 my-auto max-h-[92vh] overflow-y-auto">
+    <div id="modal-alih-hunian" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-start sm:items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-xl border border-slate-200 my-4 max-h-[88vh] overflow-y-auto">
             <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5 mb-4">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Alih Hunian / Kontrak / Pindah Rumah</h3>
@@ -7080,6 +7080,52 @@ end $$;</pre>
             }
             if (parts.length === 0) return '';
             return `<div class="flex flex-wrap items-center gap-1 mt-1">${parts.join('')}</div>`;
+        }
+
+        function isGenericEmptyHouseName(nama) {
+            const s = String(nama || '').trim().toLowerCase();
+            if (!s || s === '-') return true;
+            return s.startsWith('rumah kosong') || s.includes('belum ditempati') || s === 'kosong';
+        }
+
+        function inferUnitOwnerInfo(w, rtLabel = null) {
+            if (!w) return { pemilikRumah: '', pemilikHp: '' };
+            const wRt = rtLabel || getWargaRt(w);
+            const meta = getUnitMeta(w, wRt);
+            if (meta?.pemilikRumah) {
+                return { pemilikRumah: meta.pemilikRumah, pemilikHp: meta.pemilikHp || '' };
+            }
+            const rawNama = String(w.nama || '').trim();
+            const milikMatch = rawNama.match(/\bmilik\s+([^)\]]+)/i);
+            if (milikMatch && milikMatch[1].trim()) {
+                return { pemilikRumah: milikMatch[1].trim(), pemilikHp: w.hp || '' };
+            }
+            if ((w.status === 'Tetap' || w.status === 'Rumah Kosong') && !isGenericEmptyHouseName(rawNama)) {
+                return { pemilikRumah: rawNama, pemilikHp: w.hp || '' };
+            }
+            // Cari dari riwayat unit yang sama jika penghuni saat ini kontrak / nama kosong generik
+            const wAddrKey = normalizeWargaLoginKey(`${w.blok || ''}${w.nomor || ''}`);
+            if (wAddrKey && Array.isArray(riwayatWargaList)) {
+                const sameHouseHistory = [...riwayatWargaList]
+                    .filter(r => getRiwayatRt(r) === wRt && normalizeWargaLoginKey(`${r.blok || ''}${r.nomor || ''}`) === wAddrKey)
+                    .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || String(b.id || '').localeCompare(String(a.id || '')));
+                for (const r of sameHouseHistory) {
+                    const mKet = String(r.keterangan || '').match(/pemilik\s*:\s*([^·.;,(\n]+)/i);
+                    if (mKet && mKet[1].trim()) {
+                        return { pemilikRumah: mKet[1].trim(), pemilikHp: '' };
+                    }
+                    const mMilik = String(r.nama || '').match(/\bmilik\s+([^)\]]+)/i);
+                    if (mMilik && mMilik[1].trim()) {
+                        return { pemilikRumah: mMilik[1].trim(), pemilikHp: '' };
+                    }
+                }
+                for (const r of sameHouseHistory) {
+                    if ((r.status === 'Tetap' || r.status === 'Rumah Kosong') && !isGenericEmptyHouseName(r.nama)) {
+                        return { pemilikRumah: String(r.nama).trim(), pemilikHp: '' };
+                    }
+                }
+            }
+            return { pemilikRumah: '', pemilikHp: '' };
         }
 
         function isExitRiwayatJenis(jenis) {
@@ -10652,8 +10698,9 @@ end $$;</pre>
                     document.getElementById('warga-status').value = w.status;
                     document.getElementById('warga-status-kk').value = w.statusKK || (w.status === 'Rumah Kosong' ? 'Tidak Ada Penghuni (Kosong)' : 'Sudah Pindah KK Perumahan');
                     const meta = getUnitMeta(w, wRt);
+                    const inferredOwner = inferUnitOwnerInfo(w, wRt);
+                    if (pemilikEl) pemilikEl.value = meta?.pemilikRumah || inferredOwner.pemilikRumah || '';
                     if (meta) {
-                        if (pemilikEl) pemilikEl.value = meta.pemilikRumah || '';
                         if (peruntukanEl) peruntukanEl.value = meta.peruntukan || 'Hunian';
                         if (usahaEl) usahaEl.value = meta.namaUsaha || '';
                         if (mulaiKontrakEl) mulaiKontrakEl.value = meta.mulaiKontrak || '';
@@ -11144,9 +11191,10 @@ end $$;</pre>
             // Isi picker warga yang sudah punya rumah
             populateExistingResidentPicker('alih-tenant-picker', w.id);
 
-            // Default nama pemilik = pemilikRumah yang tersimpan, atau penghuni sekarang jika berstatus Tetap
-            const defaultOwner = meta?.pemilikRumah || (w.status === 'Tetap' ? w.nama : '');
-            const defaultOwnerHp = meta?.pemilikHp || (w.status === 'Tetap' ? (w.hp || '') : '');
+            // Default nama pemilik = pemilikRumah yang tersimpan, atau deteksi otomatis dari nama rumah kosong/tetap/riwayat unit
+            const inferredOwner = inferUnitOwnerInfo(w, wRt);
+            const defaultOwner = inferredOwner.pemilikRumah || '';
+            const defaultOwnerHp = inferredOwner.pemilikHp || '';
             document.getElementById('alih-pemilik-nama').value = defaultOwner;
             document.getElementById('alih-pemilik-hp').value = defaultOwnerHp;
 
@@ -18058,10 +18106,13 @@ end $$;</pre>
             if (active) {
                 const curChecked = document.querySelectorAll('.lampau-multi-bulan-chk:checked').length;
                 if (curChecked === 0) {
-                    const curBln = document.getElementById('lampau-bulan')?.value || DEFAULT_REPORT_MONTH;
+                    const today = getTodayPeriodParts();
+                    const curBln = document.getElementById('lampau-bulan')?.value || today.month;
                     const chk = document.querySelector(`.lampau-multi-bulan-chk[value="${curBln}"]`);
                     if (chk) chk.checked = true;
                 }
+                const auto10Radio = document.querySelector('input[name="lampau-multi-tgl-mode"][value="auto10"]');
+                if (auto10Radio) auto10Radio.checked = true;
             }
             onLampauMultiBulanChange();
         }
@@ -18078,12 +18129,39 @@ end $$;</pre>
             onLampauMultiBulanChange();
         }
 
+        function getTodayPeriodParts() {
+            const now = new Date();
+            const year = String(now.getFullYear());
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return { year, month, day, iso: `${year}-${month}-${day}` };
+        }
+
+        function ensureSelectYearOption(selectEl, yearStr) {
+            if (!selectEl || !yearStr) return;
+            const exists = [...selectEl.options].some(o => o.value === yearStr);
+            if (!exists) {
+                const opt = document.createElement('option');
+                opt.value = yearStr;
+                opt.textContent = yearStr;
+                selectEl.appendChild(opt);
+            }
+        }
+
         function onLampauMultiBulanChange() {
             const isMulti = isLampauMultiBulanActive();
+            const dateMode = getLampauMultiBulanDateMode();
             const tglWrap = document.getElementById('lampau-tgl-trx-wrap');
             if (tglWrap) {
-                const showDate = !isMulti || getLampauMultiBulanDateMode() === 'same';
+                const showDate = !isMulti || dateMode === 'same';
                 tglWrap.classList.toggle('opacity-50', isMulti && !showDate);
+            }
+            if (isMulti && dateMode !== 'same') {
+                const periods = getLampauSelectedMultiBulanPeriods();
+                const tglInput = document.getElementById('lampau-tanggal-trx');
+                if (tglInput && periods.length > 0) {
+                    tglInput.value = `${periods[0].tahun}-${periods[0].bulan}-10`;
+                }
             }
             renderBayarLampauWargaRows();
         }
@@ -18330,12 +18408,17 @@ end $$;</pre>
             const modal = document.getElementById('modal-bayar-lampau');
             if (!modal) return;
 
+            const today = getTodayPeriodParts();
             const isAdminMulti = isAdminUserForMultiBulan();
             const startMulti = Boolean(enableMultiMonth) && isAdminMulti;
 
-            document.getElementById('lampau-bulan').value = DEFAULT_REPORT_MONTH;
-            document.getElementById('lampau-tahun').value = DEFAULT_REPORT_YEAR;
-            document.getElementById('lampau-tanggal-trx').value = `${DEFAULT_REPORT_YEAR}-${DEFAULT_REPORT_MONTH}-10`;
+            const lampauTahunEl = document.getElementById('lampau-tahun');
+            ensureSelectYearOption(lampauTahunEl, today.year);
+            document.getElementById('lampau-bulan').value = today.month;
+            if (lampauTahunEl) lampauTahunEl.value = today.year;
+            document.getElementById('lampau-tanggal-trx').value = startMulti
+                ? `${today.year}-${today.month}-10`
+                : today.iso;
             document.getElementById('lampau-sync-checklist').checked = false;
             const searchEl = document.getElementById('lampau-warga-search');
             if (searchEl) searchEl.value = '';
@@ -18344,9 +18427,10 @@ end $$;</pre>
             const multiBox = document.getElementById('lampau-admin-multibulan-box');
             if (multiBox) multiBox.classList.toggle('hidden', !isAdminMulti);
             const multiYearEl = document.getElementById('lampau-multi-tahun');
-            if (multiYearEl) multiYearEl.value = DEFAULT_REPORT_YEAR;
+            ensureSelectYearOption(multiYearEl, today.year);
+            if (multiYearEl) multiYearEl.value = today.year;
             document.querySelectorAll('.lampau-multi-bulan-chk').forEach(chk => {
-                chk.checked = startMulti && Number(chk.value) <= 6;
+                chk.checked = startMulti && chk.value === today.month;
             });
             const auto10Radio = document.querySelector('input[name="lampau-multi-tgl-mode"][value="auto10"]');
             if (auto10Radio) auto10Radio.checked = true;
@@ -18388,10 +18472,12 @@ end $$;</pre>
         }
 
         function onLampauPeriodeChange() {
-            const bulan = document.getElementById('lampau-bulan')?.value || DEFAULT_REPORT_MONTH;
-            const tahun = document.getElementById('lampau-tahun')?.value || DEFAULT_REPORT_YEAR;
+            const today = getTodayPeriodParts();
+            const bulan = document.getElementById('lampau-bulan')?.value || today.month;
+            const tahun = document.getElementById('lampau-tahun')?.value || today.year;
             const tglInput = document.getElementById('lampau-tanggal-trx');
             if (tglInput) {
+                // Otomatis arahkan tanggal pencatatan kas ke tanggal 10 bulan yang dipilih (tetap bisa diubah manual)
                 tglInput.value = `${tahun}-${bulan}-10`;
             }
             renderBayarLampauRtLists(true);
@@ -18521,7 +18607,11 @@ end $$;</pre>
                             newItems += Math.max(0, periods.length - hits);
                         });
                     });
-                    multiNoteEl.textContent = `${periods.length} bulan dipilih (${periods.map(p => (NAMA_BULAN_ID[p.bulan] || p.bulan).slice(0, 3)).join(', ')} ${periods[0].tahun}) • ${newItems} item baru · ${existItems} otomatis diperbarui`;
+                    const dateMode = getLampauMultiBulanDateMode();
+                    const tglPreview = dateMode === 'same'
+                        ? (document.getElementById('lampau-tanggal-trx')?.value || '')
+                        : periods.slice(0, 4).map(p => `10/${p.bulan}/${p.tahun}`).join(', ') + (periods.length > 4 ? `, …` : '');
+                    multiNoteEl.textContent = `${periods.length} bulan dipilih (${periods.map(p => (NAMA_BULAN_ID[p.bulan] || p.bulan).slice(0, 3)).join(', ')} ${periods[0].tahun}) • Tanggal kas: ${tglPreview} • ${newItems} item baru · ${existItems} otomatis diperbarui`;
                 } else if (isMulti) {
                     multiNoteEl.textContent = 'Pilih minimal 1 bulan di atas.';
                 } else {
@@ -18557,7 +18647,10 @@ end $$;</pre>
             periods.forEach(p => {
                 const bln = p.bulan;
                 const thn = p.tahun;
-                const tglTrx = (isMulti && dateMode === 'same') ? tanggalTrx : (isMulti ? `${thn}-${bln}-10` : tanggalTrx);
+                // Pada mode multi-bulan default selalu tanggal 10 di masing-masing bulan yang disetorkan
+                const tglTrx = isMulti
+                    ? (dateMode === 'same' ? tanggalTrx : `${thn}-${bln}-10`)
+                    : (tanggalTrx || `${thn}-${bln}-10`);
 
                 const housesByTarif = new Map();
                 pairs.forEach(pair => {
