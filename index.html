@@ -1507,13 +1507,21 @@
                             <i class="fa-solid fa-piggy-bank"></i>
                             <span>Saldo Awal</span>
                         </button>
-                        <button onclick="openBayarLampauModal()" class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                        <button onclick="openBayarLampauModal(false)" class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
                             <i class="fa-solid fa-layer-group"></i>
                             <span>Setor Massal</span>
+                        </button>
+                        <button id="btn-massal-multibulan" onclick="openBayarLampauModal(true)" class="hidden bg-white hover:bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition items-center gap-1.5 cursor-pointer whitespace-nowrap" title="Khusus Admin: Input transaksi yang sama ke beberapa bulan sekaligus">
+                            <i class="fa-solid fa-calendar-week"></i>
+                            <span>Massal Multi-Bulan</span>
                         </button>
                         <button onclick="openTransaksiModal('Pengeluaran')" class="bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
                             <i class="fa-solid fa-minus-circle"></i>
                             <span>Kas Keluar</span>
+                        </button>
+                        <button id="btn-keluar-multibulan" onclick="openTransaksiModal('Pengeluaran', true)" class="hidden bg-white hover:bg-rose-50 border border-rose-300 text-rose-800 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition items-center gap-1.5 cursor-pointer whitespace-nowrap" title="Khusus Super Admin: Input pengeluaran yang sama ke beberapa bulan sekaligus">
+                            <i class="fa-solid fa-calendar-minus"></i>
+                            <span>Keluar Multi-Bulan</span>
                         </button>
                         <button onclick="openTransaksiModal('Pemasukan')" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
                             <i class="fa-solid fa-plus-circle"></i>
@@ -5584,7 +5592,7 @@
          MODAL 11: TAMBAH / EDIT TRANSAKSI KAS & BIAYA
     =========================================== -->
     <div id="modal-transaksi" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 my-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl border border-slate-200 my-auto max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-4">
                 <h3 id="modal-trx-title" class="text-base font-bold text-slate-900">Kas Keluar / Pengeluaran</h3>
                 <button type="button" onclick="closeTransaksiModal()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer" aria-label="Tutup">
@@ -5595,7 +5603,7 @@
                 <input type="hidden" id="trx-jenis" value="Pengeluaran">
                 <div id="trx-rt-field-wrap" class="hidden">
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Wilayah RT *</label>
-                    <select id="trx-rt" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    <select id="trx-rt" onchange="updateTrxMultiBulanPreview()" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                         <option value="RT 01">RT 01</option>
                         <option value="RT 02">RT 02</option>
                     </select>
@@ -5608,10 +5616,10 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Kantong Kas *</label>
                     <div class="grid grid-cols-2 gap-2">
                         <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-700">
-                            <input type="radio" name="trx-kas" value="Kas Bapak2" checked class="text-teal-700"> Kas Bapak-bapak
+                            <input type="radio" name="trx-kas" value="Kas Bapak2" checked onchange="updateTrxMultiBulanPreview()" class="text-teal-700"> Kas Bapak-bapak
                         </label>
                         <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-700">
-                            <input type="radio" name="trx-kas" value="Kas Ibu2" class="text-teal-700"> Kas Ibu-ibu / PKK
+                            <input type="radio" name="trx-kas" value="Kas Ibu2" onchange="updateTrxMultiBulanPreview()" class="text-teal-700"> Kas Ibu-ibu / PKK
                         </label>
                     </div>
                 </div>
@@ -5621,27 +5629,94 @@
                     <p id="trx-pos-saldo-hint" class="text-[11px] text-slate-500 mt-1 tabular-nums">-</p>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
-                    <div>
+                    <div id="trx-tanggal-wrap">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal *</label>
-                        <input type="date" id="trx-tanggal" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <input type="date" id="trx-tanggal" required oninput="updateTrxMultiBulanPreview()" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Nominal (Rp) *</label>
-                        <input type="number" id="trx-nominal" required min="1" placeholder="50000" class="w-full text-sm font-mono tabular-nums border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                        <input type="number" id="trx-nominal" required min="1" placeholder="50000" oninput="updateTrxMultiBulanPreview()" class="w-full text-sm font-mono tabular-nums border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan Transaksi *</label>
-                    <input type="text" id="trx-keterangan" required placeholder="Contoh: Retribusi petugas sampah bulanan" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    <input type="text" id="trx-keterangan" required oninput="updateTrxMultiBulanPreview()" placeholder="Contoh: Retribusi petugas sampah bulanan" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                     <div class="flex flex-wrap gap-1.5 mt-2">
                         <button type="button" onclick="fillPresetKeterangan('Retribusi Petugas Sampah Bulanan', 'Iuran Sampah', 'Kas Bapak2')" class="px-2.5 py-1 text-[11px] font-medium rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer">Sampah Bulanan</button>
                         <button type="button" onclick="fillPresetKeterangan('Setoran Kas RW 10 Bulanan', 'Kas RW 10', 'Kas Bapak2')" class="px-2.5 py-1 text-[11px] font-medium rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer">Setor Kas RW 10</button>
                         <button type="button" onclick="fillPresetKeterangan('Konsumsi Pertemuan PKK & Posyandu', 'Kas Ibu-ibu / PKK', 'Kas Ibu2')" class="px-2.5 py-1 text-[11px] font-medium rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer">Konsumsi PKK</button>
                     </div>
                 </div>
+
+                <!-- Khusus Super Admin: Transaksi Multi-Bulan Per Pos -->
+                <div id="trx-admin-multibulan-box" class="hidden p-3.5 rounded-lg bg-rose-50/60 border border-rose-200 space-y-2.5">
+                    <label class="flex items-start gap-2.5 cursor-pointer">
+                        <input type="checkbox" id="trx-multibulan-toggle" onchange="toggleTrxMultiBulanMode(this.checked)" class="w-4 h-4 mt-0.5 rounded accent-rose-700 shrink-0">
+                        <div class="min-w-0">
+                            <span class="text-xs font-bold text-rose-950 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-week text-rose-700"></i>
+                                Mode Multi-Bulan (Khusus Super Admin)
+                            </span>
+                            <span class="block text-[11px] text-rose-900/80 mt-0.5">Catat pos, nominal, &amp; uraian yang sama langsung ke beberapa bulan sekaligus. Data yang sudah ada otomatis diperbarui (tidak pernah dobel).</span>
+                        </div>
+                    </label>
+                    <div id="trx-multibulan-body" class="hidden space-y-2.5 pt-2 border-t border-rose-200/80">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <label for="trx-multi-tahun" class="text-xs font-semibold text-rose-950">Tahun:</label>
+                                <select id="trx-multi-tahun" onchange="updateTrxMultiBulanPreview()" class="h-8 text-xs font-bold border border-rose-200 rounded-lg px-2.5 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-600/20">
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1 text-[11px]">
+                                <button type="button" onclick="applyTrxMultiBulanPreset('h1')" class="px-2 py-1 rounded bg-white border border-rose-200 text-rose-800 hover:bg-rose-100 font-semibold cursor-pointer">Jan–Jun</button>
+                                <button type="button" onclick="applyTrxMultiBulanPreset('h2')" class="px-2 py-1 rounded bg-white border border-rose-200 text-rose-800 hover:bg-rose-100 font-semibold cursor-pointer">Jul–Des</button>
+                                <button type="button" onclick="applyTrxMultiBulanPreset('all')" class="px-2 py-1 rounded bg-rose-700 hover:bg-rose-800 text-white font-semibold cursor-pointer">1 Tahun</button>
+                                <button type="button" onclick="applyTrxMultiBulanPreset('none')" class="px-2 py-1 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium cursor-pointer">Kosongkan</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5" id="trx-multi-bulan-grid">
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="01" onchange="updateTrxMultiBulanPreview()"><span>Januari</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="02" onchange="updateTrxMultiBulanPreview()"><span>Februari</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="03" onchange="updateTrxMultiBulanPreview()"><span>Maret</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="04" onchange="updateTrxMultiBulanPreview()"><span>April</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="05" onchange="updateTrxMultiBulanPreview()"><span>Mei</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="06" onchange="updateTrxMultiBulanPreview()"><span>Juni</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="07" onchange="updateTrxMultiBulanPreview()"><span>Juli</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="08" onchange="updateTrxMultiBulanPreview()"><span>Agustus</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="09" onchange="updateTrxMultiBulanPreview()"><span>September</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="10" onchange="updateTrxMultiBulanPreview()"><span>Oktober</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="11" onchange="updateTrxMultiBulanPreview()"><span>November</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-rose-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-rose-50"><input type="checkbox" class="trx-multi-bulan-chk w-3.5 h-3.5 rounded accent-rose-700" value="12" onchange="updateTrxMultiBulanPreview()"><span>Desember</span></label>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-rose-950">
+                            <span class="font-semibold">Tanggal Tiap Bulan:</span>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                <input type="radio" name="trx-multi-tgl-mode" value="sameDay" checked onchange="updateTrxMultiBulanPreview()" class="accent-rose-700">
+                                <span>Ikuti tgl input di atas</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                <input type="radio" name="trx-multi-tgl-mode" value="day10" onchange="updateTrxMultiBulanPreview()" class="accent-rose-700">
+                                <span>Otomatis tgl 10</span>
+                            </label>
+                        </div>
+                        <label class="flex items-center gap-2 text-[11px] text-rose-950 cursor-pointer">
+                            <input type="checkbox" id="trx-multi-append-periode" checked onchange="updateTrxMultiBulanPreview()" class="w-3.5 h-3.5 rounded accent-rose-700">
+                            <span>Tambahkan nama bulan &amp; tahun pada keterangan (contoh: <em>"... Januari 2024"</em>)</span>
+                        </label>
+                        <div id="trx-multi-preview-box" class="p-2.5 rounded-lg bg-slate-900 text-white flex items-center justify-between gap-2 text-[11px]">
+                            <span id="trx-multi-status-note" class="text-slate-200 tabular-nums">0 bulan dipilih</span>
+                            <strong id="trx-multi-total-nominal" class="text-rose-300 text-xs font-bold tabular-nums whitespace-nowrap">Rp 0</strong>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closeTransaksiModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">Batal</button>
-                    <button type="submit" class="px-5 py-2 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg transition cursor-pointer">Simpan Transaksi</button>
+                    <button type="submit" id="btn-trx-submit" class="px-5 py-2 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg transition cursor-pointer">Simpan Transaksi</button>
                 </div>
             </form>
         </div>
@@ -6076,7 +6151,7 @@ end $$;</pre>
 
                 <!-- Periode Bulan & Tahun Pembayaran Lampau -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-                    <div>
+                    <div id="lampau-single-bulan-wrap">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Untuk Bulan Iuran *</label>
                         <select id="lampau-bulan" onchange="onLampauPeriodeChange()" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-medium">
                             <option value="01">Januari</option>
@@ -6093,7 +6168,7 @@ end $$;</pre>
                             <option value="12">Desember</option>
                         </select>
                     </div>
-                    <div>
+                    <div id="lampau-single-tahun-wrap">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Untuk Tahun Iuran *</label>
                         <select id="lampau-tahun" onchange="onLampauPeriodeChange()" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-medium">
                             <option value="2024">2024</option>
@@ -6102,9 +6177,68 @@ end $$;</pre>
                             <option value="2027">2027</option>
                         </select>
                     </div>
-                    <div>
+                    <div id="lampau-tgl-trx-wrap">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Pencatatan Kas *</label>
                         <input type="date" id="lampau-tanggal-trx" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                    </div>
+                </div>
+
+                <!-- Khusus Admin: Input Massal Multi-Bulan (Transaksi Sama) -->
+                <div id="lampau-admin-multibulan-box" class="hidden p-3.5 rounded-lg bg-indigo-50/70 border border-indigo-200 space-y-3">
+                    <label class="flex items-start gap-2.5 cursor-pointer">
+                        <input type="checkbox" id="lampau-multibulan-toggle" onchange="toggleLampauMultiBulanMode(this.checked)" class="w-4 h-4 mt-0.5 rounded accent-indigo-700 shrink-0">
+                        <div class="min-w-0">
+                            <span class="text-xs font-bold text-indigo-950 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-week text-indigo-700"></i>
+                                Mode Multi-Bulan (Khusus Admin)
+                            </span>
+                            <span class="block text-[11px] text-indigo-800/80 mt-0.5">Terapkan pilihan rumah &amp; tarif yang sama langsung ke beberapa bulan sekaligus. Pembayaran yang sudah ada otomatis diperbarui (tidak pernah dobel).</span>
+                        </div>
+                    </label>
+                    <div id="lampau-multibulan-body" class="hidden space-y-2.5 pt-2 border-t border-indigo-200/80">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <label for="lampau-multi-tahun" class="text-xs font-semibold text-indigo-950">Tahun:</label>
+                                <select id="lampau-multi-tahun" onchange="onLampauMultiBulanChange()" class="h-8 text-xs font-bold border border-indigo-200 rounded-lg px-2.5 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600/20">
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1 text-[11px]">
+                                <button type="button" onclick="applyLampauMultiBulanPreset('h1')" class="px-2 py-1 rounded bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100 font-semibold cursor-pointer">Jan–Jun</button>
+                                <button type="button" onclick="applyLampauMultiBulanPreset('h2')" class="px-2 py-1 rounded bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100 font-semibold cursor-pointer">Jul–Des</button>
+                                <button type="button" onclick="applyLampauMultiBulanPreset('all')" class="px-2 py-1 rounded bg-indigo-700 hover:bg-indigo-800 text-white font-semibold cursor-pointer">1 Tahun</button>
+                                <button type="button" onclick="applyLampauMultiBulanPreset('none')" class="px-2 py-1 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium cursor-pointer">Kosongkan</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-1.5" id="lampau-multi-bulan-grid">
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="01" onchange="onLampauMultiBulanChange()"><span>Januari</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="02" onchange="onLampauMultiBulanChange()"><span>Februari</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="03" onchange="onLampauMultiBulanChange()"><span>Maret</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="04" onchange="onLampauMultiBulanChange()"><span>April</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="05" onchange="onLampauMultiBulanChange()"><span>Mei</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="06" onchange="onLampauMultiBulanChange()"><span>Juni</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="07" onchange="onLampauMultiBulanChange()"><span>Juli</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="08" onchange="onLampauMultiBulanChange()"><span>Agustus</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="09" onchange="onLampauMultiBulanChange()"><span>September</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="10" onchange="onLampauMultiBulanChange()"><span>Oktober</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="11" onchange="onLampauMultiBulanChange()"><span>November</span></label>
+                            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-indigo-200/80 text-xs font-medium text-slate-800 cursor-pointer hover:bg-indigo-50"><input type="checkbox" class="lampau-multi-bulan-chk w-3.5 h-3.5 rounded accent-indigo-700" value="12" onchange="onLampauMultiBulanChange()"><span>Desember</span></label>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-indigo-950">
+                            <span class="font-semibold">Tanggal Kas Tiap Bulan:</span>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                <input type="radio" name="lampau-multi-tgl-mode" value="auto10" checked onchange="onLampauMultiBulanChange()" class="accent-indigo-700">
+                                <span>Otomatis tgl 10 tiap bulan</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                <input type="radio" name="lampau-multi-tgl-mode" value="same" onchange="onLampauMultiBulanChange()" class="accent-indigo-700">
+                                <span>Sama dengan Tanggal Pencatatan Kas</span>
+                            </label>
+                        </div>
+                        <p id="lampau-multi-status-note" class="text-[11px] font-medium text-indigo-900/90 tabular-nums"></p>
                     </div>
                 </div>
 
@@ -6607,9 +6741,79 @@ end $$;</pre>
 
         function extractYmNumber(dateStr) {
             if (!dateStr) return 0;
-            const m = String(dateStr).match(/^(\d{4})-(\d{2})/);
-            if (!m) return 0;
-            return Number(m[1]) * 100 + Number(m[2]);
+            const s = String(dateStr).trim();
+            // ISO: YYYY-MM or YYYY-MM-DD or YYYY-M-D
+            let m = s.match(/^(\d{4})[-\/](\d{1,2})(?:[-\/]\d{1,2})?/);
+            if (m) {
+                const y = Number(m[1]), mo = Number(m[2]);
+                if (y >= 1990 && y <= 2100 && mo >= 1 && mo <= 12) return y * 100 + mo;
+            }
+            // DMY: DD/MM/YYYY or DD-MM-YYYY
+            m = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+            if (m) {
+                const mo = Number(m[2]), y = Number(m[3]);
+                if (y >= 1990 && y <= 2100 && mo >= 1 && mo <= 12) return y * 100 + mo;
+            }
+            // Indonesian / English month text: "Desember 2024" / "15 Des 2024"
+            const monthLookup = {
+                jan: 1, januari: 1, january: 1,
+                feb: 2, februari: 2, february: 2,
+                mar: 3, maret: 3, march: 3,
+                apr: 4, april: 4,
+                mei: 5, may: 5,
+                jun: 6, juni: 6, june: 6,
+                jul: 7, juli: 7, july: 7,
+                agu: 8, agt: 8, agustus: 8, aug: 8, august: 8,
+                sep: 9, sept: 9, september: 9,
+                okt: 10, oktober: 10, oct: 10, october: 10,
+                nov: 11, november: 11,
+                des: 12, desember: 12, dec: 12, december: 12
+            };
+            m = s.toLowerCase().match(/\b([a-z]{3,9})\.?\s+(\d{4})\b/);
+            if (m && monthLookup[m[1]]) {
+                const y = Number(m[2]);
+                if (y >= 1990 && y <= 2100) return y * 100 + monthLookup[m[1]];
+            }
+            return 0;
+        }
+
+        function getWargaRiwayatMoveInDate(w, rtLabel = null) {
+            if (!w) return '';
+            const wRt = rtLabel || getWargaRt(w);
+            const wNameLow = String(w.nama || '').trim().toLowerCase();
+            const wAddrKey = normalizeWargaLoginKey(`${w.blok || ''}${w.nomor || ''}`);
+            let bestDate = '';
+            let bestYm = 0;
+            (riwayatWargaList || []).forEach(r => {
+                const j = String(r.jenis || '').toLowerCase();
+                if (!j.includes('masuk') && !j.includes('pendatang')) return;
+                if (getRiwayatRt(r) !== wRt) return;
+                const rNameLow = String(r.nama || '').trim().toLowerCase();
+                const rAddrKey = normalizeWargaLoginKey(`${r.blok || ''}${r.nomor || ''}`);
+                const matchByName = wNameLow && rNameLow === wNameLow;
+                const matchByAddr = wAddrKey && rAddrKey === wAddrKey && (!wNameLow || !rNameLow || rNameLow === wNameLow);
+                if (matchByName || matchByAddr) {
+                    const ym = extractYmNumber(r.tanggal);
+                    if (ym && ym >= bestYm) {
+                        bestYm = ym;
+                        bestDate = r.tanggal;
+                    }
+                }
+            });
+            return bestDate;
+        }
+
+        function getWargaEffectiveMoveInDate(w, rtLabel = null) {
+            if (!w) return '';
+            const directDate = String(w.tglMasuk || '').trim();
+            const directYm = extractYmNumber(directDate);
+            const riwDate = getWargaRiwayatMoveInDate(w, rtLabel);
+            const riwYm = extractYmNumber(riwDate);
+            // Jika w.tglMasuk kosong/tidak valid, pakai tanggal masuk dari Riwayat Warga
+            if (!directYm) return riwDate || directDate;
+            // Jika w.tglMasuk hasil default migrasi massal (2024-05-01) tetapi Riwayat Warga mencatat masuk lebih baru (mis. Desember 2024), utamakan Riwayat Warga
+            if (directDate === '2024-05-01' && riwYm && riwYm > directYm) return riwDate;
+            return directDate;
         }
 
         function getWargaExitDate(w, rtLabel = null) {
@@ -6635,7 +6839,8 @@ end $$;</pre>
             if (!w) return false;
             const targetYm = (Number(tahun) || 0) * 100 + (Number(bulan) || 0);
             if (!targetYm) return true;
-            const moveInYm = extractYmNumber(w.tglMasuk);
+            const moveInDate = getWargaEffectiveMoveInDate(w, rtLabel);
+            const moveInYm = extractYmNumber(moveInDate);
             if (moveInYm && moveInYm > targetYm) return false;
             const exitDate = w._exitDate || getWargaExitDate(w, rtLabel);
             const exitYm = extractYmNumber(exitDate);
@@ -6659,10 +6864,12 @@ end $$;</pre>
             getVisibleWargaList().forEach(w => {
                 const wRt = getWargaRt(w);
                 if (!isWargaActiveInPeriod(w, tahun, bulan, wRt)) return;
-                const moveInYm = extractYmNumber(w.tglMasuk);
+                const moveInDate = getWargaEffectiveMoveInDate(w, wRt);
+                const moveInYm = extractYmNumber(moveInDate);
                 const exitDate = getWargaExitDate(w, wRt);
                 const exitYm = extractYmNumber(exitDate);
                 pushUnique(w, wRt, {
+                    _effectiveTglMasuk: moveInDate,
                     _isNewThisMonth: Boolean(targetYm && moveInYm === targetYm),
                     _isExitThisMonth: Boolean(targetYm && exitYm === targetYm),
                     _exitDate: exitDate
@@ -6771,9 +6978,9 @@ end $$;</pre>
             const endThn = Number(refTahun || cur.tahun);
             const endBln = Number(refBulan || cur.bulan);
             const endYm = endThn * 100 + endBln;
-            const moveInYm = extractYmNumber(w.tglMasuk);
-            const startYm = Math.max(DEFAULT_ARREARS_START_YM, moveInYm || 0);
             const wRt = getWargaRt(w);
+            const moveInYm = extractYmNumber(getWargaEffectiveMoveInDate(w, wRt));
+            const startYm = Math.max(DEFAULT_ARREARS_START_YM, moveInYm || 0);
             const wNameLow = String(w.nama || '').trim().toLowerCase();
             const wShortCode = `${String(w.blok || '').replace(/^\s*blok\s*/i, '').trim()}${String(w.nomor || '').trim()}`;
             const wAddrKey = normalizeWargaLoginKey(`${w.blok || ''}${w.nomor || ''}`);
@@ -8622,6 +8829,8 @@ end $$;</pre>
             toggleEl('btn-set-bayar-kolektif', canIuran);
             toggleEl('iuran-bulk-bar', canIuran);
             toggleEl('keuangan-admin-actions', canKeuangan);
+            toggleEl('btn-massal-multibulan', isSuperAdmin() || isAdminRt(), 'inline-flex');
+            toggleEl('btn-keluar-multibulan', isSuperAdmin(), 'inline-flex');
             toggleEl('trx-th-aksi', canKeuangan);
             toggleEl('pengurus-admin-actions', canPengurus);
             toggleEl('pengurus-riwayat-rw-actions', canPengurus);
@@ -9728,7 +9937,7 @@ end $$;</pre>
                             }
                         </td>
                         <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-600 tabular-nums">
-                            ${w.tglMasuk ? formatTanggalID(w.tglMasuk) : '-'}
+                            ${(() => { const tm = getWargaEffectiveMoveInDate(w); return tm ? formatTanggalID(tm) : '-'; })()}
                         </td>
                         <td class="py-3.5 px-4 whitespace-nowrap">
                             <span class="px-2.5 py-0.5 rounded-md text-xs font-medium ${statusBadgeClass}">
@@ -10002,7 +10211,8 @@ end $$;</pre>
                     // Sengaja dikosongkan saat edit agar tanggal masuk lama tidak berubah tanpa disengaja
                     if (tglMasukEl) tglMasukEl.value = '';
                     if (tglMasukHint) {
-                        const savedLabel = w.tglMasuk ? formatTanggalID(w.tglMasuk) : 'Belum diisi';
+                        const effTm = getWargaEffectiveMoveInDate(w, wRt);
+                        const savedLabel = effTm ? formatTanggalID(effTm) : 'Belum diisi';
                         tglMasukHint.textContent = `Tersimpan: ${savedLabel}. Biarkan kosong jika tidak ingin mengubah.`;
                     }
                     document.getElementById('warga-ket-masuk').value = w.ketMasuk || '';
@@ -10041,10 +10251,10 @@ end $$;</pre>
             const targetDate = '2024-05-01';
             let updatedCount = 0;
             rt02Warga.forEach(w => {
-                if (w.tglMasuk !== targetDate) {
-                    w.tglMasuk = targetDate;
-                    updatedCount++;
-                }
+                // Jangan timpa warga yang sudah memiliki tanggal masuk atau riwayat masuk tercatat
+                if (String(w.tglMasuk || '').trim() || getWargaRiwayatMoveInDate(w, 'RT 02')) return;
+                w.tglMasuk = targetDate;
+                updatedCount++;
             });
             rtMeta.rt02TglMasukMigrated20240501 = true;
             if (updatedCount > 0) {
@@ -10131,6 +10341,21 @@ end $$;</pre>
                     const finalTglMasuk = tglMasuk ? tglMasuk : (existing.tglMasuk || '');
                     wargaList[idx] = { ...existing, nama, blok, nomor, hp, status, statusKK, tglMasuk: finalTglMasuk, ketMasuk };
                     rtMeta.wargaRtMap[editId] = targetRt;
+                    // Sinkronkan riwayat masuk jika admin mengubah tanggal masuk secara eksplisit
+                    if (tglMasuk) {
+                        const exNameLow = String(nama || existing.nama || '').trim().toLowerCase();
+                        const exAddrKey = normalizeWargaLoginKey(`${blok || existing.blok || ''}${nomor || existing.nomor || ''}`);
+                        (riwayatWargaList || []).forEach(r => {
+                            const j = String(r.jenis || '').toLowerCase();
+                            if (!j.includes('masuk') && !j.includes('pendatang')) return;
+                            if (getRiwayatRt(r) !== targetRt) return;
+                            const rNameLow = String(r.nama || '').trim().toLowerCase();
+                            const rAddrKey = normalizeWargaLoginKey(`${r.blok || ''}${r.nomor || ''}`);
+                            if ((exNameLow && rNameLow === exNameLow) || (exAddrKey && rAddrKey === exAddrKey && (!exNameLow || !rNameLow || rNameLow === exNameLow))) {
+                                r.tanggal = tglMasuk;
+                            }
+                        });
+                    }
                 }
                 showToast(`Data warga ${targetRt} berhasil diperbarui.`);
             } else {
@@ -10284,6 +10509,14 @@ end $$;</pre>
                     wargaList = wargaList.filter(w => w.id !== sourceId);
                 } else {
                     wargaList = wargaList.filter(w => !(w.nama.toLowerCase() === nama.toLowerCase() && w.blok === blok && w.nomor === nomor));
+                }
+            } else if ((String(jenis).toLowerCase().includes('masuk') || String(jenis).toLowerCase().includes('pendatang')) && tanggal) {
+                const targetRt = rtMeta.riwayatRtMap[newRiwId] || activeRtView;
+                const matchWarga = sourceId
+                    ? wargaList.find(w => w.id === sourceId)
+                    : wargaList.find(w => getWargaRt(w) === targetRt && w.nama.toLowerCase() === nama.toLowerCase() && normalizeWargaLoginKey(`${w.blok}${w.nomor}`) === normalizeWargaLoginKey(`${blok}${nomor}`));
+                if (matchWarga) {
+                    matchWarga.tglMasuk = tanggal;
                 }
             }
 
@@ -11078,20 +11311,244 @@ end $$;</pre>
             return { houseCount: entries.length, text: lines.join('\n') };
         }
 
+        function normalizeHouseDupKey(rawLabel) {
+            return String(rawLabel || '')
+                .toLowerCase()
+                .replace(/^blok\s+/i, '')
+                .replace(/no\.?/gi, '')
+                .replace(/[^a-z0-9]/g, '')
+                .replace(/([a-z])0+(\d)/, '$1$2');
+        }
+
+        function formatWargaHouseToken(w) {
+            if (!w) return '';
+            return `${String(w.blok || '').replace(/^Blok\s+/i, '').trim()}-${String(w.nomor || '').trim()}`;
+        }
+
+        function isAdminUserForMultiBulan() {
+            return isSuperAdmin() || isAdminRt();
+        }
+
+        function upsertTarifPeriodTrx(opts) {
+            const {
+                targetRt,
+                tarif,
+                tahun,
+                bulan,
+                tanggalTrx,
+                unitNominal,
+                payingWargaList,
+                preferSingleFormat = false,
+                idPrefix = 'trx'
+            } = opts;
+            const nominalPerUnit = Number(unitNominal) || 0;
+            if (!tarif || !Array.isArray(payingWargaList) || payingWargaList.length === 0 || nominalPerUnit <= 0) {
+                return { addedCount: 0, updatedCount: 0, addedNominal: 0, updatedNominal: 0, touchedTrxIds: new Set() };
+            }
+
+            if (!rtMeta.trxRtMap) rtMeta.trxRtMap = {};
+            if (!rtMeta.trxHouseMap) rtMeta.trxHouseMap = {};
+
+            const normRt = normalizeRtLabel(targetRt || getRtWriteDefault());
+            const blnStr = String(bulan || '').padStart(2, '0');
+            const thnStr = String(tahun || '').trim();
+            const namaBulan = NAMA_BULAN_ID[blnStr] || blnStr;
+            const posLow = String(tarif.nama || '').trim().toLowerCase();
+
+            // Deduplikasi daftar warga masuk berdasarkan kunci rumah ternormalisasi (B09 == B9)
+            const uniqueIncoming = [];
+            const incomingKeys = new Set();
+            payingWargaList.forEach(w => {
+                if (!w) return;
+                const tok = formatWargaHouseToken(w);
+                const key = normalizeHouseDupKey(tok) || `id:${w.id}`;
+                if (incomingKeys.has(key)) return;
+                incomingKeys.add(key);
+                uniqueIncoming.push({ warga: w, token: tok, key });
+            });
+
+            const periodIncomeTrx = transaksiList.filter(trx =>
+                getTrxRt(trx) === normRt &&
+                doesTrxBelongToPeriod(trx, thnStr, blnStr) &&
+                String(trx.pos || '').trim().toLowerCase() === posLow
+            );
+
+            let addedCount = 0;
+            let updatedCount = 0;
+            let addedNominal = 0;
+            let updatedNominal = 0;
+            const touchedTrxIds = new Set();
+            const freshItems = [];
+            const collectiveTouchedMap = new Map(); // trxId -> { trx, countUpdated }
+
+            uniqueIncoming.forEach(item => {
+                const w = item.warga;
+                const wNameLow = String(w.nama || '').trim().toLowerCase();
+                const wShortCode = formatShortBlokCode(w.blok, w.nomor);
+                const wAddrKey = normalizeWargaLoginKey(`${w.blok || ''}${w.nomor || ''}`);
+                const wAddrRe = wAddrKey && wAddrKey.length >= 3
+                    ? new RegExp(`${wAddrKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![0-9])`)
+                    : null;
+
+                const matchedTrxList = periodIncomeTrx.filter(trx =>
+                    matchTrxToSingleWarga(trx, w, normRt, wNameLow, wShortCode, wAddrRe, false).matched
+                );
+
+                if (matchedTrxList.length === 0) {
+                    freshItems.push(item);
+                    return;
+                }
+
+                // Update transaksi pertama yang cocok (cegah duplikat: jangan buat baris baru)
+                const primaryTrx = matchedTrxList[0];
+                const isCollective = Array.isArray(rtMeta.trxHouseMap[primaryTrx.id]);
+                if (isCollective) {
+                    // Deduplikasi token rumah pada transaksi kolektif yang ada
+                    const dedupTokens = [];
+                    const seenKeys = new Set();
+                    rtMeta.trxHouseMap[primaryTrx.id].forEach(rawTok => {
+                        const k = normalizeHouseDupKey(rawTok);
+                        if (!k || seenKeys.has(k)) return;
+                        seenKeys.add(k);
+                        dedupTokens.push(rawTok);
+                    });
+                    if (!seenKeys.has(item.key)) {
+                        dedupTokens.push(item.token);
+                    }
+                    rtMeta.trxHouseMap[primaryTrx.id] = dedupTokens;
+                    primaryTrx.tanggal = tanggalTrx;
+                    primaryTrx.kas = tarif.kas;
+                    primaryTrx.pos = tarif.nama;
+                    if (!collectiveTouchedMap.has(primaryTrx.id)) {
+                        collectiveTouchedMap.set(primaryTrx.id, primaryTrx);
+                    }
+                    touchedTrxIds.add(primaryTrx.id);
+                } else {
+                    primaryTrx.tanggal = tanggalTrx;
+                    primaryTrx.kas = tarif.kas;
+                    primaryTrx.pos = tarif.nama;
+                    primaryTrx.keterangan = `Iuran ${tarif.nama} ${namaBulan} ${thnStr} - ${w.blok} No. ${w.nomor} (${w.nama})`;
+                    primaryTrx.nominal = nominalPerUnit;
+                    rtMeta.trxRtMap[primaryTrx.id] = normRt;
+                    touchedTrxIds.add(primaryTrx.id);
+                }
+
+                // Bersihkan duplikat ekstra apabila sebelumnya pernah tercatat ganda untuk rumah & periode yang sama
+                for (let i = 1; i < matchedTrxList.length; i++) {
+                    const dupTrx = matchedTrxList[i];
+                    if (Array.isArray(rtMeta.trxHouseMap[dupTrx.id])) {
+                        const filtered = rtMeta.trxHouseMap[dupTrx.id].filter(rawTok => normalizeHouseDupKey(rawTok) !== item.key);
+                        if (filtered.length === 0) {
+                            transaksiList = transaksiList.filter(t => t.id !== dupTrx.id);
+                            delete rtMeta.trxHouseMap[dupTrx.id];
+                            delete rtMeta.trxRtMap[dupTrx.id];
+                        } else {
+                            rtMeta.trxHouseMap[dupTrx.id] = filtered;
+                            dupTrx.keterangan = `${tarif.nama} ${namaBulan} ${thnStr} - ${filtered.length} KK`;
+                            dupTrx.nominal = filtered.length * nominalPerUnit;
+                        }
+                    } else {
+                        transaksiList = transaksiList.filter(t => t.id !== dupTrx.id);
+                        delete rtMeta.trxRtMap[dupTrx.id];
+                    }
+                }
+
+                updatedCount++;
+                updatedNominal += nominalPerUnit;
+            });
+
+            // Jika ada rumah baru, gabungkan ke transaksi kolektif yang sudah ada pada periode tersebut
+            if (freshItems.length > 0) {
+                const existingCollective = [...collectiveTouchedMap.values()][0]
+                    || periodIncomeTrx.find(trx =>
+                        transaksiList.includes(trx) && Array.isArray(rtMeta.trxHouseMap[trx.id])
+                    );
+
+                if (existingCollective && !(preferSingleFormat && freshItems.length === 1 && !collectiveTouchedMap.has(existingCollective.id))) {
+                    const dedupTokens = [];
+                    const seenKeys = new Set();
+                    (rtMeta.trxHouseMap[existingCollective.id] || []).forEach(rawTok => {
+                        const k = normalizeHouseDupKey(rawTok);
+                        if (!k || seenKeys.has(k)) return;
+                        seenKeys.add(k);
+                        dedupTokens.push(rawTok);
+                    });
+                    freshItems.forEach(item => {
+                        if (!seenKeys.has(item.key)) {
+                            seenKeys.add(item.key);
+                            dedupTokens.push(item.token);
+                        }
+                    });
+                    rtMeta.trxHouseMap[existingCollective.id] = dedupTokens;
+                    rtMeta.trxRtMap[existingCollective.id] = normRt;
+                    existingCollective.tanggal = tanggalTrx;
+                    existingCollective.kas = tarif.kas;
+                    existingCollective.pos = tarif.nama;
+                    existingCollective.keterangan = `${tarif.nama} ${namaBulan} ${thnStr} - ${dedupTokens.length} KK`;
+                    existingCollective.nominal = dedupTokens.length * nominalPerUnit;
+                    touchedTrxIds.add(existingCollective.id);
+                    collectiveTouchedMap.set(existingCollective.id, existingCollective);
+                } else if (preferSingleFormat && freshItems.length === 1) {
+                    const w = freshItems[0].warga;
+                    const newTrxId = `${idPrefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+                    transaksiList.unshift({
+                        id: newTrxId,
+                        tanggal: tanggalTrx,
+                        kas: tarif.kas,
+                        jenis: 'Pemasukan',
+                        pos: tarif.nama,
+                        keterangan: `Iuran ${tarif.nama} ${namaBulan} ${thnStr} - ${w.blok} No. ${w.nomor} (${w.nama})`,
+                        nominal: nominalPerUnit
+                    });
+                    rtMeta.trxRtMap[newTrxId] = normRt;
+                    touchedTrxIds.add(newTrxId);
+                } else {
+                    const newTrxId = `${idPrefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+                    const tokens = freshItems.map(item => item.token);
+                    transaksiList.unshift({
+                        id: newTrxId,
+                        tanggal: tanggalTrx,
+                        kas: tarif.kas,
+                        jenis: 'Pemasukan',
+                        pos: tarif.nama,
+                        keterangan: `${tarif.nama} ${namaBulan} ${thnStr} - ${tokens.length} KK`,
+                        nominal: tokens.length * nominalPerUnit
+                    });
+                    rtMeta.trxRtMap[newTrxId] = normRt;
+                    rtMeta.trxHouseMap[newTrxId] = tokens;
+                    touchedTrxIds.add(newTrxId);
+                }
+
+                addedCount += freshItems.length;
+                addedNominal += freshItems.length * nominalPerUnit;
+            }
+
+            // Sinkronisasi keterangan & nominal akhir semua transaksi kolektif yang disentuh
+            collectiveTouchedMap.forEach((trx, trxId) => {
+                const toks = rtMeta.trxHouseMap[trxId] || [];
+                trx.keterangan = `${tarif.nama} ${namaBulan} ${thnStr} - ${toks.length} KK`;
+                trx.nominal = toks.length * nominalPerUnit;
+                rtMeta.trxRtMap[trxId] = normRt;
+            });
+
+            return { addedCount, updatedCount, addedNominal, updatedNominal, touchedTrxIds };
+        }
+
         function executeBayarKolektifSave(selectedWargaIds, selectedTarifIds, skipKeySet = null) {
             const today = new Date().toISOString().split('T')[0];
-            let totalPaidAmount = 0;
-
             const curNow = new Date();
-            const curMonthName = NAMA_BULAN_ID[String(curNow.getMonth() + 1).padStart(2, '0')] || '';
+            const curMonthStr = String(curNow.getMonth() + 1).padStart(2, '0');
             const curYearStr = String(curNow.getFullYear());
-            if (!rtMeta.trxHouseMap) rtMeta.trxHouseMap = {};
+            const targetRt = getRtWriteDefault();
+            let totalAdded = 0;
+            let totalUpdated = 0;
+            let totalAmount = 0;
 
             selectedTarifIds.forEach(tId => {
                 const t = tarifList.find(item => item.id === tId);
                 if (!t) return;
 
-                const payingHouses = [];
+                const payingWarga = [];
                 selectedWargaIds.forEach(wId => {
                     const w = wargaList.find(item => item.id === wId);
                     if (!w) return;
@@ -11103,24 +11560,25 @@ end $$;</pre>
                     }
                     if (!w.bayarDetail[t.id] || skipKeySet === null) {
                         w.bayarDetail[t.id] = true;
-                        payingHouses.push(`${w.blok.replace('Blok ', '')}-${w.nomor}`);
+                        payingWarga.push(w);
                     }
                 });
 
-                if (payingHouses.length > 0) {
-                    const subtotal = payingHouses.length * (Number(t.nominal) || 0);
-                    totalPaidAmount += subtotal;
-                    const newTrxId = 'trx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-                    transaksiList.unshift({
-                        id: newTrxId,
-                        tanggal: today,
-                        kas: t.kas,
-                        jenis: 'Pemasukan',
-                        pos: t.nama,
-                        keterangan: `${t.nama} ${curMonthName} ${curYearStr} - ${payingHouses.length} KK`,
-                        nominal: subtotal
+                if (payingWarga.length > 0) {
+                    const res = upsertTarifPeriodTrx({
+                        targetRt,
+                        tarif: t,
+                        tahun: curYearStr,
+                        bulan: curMonthStr,
+                        tanggalTrx: today,
+                        unitNominal: Number(t.nominal) || 0,
+                        payingWargaList: payingWarga,
+                        preferSingleFormat: false,
+                        idPrefix: 'trx'
                     });
-                    rtMeta.trxHouseMap[newTrxId] = payingHouses;
+                    totalAdded += res.addedCount;
+                    totalUpdated += res.updatedCount;
+                    totalAmount += res.addedNominal + res.updatedNominal;
                 }
             });
 
@@ -11131,7 +11589,7 @@ end $$;</pre>
                 }
             });
 
-            if (totalPaidAmount === 0) {
+            if (totalAdded === 0 && totalUpdated === 0) {
                 showToast('Semua rumah & komponen yang dipilih sudah berstatus lunas.', 'error');
                 return;
             }
@@ -11141,7 +11599,10 @@ end $$;</pre>
             closeBayarKolektifModal();
             syncKeuanganPeriodToDate(today);
             refreshAllUI();
-            showToast(`Pembayaran kolektif (${formatRupiah(totalPaidAmount)}) berhasil dicatat ke Buku Kas.`);
+            const detailParts = [];
+            if (totalAdded > 0) detailParts.push(`${totalAdded} baru`);
+            if (totalUpdated > 0) detailParts.push(`${totalUpdated} diperbarui`);
+            showToast(`Pembayaran kolektif (${detailParts.join(', ')} • ${formatRupiah(totalAmount)}) berhasil disimpan tanpa duplikasi.`);
         }
 
         function submitBayarKolektif(e) {
@@ -11181,16 +11642,16 @@ end $$;</pre>
                 const summary = formatDuplicateSetorSummary(dupCandidatePairs);
                 const allDup = dupCandidatePairs.length >= candidateCount;
                 const msg = allDup
-                    ? `Seluruh setoran (${summary.houseCount} rumah) untuk ${curMonthName} ${curYearStr} sudah tercatat di Buku Kas:\n${summary.text}\n\nMelanjutkan akan membuat data ganda.`
-                    : `Ditemukan ${dupCandidatePairs.length} data setoran yang sudah tercatat di ${curMonthName} ${curYearStr} (${summary.houseCount} rumah):\n${summary.text}\n\nPilih "Lewati yang Sudah Ada" agar data tidak dobel.`;
+                    ? `Seluruh setoran (${summary.houseCount} rumah) untuk ${curMonthName} ${curYearStr} sudah tercatat di Buku Kas:\n${summary.text}\n\nData tidak bisa dobel. Lanjutkan untuk memperbarui data yang sudah ada secara otomatis?`
+                    : `Ditemukan ${dupCandidatePairs.length} data setoran yang sudah tercatat di ${curMonthName} ${curYearStr} (${summary.houseCount} rumah):\n${summary.text}\n\nData tidak bisa dobel: data yang sudah ada akan otomatis diperbarui.`;
                 openConfirmModal(
-                    allDup ? 'Data Setor Sudah Ada' : 'Sebagian Data Setor Sudah Ada',
+                    allDup ? 'Perbarui Data Setor?' : 'Sebagian Data Setor Sudah Ada',
                     msg,
                     () => executeBayarKolektifSave(selectedWargaIds, selectedTarifIds, null),
                     allDup
-                        ? { primaryLabel: 'Tetap Catat Dobel' }
+                        ? { primaryLabel: 'Perbarui Data' }
                         : {
-                            primaryLabel: 'Tetap Catat Semua',
+                            primaryLabel: 'Simpan & Perbarui',
                             altLabel: 'Lewati yang Sudah Ada',
                             onAlt: () => executeBayarKolektifSave(selectedWargaIds, selectedTarifIds, duplicateKeySet)
                         }
@@ -11262,6 +11723,11 @@ end $$;</pre>
             if (!w) return;
             if (!w.bayarDetail) w.bayarDetail = {};
             const today = new Date().toISOString().split('T')[0];
+            const curYearStr = today.slice(0, 4);
+            const curMonthStr = today.slice(5, 7);
+            const targetRt = getWargaRt(w);
+            let addedCount = 0;
+            let updatedCount = 0;
 
             markPaidIds.forEach(tId => {
                 w.bayarDetail[tId] = true;
@@ -11271,26 +11737,37 @@ end $$;</pre>
                 const t = tarifList.find(item => item.id === tarifId);
                 if (t) {
                     w.bayarDetail[t.id] = true;
-                    transaksiList.unshift({
-                        id: 'trx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                        tanggal: today,
-                        kas: t.kas,
-                        jenis: 'Pemasukan',
-                        pos: t.nama,
-                        keterangan: `Iuran ${t.nama} - ${w.blok} No. ${w.nomor} (${w.nama})`,
-                        nominal: Number(t.nominal) || 0
+                    const res = upsertTarifPeriodTrx({
+                        targetRt,
+                        tarif: t,
+                        tahun: curYearStr,
+                        bulan: curMonthStr,
+                        tanggalTrx: today,
+                        unitNominal: Number(t.nominal) || 0,
+                        payingWargaList: [w],
+                        preferSingleFormat: true,
+                        idPrefix: 'trx'
                     });
+                    addedCount += res.addedCount;
+                    updatedCount += res.updatedCount;
                 }
             });
 
             w.iuran = evaluateWargaLunasStatus(w) ? 'Lunas' : 'Belum';
             saveDataToStorage();
+            saveRtMetaToSupabase(false);
             closeBayarIuranModal();
             syncKeuanganPeriodToDate(today);
             refreshAllUI();
-            showToast(tarifIdsToPay.length > 0
-                ? `Pembayaran iuran ${w.nama} berhasil dicatat ke Buku Kas.`
-                : `Status lunas ${w.nama} disinkronkan dari transaksi yang sudah ada.`);
+            if (addedCount === 0 && updatedCount === 0) {
+                showToast(`Status lunas ${w.nama} disinkronkan dari transaksi yang sudah ada.`);
+            } else if (addedCount > 0 && updatedCount > 0) {
+                showToast(`Pembayaran ${w.nama} disimpan (${addedCount} baru, ${updatedCount} diperbarui).`);
+            } else if (updatedCount > 0) {
+                showToast(`Pembayaran ${w.nama} (${updatedCount} pos) otomatis diperbarui tanpa duplikasi.`);
+            } else {
+                showToast(`Pembayaran iuran ${w.nama} berhasil dicatat ke Buku Kas.`);
+            }
         }
 
         function submitBayarIuran(e) {
@@ -11324,16 +11801,16 @@ end $$;</pre>
                 const dupNames = duplicates.map(d => d.tarif.nama).join(', ');
                 const allDup = freshTarifIds.length === 0;
                 const msg = allDup
-                    ? `${w.blok} No. ${w.nomor} (${w.nama}) sudah tercatat setor ${dupNames} untuk periode ${curMonthName} ${curYearStr}.\n\nMelanjutkan akan membuat data ganda.`
-                    : `Komponen ${dupNames} untuk ${w.blok} No. ${w.nomor} (${w.nama}) periode ${curMonthName} ${curYearStr} sudah tercatat di Buku Kas.\n\nPilih "Lewati yang Sudah Ada" agar data tidak dobel.`;
+                    ? `${w.blok} No. ${w.nomor} (${w.nama}) sudah tercatat setor ${dupNames} untuk periode ${curMonthName} ${curYearStr}.\n\nData tidak bisa dobel. Lanjutkan untuk memperbarui data yang sudah ada secara otomatis?`
+                    : `Komponen ${dupNames} untuk ${w.blok} No. ${w.nomor} (${w.nama}) periode ${curMonthName} ${curYearStr} sudah tercatat di Buku Kas.\n\nData tidak bisa dobel: komponen yang sudah ada akan otomatis diperbarui.`;
                 openConfirmModal(
-                    allDup ? 'Data Setor Sudah Ada' : 'Sebagian Setoran Sudah Ada',
+                    allDup ? 'Perbarui Data Setor?' : 'Sebagian Setoran Sudah Ada',
                     msg,
                     () => executeBayarIuranSave(w, selectedTarifIds),
                     allDup
-                        ? { primaryLabel: 'Tetap Catat Dobel' }
+                        ? { primaryLabel: 'Perbarui Data' }
                         : {
-                            primaryLabel: 'Tetap Catat Semua',
+                            primaryLabel: 'Simpan & Perbarui',
                             altLabel: 'Lewati yang Sudah Ada',
                             onAlt: () => executeBayarIuranSave(w, freshTarifIds, dupTarifIds)
                         }
@@ -11914,7 +12391,142 @@ end $$;</pre>
             executeFlowPrint(kwEl, 'portrait', '12mm');
         }
 
-        function openTransaksiModal(jenis = 'Pengeluaran') {
+        function stripTrailingPeriodLabel(text) {
+            return String(text || '')
+                .trim()
+                .replace(/\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)\s+\d{4}\s*$/i, '')
+                .trim();
+        }
+
+        function buildTrxKeteranganForMonth(baseKet, tahun, bulan, appendPeriode = true) {
+            const clean = String(baseKet || '').trim();
+            if (!appendPeriode) return clean;
+            const stripped = stripTrailingPeriodLabel(clean);
+            const namaBulan = NAMA_BULAN_ID[String(bulan).padStart(2, '0')] || bulan;
+            return `${stripped} ${namaBulan} ${tahun}`.trim();
+        }
+
+        function computeTrxDateForMonth(tahun, bulan, baseDateStr, dateMode = 'sameDay') {
+            const thnStr = String(tahun || DEFAULT_REPORT_YEAR).trim();
+            const blnStr = String(bulan || DEFAULT_REPORT_MONTH).padStart(2, '0');
+            if (dateMode === 'day10') return `${thnStr}-${blnStr}-10`;
+            const dayMatch = String(baseDateStr || '').match(/^\d{4}-\d{2}-(\d{2})$/);
+            const desiredDay = dayMatch ? (Number(dayMatch[1]) || 10) : 10;
+            const maxDay = new Date(Number(thnStr), Number(blnStr), 0).getDate() || 28;
+            const finalDay = Math.max(1, Math.min(desiredDay, maxDay));
+            return `${thnStr}-${blnStr}-${String(finalDay).padStart(2, '0')}`;
+        }
+
+        function isTrxMultiBulanActive() {
+            if (!isSuperAdmin()) return false;
+            return Boolean(document.getElementById('trx-multibulan-toggle')?.checked);
+        }
+
+        function getTrxSelectedMultiBulanPeriods() {
+            const tahun = document.getElementById('trx-multi-tahun')?.value || DEFAULT_REPORT_YEAR;
+            return [...document.querySelectorAll('.trx-multi-bulan-chk:checked')]
+                .map(c => String(c.value || '').padStart(2, '0'))
+                .sort()
+                .map(bulan => ({ tahun, bulan }));
+        }
+
+        function getTrxMultiBulanDateMode() {
+            return document.querySelector('input[name="trx-multi-tgl-mode"]:checked')?.value || 'sameDay';
+        }
+
+        function findMatchingTrxInPeriod(targetRt, jenis, kas, pos, tahun, bulan, ketForMatch) {
+            const normRt = normalizeRtLabel(targetRt || getRtWriteDefault());
+            const posLow = String(pos || '').trim().toLowerCase();
+            const ymPrefix = `${String(tahun).trim()}-${String(bulan).padStart(2, '0')}`;
+            const targetBaseKetLow = stripTrailingPeriodLabel(ketForMatch).toLowerCase();
+            return transaksiList.find(t => {
+                if (t.jenis !== jenis || t.isSaldoAwal) return false;
+                if (getTrxRt(t) !== normRt) return false;
+                if (t.kas !== kas) return false;
+                if (String(t.pos || '').trim().toLowerCase() !== posLow) return false;
+                if (!String(t.tanggal || '').startsWith(ymPrefix)) return false;
+                const existingBaseKetLow = stripTrailingPeriodLabel(t.keterangan).toLowerCase();
+                return existingBaseKetLow === targetBaseKetLow;
+            }) || null;
+        }
+
+        function toggleTrxMultiBulanMode(enabled) {
+            const active = isSuperAdmin() && Boolean(enabled);
+            const toggleEl = document.getElementById('trx-multibulan-toggle');
+            if (toggleEl) toggleEl.checked = active;
+            document.getElementById('trx-multibulan-body')?.classList.toggle('hidden', !active);
+            if (active && document.querySelectorAll('.trx-multi-bulan-chk:checked').length === 0) {
+                const curBln = String(document.getElementById('trx-tanggal')?.value || '').slice(5, 7) || DEFAULT_REPORT_MONTH;
+                const chk = document.querySelector(`.trx-multi-bulan-chk[value="${curBln}"]`);
+                if (chk) chk.checked = true;
+            }
+            updateTrxMultiBulanPreview();
+        }
+
+        function applyTrxMultiBulanPreset(preset) {
+            if (!isSuperAdmin()) return;
+            document.querySelectorAll('.trx-multi-bulan-chk').forEach(chk => {
+                const m = Number(chk.value) || 0;
+                if (preset === 'h1') chk.checked = m >= 1 && m <= 6;
+                else if (preset === 'h2') chk.checked = m >= 7 && m <= 12;
+                else if (preset === 'all') chk.checked = m >= 1 && m <= 12;
+                else chk.checked = false;
+            });
+            updateTrxMultiBulanPreview();
+        }
+
+        function updateTrxMultiBulanPreview() {
+            const isMulti = isTrxMultiBulanActive();
+            const submitBtn = document.getElementById('btn-trx-submit');
+            const noteEl = document.getElementById('trx-multi-status-note');
+            const totalEl = document.getElementById('trx-multi-total-nominal');
+            const tglWrap = document.getElementById('trx-tanggal-wrap');
+            if (tglWrap) {
+                tglWrap.classList.toggle('opacity-50', isMulti && getTrxMultiBulanDateMode() === 'day10');
+            }
+            if (!isMulti) {
+                if (submitBtn) submitBtn.textContent = 'Simpan Transaksi';
+                return;
+            }
+
+            const jenis = document.getElementById('trx-jenis')?.value || 'Pengeluaran';
+            const kas = document.querySelector('input[name="trx-kas"]:checked')?.value || 'Kas Bapak2';
+            const pos = document.getElementById('trx-pos')?.value || '';
+            const nominal = Number(document.getElementById('trx-nominal')?.value) || 0;
+            const keterangan = (document.getElementById('trx-keterangan')?.value || '').trim();
+            const rawRt = normalizeRtLabel(document.getElementById('trx-rt')?.value || getRtWriteDefault());
+            const targetRt = (!rawRt || rawRt === 'SEMUA') ? getRtWriteDefault() : rawRt;
+            const periods = getTrxSelectedMultiBulanPeriods();
+            const grandTotal = periods.length * nominal;
+
+            let existCount = 0;
+            let newCount = 0;
+            if (keterangan && pos) {
+                periods.forEach(p => {
+                    const hit = findMatchingTrxInPeriod(targetRt, jenis, kas, pos, p.tahun, p.bulan, keterangan);
+                    if (hit) existCount++; else newCount++;
+                });
+            } else {
+                newCount = periods.length;
+            }
+
+            if (noteEl) {
+                noteEl.textContent = periods.length > 0
+                    ? `${periods.length} bln (${periods.map(p => (NAMA_BULAN_ID[p.bulan] || p.bulan).slice(0, 3)).join(', ')} ${periods[0].tahun}) • ${newCount} baru · ${existCount} diperbarui`
+                    : 'Pilih minimal 1 bulan di atas.';
+            }
+            if (totalEl) {
+                totalEl.textContent = formatRupiah(grandTotal);
+                totalEl.className = `text-xs font-bold tabular-nums whitespace-nowrap ${jenis === 'Pengeluaran' ? 'text-rose-300' : 'text-emerald-300'}`;
+            }
+            if (submitBtn) {
+                submitBtn.textContent = periods.length > 0
+                    ? `Simpan ${periods.length} Bulan (${formatRupiah(grandTotal)})`
+                    : 'Simpan Transaksi';
+            }
+        }
+
+        function openTransaksiModal(jenis = 'Pengeluaran', enableMultiMonth = false) {
             if (!canManageKeuangan()) {
                 showToast('Hanya Bendahara dan Admin yang dapat menambah transaksi kas.', 'error');
                 return;
@@ -11923,19 +12535,41 @@ end $$;</pre>
             if (!modal) return;
             document.getElementById('form-transaksi').reset();
             populatePosDropdowns();
-            document.getElementById('trx-tanggal').value = new Date().toISOString().split('T')[0];
+            const isSA = isSuperAdmin();
+            const startMulti = Boolean(enableMultiMonth) && isSA;
+            document.getElementById('trx-tanggal').value = startMulti
+                ? `${DEFAULT_REPORT_YEAR}-${DEFAULT_REPORT_MONTH}-10`
+                : new Date().toISOString().split('T')[0];
             const rtWrap = document.getElementById('trx-rt-field-wrap');
             const rtSelect = document.getElementById('trx-rt');
-            if (rtWrap) rtWrap.classList.toggle('hidden', !isSuperAdmin());
+            if (rtWrap) rtWrap.classList.toggle('hidden', !isSA);
             if (rtSelect) rtSelect.value = getRtWriteDefault();
+
+            // Multi-month controls (khusus Super Admin)
+            const multiBox = document.getElementById('trx-admin-multibulan-box');
+            if (multiBox) multiBox.classList.toggle('hidden', !isSA);
+            const multiYearEl = document.getElementById('trx-multi-tahun');
+            if (multiYearEl) multiYearEl.value = DEFAULT_REPORT_YEAR;
+            const multiToggle = document.getElementById('trx-multibulan-toggle');
+            if (multiToggle) multiToggle.checked = startMulti;
+            document.getElementById('trx-multibulan-body')?.classList.toggle('hidden', !startMulti);
+            document.querySelectorAll('.trx-multi-bulan-chk').forEach(chk => {
+                chk.checked = startMulti && Number(chk.value) <= 6;
+            });
+            const sameDayRadio = document.querySelector('input[name="trx-multi-tgl-mode"][value="sameDay"]');
+            if (sameDayRadio) sameDayRadio.checked = true;
+            const appendChk = document.getElementById('trx-multi-append-periode');
+            if (appendChk) appendChk.checked = true;
+
             setTrxJenis(jenis);
             onTrxPosChange();
+            updateTrxMultiBulanPreview();
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
-        function openTransaksiForPos(posName, jenis = 'Pengeluaran') {
-            openTransaksiModal(jenis);
+        function openTransaksiForPos(posName, jenis = 'Pengeluaran', enableMultiMonth = false) {
+            openTransaksiModal(jenis, enableMultiMonth);
             const posSelect = document.getElementById('trx-pos');
             if (posSelect && [...posSelect.options].some(o => o.value === posName)) {
                 posSelect.value = posName;
@@ -11974,6 +12608,7 @@ end $$;</pre>
                 const sisa = pMasuk - pKeluar;
                 hintEl.innerHTML = `Pos <strong>${posName}</strong> • Masuk: <span class="text-emerald-700 font-semibold">${formatRupiah(pMasuk)}</span> | Keluar: <span class="text-rose-600 font-semibold">${formatRupiah(pKeluar)}</span> | Sisa Saldo: <strong class="text-slate-900">${formatRupiah(sisa)}</strong>`;
             }
+            updateTrxMultiBulanPreview();
         }
 
         function lihatBukuPosTarif(posName) {
@@ -12009,6 +12644,7 @@ end $$;</pre>
                 btnKeluar.className = 'py-2 rounded-md text-xs font-semibold text-slate-600 transition cursor-pointer';
                 if (titleEl) titleEl.textContent = 'Catat Pemasukan / Kas Masuk';
             }
+            updateTrxMultiBulanPreview();
         }
 
         function fillPresetKeterangan(ket, pos, kas) {
@@ -12019,26 +12655,100 @@ end $$;</pre>
             }
             const radio = document.querySelector(`input[name="trx-kas"][value="${kas}"]`);
             if (radio) radio.checked = true;
+            onTrxPosChange();
         }
 
-        function executeSaveTransaksi(payload) {
-            const newTrxId = 'trx_' + Date.now();
-            transaksiList.unshift({
-                id: newTrxId,
-                tanggal: payload.tanggal,
-                kas: payload.kas,
-                jenis: payload.jenis,
-                pos: payload.pos,
-                keterangan: payload.keterangan,
-                nominal: payload.nominal
-            });
-            rtMeta.trxRtMap[newTrxId] = payload.targetRt;
+        function executeSaveTransaksi(payload, existingTrx = null) {
+            if (!rtMeta.trxRtMap) rtMeta.trxRtMap = {};
+            if (existingTrx) {
+                existingTrx.tanggal = payload.tanggal;
+                existingTrx.kas = payload.kas;
+                existingTrx.jenis = payload.jenis;
+                existingTrx.pos = payload.pos;
+                existingTrx.keterangan = payload.keterangan;
+                existingTrx.nominal = payload.nominal;
+                rtMeta.trxRtMap[existingTrx.id] = payload.targetRt;
+            } else {
+                const newTrxId = 'trx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+                transaksiList.unshift({
+                    id: newTrxId,
+                    tanggal: payload.tanggal,
+                    kas: payload.kas,
+                    jenis: payload.jenis,
+                    pos: payload.pos,
+                    keterangan: payload.keterangan,
+                    nominal: payload.nominal
+                });
+                rtMeta.trxRtMap[newTrxId] = payload.targetRt;
+            }
 
             saveDataToStorage();
             closeTransaksiModal();
             syncKeuanganPeriodToDate(payload.tanggal);
             refreshAllUI();
-            showToast(`${payload.jenis} ${payload.targetRt} sebesar ${formatRupiah(payload.nominal)} berhasil dicatat.`);
+            showToast(existingTrx
+                ? `${payload.jenis} ${payload.targetRt} (${payload.pos}) otomatis diperbarui menjadi ${formatRupiah(payload.nominal)}.`
+                : `${payload.jenis} ${payload.targetRt} sebesar ${formatRupiah(payload.nominal)} berhasil dicatat.`);
+        }
+
+        function executeSaveTransaksiMultiBulan(planItems, skipExisting = false) {
+            if (!rtMeta.trxRtMap) rtMeta.trxRtMap = {};
+            let addedCount = 0;
+            let updatedCount = 0;
+            let totalAmount = 0;
+            let lastDate = '';
+            let sampleJenis = 'Pengeluaran';
+            let sampleRt = getRtWriteDefault();
+            let samplePos = '';
+
+            planItems.forEach((item, idx) => {
+                sampleJenis = item.jenis;
+                sampleRt = item.targetRt;
+                samplePos = item.pos;
+                if (item.existing) {
+                    if (skipExisting) return;
+                    item.existing.tanggal = item.tanggal;
+                    item.existing.kas = item.kas;
+                    item.existing.jenis = item.jenis;
+                    item.existing.pos = item.pos;
+                    item.existing.keterangan = item.keterangan;
+                    item.existing.nominal = item.nominal;
+                    rtMeta.trxRtMap[item.existing.id] = item.targetRt;
+                    updatedCount++;
+                    totalAmount += item.nominal;
+                    lastDate = item.tanggal;
+                } else {
+                    const newTrxId = `trx_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
+                    transaksiList.unshift({
+                        id: newTrxId,
+                        tanggal: item.tanggal,
+                        kas: item.kas,
+                        jenis: item.jenis,
+                        pos: item.pos,
+                        keterangan: item.keterangan,
+                        nominal: item.nominal
+                    });
+                    rtMeta.trxRtMap[newTrxId] = item.targetRt;
+                    addedCount++;
+                    totalAmount += item.nominal;
+                    lastDate = item.tanggal;
+                }
+            });
+
+            if (addedCount === 0 && updatedCount === 0) {
+                showToast('Tidak ada transaksi baru yang disimpan (seluruh bulan sudah tercatat).', 'error');
+                return;
+            }
+
+            saveDataToStorage();
+            closeTransaksiModal();
+            if (lastDate) syncKeuanganPeriodToDate(lastDate);
+            refreshAllUI();
+
+            const parts = [];
+            if (addedCount > 0) parts.push(`${addedCount} baru`);
+            if (updatedCount > 0) parts.push(`${updatedCount} diperbarui`);
+            showToast(`${sampleJenis} multi-bulan ${sampleRt} (${samplePos}: ${parts.join(', ')} • ${formatRupiah(totalAmount)}) berhasil disimpan tanpa duplikasi.`);
         }
 
         function saveTransaksi(e) {
@@ -12058,35 +12768,72 @@ end $$;</pre>
                 ? normalizeRtLabel(document.getElementById('trx-rt')?.value || getRtWriteDefault())
                 : activeRtView;
             const targetRt = (!rawTargetRt || rawTargetRt === 'SEMUA') ? getRtWriteDefault() : rawTargetRt;
-            const payload = { jenis, kas, pos, tanggal, nominal, keterangan, targetRt };
 
-            if (jenis === 'Pemasukan') {
-                const ketLow = keterangan.toLowerCase();
-                const posLow = String(pos || '').trim().toLowerCase();
-                const ymPrefix = String(tanggal || '').slice(0, 7);
-                const existing = transaksiList.find(t => {
-                    if (t.jenis !== 'Pemasukan' || t.isSaldoAwal) return false;
-                    if (getTrxRt(t) !== targetRt) return false;
-                    if (t.kas !== kas) return false;
-                    if (String(t.pos || '').trim().toLowerCase() !== posLow) return false;
-                    if ((Number(t.nominal) || 0) !== nominal) return false;
-                    const tKetLow = String(t.keterangan || '').trim().toLowerCase();
-                    if (t.tanggal === tanggal && tKetLow === ketLow) return true;
-                    if (ketLow && ymPrefix && String(t.tanggal || '').startsWith(ymPrefix) && tKetLow === ketLow) return true;
-                    return false;
+            // Mode Multi-Bulan (khusus Super Admin)
+            if (isTrxMultiBulanActive()) {
+                if (!isSuperAdmin()) {
+                    showToast('Mode Multi-Bulan transaksi kas khusus untuk Super Admin.', 'error');
+                    return;
+                }
+                const periods = getTrxSelectedMultiBulanPeriods();
+                if (periods.length === 0) {
+                    showToast('Pilih minimal 1 bulan periode untuk transaksi multi-bulan.', 'error');
+                    return;
+                }
+                const dateMode = getTrxMultiBulanDateMode();
+                const appendPeriode = Boolean(document.getElementById('trx-multi-append-periode')?.checked);
+                const planItems = periods.map(p => {
+                    const monthDate = computeTrxDateForMonth(p.tahun, p.bulan, tanggal, dateMode);
+                    const monthKet = buildTrxKeteranganForMonth(keterangan, p.tahun, p.bulan, appendPeriode);
+                    const existing = findMatchingTrxInPeriod(targetRt, jenis, kas, pos, p.tahun, p.bulan, keterangan);
+                    return { jenis, kas, pos, tanggal: monthDate, nominal, keterangan: monthKet, targetRt, tahun: p.tahun, bulan: p.bulan, existing };
                 });
-                if (existing) {
+
+                const existingItems = planItems.filter(item => item.existing);
+                if (existingItems.length > 0) {
+                    const allDup = existingItems.length >= planItems.length;
+                    const listText = existingItems.slice(0, 6)
+                        .map(item => `• ${(NAMA_BULAN_ID[item.bulan] || item.bulan)} ${item.tahun}: ${formatRupiah(item.existing.nominal)} → ${formatRupiah(item.nominal)}`)
+                        .join('\n') + (existingItems.length > 6 ? `\n• ...dan ${existingItems.length - 6} bulan lainnya.` : '');
+                    const msg = allDup
+                        ? `Seluruh ${jenis.toLowerCase()} terpilih pada ${targetRt} (Pos: ${pos}) sudah tercatat:\n${listText}\n\nData tidak bisa dobel. Perbarui seluruh data yang sudah ada secara otomatis?`
+                        : `Ditemukan ${existingItems.length} dari ${planItems.length} bulan yang sudah memiliki ${jenis.toLowerCase()} serupa pada ${targetRt} (Pos: ${pos}):\n${listText}\n\nData tidak bisa dobel: bulan yang sudah ada akan otomatis diperbarui.`;
                     openConfirmModal(
-                        'Data Setoran Serupa Sudah Ada',
-                        `Ditemukan pemasukan serupa pada ${targetRt}:\n• Tanggal: ${formatTanggalID(existing.tanggal)}\n• Pos: ${existing.pos}\n• Uraian: ${existing.keterangan || '-'}\n• Nominal: ${formatRupiah(existing.nominal)}\n\nTetap simpan transaksi baru ini?`,
-                        () => executeSaveTransaksi(payload),
-                        { primaryLabel: 'Tetap Simpan Dobel' }
+                        allDup ? `Perbarui Data ${jenis}?` : `Sebagian Data ${jenis} Sudah Ada`,
+                        msg,
+                        () => executeSaveTransaksiMultiBulan(planItems, false),
+                        allDup
+                            ? { primaryLabel: 'Perbarui Data' }
+                            : {
+                                primaryLabel: 'Simpan & Perbarui',
+                                altLabel: 'Catat yang Belum Saja',
+                                onAlt: () => executeSaveTransaksiMultiBulan(planItems, true)
+                            }
                     );
                     return;
                 }
+
+                executeSaveTransaksiMultiBulan(planItems, false);
+                return;
             }
 
-            executeSaveTransaksi(payload);
+            const payload = { jenis, kas, pos, tanggal, nominal, keterangan, targetRt };
+            const thnStr = String(tanggal || '').slice(0, 4);
+            const blnStr = String(tanggal || '').slice(5, 7);
+            const existing = (thnStr && blnStr)
+                ? findMatchingTrxInPeriod(targetRt, jenis, kas, pos, thnStr, blnStr, keterangan)
+                : null;
+            if (existing) {
+                openConfirmModal(
+                    `Perbarui Data ${jenis}?`,
+                    `Ditemukan ${jenis.toLowerCase()} serupa pada ${targetRt}:\n• Tanggal: ${formatTanggalID(existing.tanggal)}\n• Pos: ${existing.pos}\n• Uraian: ${existing.keterangan || '-'}\n• Nominal lama: ${formatRupiah(existing.nominal)} → baru: ${formatRupiah(nominal)}\n\nData tidak bisa dobel. Perbarui transaksi yang sudah ada?`,
+                    () => executeSaveTransaksi(payload, existing),
+                    { primaryLabel: 'Perbarui Data' }
+                );
+                return;
+            }
+
+            executeSaveTransaksi(payload, null);
         }
 
         function deleteTransaksi(id) {
@@ -14497,14 +15244,8 @@ end $$;</pre>
             const activeTarifs = baseTarifs.filter(t => isTarifActiveForPeriod(t, tahun, bulan));
             const nonTanggunganTarifs = activeTarifs.filter(t => isTarifNonTanggunganInPeriod(t, tahun, bulan));
 
-            // Filter transaksi pemasukan yang berlaku untuk bulan/tahun terpilih (mendukung format baru & legacy)
-            const periodNeedle = `${namaBulan.toLowerCase()} ${tahun}`;
-            const periodIncomeTrx = getVisibleTransaksiList().filter(trx => {
-                if (trx.jenis !== 'Pemasukan') return false;
-                const ketLow = String(trx.keterangan || '').toLowerCase();
-                if (ketLow.includes(periodNeedle)) return true;
-                return String(trx.tanggal || '').startsWith(prefix);
-            });
+            // Filter transaksi pemasukan yang berlaku untuk bulan/tahun terpilih (hormati tag bulan/tahun eksplisit di uraian)
+            const periodIncomeTrx = getVisibleTransaksiList().filter(trx => doesTrxBelongToPeriod(trx, tahun, bulan));
 
             const sortedWarga = getWargaListForPeriod(tahun, bulan)
                 .filter(w => blokFilter === 'SEMUA' || w.blok === blokFilter);
@@ -15267,6 +16008,83 @@ end $$;</pre>
             }
         }
 
+        function getWargaPeriodPaymentStatus(w, selTahun, selBulan, detailRow, detailTarifs = null) {
+            const wRt = getWargaRt(w);
+            const showAllRt = isAllRtView();
+            const rtTarifs = (!showAllRt && Array.isArray(detailTarifs) && detailTarifs.length > 0)
+                ? detailTarifs
+                : ((rtMeta?.rtProfiles?.[wRt]?.tarifList && rtMeta.rtProfiles[wRt].tarifList.length > 0)
+                    ? rtMeta.rtProfiles[wRt].tarifList
+                    : getVisibleTarifList());
+            const wajibTarifs = rtTarifs.filter(t => isTarifWajibForPeriod(t, selTahun, selBulan));
+
+            if (!detailRow || !detailRow.amountsByTarif) {
+                const isLunas = evaluateWargaLunasStatus(w, selTahun, selBulan, rtTarifs);
+                return {
+                    status: isLunas ? 'LUNAS' : 'BELUM',
+                    label: isLunas ? 'LUNAS' : 'BELUM LUNAS',
+                    isLunas,
+                    paidCount: isLunas ? wajibTarifs.length : 0,
+                    wajibCount: wajibTarifs.length
+                };
+            }
+
+            const getPaidAmountForTarif = t => {
+                if (detailRow.amountsByTarif[t.id] !== undefined) return Number(detailRow.amountsByTarif[t.id]) || 0;
+                // Fallback lintas-RT berdasarkan nama pos tarif
+                if (Array.isArray(detailTarifs)) {
+                    const posLow = String(t.nama || '').trim().toLowerCase();
+                    const matched = detailTarifs.find(dt => String(dt.nama || '').trim().toLowerCase() === posLow);
+                    if (matched) return Number(detailRow.amountsByTarif[matched.id]) || 0;
+                }
+                return 0;
+            };
+
+            if (wajibTarifs.length > 0) {
+                const paidWajibCount = wajibTarifs.filter(t => getPaidAmountForTarif(t) > 0).length;
+                if (paidWajibCount >= wajibTarifs.length) {
+                    return { status: 'LUNAS', label: 'LUNAS', isLunas: true, paidCount: paidWajibCount, wajibCount: wajibTarifs.length };
+                }
+                if (paidWajibCount > 0 || (Number(detailRow.total) || 0) > 0) {
+                    return {
+                        status: 'SEBAGIAN',
+                        label: `SEBAGIAN (${paidWajibCount}/${wajibTarifs.length})`,
+                        isLunas: false,
+                        paidCount: paidWajibCount,
+                        wajibCount: wajibTarifs.length
+                    };
+                }
+                return { status: 'BELUM', label: 'BELUM LUNAS', isLunas: false, paidCount: 0, wajibCount: wajibTarifs.length };
+            }
+
+            const paidAny = (Number(detailRow.total) || 0) > 0;
+            return {
+                status: paidAny ? 'LUNAS' : 'BELUM',
+                label: paidAny ? 'LUNAS' : 'BELUM LUNAS',
+                isLunas: paidAny,
+                paidCount: 0,
+                wajibCount: 0
+            };
+        }
+
+        function buildDetailRowMapForPeriod(tahun, bulan) {
+            const detailData = computeLaporanDetailData({ bulan, tahun, blokFilter: 'SEMUA', statusFilter: 'SEMUA' });
+            const byId = new Map();
+            const byKey = new Map();
+            (detailData.allRows || detailData.rows || []).forEach(r => {
+                if (!r || !r.warga) return;
+                if (r.warga.id) byId.set(r.warga.id, r);
+                const k = `${r.rt || getWargaRt(r.warga)}|${normalizeWargaLoginKey(`${r.warga.blok || ''}${r.warga.nomor || ''}`)}|${String(r.warga.nama || '').trim().toLowerCase()}`;
+                byKey.set(k, r);
+            });
+            const lookup = w => {
+                if (w.id && byId.has(w.id)) return byId.get(w.id);
+                const k = `${getWargaRt(w)}|${normalizeWargaLoginKey(`${w.blok || ''}${w.nomor || ''}`)}|${String(w.nama || '').trim().toLowerCase()}`;
+                return byKey.get(k) || null;
+            };
+            return { detailData, lookup };
+        }
+
         function renderLaporanWarga() {
             const tbody = document.getElementById('lap-warga-tbody');
             const thHp = document.getElementById('lap-warga-th-hp');
@@ -15302,6 +16120,16 @@ end $$;</pre>
                 .filter(w => statusFilter === 'SEMUA' || w.status === statusFilter)
                 .filter(w => kkFilter === 'SEMUA' || (w.statusKK || 'Sudah Pindah KK Perumahan') === kkFilter);
 
+            const { detailData, lookup: lookupDetailRow } = showIuranCol
+                ? buildDetailRowMapForPeriod(selTahun, selBulan)
+                : { detailData: null, lookup: () => null };
+            const statusByWarga = new Map();
+            if (showIuranCol) {
+                filtered.forEach(w => {
+                    statusByWarga.set(w.id, getWargaPeriodPaymentStatus(w, selTahun, selBulan, lookupDetailRow(w), detailData?.activeTarifs));
+                });
+            }
+
             const masukCount = filtered.filter(w => w._isNewThisMonth).length;
             const keluarCount = filtered.filter(w => w._isExitThisMonth).length;
             const subEl = document.getElementById('lap-warga-subtitle');
@@ -15321,7 +16149,7 @@ end $$;</pre>
             const kosongCount = filtered.filter(w => w.status === 'Rumah Kosong').length;
             const pindahKK = filtered.filter(w => (w.statusKK || 'Sudah Pindah KK Perumahan') === 'Sudah Pindah KK Perumahan').length;
             const domisiliKK = filtered.filter(w => w.statusKK === 'KK Domisili').length;
-            const lunas = filtered.filter(w => evaluateWargaLunasStatus(w, selTahun, selBulan)).length;
+            const lunas = showIuranCol ? filtered.filter(w => statusByWarga.get(w.id)?.isLunas).length : 0;
 
             document.getElementById('lap-warga-total').textContent = `${filtered.length} Unit`;
             document.getElementById('lap-warga-blok-split').textContent = `${blokSplitCounts} Unit`;
@@ -15337,7 +16165,12 @@ end $$;</pre>
             }
 
             tbody.innerHTML = filtered.map((w, idx) => {
-                const isLunas = evaluateWargaLunasStatus(w, selTahun, selBulan);
+                const payStatus = showIuranCol
+                    ? (statusByWarga.get(w.id) || { status: 'BELUM', label: 'BELUM LUNAS', isLunas: false })
+                    : null;
+                const iuranClass = payStatus
+                    ? (payStatus.status === 'LUNAS' ? 'text-emerald-700' : (payStatus.status === 'SEBAGIAN' ? 'text-amber-700' : 'text-rose-600'))
+                    : '';
                 const isKosong = w.status === 'Rumah Kosong';
                 const statusKK = w.statusKK || (isKosong ? 'Tidak Ada Penghuni (Kosong)' : 'Sudah Pindah KK Perumahan');
                 const statusLabel = isKosong ? 'Rumah Kosong / Tidak Ditempati' : w.status;
@@ -15352,8 +16185,8 @@ end $$;</pre>
                         ${canSeePrivateWarga ? `<td class="py-2.5 px-3 border-r border-slate-200 font-mono text-slate-600">${escapeHTML(w.hp || '-')}</td>` : ''}
                         <td class="py-2.5 px-3 border-r border-slate-200">${escapeHTML(statusLabel)}</td>
                         <td class="py-2.5 px-3 ${showIuranCol ? 'border-r border-slate-200 ' : ''}font-medium text-slate-700">${escapeHTML(statusKK)}</td>
-                        ${showIuranCol ? `<td class="py-2.5 px-3 text-center font-bold ${isLunas ? 'text-emerald-700' : 'text-rose-600'}">
-                            ${isLunas ? 'LUNAS' : 'BELUM LUNAS'}
+                        ${showIuranCol ? `<td class="py-2.5 px-3 text-center font-bold ${iuranClass}">
+                            ${escapeHTML(payStatus.label)}
                         </td>` : ''}
                     </tr>
                 `;
@@ -15670,6 +16503,9 @@ end $$;</pre>
                     .filter(w => statusFilter === 'SEMUA' || w.status === statusFilter)
                     .filter(w => kkFilter === 'SEMUA' || (w.statusKK || 'Sudah Pindah KK Perumahan') === kkFilter);
 
+                const { detailData, lookup: lookupDetailRow } = showIuranCol
+                    ? buildDetailRowMapForPeriod(selTahun, selBulan)
+                    : { detailData: null, lookup: () => null };
                 filtered.forEach((w, idx) => {
                     const row = [
                         idx + 1,
@@ -15682,7 +16518,10 @@ end $$;</pre>
                         w.status,
                         `"${w.statusKK || 'Sudah Pindah KK Perumahan'}"`
                     );
-                    if (showIuranCol) row.push(evaluateWargaLunasStatus(w, selTahun, selBulan) ? 'Lunas' : 'Belum Lunas');
+                    if (showIuranCol) {
+                        const payStatus = getWargaPeriodPaymentStatus(w, selTahun, selBulan, lookupDetailRow(w), detailData?.activeTarifs);
+                        row.push(payStatus.label);
+                    }
                     csvRows.push(row);
                 });
             } else if (activeLaporanSubTab === 'saldo-total') {
@@ -16134,25 +16973,38 @@ end $$;</pre>
             }
         }
 
-        function executeSaveSaldoAwal(payload) {
-            const newId = 'sa_' + Date.now();
-            transaksiList.unshift({
-                id: newId,
-                tanggal: payload.tanggal,
-                kas: payload.kas,
-                jenis: 'Pemasukan',
-                pos: payload.pos,
-                keterangan: payload.keterangan,
-                nominal: payload.nominal,
-                isSaldoAwal: true
-            });
+        function executeSaveSaldoAwal(payload, existingTrx = null) {
             if (!rtMeta.trxRtMap) rtMeta.trxRtMap = {};
-            rtMeta.trxRtMap[newId] = payload.targetRt;
+            if (existingTrx) {
+                existingTrx.tanggal = payload.tanggal;
+                existingTrx.kas = payload.kas;
+                existingTrx.jenis = 'Pemasukan';
+                existingTrx.pos = payload.pos;
+                existingTrx.keterangan = payload.keterangan;
+                existingTrx.nominal = payload.nominal;
+                existingTrx.isSaldoAwal = true;
+                rtMeta.trxRtMap[existingTrx.id] = payload.targetRt;
+            } else {
+                const newId = 'sa_' + Date.now();
+                transaksiList.unshift({
+                    id: newId,
+                    tanggal: payload.tanggal,
+                    kas: payload.kas,
+                    jenis: 'Pemasukan',
+                    pos: payload.pos,
+                    keterangan: payload.keterangan,
+                    nominal: payload.nominal,
+                    isSaldoAwal: true
+                });
+                rtMeta.trxRtMap[newId] = payload.targetRt;
+            }
 
             saveDataToStorage();
             closeSaldoAwalModal();
             refreshAllUI();
-            showToast(`Saldo Awal ${payload.pos} sebesar ${formatRupiah(payload.nominal)} berhasil dicatat pada ${formatTanggalID(payload.tanggal)}.`);
+            showToast(existingTrx
+                ? `Saldo Awal ${payload.pos} otomatis diperbarui menjadi ${formatRupiah(payload.nominal)} (${formatTanggalID(payload.tanggal)}).`
+                : `Saldo Awal ${payload.pos} sebesar ${formatRupiah(payload.nominal)} berhasil dicatat pada ${formatTanggalID(payload.tanggal)}.`);
         }
 
         function saveSaldoAwal(e) {
@@ -16179,15 +17031,15 @@ end $$;</pre>
             );
             if (existing) {
                 openConfirmModal(
-                    'Saldo Awal Sudah Ada',
-                    `Saldo awal ${existing.pos} tahun ${tahun} sudah tercatat sebesar ${formatRupiah(existing.nominal)} (${formatTanggalID(existing.tanggal)}).\n\nTetap simpan saldo awal tambahan?`,
-                    () => executeSaveSaldoAwal(payload),
-                    { primaryLabel: 'Tetap Simpan Dobel' }
+                    'Perbarui Saldo Awal?',
+                    `Saldo awal ${existing.pos} tahun ${tahun} sudah tercatat sebesar ${formatRupiah(existing.nominal)} (${formatTanggalID(existing.tanggal)}).\n\nData tidak bisa dobel. Perbarui menjadi ${formatRupiah(nominal)}?`,
+                    () => executeSaveSaldoAwal(payload, existing),
+                    { primaryLabel: 'Perbarui Data' }
                 );
                 return;
             }
 
-            executeSaveSaldoAwal(payload);
+            executeSaveSaldoAwal(payload, null);
         }
 
         function getLampauTargetRt() {
@@ -16219,19 +17071,94 @@ end $$;</pre>
             return lampauWargaTarifMap[wargaId];
         }
 
-        function getLampauExistingKeySet(targetRt, sortedWarga, rtTarifs, selThn, selBln) {
-            if (sortedWarga.length === 0 || rtTarifs.length === 0) return new Set();
-            const res = findDuplicateSetorEntries(targetRt, sortedWarga, rtTarifs, selThn, selBln);
-            return res.duplicateKeySet;
+        function isLampauMultiBulanActive() {
+            if (!isAdminUserForMultiBulan()) return false;
+            return Boolean(document.getElementById('lampau-multibulan-toggle')?.checked);
+        }
+
+        function getLampauSelectedMultiBulanPeriods() {
+            if (!isLampauMultiBulanActive()) {
+                const bulan = document.getElementById('lampau-bulan')?.value || DEFAULT_REPORT_MONTH;
+                const tahun = document.getElementById('lampau-tahun')?.value || DEFAULT_REPORT_YEAR;
+                return [{ tahun, bulan }];
+            }
+            const tahun = document.getElementById('lampau-multi-tahun')?.value || DEFAULT_REPORT_YEAR;
+            const checkedMonths = [...document.querySelectorAll('.lampau-multi-bulan-chk:checked')]
+                .map(c => String(c.value || '').padStart(2, '0'))
+                .sort();
+            return checkedMonths.map(bulan => ({ tahun, bulan }));
+        }
+
+        function getLampauMultiBulanDateMode() {
+            return document.querySelector('input[name="lampau-multi-tgl-mode"]:checked')?.value || 'auto10';
+        }
+
+        function toggleLampauMultiBulanMode(enabled) {
+            const allow = isAdminUserForMultiBulan();
+            const active = allow && Boolean(enabled);
+            const toggleEl = document.getElementById('lampau-multibulan-toggle');
+            if (toggleEl) toggleEl.checked = active;
+            document.getElementById('lampau-multibulan-body')?.classList.toggle('hidden', !active);
+            document.getElementById('lampau-single-bulan-wrap')?.classList.toggle('hidden', active);
+            document.getElementById('lampau-single-tahun-wrap')?.classList.toggle('hidden', active);
+            if (active) {
+                const curChecked = document.querySelectorAll('.lampau-multi-bulan-chk:checked').length;
+                if (curChecked === 0) {
+                    const curBln = document.getElementById('lampau-bulan')?.value || DEFAULT_REPORT_MONTH;
+                    const chk = document.querySelector(`.lampau-multi-bulan-chk[value="${curBln}"]`);
+                    if (chk) chk.checked = true;
+                }
+            }
+            onLampauMultiBulanChange();
+        }
+
+        function applyLampauMultiBulanPreset(preset) {
+            if (!isAdminUserForMultiBulan()) return;
+            document.querySelectorAll('.lampau-multi-bulan-chk').forEach(chk => {
+                const m = Number(chk.value) || 0;
+                if (preset === 'h1') chk.checked = m >= 1 && m <= 6;
+                else if (preset === 'h2') chk.checked = m >= 7 && m <= 12;
+                else if (preset === 'all') chk.checked = m >= 1 && m <= 12;
+                else chk.checked = false;
+            });
+            onLampauMultiBulanChange();
+        }
+
+        function onLampauMultiBulanChange() {
+            const isMulti = isLampauMultiBulanActive();
+            const tglWrap = document.getElementById('lampau-tgl-trx-wrap');
+            if (tglWrap) {
+                const showDate = !isMulti || getLampauMultiBulanDateMode() === 'same';
+                tglWrap.classList.toggle('opacity-50', isMulti && !showDate);
+            }
+            renderBayarLampauWargaRows();
+        }
+
+        function getLampauExistingCountMap(targetRt, sortedWarga, rtTarifs, periods) {
+            const countMap = new Map();
+            if (sortedWarga.length === 0 || rtTarifs.length === 0 || !Array.isArray(periods) || periods.length === 0) {
+                return countMap;
+            }
+            periods.forEach(p => {
+                const res = findDuplicateSetorEntries(targetRt, sortedWarga, rtTarifs, p.tahun, p.bulan);
+                res.duplicateKeySet.forEach(k => {
+                    countMap.set(k, (countMap.get(k) || 0) + 1);
+                });
+            });
+            return countMap;
         }
 
         function renderBayarLampauWargaRows() {
             const targetRt = getLampauTargetRt();
             const sortedWarga = getLampauSortedWarga(targetRt);
             const rtTarifs = getLampauTarifListForRt(targetRt);
-            const selBln = document.getElementById('lampau-bulan')?.value || '01';
-            const selThn = document.getElementById('lampau-tahun')?.value || '2024';
-            const existingKeys = getLampauExistingKeySet(targetRt, sortedWarga, rtTarifs, selThn, selBln);
+            const isMulti = isLampauMultiBulanActive();
+            const periods = getLampauSelectedMultiBulanPeriods();
+            const refPeriod = periods[0] || {
+                tahun: document.getElementById('lampau-tahun')?.value || DEFAULT_REPORT_YEAR,
+                bulan: document.getElementById('lampau-bulan')?.value || DEFAULT_REPORT_MONTH
+            };
+            const existingCountMap = getLampauExistingCountMap(targetRt, sortedWarga, rtTarifs, periods);
             const wargaContainer = document.getElementById('lampau-warga-list');
             if (!wargaContainer) return;
 
@@ -16241,7 +17168,7 @@ end $$;</pre>
                 return;
             }
 
-            const activeTarifs = rtTarifs.filter(t => isTarifActiveForPeriod(t, selThn, selBln));
+            const activeTarifs = rtTarifs.filter(t => isTarifActiveForPeriod(t, refPeriod.tahun, refPeriod.bulan));
             const allTarifCount = rtTarifs.length;
 
             wargaContainer.innerHTML = sortedWarga.map(w => {
@@ -16259,8 +17186,13 @@ end $$;</pre>
                 const searchKey = `${w.blok} ${w.nomor} ${w.blok}${w.nomor} ${w.nama}`.toLowerCase();
                 const chipsHtml = rtTarifs.map(t => {
                     const checked = chosen.has(t.id);
-                    const alreadyPaid = existingKeys.has(`${w.id}::${t.id}`);
+                    const existHits = existingCountMap.get(`${w.id}::${t.id}`) || 0;
+                    const alreadyPaid = existHits > 0;
                     const shortName = String(t.nama || '').replace(/^Iuran\s+/i, '');
+                    const hitLabel = isMulti && periods.length > 1 ? `• ${existHits}/${periods.length}` : '• Ada';
+                    const hitTitle = isMulti && periods.length > 1
+                        ? `Sudah ada di ${existHits} dari ${periods.length} bulan (otomatis diperbarui)`
+                        : 'Sudah tercatat pada periode ini (otomatis diperbarui)';
                     return `
                         <button type="button"
                             data-warga-id="${escapeHTML(w.id)}"
@@ -16271,10 +17203,10 @@ end $$;</pre>
                                     ? (alreadyPaid ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-teal-700 border-teal-700 text-white')
                                     : (alreadyPaid ? 'bg-amber-50/50 border-amber-200 text-amber-700 border-dashed hover:bg-amber-50' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-100')
                             }"
-                            title="${escapeHTML(t.nama)}${alreadyPaid ? ' — Sudah tercatat pada periode ini' : ''}">
+                            title="${escapeHTML(t.nama)}${alreadyPaid ? ' — ' + hitTitle : ''}">
                             <i class="fa-solid ${checked ? 'fa-check' : 'fa-plus'} text-[9px] opacity-80"></i>
                             <span>${escapeHTML(shortName)}</span>
-                            ${alreadyPaid ? '<span class="text-[9px] font-bold opacity-85">• Ada</span>' : ''}
+                            ${alreadyPaid ? `<span class="text-[9px] font-bold opacity-85">${hitLabel}</span>` : ''}
                         </button>
                     `;
                 }).join('');
@@ -16353,7 +17285,7 @@ end $$;</pre>
             renderBayarLampauRtLists(true);
         }
 
-        function openBayarLampauModal() {
+        function openBayarLampauModal(enableMultiMonth = false) {
             if (!canManageKeuangan()) {
                 showToast('Hanya Bendahara dan Admin yang dapat mencatat pembayaran iuran lampau.', 'error');
                 return;
@@ -16361,12 +17293,33 @@ end $$;</pre>
             const modal = document.getElementById('modal-bayar-lampau');
             if (!modal) return;
 
+            const isAdminMulti = isAdminUserForMultiBulan();
+            const startMulti = Boolean(enableMultiMonth) && isAdminMulti;
+
             document.getElementById('lampau-bulan').value = DEFAULT_REPORT_MONTH;
             document.getElementById('lampau-tahun').value = DEFAULT_REPORT_YEAR;
             document.getElementById('lampau-tanggal-trx').value = `${DEFAULT_REPORT_YEAR}-${DEFAULT_REPORT_MONTH}-10`;
             document.getElementById('lampau-sync-checklist').checked = false;
             const searchEl = document.getElementById('lampau-warga-search');
             if (searchEl) searchEl.value = '';
+
+            // Admin multi-month controls visibility & reset
+            const multiBox = document.getElementById('lampau-admin-multibulan-box');
+            if (multiBox) multiBox.classList.toggle('hidden', !isAdminMulti);
+            const multiYearEl = document.getElementById('lampau-multi-tahun');
+            if (multiYearEl) multiYearEl.value = DEFAULT_REPORT_YEAR;
+            document.querySelectorAll('.lampau-multi-bulan-chk').forEach(chk => {
+                chk.checked = startMulti && Number(chk.value) <= 6;
+            });
+            const auto10Radio = document.querySelector('input[name="lampau-multi-tgl-mode"][value="auto10"]');
+            if (auto10Radio) auto10Radio.checked = true;
+            const multiToggle = document.getElementById('lampau-multibulan-toggle');
+            if (multiToggle) multiToggle.checked = startMulti;
+            document.getElementById('lampau-multibulan-body')?.classList.toggle('hidden', !startMulti);
+            document.getElementById('lampau-single-bulan-wrap')?.classList.toggle('hidden', startMulti);
+            document.getElementById('lampau-single-tahun-wrap')?.classList.toggle('hidden', startMulti);
+            const tglWrap = document.getElementById('lampau-tgl-trx-wrap');
+            if (tglWrap) tglWrap.classList.toggle('opacity-50', startMulti);
 
             const isSA = isSuperAdmin();
             const rtSelWrap = document.getElementById('lampau-rt-select-wrap');
@@ -16457,9 +17410,12 @@ end $$;</pre>
             const targetRt = getLampauTargetRt();
             const sortedWarga = getLampauSortedWarga(targetRt);
             const rtTarifs = getLampauTarifListForRt(targetRt);
+            const isMulti = isLampauMultiBulanActive();
+            const periods = getLampauSelectedMultiBulanPeriods();
             const bulan = document.getElementById('lampau-bulan')?.value || DEFAULT_REPORT_MONTH;
             const tahun = document.getElementById('lampau-tahun')?.value || DEFAULT_REPORT_YEAR;
-            const activeTarifs = rtTarifs.filter(t => isTarifActiveForPeriod(t, tahun, bulan));
+            const refPeriod = periods[0] || { tahun, bulan };
+            const activeTarifs = rtTarifs.filter(t => isTarifActiveForPeriod(t, refPeriod.tahun, refPeriod.bulan));
             const refCount = activeTarifs.length > 0 ? activeTarifs.length : rtTarifs.length;
 
             const nomByTarif = {};
@@ -16472,7 +17428,7 @@ end $$;</pre>
             let partialCount = 0;
             let unpaidCount = 0;
             let totalPairs = 0;
-            let grandTotal = 0;
+            let perMonthTotal = 0;
 
             sortedWarga.forEach(w => {
                 const chosen = lampauWargaTarifMap[w.id] || new Set();
@@ -16486,7 +17442,7 @@ end $$;</pre>
                 });
                 const subEl = document.getElementById(`lampau-row-sub-${w.id}`);
                 if (subEl) subEl.textContent = formatRupiah(houseSub);
-                grandTotal += houseSub;
+                perMonthTotal += houseSub;
                 totalPairs += houseCount;
                 if (houseCount === 0) unpaidCount++;
                 else if (refCount > 0 && houseCount >= refCount) fullCount++;
@@ -16498,58 +17454,97 @@ end $$;</pre>
                 countsEl.textContent = `Full: ${fullCount} rumah · Sebagian: ${partialCount} rumah · Tidak Bayar: ${unpaidCount} rumah`;
             }
 
+            const monthCount = isMulti ? periods.length : 1;
+            const grandTotal = perMonthTotal * monthCount;
+
+            const multiNoteEl = document.getElementById('lampau-multi-status-note');
+            if (multiNoteEl) {
+                if (isMulti && periods.length > 0) {
+                    const existMap = getLampauExistingCountMap(targetRt, sortedWarga, rtTarifs, periods);
+                    let existItems = 0;
+                    let newItems = 0;
+                    sortedWarga.forEach(w => {
+                        const chosen = lampauWargaTarifMap[w.id];
+                        if (!chosen) return;
+                        rtTarifs.forEach(t => {
+                            if (!chosen.has(t.id)) return;
+                            const hits = existMap.get(`${w.id}::${t.id}`) || 0;
+                            existItems += hits;
+                            newItems += Math.max(0, periods.length - hits);
+                        });
+                    });
+                    multiNoteEl.textContent = `${periods.length} bulan dipilih (${periods.map(p => (NAMA_BULAN_ID[p.bulan] || p.bulan).slice(0, 3)).join(', ')} ${periods[0].tahun}) • ${newItems} item baru · ${existItems} otomatis diperbarui`;
+                } else if (isMulti) {
+                    multiNoteEl.textContent = 'Pilih minimal 1 bulan di atas.';
+                } else {
+                    multiNoteEl.textContent = '';
+                }
+            }
+
             const summaryEl = document.getElementById('lampau-summary-text');
             const periodeEl = document.getElementById('lampau-periode-preview');
             const totalEl = document.getElementById('lampau-total-nominal');
 
-            if (summaryEl) summaryEl.textContent = `${fullCount} Full • ${partialCount} Sebagian • ${unpaidCount} Tidak Bayar • ${totalPairs} Item`;
-            if (periodeEl) periodeEl.textContent = `Periode Iuran: ${NAMA_BULAN_ID[bulan] || bulan} ${tahun}`;
+            if (isMulti) {
+                if (summaryEl) summaryEl.textContent = `${periods.length} Bulan × (${fullCount} Full • ${partialCount} Sebagian • ${totalPairs} Item)`;
+                if (periodeEl) {
+                    periodeEl.textContent = periods.length > 0
+                        ? `Periode: ${periods.map(p => (NAMA_BULAN_ID[p.bulan] || p.bulan).slice(0, 3)).join(', ')} ${periods[0].tahun} (Data lama otomatis diperbarui)`
+                        : 'Periode Multi-Bulan: Belum ada bulan dipilih';
+                }
+            } else {
+                if (summaryEl) summaryEl.textContent = `${fullCount} Full • ${partialCount} Sebagian • ${unpaidCount} Tidak Bayar • ${totalPairs} Item`;
+                if (periodeEl) periodeEl.textContent = `Periode Iuran: ${NAMA_BULAN_ID[bulan] || bulan} ${tahun}`;
+            }
             if (totalEl) totalEl.textContent = formatRupiah(grandTotal);
         }
 
-        function executeBayarLampauSave(params, skipKeySet = null) {
-            const { targetRt, rtTarifs, pairs, bulan, tahun, tanggalTrx, syncChecklist, namaBulan } = params;
-            if (!rtMeta.trxRtMap) rtMeta.trxRtMap = {};
-            if (!rtMeta.trxHouseMap) rtMeta.trxHouseMap = {};
-
-            let totalRecorded = 0;
+        function executeBayarLampauSave(params, skipPeriodPairSet = null) {
+            const { targetRt, rtTarifs, pairs, periods, tanggalTrx, dateMode, syncChecklist, isMulti } = params;
+            let totalAdded = 0;
+            let totalUpdated = 0;
+            let totalAmount = 0;
             const touchedWargaIds = new Set();
 
-            // Kelompokkan rumah yang benar-benar membayar tiap tarif
-            const housesByTarif = new Map();
-            pairs.forEach(pair => {
-                const { warga: w, tarif: t } = pair;
-                if (skipKeySet && skipKeySet.has(`${w.id}::${t.id}`)) return;
-                if (!housesByTarif.has(t.id)) housesByTarif.set(t.id, []);
-                housesByTarif.get(t.id).push(w);
-                if (syncChecklist) {
-                    if (!w.bayarDetail) w.bayarDetail = {};
-                    w.bayarDetail[t.id] = true;
-                    touchedWargaIds.add(w.id);
-                }
-            });
+            periods.forEach(p => {
+                const bln = p.bulan;
+                const thn = p.tahun;
+                const tglTrx = (isMulti && dateMode === 'same') ? tanggalTrx : (isMulti ? `${thn}-${bln}-10` : tanggalTrx);
 
-            rtTarifs.forEach(t => {
-                const payingWarga = housesByTarif.get(t.id) || [];
-                if (payingWarga.length === 0) return;
-                const housesLabels = payingWarga.map(w => `${w.blok.replace('Blok ', '')}-${w.nomor}`);
-                const customNominal = Number(document.getElementById(`lampau-nom-${t.id}`)?.value) || 0;
-                const subtotal = housesLabels.length * customNominal;
-                if (subtotal > 0) {
-                    totalRecorded += subtotal;
-                    const newId = 'lmp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-                    transaksiList.unshift({
-                        id: newId,
-                        tanggal: tanggalTrx,
-                        kas: t.kas,
-                        jenis: 'Pemasukan',
-                        pos: t.nama,
-                        keterangan: `${t.nama} ${namaBulan} ${tahun} - ${housesLabels.length} KK`,
-                        nominal: subtotal
+                const housesByTarif = new Map();
+                pairs.forEach(pair => {
+                    const { warga: w, tarif: t } = pair;
+                    const pKey = `${thn}-${bln}::${w.id}::${t.id}`;
+                    if (skipPeriodPairSet && skipPeriodPairSet.has(pKey)) return;
+                    if (!housesByTarif.has(t.id)) housesByTarif.set(t.id, []);
+                    housesByTarif.get(t.id).push(w);
+                    if (syncChecklist) {
+                        if (!w.bayarDetail) w.bayarDetail = {};
+                        w.bayarDetail[t.id] = true;
+                        touchedWargaIds.add(w.id);
+                    }
+                });
+
+                rtTarifs.forEach(t => {
+                    const payingWarga = housesByTarif.get(t.id) || [];
+                    if (payingWarga.length === 0) return;
+                    const customNominal = Number(document.getElementById(`lampau-nom-${t.id}`)?.value) || 0;
+                    if (customNominal <= 0) return;
+                    const res = upsertTarifPeriodTrx({
+                        targetRt,
+                        tarif: t,
+                        tahun: thn,
+                        bulan: bln,
+                        tanggalTrx: tglTrx,
+                        unitNominal: customNominal,
+                        payingWargaList: payingWarga,
+                        preferSingleFormat: false,
+                        idPrefix: 'lmp'
                     });
-                    rtMeta.trxRtMap[newId] = targetRt;
-                    rtMeta.trxHouseMap[newId] = [...housesLabels];
-                }
+                    totalAdded += res.addedCount;
+                    totalUpdated += res.updatedCount;
+                    totalAmount += res.addedNominal + res.updatedNominal;
+                });
             });
 
             if (syncChecklist && touchedWargaIds.size > 0) {
@@ -16559,17 +17554,27 @@ end $$;</pre>
                 });
             }
 
-            if (totalRecorded === 0) {
-                showToast('Tidak ada data setoran baru yang dicatat (seluruh pilihan dilewati).', 'error');
+            if (totalAdded === 0 && totalUpdated === 0) {
+                showToast('Tidak ada data setoran yang disimpan (seluruh pilihan dilewati atau nominal 0).', 'error');
                 return;
             }
 
+            const lastPeriod = periods[periods.length - 1];
             saveDataToStorage();
             saveRtMetaToSupabase(false);
             closeBayarLampauModal();
-            syncKeuanganPeriodToDate(`${tahun}-${bulan}-01`);
+            if (lastPeriod) syncKeuanganPeriodToDate(`${lastPeriod.tahun}-${lastPeriod.bulan}-01`);
             refreshAllUI();
-            showToast(`Setor massal ${targetRt} (${namaBulan} ${tahun}, ${formatRupiah(totalRecorded)}) berhasil dicatat.`);
+
+            const statusParts = [];
+            if (totalAdded > 0) statusParts.push(`${totalAdded} baru`);
+            if (totalUpdated > 0) statusParts.push(`${totalUpdated} diperbarui`);
+            if (isMulti) {
+                showToast(`Setor massal multi-bulan ${targetRt} (${periods.length} bulan, ${statusParts.join(', ')}, ${formatRupiah(totalAmount)}) berhasil disimpan.`);
+            } else {
+                const namaBulan = NAMA_BULAN_ID[lastPeriod.bulan] || lastPeriod.bulan;
+                showToast(`Setor massal ${targetRt} (${namaBulan} ${lastPeriod.tahun}, ${statusParts.join(', ')}, ${formatRupiah(totalAmount)}) berhasil disimpan.`);
+            }
         }
 
         function submitBayarLampau(e) {
@@ -16578,13 +17583,24 @@ end $$;</pre>
                 showToast('Hanya Bendahara dan Admin yang dapat mencatat pembayaran iuran lampau.', 'error');
                 return;
             }
+            const isMulti = isLampauMultiBulanActive();
+            if (isMulti && !isAdminUserForMultiBulan()) {
+                showToast('Fitur Massal Multi-Bulan khusus untuk Admin.', 'error');
+                return;
+            }
+
             const targetRt = getLampauTargetRt();
             const rtTarifs = getLampauTarifListForRt(targetRt);
             const sortedWarga = getLampauSortedWarga(targetRt);
-            const bulan = document.getElementById('lampau-bulan').value;
-            const tahun = document.getElementById('lampau-tahun').value;
+            const periods = getLampauSelectedMultiBulanPeriods();
             const tanggalTrx = document.getElementById('lampau-tanggal-trx').value;
+            const dateMode = getLampauMultiBulanDateMode();
             const syncChecklist = document.getElementById('lampau-sync-checklist').checked;
+
+            if (periods.length === 0) {
+                showToast('Pilih minimal 1 bulan periode untuk disimpan.', 'error');
+                return;
+            }
 
             const pairs = [];
             sortedWarga.forEach(w => {
@@ -16602,33 +17618,46 @@ end $$;</pre>
                 return;
             }
 
-            const namaBulan = NAMA_BULAN_ID[bulan] || bulan;
-            const params = { targetRt, rtTarifs, pairs, bulan, tahun, tanggalTrx, syncChecklist, namaBulan };
+            const params = { targetRt, rtTarifs, pairs, periods, tanggalTrx, dateMode, syncChecklist, isMulti };
 
-            // Cek duplikat tepat per pasangan (warga, tarif) yang dipilih
+            // Cek duplikat tepat per (periode, warga, tarif) yang dipilih
             const selectedPairKeys = new Set(pairs.map(p => `${p.warga.id}::${p.tarif.id}`));
             const uniqueWarga = [...new Map(pairs.map(p => [p.warga.id, p.warga])).values()];
             const uniqueTarifs = [...new Map(pairs.map(p => [p.tarif.id, p.tarif])).values()];
-            const { duplicates: allMatches } = findDuplicateSetorEntries(targetRt, uniqueWarga, uniqueTarifs, tahun, bulan);
-            const exactDuplicates = allMatches.filter(d => selectedPairKeys.has(`${d.warga.id}::${d.tarif.id}`));
-            const exactDupKeySet = new Set(exactDuplicates.map(d => `${d.warga.id}::${d.tarif.id}`));
+            const existingPeriodPairSet = new Set();
+            let sampleDuplicates = [];
+            const affectedMonths = [];
 
-            if (exactDuplicates.length > 0) {
-                const summary = formatDuplicateSetorSummary(exactDuplicates);
-                const allDup = exactDuplicates.length >= pairs.length;
+            periods.forEach(p => {
+                const { duplicates: allMatches } = findDuplicateSetorEntries(targetRt, uniqueWarga, uniqueTarifs, p.tahun, p.bulan);
+                const exactDuplicates = allMatches.filter(d => selectedPairKeys.has(`${d.warga.id}::${d.tarif.id}`));
+                if (exactDuplicates.length > 0) {
+                    affectedMonths.push(`${(NAMA_BULAN_ID[p.bulan] || p.bulan).slice(0, 3)} ${p.tahun}`);
+                    exactDuplicates.forEach(d => {
+                        existingPeriodPairSet.add(`${p.tahun}-${p.bulan}::${d.warga.id}::${d.tarif.id}`);
+                    });
+                    if (sampleDuplicates.length === 0) sampleDuplicates = exactDuplicates;
+                }
+            });
+
+            const totalCandidateItems = pairs.length * periods.length;
+            if (existingPeriodPairSet.size > 0) {
+                const summary = formatDuplicateSetorSummary(sampleDuplicates);
+                const allDup = existingPeriodPairSet.size >= totalCandidateItems;
+                const periodeLabel = affectedMonths.slice(0, 6).join(', ') + (affectedMonths.length > 6 ? `, +${affectedMonths.length - 6} bln` : '');
                 const msg = allDup
-                    ? `Seluruh setoran terpilih (${summary.houseCount} rumah) pada ${targetRt} periode ${namaBulan} ${tahun} sudah tercatat:\n${summary.text}\n\nMelanjutkan akan membuat data ganda.`
-                    : `Ditemukan ${exactDuplicates.length} item setoran yang sudah tercatat pada ${targetRt} periode ${namaBulan} ${tahun} (${summary.houseCount} rumah):\n${summary.text}\n\nPilih "Catat yang Belum Saja" agar data tidak dobel.`;
+                    ? `Seluruh setoran terpilih pada ${targetRt} (${periodeLabel}) sudah tercatat di Buku Kas:\n${summary.text}\n\nData tidak bisa dobel. Lanjutkan untuk memperbarui data yang sudah ada secara otomatis?`
+                    : `Ditemukan ${existingPeriodPairSet.size} dari ${totalCandidateItems} item setoran yang sudah tercatat pada ${targetRt} (${periodeLabel}):\n${summary.text}\n\nData tidak bisa dobel: item yang sudah ada akan otomatis diperbarui.`;
                 openConfirmModal(
-                    allDup ? 'Data Setor Sudah Ada' : 'Sebagian Data Setor Sudah Ada',
+                    allDup ? 'Perbarui Data Setor?' : 'Sebagian Data Setor Sudah Ada',
                     msg,
                     () => executeBayarLampauSave(params, null),
                     allDup
-                        ? { primaryLabel: 'Tetap Catat Dobel' }
+                        ? { primaryLabel: 'Perbarui Data' }
                         : {
-                            primaryLabel: 'Tetap Catat Semua',
+                            primaryLabel: 'Simpan & Perbarui',
                             altLabel: 'Catat yang Belum Saja',
-                            onAlt: () => executeBayarLampauSave(params, exactDupKeySet)
+                            onAlt: () => executeBayarLampauSave(params, existingPeriodPairSet)
                         }
                 );
                 return;
