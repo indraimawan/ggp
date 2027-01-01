@@ -874,7 +874,7 @@
                             </div>
                         </div>
 
-                        <div onclick="switchTab('iuran')" class="bg-white rounded-2xl p-3.5 shadow-sm active:scale-[0.98] transition cursor-pointer flex flex-col justify-between min-h-[126px]">
+                        <div onclick="openBelumBayarModal('dashboard')" class="bg-white rounded-2xl p-3.5 shadow-sm active:scale-[0.98] transition cursor-pointer flex flex-col justify-between min-h-[126px]">
                             <div class="flex items-start gap-2.5">
                                 <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-receipt text-sm"></i>
@@ -1060,7 +1060,7 @@
                         </div>
                     </button>
 
-                    <button type="button" onclick="switchTab('iuran')" class="w-full text-left p-3.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/80 space-y-2 text-xs cursor-pointer transition">
+                    <button type="button" onclick="openBelumBayarModal('dashboard')" class="w-full text-left p-3.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/80 space-y-2 text-xs cursor-pointer transition">
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-semibold text-slate-700"><i class="fa-solid fa-circle-check text-teal-700 mr-1.5"></i>Iuran Lunas Bulan Ini</span>
                             <span id="stat-lunas" class="font-bold text-teal-700 tabular-nums">0 / 0 Unit</span>
@@ -1416,6 +1416,64 @@
                 <div id="master-tarif-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <!-- Rendered dynamically by JS -->
                 </div>
+            </div>
+
+            <!-- Data Warga & Pengaturan Tanggungan Iuran -->
+            <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Data Warga &amp; Tanggungan Iuran</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Lihat daftar iuran tiap warga dan atur iuran mana saja yang menjadi <strong>tanggungan (wajib)</strong> atau <strong>bukan tanggungan (bebas)</strong>. Rumah kosong otomatis tidak dianggap menunggak.</p>
+                    </div>
+                    <div id="iuran-rule-stats" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                        <span id="iuran-stat-full" class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 whitespace-nowrap">Wajib Semua: 0</span>
+                        <span id="iuran-stat-partial" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 whitespace-nowrap">Sebagian: 0</span>
+                        <span id="iuran-stat-kosong" class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 whitespace-nowrap">Kosong: 0</span>
+                    </div>
+                </div>
+
+                <!-- Filter Pencarian, Blok & Status Tanggungan -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div class="sm:col-span-5 relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="text" id="filter-iuran-search" oninput="onFilterIuranWargaChange()" placeholder="Cari nama warga, blok, atau no. rumah..." class="w-full text-xs sm:text-sm border border-slate-200 rounded-lg pl-8 pr-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <select id="filter-iuran-blok" onchange="onFilterIuranWargaChange()" class="w-full text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                            <option value="SEMUA">Semua Blok</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-4">
+                        <select id="filter-iuran-rule" onchange="onFilterIuranWargaChange()" class="w-full text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                            <option value="SEMUA">Semua Aturan Tanggungan</option>
+                            <option value="PENUH">Wajib Semua Iuran</option>
+                            <option value="SEBAGIAN">Tanggungan Sebagian / Khusus</option>
+                            <option value="BEBAS">Bebas Semua Iuran</option>
+                            <option value="KOSONG">Rumah Kosong</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Keterangan Status -->
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-2">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-teal-700 text-white inline-flex items-center justify-center text-[9px]"><i class="fa-solid fa-check"></i></span> <strong>Wajib</strong> (masuk tanggungan &amp; kroscek)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-white border border-dashed border-slate-300 text-slate-400 inline-flex items-center justify-center text-[9px]"><i class="fa-solid fa-ban"></i></span> <strong>Bebas</strong> (tidak jadi tanggungan / tidak menunggak)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[9px] font-semibold">Kosong</span> <strong>Rumah Kosong</strong> (tidak ada tunggakan)</span>
+                    <span id="iuran-toggle-hint" class="ml-auto text-teal-800 font-medium hidden sm:inline">Klik chip/tombol iuran untuk mengubah status Wajib &harr; Bebas</span>
+                </div>
+
+                <!-- Tampilan Kartu Mobile (Ramah HP) -->
+                <div id="iuran-warga-mobile-list" class="md:hidden space-y-2.5"></div>
+
+                <!-- Tampilan Tabel Desktop -->
+                <div class="hidden md:block overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead id="iuran-table-head" class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold"></thead>
+                        <tbody id="iuran-table-body" class="divide-y divide-slate-100 bg-white"></tbody>
+                    </table>
+                </div>
+
+                <div id="pagination-iuran" class="mt-2"></div>
             </div>
 
             <!-- Shortcut Kas & Biaya untuk Input Data Pembayaran -->
@@ -1887,10 +1945,13 @@
                                 <span class="text-[11px] font-medium text-emerald-700 block">Sudah Bayar</span>
                                 <strong id="keu-detail-stat-paid" class="text-sm sm:text-base font-bold text-emerald-800 tabular-nums">0 KK</strong>
                             </div>
-                            <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200">
-                                <span class="text-[11px] font-medium text-amber-800 block">Belum Bayar</span>
+                            <button type="button" onclick="openBelumBayarModal('keu-detail')" class="text-left p-3 rounded-lg bg-amber-50/70 hover:bg-amber-100/80 border border-amber-200 hover:border-amber-400 transition cursor-pointer group">
+                                <span class="text-[11px] font-medium text-amber-800 flex items-center justify-between gap-1">
+                                    <span>Belum Bayar</span>
+                                    <span class="text-[9px] font-bold text-amber-700 group-hover:underline no-print"><i class="fa-solid fa-eye mr-0.5"></i>Lihat</span>
+                                </span>
                                 <strong id="keu-detail-stat-unpaid" class="text-sm sm:text-base font-bold text-amber-900 tabular-nums">0 KK</strong>
-                            </div>
+                            </button>
                             <div class="p-3 rounded-lg bg-sky-50/70 border border-sky-200">
                                 <span class="text-[11px] font-medium text-sky-800 block">Total Terkumpul</span>
                                 <strong id="keu-detail-stat-total" class="text-sm sm:text-base font-bold text-slate-950 tabular-nums">Rp 0</strong>
@@ -2749,10 +2810,13 @@
                             <span class="text-[11px] font-medium text-emerald-700 block">Sudah Bayar</span>
                             <strong id="lap-detail-stat-paid" class="text-base sm:text-lg font-bold text-emerald-800 tabular-nums">0 KK</strong>
                         </div>
-                        <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200">
-                            <span class="text-[11px] font-medium text-amber-800 block">Belum Bayar</span>
+                        <button type="button" onclick="openBelumBayarModal('lap-detail')" class="text-left p-3 rounded-lg bg-amber-50/70 hover:bg-amber-100/80 border border-amber-200 hover:border-amber-400 transition cursor-pointer group">
+                            <span class="text-[11px] font-medium text-amber-800 flex items-center justify-between gap-1">
+                                <span>Belum Bayar</span>
+                                <span class="text-[9px] font-bold text-amber-700 group-hover:underline no-print"><i class="fa-solid fa-eye mr-0.5"></i>Lihat</span>
+                            </span>
                             <strong id="lap-detail-stat-unpaid" class="text-base sm:text-lg font-bold text-amber-900 tabular-nums">0 KK</strong>
-                        </div>
+                        </button>
                         <div class="p-3 rounded-lg bg-sky-50/70 border border-sky-200">
                             <span class="text-[11px] font-medium text-sky-800 block">Total Terkumpul</span>
                             <strong id="lap-detail-stat-total" class="text-base sm:text-lg font-bold text-slate-950 tabular-nums">Rp 0</strong>
@@ -6058,10 +6122,10 @@
                                 <span class="block text-[10px] text-emerald-700">Sudah Bayar</span>
                                 <strong id="trx-kk-paid-count" class="block text-sm font-bold text-emerald-800 mt-0.5 tabular-nums">0 KK</strong>
                             </div>
-                            <div class="p-2 rounded-lg bg-rose-50 border border-rose-200">
-                                <span class="block text-[10px] text-rose-700">Belum Bayar</span>
+                            <button type="button" onclick="openBelumBayarModal('trx-kk')" class="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 hover:border-rose-400 transition cursor-pointer text-center group" title="Klik untuk lihat daftar warga yang belum bayar">
+                                <span class="block text-[10px] text-rose-700 group-hover:underline">Belum Bayar <i class="fa-solid fa-arrow-up-right-from-square text-[8px] ml-0.5"></i></span>
                                 <strong id="trx-kk-missing-count" class="block text-sm font-bold text-rose-700 mt-0.5 tabular-nums">0 KK</strong>
-                            </div>
+                            </button>
                         </div>
                         <p id="trx-kk-excluded-note" class="hidden text-[10px] text-slate-600 bg-white/70 border border-slate-200 rounded-md px-2 py-1"></p>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-amber-950">
@@ -6071,7 +6135,7 @@
                                 <button type="button" onclick="applyTrxKkWajibNominal()" class="px-2.5 py-1 rounded-md bg-amber-800 hover:bg-amber-900 text-white font-semibold cursor-pointer whitespace-nowrap">Gunakan Wajib Setor</button>
                             </div>
                         </div>
-                        <p id="trx-kk-missing-names" class="hidden text-[11px] text-rose-800 bg-rose-50 border border-rose-200 rounded-lg p-2 leading-relaxed"></p>
+                        <p id="trx-kk-missing-names" onclick="openBelumBayarModal('trx-kk')" class="hidden text-[11px] text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg p-2 leading-relaxed cursor-pointer transition" title="Klik untuk lihat daftar lengkap"></p>
                         <label id="trx-kk-talangan-wrap" class="hidden flex items-start gap-2 p-2 rounded-lg bg-white border border-amber-300 cursor-pointer">
                             <input type="checkbox" id="trx-kk-auto-talangan" checked class="w-4 h-4 mt-0.5 accent-amber-700 shrink-0">
                             <span class="text-[11px] text-slate-800 leading-snug">Otomatis talangi kekurangan dari <strong>Kas RT</strong> &amp; catat sebagai <strong>Hutang Kas RT</strong>. Saat warga menunggak membayar iuran nanti, hutang otomatis dilunasi kembali ke Kas RT.</span>
@@ -6276,6 +6340,39 @@
             <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 shrink-0">
                 <button type="button" onclick="closeAturWajibPosModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
                 <button type="button" onclick="saveAturWajibPos()" class="px-4 py-2 text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg cursor-pointer">Simpan Aturan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DAFTAR WARGA BELUM BAYAR -->
+    <div id="modal-belum-bayar" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-[65] hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-slate-200 flex flex-col max-h-[88vh] space-y-3">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3 shrink-0">
+                <div class="min-w-0">
+                    <h3 id="belum-bayar-modal-title" class="text-base font-bold text-slate-900 truncate">Daftar Warga Belum Bayar</h3>
+                    <p id="belum-bayar-modal-subtitle" class="text-xs text-slate-500 mt-0.5">-</p>
+                </div>
+                <button type="button" onclick="closeBelumBayarModal()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer shrink-0" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span id="belum-bayar-count-badge" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 font-bold tabular-nums">0 KK Belum Bayar</span>
+                    <span id="belum-bayar-total-badge" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-bold tabular-nums">Rp 0</span>
+                </div>
+                <button type="button" onclick="copyBelumBayarList()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold cursor-pointer inline-flex items-center gap-1">
+                    <i class="fa-regular fa-copy"></i> Salin Daftar
+                </button>
+            </div>
+            <p id="belum-bayar-excluded-note" class="hidden text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 shrink-0"></p>
+            <div class="relative shrink-0">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text" id="belum-bayar-search" oninput="renderBelumBayarModalList()" placeholder="Cari nama warga / blok / no. rumah..." class="w-full text-xs sm:text-sm border border-slate-200 rounded-lg pl-8 pr-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+            </div>
+            <div id="belum-bayar-list" class="overflow-y-auto space-y-2 pr-1 flex-1 min-h-[120px]"></div>
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 shrink-0">
+                <button type="button" onclick="closeBelumBayarModal()" class="px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Tutup</button>
             </div>
         </div>
     </div>
@@ -12586,7 +12683,13 @@ end $$;</pre>
                 });
                 const tSaldo = tMasuk - tKeluar;
                 const safePosName = t.nama.replace(/'/g, "\\'");
-                const canManageIuran = isPengurusLoggedIn() && canManageKeuangan() && hasPermission('iuran');
+                const canManageIuran = isPengurusLoggedIn() && (canManageKeuangan() || canManageWargaData()) && (hasPermission('iuran') || isSuperAdmin());
+                const allWargaInView = getVisibleWargaList();
+                const activeWargaCount = allWargaInView.filter(w => !isRumahKosongWarga(w));
+                const wajibCount = activeWargaCount.filter(w => isWargaWajibTarif(w, t.id)).length;
+                const bebasCount = Math.max(0, activeWargaCount.length - wajibCount);
+                const emptyCount = allWargaInView.length - activeWargaCount.length;
+                const cardRt = isAllRtView() ? '' : getActiveRtLabel();
 
                 return `
                     <div class="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between gap-3.5">
@@ -12597,14 +12700,20 @@ end $$;</pre>
                                 </span>
                                 <h4 class="text-sm font-bold text-slate-900 mt-0.5 truncate">${escapeHTML(t.nama)}</h4>
                                 <p class="text-xs text-slate-500 mt-0.5 tabular-nums">${escapeHTML(t.sifat)} · <strong class="text-slate-800">${formatRupiah(t.nominal)}</strong></p>
+                                <p class="text-[10px] font-semibold text-teal-800 mt-1 tabular-nums">
+                                    <i class="fa-solid fa-users text-[9px] mr-0.5"></i> Wajib: ${wajibCount} KK${bebasCount > 0 ? ` · <span class="text-amber-700">${bebasCount} bebas</span>` : ''}${emptyCount > 0 ? ` · <span class="text-slate-500">${emptyCount} kosong</span>` : ''}
+                                </p>
                                 ${eff ? `
-                                    <p class="text-[10px] font-semibold mt-1 ${isNotStartedYet ? 'text-sky-700' : (isNonTanggunganNow ? 'text-amber-700' : 'text-slate-500')}">
+                                    <p class="text-[10px] font-semibold mt-0.5 ${isNotStartedYet ? 'text-sky-700' : (isNonTanggunganNow ? 'text-amber-700' : 'text-slate-500')}">
                                         <i class="fa-regular fa-calendar mr-0.5"></i> Mulai: ${escapeHTML(eff.label)}${isNotStartedYet ? ' (Belum aktif)' : (isNonTanggunganNow ? ' · Non-tunggakan bulan ini' : '')}
                                     </p>
                                 ` : ''}
                             </div>
                             ${canManageIuran ? `
                                 <div class="flex items-center gap-1 shrink-0">
+                                    <button onclick="openAturWajibPosModal('${safePosName}', '${escapeHTML(cardRt)}')" class="p-1.5 text-indigo-700 hover:bg-indigo-50 rounded-md cursor-pointer" title="Atur Warga Wajib / Bebas">
+                                        <i class="fa-solid fa-sliders text-xs"></i>
+                                    </button>
                                     <button onclick="openTarifModal('${t.id}')" class="p-1.5 text-teal-700 hover:bg-teal-50 rounded-md cursor-pointer" title="Edit Tarif">
                                         <i class="fa-solid fa-pen text-xs"></i>
                                     </button>
@@ -12795,90 +12904,321 @@ end $$;</pre>
             });
         }
 
+        function onFilterIuranWargaChange() {
+            if (paginationState.iuran) paginationState.iuran.page = 1;
+            renderIuranWargaTable();
+        }
+
+        function getWargaTarifListForDisplay(w) {
+            const wRt = getWargaRt(w);
+            return getRtTarifsForRule(wRt);
+        }
+
+        function toggleWargaTarifWajib(wargaId, tarifId) {
+            if (!isPengurusLoggedIn() || (!canManageKeuangan() && !canManageWargaData())) {
+                showToast('Akses terbatas untuk Bendahara/Admin.', 'error');
+                return;
+            }
+            const w = wargaList.find(item => item.id === wargaId);
+            if (!w) return;
+            if (isRumahKosongWarga(w)) {
+                showToast('Rumah kosong otomatis bebas dari tanggungan iuran.', 'error');
+                return;
+            }
+            const wRt = getWargaRt(w);
+            const rtTarifs = getRtTarifsForRule(wRt);
+            const allIds = rtTarifs.map(t => String(t.id));
+            const map = getWargaTarifWajibMap();
+            const currentSet = new Set(
+                Object.prototype.hasOwnProperty.call(map, w.id) && Array.isArray(map[w.id])
+                    ? map[w.id].map(String)
+                    : allIds
+            );
+            const tid = String(tarifId);
+            const tObj = rtTarifs.find(t => String(t.id) === tid);
+            let nowWajib = false;
+            if (currentSet.has(tid)) {
+                currentSet.delete(tid);
+                nowWajib = false;
+            } else {
+                currentSet.add(tid);
+                nowWajib = true;
+            }
+            setWargaWajibTarifs(w.id, [...currentSet], wRt);
+            w.iuran = evaluateWargaLunasStatus(w) ? 'Lunas' : 'Belum';
+            saveDataToStorage();
+            if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
+            renderMasterTarifGrid();
+            renderIuranWargaTable();
+            showToast(`${w.nama}: ${tObj ? tObj.nama : 'Iuran'} diatur sebagai ${nowWajib ? 'Tanggungan (Wajib)' : 'Bebas (Tidak Wajib)'}.`);
+        }
+
+        function setWargaAllTarifWajib(wargaId, makeAllWajib) {
+            if (!isPengurusLoggedIn() || (!canManageKeuangan() && !canManageWargaData())) {
+                showToast('Akses terbatas untuk Bendahara/Admin.', 'error');
+                return;
+            }
+            const w = wargaList.find(item => item.id === wargaId);
+            if (!w) return;
+            if (isRumahKosongWarga(w)) {
+                showToast('Rumah kosong otomatis bebas dari tanggungan iuran.', 'error');
+                return;
+            }
+            const wRt = getWargaRt(w);
+            setWargaWajibTarifs(w.id, makeAllWajib ? null : [], wRt);
+            w.iuran = evaluateWargaLunasStatus(w) ? 'Lunas' : 'Belum';
+            saveDataToStorage();
+            if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
+            renderMasterTarifGrid();
+            renderIuranWargaTable();
+            showToast(`${w.nama}: ${makeAllWajib ? 'semua iuran dijadikan tanggungan (wajib).' : 'dibebaskan dari semua tanggungan iuran.'}`);
+        }
+
         function renderIuranWargaTable() {
             const thead = document.getElementById('iuran-table-head');
             const tbody = document.getElementById('iuran-table-body');
+            const mobileList = document.getElementById('iuran-warga-mobile-list');
+            const toggleHint = document.getElementById('iuran-toggle-hint');
             if (!thead || !tbody) return;
 
-            const canManageIuran = isPengurusLoggedIn() && canManageKeuangan() && hasPermission('iuran');
+            const canEditRule = isPengurusLoggedIn() && (canManageKeuangan() || canManageWargaData()) && (hasPermission('iuran') || isSuperAdmin());
+            if (toggleHint) toggleHint.classList.toggle('hidden', !canEditRule);
+
             const blokFilter = document.getElementById('filter-iuran-blok')?.value || 'SEMUA';
+            const ruleFilter = document.getElementById('filter-iuran-rule')?.value || 'SEMUA';
+            const kw = (document.getElementById('filter-iuran-search')?.value || '').trim().toLowerCase();
             const showAllRt = isAllRtView();
-            const filteredWarga = getVisibleWargaList()
+            const cur = getCurrentYearMonth();
+            const allVisibleTarifs = tarifList.length > 0 ? tarifList : getRtTarifsForRule(getActiveRtLabel());
+
+            const allRtWarga = getVisibleWargaList();
+            let statFull = 0, statPartial = 0, statKosong = 0;
+            allRtWarga.forEach(w => {
+                if (isRumahKosongWarga(w)) {
+                    statKosong++;
+                    return;
+                }
+                const wt = getWargaTarifListForDisplay(w);
+                if (wt.length === 0) return;
+                const wc = wt.filter(t => isWargaWajibTarif(w, t.id)).length;
+                if (wc >= wt.length) statFull++;
+                else statPartial++;
+            });
+            const setStat = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            setStat('iuran-stat-full', `Wajib Semua: ${statFull}`);
+            setStat('iuran-stat-partial', `Sebagian/Bebas: ${statPartial}`);
+            setStat('iuran-stat-kosong', `Kosong: ${statKosong}`);
+
+            const filteredWarga = allRtWarga
                 .filter(w => blokFilter === 'SEMUA' || w.blok === blokFilter)
+                .filter(w => {
+                    if (!kw) return true;
+                    const hay = `${w.blok || ''} ${w.nomor || ''} ${w.blok || ''}${w.nomor || ''} ${w.nama || ''} ${w.status || ''}`.toLowerCase();
+                    return hay.includes(kw);
+                })
+                .filter(w => {
+                    if (ruleFilter === 'SEMUA') return true;
+                    const isKosong = isRumahKosongWarga(w);
+                    if (ruleFilter === 'KOSONG') return isKosong;
+                    if (isKosong) return false;
+                    const wt = getWargaTarifListForDisplay(w);
+                    const wc = wt.filter(t => isWargaWajibTarif(w, t.id)).length;
+                    if (ruleFilter === 'PENUH') return wt.length > 0 && wc >= wt.length;
+                    if (ruleFilter === 'BEBAS') return wc === 0;
+                    if (ruleFilter === 'SEBAGIAN') return wc > 0 && wc < wt.length;
+                    return true;
+                })
                 .sort((a, b) => (showAllRt ? compareBlokAlpha(getWargaRt(a), getWargaRt(b)) : 0) || compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''));
 
             const pageMeta = paginateArray(filteredWarga, 'iuran');
             renderPaginationControls('iuran', pageMeta, 'renderIuranWargaTable');
 
-            const cur = getCurrentYearMonth();
-            const visibleTarifs = tarifList.filter(t => isTarifActiveForPeriod(t, cur.tahun, cur.bulan));
+            const activeWargaAll = allRtWarga.filter(w => !isRumahKosongWarga(w));
 
             thead.innerHTML = `
                 <tr>
-                    ${canManageIuran ? `
-                        <th class="py-3 px-3 w-10 text-center">
-                            <input type="checkbox" id="iuran-check-all-master" onchange="selectAllWargaIuran(this.checked)" class="w-4 h-4 rounded accent-teal-700 cursor-pointer" title="Pilih Semua di Tabel">
-                        </th>
-                    ` : ''}
-                    <th class="py-3 px-4 whitespace-nowrap">Rumah</th>
-                    <th class="py-3 px-4">Kepala Keluarga</th>
-                    ${visibleTarifs.map(t => {
-                        const isNonTgg = isTarifNonTanggunganInPeriod(t, cur.tahun, cur.bulan);
-                        return `<th class="py-3 px-3 text-center whitespace-nowrap">${escapeHTML(t.nama)}<br><span class="text-[10px] font-normal text-slate-400 tabular-nums">${formatRupiah(t.nominal)}</span>${isNonTgg ? '<br><span class="inline-block mt-0.5 px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 text-[9px] font-bold">Baru · Non-tunggakan</span>' : ''}</th>`;
+                    <th class="py-3 px-3 whitespace-nowrap">Rumah</th>
+                    <th class="py-3 px-3">Nama Warga</th>
+                    ${allVisibleTarifs.map(t => {
+                        const isNonTggPeriod = isTarifNonTanggunganInPeriod(t, cur.tahun, cur.bulan);
+                        const wajibKK = activeWargaAll.filter(w => isWargaWajibTarif(w, t.id)).length;
+                        const safePos = String(t.nama || '').replace(/'/g, "\\'");
+                        const hdrRt = showAllRt ? '' : getActiveRtLabel();
+                        return `<th class="py-2.5 px-2 text-center whitespace-nowrap align-bottom">
+                            <div class="font-bold text-slate-800">${escapeHTML(t.nama)}</div>
+                            <div class="text-[10px] font-normal text-slate-500 tabular-nums">${formatRupiah(t.nominal)}</div>
+                            <div class="mt-1 flex items-center justify-center gap-1">
+                                <span class="px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 text-[9px] font-bold tabular-nums">${wajibKK}/${activeWargaAll.length} KK</span>
+                                ${canEditRule ? `<button type="button" onclick="openAturWajibPosModal('${safePos}', '${escapeHTML(hdrRt)}')" class="px-1 py-0.5 rounded bg-white border border-slate-300 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 text-[9px]" title="Atur massal untuk ${escapeHTML(t.nama)}"><i class="fa-solid fa-sliders"></i></button>` : ''}
+                            </div>
+                            ${isNonTggPeriod ? '<span class="inline-block mt-0.5 px-1.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold">Non-tgg bln ini</span>' : ''}
+                        </th>`;
                     }).join('')}
-                    <th class="py-3 px-4 text-center whitespace-nowrap">Status</th>
-                    ${canManageIuran ? `<th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>` : ''}
+                    <th class="py-3 px-3 text-right whitespace-nowrap">Tanggungan / Bln</th>
+                    <th class="py-3 px-3 text-center whitespace-nowrap">Aksi</th>
                 </tr>
             `;
 
+            if (pageMeta.sliced.length === 0) {
+                const colSpan = allVisibleTarifs.length + 4;
+                tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-8 text-center text-slate-400 text-xs">Tidak ada data warga sesuai filter.</td></tr>`;
+                if (mobileList) {
+                    mobileList.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">Tidak ada data warga sesuai filter.</div>`;
+                }
+                return;
+            }
+
             tbody.innerHTML = pageMeta.sliced.map(w => {
                 const isKosong = isRumahKosongWarga(w);
-                const isLunas = evaluateWargaLunasStatus(w);
+                const wRt = getWargaRt(w);
+                const wt = getWargaTarifListForDisplay(w);
+                const wajibTarifs = isKosong ? [] : wt.filter(t => isWargaWajibTarif(w, t.id));
+                const totalWajibNominal = wajibTarifs.reduce((sum, t) => sum + (Number(t.nominal) || 0), 0);
+                const isFull = !isKosong && wt.length > 0 && wajibTarifs.length >= wt.length;
+                const isNone = !isKosong && wajibTarifs.length === 0;
+                const ruleBadge = isKosong
+                    ? `<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[9px] font-bold">Kosong</span>`
+                    : (isFull
+                        ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] font-bold">Wajib Semua</span>`
+                        : (isNone
+                            ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-600 text-[9px] font-bold">Bebas Semua</span>`
+                            : `<span class="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800 text-[9px] font-bold">${wajibTarifs.length}/${wt.length} Iuran</span>`));
+
                 return `
-                    <tr class="hover:bg-slate-50/80 ${isKosong ? 'bg-slate-50/60' : ''}">
-                        ${canManageIuran ? `
-                            <td class="py-3 px-3 text-center">
-                                <input type="checkbox" class="iuran-warga-chk w-4 h-4 rounded accent-teal-700 cursor-pointer" value="${w.id}" data-lunas="${isLunas ? '1' : '0'}" onchange="updateIuranSelectedCount()">
-                            </td>
-                        ` : ''}
-                        <td class="py-3 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">
-                            ${showAllRt ? `<span class="px-1.5 py-0.5 mr-1 rounded text-[10px] font-sans font-bold bg-blue-50 text-blue-700 border border-blue-200">${escapeHTML(getWargaRt(w))}</span>` : ''}${escapeHTML(w.blok)} No. ${escapeHTML(w.nomor)}
+                    <tr class="hover:bg-slate-50/80 ${isKosong ? 'bg-slate-50/70' : ''}">
+                        <td class="py-2.5 px-3 font-mono font-bold text-slate-900 whitespace-nowrap">
+                            ${showAllRt ? `<span class="px-1.5 py-0.5 mr-1 rounded text-[10px] font-sans font-bold bg-blue-50 text-blue-700 border border-blue-200">${escapeHTML(wRt)}</span>` : ''}${escapeHTML(w.blok)} No.${escapeHTML(w.nomor)}
                         </td>
-                        <td class="py-3 px-4 font-medium text-slate-800 whitespace-nowrap">${escapeHTML(w.nama)}</td>
-                        ${visibleTarifs.map(t => {
-                            const paid = w.bayarDetail && w.bayarDetail[t.id];
+                        <td class="py-2.5 px-3">
+                            <div class="font-semibold text-slate-800 whitespace-nowrap">${escapeHTML(w.nama)}</div>
+                            <div class="flex items-center gap-1 mt-0.5">
+                                <span class="text-[10px] text-slate-500">${escapeHTML(w.status || 'Tetap')}</span>
+                                ${ruleBadge}
+                            </div>
+                        </td>
+                        ${allVisibleTarifs.map(t => {
+                            if (isKosong) {
+                                return `<td class="py-2.5 px-2 text-center"><span class="inline-flex items-center justify-center px-2 h-7 rounded-lg bg-slate-100 border border-slate-200 text-slate-400 text-[10px] font-semibold">—</span></td>`;
+                            }
                             const isWajib = isWargaWajibTarif(w, t.id);
-                            if (isKosong || (!isWajib && !paid)) {
+                            if (canEditRule) {
                                 return `
-                                    <td class="py-3 px-3 text-center" title="${isKosong ? 'Rumah kosong — tidak ada tunggakan' : 'Tidak wajib iuran ini'}">
-                                        <span class="inline-flex items-center justify-center px-1.5 h-6 rounded-md bg-slate-100 border border-slate-200 text-slate-400 text-[10px] font-semibold">${isKosong ? '—' : 'Bebas'}</span>
+                                    <td class="py-2.5 px-2 text-center">
+                                        <button type="button" onclick="toggleWargaTarifWajib('${escapeHTML(w.id)}', '${escapeHTML(String(t.id))}')"
+                                            class="inline-flex items-center justify-center gap-1 px-2.5 h-7 rounded-lg text-[10px] font-bold transition cursor-pointer whitespace-nowrap ${
+                                                isWajib
+                                                    ? 'bg-teal-700 hover:bg-teal-800 text-white shadow-2xs'
+                                                    : 'bg-white hover:bg-slate-100 border border-dashed border-slate-300 text-slate-500'
+                                            }"
+                                            title="Klik untuk ubah ke ${isWajib ? 'Bebas (Tidak Wajib)' : 'Wajib (Tanggungan)'}">
+                                            <i class="fa-solid ${isWajib ? 'fa-check' : 'fa-ban'} text-[9px]"></i>
+                                            <span>${isWajib ? 'Wajib' : 'Bebas'}</span>
+                                        </button>
                                     </td>
                                 `;
                             }
                             return `
-                                <td class="py-3 px-3 text-center">
-                                    ${paid
-                                        ? '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs"><i class="fa-solid fa-check"></i></span>'
-                                        : '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-50 border border-slate-200 text-slate-400 text-xs"><i class="fa-solid fa-minus"></i></span>'}
+                                <td class="py-2.5 px-2 text-center">
+                                    <span class="inline-flex items-center justify-center gap-1 px-2 h-7 rounded-lg text-[10px] font-semibold ${
+                                        isWajib
+                                            ? 'bg-teal-50 border border-teal-200 text-teal-800'
+                                            : 'bg-slate-100 border border-dashed border-slate-300 text-slate-400'
+                                    }">
+                                        <i class="fa-solid ${isWajib ? 'fa-check' : 'fa-ban'} text-[9px]"></i>
+                                        <span>${isWajib ? 'Wajib' : 'Bebas'}</span>
+                                    </span>
                                 </td>
                             `;
                         }).join('')}
-                        <td class="py-3 px-4 text-center">
-                            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${isKosong ? 'bg-slate-100 text-slate-600 border-slate-300' : (isLunas ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200')}">
-                                ${isKosong ? 'Kosong' : (isLunas ? 'Lunas' : 'Belum')}
-                            </span>
+                        <td class="py-2.5 px-3 text-right font-mono font-bold tabular-nums whitespace-nowrap ${isKosong || isNone ? 'text-slate-400' : 'text-slate-900'}">
+                            ${isKosong ? 'Rp 0' : formatRupiah(totalWajibNominal)}
                         </td>
-                        ${canManageIuran ? `
-                            <td class="py-3 px-4 text-right whitespace-nowrap">
-                                <button onclick="openBayarIuranModal('${w.id}')" class="px-3 py-1.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-lg shadow-xs cursor-pointer whitespace-nowrap">
-                                    <i class="fa-solid fa-money-bill-wave mr-1"></i> Bayar
-                                </button>
-                            </td>
-                        ` : ''}
+                        <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                            ${canEditRule && !isKosong ? `
+                                <div class="inline-flex items-center gap-1">
+                                    <button type="button" onclick="setWargaAllTarifWajib('${escapeHTML(w.id)}', true)" class="px-2 py-1 rounded-md bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-[10px] font-bold cursor-pointer" title="Wajibkan semua iuran">Semua</button>
+                                    <button type="button" onclick="setWargaAllTarifWajib('${escapeHTML(w.id)}', false)" class="px-2 py-1 rounded-md bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold cursor-pointer" title="Bebaskan dari semua iuran">Bebas</button>
+                                    <button type="button" onclick="openWargaModal('${escapeHTML(w.id)}')" class="p-1.5 rounded-md bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 cursor-pointer" title="Edit Data Warga"><i class="fa-solid fa-pen text-[10px]"></i></button>
+                                </div>
+                            ` : `
+                                ${canEditRule ? `<button type="button" onclick="openWargaModal('${escapeHTML(w.id)}')" class="p-1.5 rounded-md bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 cursor-pointer" title="Edit Data Warga"><i class="fa-solid fa-pen text-[10px]"></i></button>` : '<span class="text-[10px] text-slate-400">—</span>'}
+                            `}
+                        </td>
                     </tr>
                 `;
             }).join('');
-            updateIuranSelectedCount();
+
+            if (mobileList) {
+                mobileList.innerHTML = pageMeta.sliced.map(w => {
+                    const isKosong = isRumahKosongWarga(w);
+                    const wRt = getWargaRt(w);
+                    const wt = getWargaTarifListForDisplay(w);
+                    const wajibTarifs = isKosong ? [] : wt.filter(t => isWargaWajibTarif(w, t.id));
+                    const totalWajibNominal = wajibTarifs.reduce((sum, t) => sum + (Number(t.nominal) || 0), 0);
+                    const isFull = !isKosong && wt.length > 0 && wajibTarifs.length >= wt.length;
+                    const isNone = !isKosong && wajibTarifs.length === 0;
+                    const badgeTxt = isKosong ? 'Rumah Kosong' : (isFull ? 'Wajib Semua' : (isNone ? 'Bebas Semua' : `${wajibTarifs.length}/${wt.length} Wajib`));
+                    const badgeCls = isKosong
+                        ? 'bg-slate-200 text-slate-600'
+                        : (isFull ? 'bg-emerald-50 border border-emerald-200 text-emerald-700' : (isNone ? 'bg-slate-100 border border-slate-300 text-slate-600' : 'bg-amber-50 border border-amber-200 text-amber-800'));
+
+                    const chipsHtml = isKosong
+                        ? `<p class="text-[11px] text-slate-500 bg-slate-100/80 rounded-lg px-2.5 py-1.5"><i class="fa-solid fa-house-circle-xmark mr-1"></i>Rumah kosong — tidak ada tanggungan iuran.</p>`
+                        : `<div class="flex flex-wrap gap-1.5">${allVisibleTarifs.map(t => {
+                            const isWajib = isWargaWajibTarif(w, t.id);
+                            const shortName = String(t.nama || '').replace(/^Iuran\s+/i, '');
+                            if (canEditRule) {
+                                return `
+                                    <button type="button" onclick="toggleWargaTarifWajib('${escapeHTML(w.id)}', '${escapeHTML(String(t.id))}')"
+                                        class="min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                                            isWajib
+                                                ? 'bg-teal-700 text-white active:scale-[0.98]'
+                                                : 'bg-white border border-dashed border-slate-300 text-slate-500 active:scale-[0.98]'
+                                        }">
+                                        <i class="fa-solid ${isWajib ? 'fa-check' : 'fa-ban'} text-[10px]"></i>
+                                        <span>${escapeHTML(shortName)}</span>
+                                        <span class="text-[9px] opacity-80 font-normal">${isWajib ? 'Wajib' : 'Bebas'}</span>
+                                    </button>
+                                `;
+                            }
+                            return `
+                                <span class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1.5 ${
+                                    isWajib ? 'bg-teal-50 border border-teal-200 text-teal-800' : 'bg-slate-100 border border-dashed border-slate-300 text-slate-400'
+                                }">
+                                    <i class="fa-solid ${isWajib ? 'fa-check' : 'fa-ban'} text-[10px]"></i>
+                                    <span>${escapeHTML(shortName)}</span>
+                                </span>
+                            `;
+                        }).join('')}</div>`;
+
+                    return `
+                        <div class="p-3 rounded-xl border ${isKosong ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-200'} space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${showAllRt ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-50 text-blue-700 border border-blue-200">${escapeHTML(wRt)}</span>` : ''}
+                                        <span class="font-mono font-bold text-xs text-slate-900">${escapeHTML(w.blok)} No.${escapeHTML(w.nomor)}</span>
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${badgeCls}">${badgeTxt}</span>
+                                    </div>
+                                    <p class="text-sm font-bold text-slate-900 truncate mt-0.5">${escapeHTML(w.nama)}</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span class="block text-[9px] text-slate-400 font-medium">Tanggungan/bln</span>
+                                    <strong class="text-xs font-mono font-bold tabular-nums ${isKosong || isNone ? 'text-slate-400' : 'text-teal-800'}">${isKosong ? 'Rp 0' : formatRupiah(totalWajibNominal)}</strong>
+                                </div>
+                            </div>
+                            ${chipsHtml}
+                            ${canEditRule && !isKosong ? `
+                                <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+                                    <button type="button" onclick="setWargaAllTarifWajib('${escapeHTML(w.id)}', true)" class="px-2.5 py-1.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-bold cursor-pointer">Wajib Semua</button>
+                                    <button type="button" onclick="setWargaAllTarifWajib('${escapeHTML(w.id)}', false)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer">Bebas Semua</button>
+                                    <button type="button" onclick="openWargaModal('${escapeHTML(w.id)}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-semibold cursor-pointer"><i class="fa-solid fa-pen mr-1"></i>Edit</button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
         }
 
         function updateIuranSelectedCount() {
@@ -14616,15 +14956,17 @@ end $$;</pre>
 
         let aturWajibPosCtx = { rt: '', tarifId: '', posName: '' };
 
-        function openAturWajibPosModal() {
+        function openAturWajibPosModal(explicitPosName = '', explicitRt = '') {
             if (!canManageWargaData() && !canManageKeuangan()) {
                 showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
                 return;
             }
-            const posName = document.getElementById('trx-pos')?.value || '';
-            const targetRt = isSuperAdmin()
-                ? normalizeRtLabel(document.getElementById('trx-rt')?.value || getRtWriteDefault())
-                : activeRtView;
+            const posName = explicitPosName || document.getElementById('trx-pos')?.value || '';
+            const targetRt = explicitRt
+                ? normalizeRtLabel(explicitRt)
+                : (isSuperAdmin()
+                    ? normalizeRtLabel(document.getElementById('trx-rt')?.value || getRtWriteDefault())
+                    : activeRtView);
             const normRt = (!targetRt || targetRt === 'SEMUA') ? getRtWriteDefault() : targetRt;
             const rtTarifs = getRtTarifsForRule(normRt);
             const tarif = (rtTarifs || []).find(t => String(t.nama || '').trim().toLowerCase() === String(posName || '').trim().toLowerCase());
@@ -14637,7 +14979,8 @@ end $$;</pre>
             const subEl = document.getElementById('atur-wajib-pos-subtitle');
             if (subEl) subEl.textContent = `${tarif.nama} · ${normRt} (${formatRupiah(tarif.nominal)}/KK)`;
 
-            const selPeriod = getTrxKkSelectedPeriod();
+            const trxModalOpen = !document.getElementById('modal-transaksi')?.classList.contains('hidden');
+            const selPeriod = trxModalOpen ? getTrxKkSelectedPeriod() : null;
             const baseWarga = selPeriod
                 ? getWargaListForPeriod(selPeriod.tahun, selPeriod.bulan).filter(w => getWargaRt(w) === normRt)
                 : wargaList.filter(w => getWargaRt(w) === normRt);
@@ -14728,6 +15071,176 @@ end $$;</pre>
             updateTrxKkCrosscheck(false);
             refreshAllUI();
             showToast(`Aturan wajib iuran ${posName} (${rt}) berhasil disimpan.`);
+        }
+
+        let belumBayarModalState = { title: '', subtitle: '', items: [], excludedEmptyCount: 0, excludedExemptCount: 0, showRt: false };
+
+        function openBelumBayarModal(source = 'keu-detail') {
+            let title = 'Daftar Warga Belum Bayar';
+            let subtitle = '';
+            let items = [];
+            let excludedEmptyCount = 0;
+            let excludedExemptCount = 0;
+            let showRt = isAllRtView();
+
+            if (source === 'trx-kk') {
+                const selPeriod = getTrxKkSelectedPeriod();
+                if (!selPeriod) {
+                    showToast('Pilih Bulan & Tahun iuran terlebih dahulu.', 'error');
+                    return;
+                }
+                const posName = document.getElementById('trx-pos')?.value || '';
+                const targetRt = isSuperAdmin()
+                    ? normalizeRtLabel(document.getElementById('trx-rt')?.value || getRtWriteDefault())
+                    : activeRtView;
+                const normRt = (!targetRt || targetRt === 'SEMUA') ? getRtWriteDefault() : targetRt;
+                const targetOverride = Number(document.getElementById('trx-kk-target-input')?.value) || 0;
+                const cc = computePosKkCrosscheck(normRt, posName, selPeriod.tahun, selPeriod.bulan, targetOverride);
+                if (!cc) return;
+                showRt = false;
+                title = `Belum Bayar — ${cc.posName}`;
+                subtitle = `${normRt} · ${NAMA_BULAN_ID[cc.bulan] || cc.bulan} ${cc.tahun}`;
+                excludedEmptyCount = cc.excludedRumahKosongCount || 0;
+                excludedExemptCount = cc.excludedCustomCount || 0;
+                items = (cc.missingWarga || []).map(w => ({
+                    warga: w,
+                    rt: normRt,
+                    blokCode: `${w.blok || ''} No.${w.nomor || ''}`,
+                    missingLabels: [cc.posName],
+                    nominal: Number(cc.unitNominal) || 0
+                }));
+            } else {
+                let bulan, tahun, blokFilter = 'SEMUA';
+                if (source === 'lap-detail') {
+                    bulan = document.getElementById('lap-detail-bulan')?.value || DEFAULT_REPORT_MONTH;
+                    tahun = document.getElementById('lap-detail-tahun')?.value || DEFAULT_REPORT_YEAR;
+                    blokFilter = document.getElementById('lap-detail-blok')?.value || 'SEMUA';
+                } else if (source === 'dashboard') {
+                    const cur = getCurrentYearMonth();
+                    bulan = cur.bulan;
+                    tahun = cur.tahun;
+                } else {
+                    bulan = document.getElementById('keu-detail-bulan')?.value || DEFAULT_REPORT_MONTH;
+                    tahun = document.getElementById('keu-detail-tahun')?.value || DEFAULT_REPORT_YEAR;
+                    blokFilter = document.getElementById('keu-detail-blok')?.value || 'SEMUA';
+                }
+                const data = computeLaporanDetailData({ bulan, tahun, blokFilter, statusFilter: 'SEMUA' });
+                showRt = data.showAllRt;
+                const blokLabel = blokFilter === 'SEMUA' ? (showRt ? 'Semua RT' : data.activeRtLabel) : blokFilter;
+                title = 'Daftar Warga Belum Bayar';
+                subtitle = `${blokLabel} · ${data.namaBulan} ${data.tahun}`;
+                excludedEmptyCount = data.excludedEmptyCount || 0;
+                excludedExemptCount = data.excludedExemptCount || 0;
+                items = (data.unpaidRows || []).map(r => ({
+                    warga: r.warga,
+                    rt: r.rt,
+                    blokCode: `${r.warga?.blok || ''} No.${r.warga?.nomor || ''}`,
+                    missingLabels: (r.unpaidTarifs || []).map(t => String(t.nama || '').replace(/^Iuran\s+/i, '')),
+                    nominal: Number(r.unpaidNominal) || 0
+                }));
+            }
+
+            belumBayarModalState = { title, subtitle, items, excludedEmptyCount, excludedExemptCount, showRt };
+            const titleEl = document.getElementById('belum-bayar-modal-title');
+            const subEl = document.getElementById('belum-bayar-modal-subtitle');
+            const searchEl = document.getElementById('belum-bayar-search');
+            const exclEl = document.getElementById('belum-bayar-excluded-note');
+            if (titleEl) titleEl.textContent = title;
+            if (subEl) subEl.textContent = subtitle;
+            if (searchEl) searchEl.value = '';
+            if (exclEl) {
+                const parts = [];
+                if (excludedEmptyCount > 0) parts.push(`${excludedEmptyCount} rumah kosong`);
+                if (excludedExemptCount > 0) parts.push(`${excludedExemptCount} warga bebas tanggungan`);
+                if (parts.length > 0) {
+                    exclEl.innerHTML = `<i class="fa-solid fa-circle-info mr-1 text-slate-400"></i>Tidak dihitung belum bayar: <strong>${parts.join(' &amp; ')}</strong>.`;
+                    exclEl.classList.remove('hidden');
+                } else {
+                    exclEl.classList.add('hidden');
+                }
+            }
+
+            renderBelumBayarModalList();
+            const modal = document.getElementById('modal-belum-bayar');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeBelumBayarModal() {
+            const modal = document.getElementById('modal-belum-bayar');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function renderBelumBayarModalList() {
+            const listEl = document.getElementById('belum-bayar-list');
+            const countBadge = document.getElementById('belum-bayar-count-badge');
+            const totalBadge = document.getElementById('belum-bayar-total-badge');
+            if (!listEl) return;
+
+            const kw = (document.getElementById('belum-bayar-search')?.value || '').trim().toLowerCase();
+            const filtered = (belumBayarModalState.items || []).filter(it => {
+                if (!kw) return true;
+                const hay = `${it.blokCode} ${it.warga?.nama || ''} ${it.rt || ''} ${(it.missingLabels || []).join(' ')}`.toLowerCase();
+                return hay.includes(kw);
+            });
+            const totalNom = filtered.reduce((s, it) => s + (Number(it.nominal) || 0), 0);
+
+            if (countBadge) countBadge.textContent = `${filtered.length} KK Belum Bayar`;
+            if (totalBadge) totalBadge.textContent = formatRupiah(totalNom);
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-emerald-700 font-semibold bg-emerald-50/70 border border-emerald-200 rounded-xl"><i class="fa-solid fa-circle-check mr-1"></i>${belumBayarModalState.items.length === 0 ? 'Semua warga wajib sudah melunasi iuran pada periode ini.' : 'Tidak ada warga belum bayar yang cocok dengan pencarian.'}</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map((it, idx) => {
+                const w = it.warga || {};
+                const tags = (it.missingLabels || []).map(lbl => `<span class="px-1.5 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 text-[9px] font-semibold">${escapeHTML(lbl)}</span>`).join('');
+                return `
+                    <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-2.5">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[10px] font-bold text-slate-400 tabular-nums">${idx + 1}.</span>
+                                ${belumBayarModalState.showRt ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-50 text-blue-700 border border-blue-200">${escapeHTML(it.rt)}</span>` : ''}
+                                <span class="font-mono font-bold text-xs text-slate-900">${escapeHTML(it.blokCode)}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-semibold">${escapeHTML(w.status || 'Tetap')}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHTML(w.nama || '-')}</p>
+                            ${tags ? `<div class="flex flex-wrap gap-1">${tags}</div>` : ''}
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="block text-[9px] text-slate-400">Belum bayar</span>
+                            <strong class="text-xs font-mono font-bold text-rose-700 tabular-nums">${formatRupiah(it.nominal)}</strong>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function copyBelumBayarList() {
+            const items = belumBayarModalState.items || [];
+            if (items.length === 0) {
+                showToast('Tidak ada warga belum bayar untuk disalin.', 'error');
+                return;
+            }
+            const lines = [
+                `${belumBayarModalState.title} (${belumBayarModalState.subtitle})`,
+                `Total: ${items.length} KK`,
+                ...items.map((it, i) => `${i + 1}. ${it.blokCode} - ${it.warga?.nama || '-'} (${formatRupiah(it.nominal)})`)
+            ];
+            const txt = lines.join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt)
+                    .then(() => showToast('Daftar warga belum bayar berhasil disalin.'))
+                    .catch(() => showToast('Gagal menyalin otomatis. Silakan salin manual.', 'error'));
+            } else {
+                showToast('Browser tidak mendukung salin otomatis.', 'error');
+            }
         }
 
         function renderHutangKasPanel() {
@@ -17905,7 +18418,17 @@ end $$;</pre>
                     rowTotal += cellAmt;
                 });
 
+                const isKosong = isRumahKosongWarga(w);
+                const wajibTarifs = isKosong
+                    ? []
+                    : activeTarifs.filter(t => isTarifWajibForPeriod(t, tahun, bulan) && isWargaWajibTarif(w, t.id));
+                const isExemptAll = !isKosong && wajibTarifs.length === 0 && activeTarifs.length > 0;
+                const unpaidTarifs = isKosong
+                    ? []
+                    : wajibTarifs.filter(t => (Number(amountsByTarif[t.id]) || 0) <= 0);
+                const unpaidNominal = unpaidTarifs.reduce((s, t) => s + (Number(t.nominal) || 0), 0);
                 const isPaid = rowTotal > 0;
+                const isUnpaid = !isPaid && !isKosong && !isExemptAll;
                 return {
                     warga: w,
                     rt: wRt,
@@ -17913,13 +18436,18 @@ end $$;</pre>
                     tanggal: latestDate,
                     amountsByTarif,
                     total: rowTotal,
-                    isPaid
+                    isPaid,
+                    isKosong,
+                    isExemptAll,
+                    isUnpaid,
+                    unpaidTarifs,
+                    unpaidNominal
                 };
             });
 
             const rows = allRows.filter(r => {
                 if (statusFilter === 'SUDAH') return r.isPaid;
-                if (statusFilter === 'BELUM') return !r.isPaid;
+                if (statusFilter === 'BELUM') return r.isUnpaid;
                 return true;
             });
 
@@ -17928,10 +18456,19 @@ end $$;</pre>
             let grandTotal = 0;
             let paidCount = 0;
             let unpaidCount = 0;
+            let excludedEmptyCount = 0;
+            let excludedExemptCount = 0;
+            const unpaidRows = [];
             rows.forEach(r => {
                 activeTarifs.forEach(t => { colTotals[t.id] += Number(r.amountsByTarif[t.id]) || 0; });
                 grandTotal += r.total;
-                if (r.isPaid) paidCount++; else unpaidCount++;
+                if (r.isPaid) paidCount++;
+                else if (r.isKosong) excludedEmptyCount++;
+                else if (r.isExemptAll) excludedExemptCount++;
+                else {
+                    unpaidCount++;
+                    unpaidRows.push(r);
+                }
             });
 
             return {
@@ -17945,6 +18482,9 @@ end $$;</pre>
                 activeTarifs,
                 nonTanggunganTarifs,
                 rows,
+                unpaidRows,
+                excludedEmptyCount,
+                excludedExemptCount,
                 colTotals,
                 grandTotal,
                 paidCount,
