@@ -1287,10 +1287,11 @@
 
                     <!-- Filter Riwayat -->
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                        <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-lg self-start">
+                        <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg self-start">
                             <button onclick="filterRiwayatWarga('SEMUA')" id="btn-riw-SEMUA" class="riw-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs cursor-pointer whitespace-nowrap">Semua Riwayat</button>
                             <button onclick="filterRiwayatWarga('Pendatang / Masuk')" id="btn-riw-Pendatang / Masuk" class="riw-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Pendatang / Masuk</button>
                             <button onclick="filterRiwayatWarga('Keluar / Pindah')" id="btn-riw-Keluar / Pindah" class="riw-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Keluar / Pindah</button>
+                            <button onclick="filterRiwayatWarga('KONTRAK_ALIH')" id="btn-riw-KONTRAK_ALIH" class="riw-filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Kontrak / Alih Hunian</button>
                         </div>
 
                         <div class="relative w-full sm:w-72">
@@ -1417,56 +1418,90 @@
                 </div>
             </div>
 
-            <!-- Checklist Pembayaran Iuran per Rumah -->
-            <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-4 border-b border-slate-100">
+            <!-- Shortcut Kas & Biaya untuk Input Data Pembayaran -->
+            <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900">Checklist Pembayaran Iuran Warga</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Centang beberapa rumah untuk bayar kolektif atau input setor massal iuran per bulan &amp; tahun.</p>
+                        <h3 class="text-lg font-bold text-slate-900">Shortcut Kas &amp; Biaya</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Pencatatan pembayaran iuran, kas masuk, kas keluar, dan BKU dikelola terpusat di menu Kas &amp; Biaya agar data tidak dobel.</p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2 self-start lg:self-center">
-                        <button id="btn-input-bayar-lampau" onclick="openBayarLampauModal()" class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-                            <i class="fa-solid fa-layer-group text-slate-500"></i>
-                            <span>Setor Massal</span>
-                        </button>
-                        <button id="btn-set-bayar-kolektif" onclick="openBayarKolektifModal()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-                            <i class="fa-solid fa-check-double"></i>
-                            <span>Bayar Kolektif</span>
-                        </button>
-                        <select id="filter-iuran-blok" onchange="resetPageAndRender('iuran')" class="text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-medium text-slate-700">
-                            <option value="SEMUA">Semua Blok</option>
-                            <option value="Blok B">Khusus Blok B</option>
-                            <option value="Blok C">Khusus Blok C</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Bar Aksi Cepat Pilihan Centang -->
-                <div id="iuran-bulk-bar" class="mb-4 p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-700">
-                        <i class="fa-solid fa-list-check text-teal-700"></i>
-                        <span>Terpilih: <strong id="iuran-selected-count" class="tabular-nums text-slate-900">0 Rumah</strong></span>
-                        <span class="text-slate-300" aria-hidden="true">|</span>
-                        <button type="button" onclick="selectAllWargaIuran(true)" class="px-2.5 py-1 rounded-md bg-white hover:bg-slate-100 text-slate-700 font-medium border border-slate-200 cursor-pointer whitespace-nowrap">Pilih Semua</button>
-                        <button type="button" onclick="selectAllBelumLunasIuran()" class="px-2.5 py-1 rounded-md bg-white hover:bg-amber-50 text-amber-800 font-medium border border-slate-200 cursor-pointer whitespace-nowrap">Pilih Belum Lunas</button>
-                        <button type="button" onclick="selectAllWargaIuran(false)" class="px-2.5 py-1 rounded-md bg-white hover:bg-slate-100 text-slate-600 font-medium border border-slate-200 cursor-pointer whitespace-nowrap">Batal Pilih</button>
-                    </div>
-                    <button type="button" onclick="openBayarKolektifModal(true)" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap">
-                        <i class="fa-solid fa-money-check-dollar mr-1.5"></i>Proses Rumah Terpilih
+                    <button type="button" onclick="switchTab('keuangan'); switchKeuanganSubTab('mutasi');" class="self-start sm:self-center bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow-xs transition inline-flex items-center gap-2 cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Buka Kas &amp; Biaya</span>
+                        <i class="fa-solid fa-arrow-right text-xs opacity-80"></i>
                     </button>
                 </div>
 
-                <div class="overflow-x-auto border border-slate-200 rounded-lg">
-                    <table class="w-full text-left border-collapse">
-                        <thead id="iuran-table-head" class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
-                            <!-- Rendered dynamically by JS -->
-                        </thead>
-                        <tbody id="iuran-table-body" class="divide-y divide-slate-100 text-sm">
-                            <!-- Rendered dynamically by JS -->
-                        </tbody>
-                    </table>
+                <!-- Akses Cepat Input Data Langsung (Khusus Bendahara & Admin) -->
+                <div id="iuran-shortcut-input-bar" class="space-y-2">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">Input Data Langsung</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openSaldoAwalModal()" class="bg-white hover:bg-amber-50 border border-slate-200 text-amber-800 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-piggy-bank"></i>
+                            <span>Saldo Awal</span>
+                        </button>
+                        <button type="button" onclick="openBayarLampauModal(false)" class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Setor Massal</span>
+                        </button>
+                        <button id="iuran-sc-massal-multi" type="button" onclick="openBayarLampauModal(true)" class="hidden bg-white hover:bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition items-center gap-1.5 cursor-pointer whitespace-nowrap" title="Khusus Admin: Input setoran yang sama ke beberapa bulan sekaligus">
+                            <i class="fa-solid fa-calendar-week"></i>
+                            <span>Massal Multi-Bulan</span>
+                        </button>
+                        <button type="button" onclick="openTransaksiModal('Pengeluaran')" class="bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-minus-circle"></i>
+                            <span>Kas Keluar</span>
+                        </button>
+                        <button id="iuran-sc-keluar-multi" type="button" onclick="openTransaksiModal('Pengeluaran', true)" class="hidden bg-white hover:bg-rose-50 border border-rose-300 text-rose-800 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition items-center gap-1.5 cursor-pointer whitespace-nowrap" title="Khusus Super Admin: Input pengeluaran yang sama ke beberapa bulan sekaligus">
+                            <i class="fa-solid fa-calendar-minus"></i>
+                            <span>Keluar Multi-Bulan</span>
+                        </button>
+                        <button type="button" onclick="openTransaksiModal('Pemasukan')" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Tambah Pemasukan</span>
+                        </button>
+                    </div>
                 </div>
-                <div id="pagination-iuran" class="mt-3"></div>
+
+                <!-- Shortcut Submenu Kas & Biaya -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                    <button type="button" onclick="switchTab('keuangan'); switchKeuanganSubTab('mutasi');" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-600 hover:bg-teal-50/40 text-left transition cursor-pointer flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-list-ul text-sm"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">Mutasi &amp; Transaksi</p>
+                                <p class="text-[11px] text-slate-500 truncate">Semua riwayat kas &amp; kwitansi</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 shrink-0"></i>
+                    </button>
+                    <button type="button" onclick="switchTab('keuangan'); switchKeuanganSubTab('bku');" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-600 hover:bg-teal-50/40 text-left transition cursor-pointer flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-book text-sm"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">BKU Per Bulan</p>
+                                <p class="text-[11px] text-slate-500 truncate">Saldo awal &amp; saldo berjalan</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 shrink-0"></i>
+                    </button>
+                    <button type="button" onclick="switchTab('keuangan'); switchKeuanganSubTab('detail');" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-600 hover:bg-teal-50/40 text-left transition cursor-pointer flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-table-cells text-sm"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">Detail Iuran Per Bulan</p>
+                                <p class="text-[11px] text-slate-500 truncate">Cek bayar per KK &amp; tarif</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 shrink-0"></i>
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -2167,6 +2202,7 @@
                             <option value="SEMUA">Semua Status KK</option>
                             <option value="Sudah Pindah KK Perumahan">Sudah Pindah KK Perumahan</option>
                             <option value="KK Domisili">KK Domisili</option>
+                            <option value="Tempat Usaha / Bukan KK Baru">Tempat Usaha / Bukan KK Baru</option>
                         </select>
                         <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer hover:bg-slate-50 select-none whitespace-nowrap" title="Centang untuk menampilkan kolom dan ringkasan Iuran Bulan Ini saat tampil maupun dicetak">
                             <input type="checkbox" id="lap-warga-show-iuran" checked onchange="renderLaporanWarga()" class="w-3.5 h-3.5 rounded accent-teal-700 cursor-pointer">
@@ -4498,9 +4534,43 @@
                         <select id="warga-status-kk" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                             <option value="Sudah Pindah KK Perumahan">Sudah Pindah KK Perumahan</option>
                             <option value="KK Domisili">KK Domisili</option>
+                            <option value="Tempat Usaha / Bukan KK Baru">Tempat Usaha / Bukan KK Baru</option>
                             <option value="Tidak Ada Penghuni (Kosong)">Tidak Ada Penghuni (Kosong)</option>
                         </select>
                     </div>
+                </div>
+                <div id="warga-existing-tenant-wrap" class="hidden p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+                    <label class="block text-xs font-semibold text-indigo-900">Kontrak oleh Warga yang Sudah Punya Rumah? <span class="font-normal text-indigo-700">(Opsional)</span></label>
+                    <select id="warga-existing-tenant-picker" onchange="onPickExistingTenantForWarga()" class="w-full text-xs sm:text-sm border border-indigo-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                        <option value="">-- Bukan / Isi Nama Pengontrak Manual --</option>
+                    </select>
+                    <p class="text-[11px] text-indigo-700">Data rumah asal warga tetap aman. Unit ini otomatis tercatat sebagai kontrak kedua / tempat usaha dengan tagihan terpisah.</p>
+                </div>
+                <div id="warga-kontrak-meta-wrap" class="hidden p-3 rounded-xl bg-amber-50/60 border border-amber-200 space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-amber-950 mb-1">Pemilik Rumah Asli <span class="font-normal text-amber-800/70">(Opsional)</span></label>
+                            <input type="text" id="warga-pemilik-rumah" placeholder="Contoh: Dennis Aldi Lesani" class="w-full text-sm border border-amber-200 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-amber-950 mb-1">Peruntukan Unit</label>
+                            <select id="warga-peruntukan" onchange="onWargaPeruntukanChange()" class="w-full text-sm border border-amber-200 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20">
+                                <option value="Hunian">Hunian / Tempat Tinggal</option>
+                                <option value="Usaha">Tempat Usaha / Toko / Gudang</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="warga-nama-usaha-wrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-amber-950 mb-1">Nama / Jenis Usaha <span class="font-normal text-amber-800/70">(Opsional)</span></label>
+                            <input type="text" id="warga-nama-usaha" placeholder="Contoh: Warung Makan / Laundry / Kantor" class="w-full text-sm border border-amber-200 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-amber-950 mb-1">Tgl. Mulai Kontrak <span class="font-normal text-amber-800/70">(Opsional)</span></label>
+                            <input type="date" id="warga-mulai-kontrak" class="w-full text-sm border border-amber-200 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20">
+                        </div>
+                    </div>
+                    <input type="hidden" id="warga-asal-rumah-info">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan Asal / Pendatang (Opsional)</label>
@@ -4728,6 +4798,169 @@
     </div>
 
     <!-- ==========================================
+         MODAL 1D: ALIH HUNIAN / KONTRAK / USAHA / PINDAH RUMAH
+    =========================================== -->
+    <div id="modal-alih-hunian" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-xl border border-slate-200 my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5 mb-4">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Alih Hunian / Kontrak / Pindah Rumah</h3>
+                    <p id="alih-unit-subtitle" class="text-xs text-slate-500 mt-0.5">-</p>
+                </div>
+                <button type="button" onclick="closeAlihHunianModal()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <form id="form-alih-hunian" onsubmit="saveAlihHunian(event)" class="space-y-4">
+                <input type="hidden" id="alih-warga-id">
+                <input type="hidden" id="alih-mode" value="kontrak">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" id="alih-tab-kontrak" onclick="selectAlihMode('kontrak')" class="alih-mode-btn text-left p-2.5 rounded-xl border text-xs transition cursor-pointer">
+                        <div class="font-bold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-key text-amber-600"></i> Dikontrakkan (Hunian)</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Pemilik tetap dicatat, tanggungan dilanjutkan pengontrak.</div>
+                    </button>
+                    <button type="button" id="alih-tab-usaha" onclick="selectAlihMode('usaha')" class="alih-mode-btn text-left p-2.5 rounded-xl border text-xs transition cursor-pointer">
+                        <div class="font-bold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-store text-indigo-600"></i> Kontrak Usaha</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Warga yang sudah punya rumah / luar kontrak untuk usaha.</div>
+                    </button>
+                    <button type="button" id="alih-tab-pindah" onclick="selectAlihMode('pindah')" class="alih-mode-btn text-left p-2.5 rounded-xl border text-xs transition cursor-pointer">
+                        <div class="font-bold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-house-circle-check text-teal-600"></i> Pindah / Beli Rumah Baru</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Pemilik pindah ke unit baru, rumah lama dikontrakkan/kosong.</div>
+                    </button>
+                    <button type="button" id="alih-tab-kembali" onclick="selectAlihMode('kembali')" class="alih-mode-btn hidden text-left p-2.5 rounded-xl border text-xs transition cursor-pointer">
+                        <div class="font-bold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-rotate-left text-sky-600"></i> Kontrak Selesai</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Kembalikan hunian ke pemilik rumah asli.</div>
+                    </button>
+                </div>
+
+                <div id="alih-info-banner" class="p-3 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-teal-900 leading-relaxed"></div>
+
+                <!-- Area Unit Baru (khusus Mode Pindah / Beli Rumah Baru) -->
+                <div id="alih-new-house-box" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                    <p class="text-xs font-bold text-slate-800"><i class="fa-solid fa-house text-teal-700 mr-1"></i> Rumah Baru Pemilik</p>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Blok Baru *</label>
+                            <select id="alih-blok-baru" onchange="onBlokSelectChange('alihbaru')" class="w-full text-sm border border-slate-200 rounded-lg px-2.5 py-2 bg-white">
+                                <option value="Blok B">Blok B</option>
+                                <option value="Blok C">Blok C</option>
+                                <option value="__CUSTOM__">+ Blok Lain...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">No. Rumah *</label>
+                            <input type="text" id="alih-nomor-baru" placeholder="C5 / 5" class="w-full text-sm font-mono border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+                            <select id="alih-status-baru" class="w-full text-sm border border-slate-200 rounded-lg px-2.5 py-2 bg-white">
+                                <option value="Tetap">Tetap</option>
+                                <option value="Kontrak">Kontrak</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="alihbaru-blok-custom-wrap" class="hidden">
+                        <label class="block text-xs font-semibold text-teal-800 mb-1">Nama Blok Baru *</label>
+                        <input type="text" id="alihbaru-blok-custom" placeholder="Contoh: Blok D" class="w-full text-sm border border-teal-300 rounded-lg px-3 py-2 bg-teal-50/40">
+                    </div>
+                    <div class="pt-2 border-t border-slate-200">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status Rumah Lama Setelah Ditinggal</label>
+                        <select id="alih-old-house-action" onchange="onAlihOldHouseActionChange()" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-medium">
+                            <option value="kontrak">Dikontrakkan ke Pengontrak (Hunian)</option>
+                            <option value="usaha">Dikontrakkan untuk Tempat Usaha</option>
+                            <option value="kosong">Dijadikan Rumah Kosong (Milik Tetap)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Area Pemilik Asli (tampil jika kontrak/usaha/pindah) -->
+                <div id="alih-owner-box" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pemilik Rumah Asli *</label>
+                        <input type="text" id="alih-pemilik-nama" placeholder="Contoh: Dennis Aldi Lesani" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP Pemilik <span class="font-normal text-slate-400">(opsional)</span></label>
+                        <input type="text" id="alih-pemilik-hp" placeholder="0812..." class="w-full text-sm font-mono border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                    </div>
+                </div>
+
+                <!-- Area Pengontrak Baru (tampil saat dikontrakkan / usaha / pindah+kontrak) -->
+                <div id="alih-tenant-box" class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <p id="alih-tenant-heading" class="text-xs font-bold text-amber-950">Data Pengontrak Baru</p>
+                        <span class="text-[11px] text-amber-800">Tanggungan iuran unit ini dilanjutkan pengontrak</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih dari Warga yang Sudah Punya Rumah <span class="font-normal text-slate-400">(opsional)</span></label>
+                        <select id="alih-tenant-picker" onchange="onPickExistingTenantForAlih()" class="w-full text-xs sm:text-sm border border-amber-200 rounded-lg px-3 py-2 bg-white">
+                            <option value="">-- Pengontrak Baru / Isi Manual --</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pengontrak / Penyewa *</label>
+                            <input type="text" id="alih-tenant-nama" placeholder="Contoh: Alex" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP / WA Pengontrak</label>
+                            <input type="text" id="alih-tenant-hp" placeholder="0812..." class="w-full text-sm font-mono border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                        </div>
+                    </div>
+                    <div id="alih-usaha-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-indigo-900 mb-1">Nama / Jenis Usaha</label>
+                            <input type="text" id="alih-nama-usaha" placeholder="Contoh: Warung Sembako / Laundry" class="w-full text-sm border border-indigo-200 rounded-lg px-3 py-2 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Status KK Unit Usaha</label>
+                            <select id="alih-tenant-kk-usaha" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                                <option value="Tempat Usaha / Bukan KK Baru">Tempat Usaha / Bukan KK Baru</option>
+                                <option value="KK Domisili">KK Domisili</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="alih-hunian-kk-wrap">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status KK Pengontrak</label>
+                        <select id="alih-tenant-kk" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                            <option value="KK Domisili">KK Domisili</option>
+                            <option value="Sudah Pindah KK Perumahan">Sudah Pindah KK Perumahan</option>
+                            <option value="Tempat Usaha / Bukan KK Baru">Tempat Usaha / Bukan KK Baru</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Area Kontrak Selesai / Kembali ke Pemilik -->
+                <div id="alih-return-box" class="hidden p-3.5 rounded-xl bg-sky-50 border border-sky-200 space-y-2 text-xs text-sky-900">
+                    <p class="font-bold">Kembalikan Unit ke Pemilik Asli</p>
+                    <p id="alih-return-desc">-</p>
+                    <select id="alih-return-kk" class="w-full text-sm border border-sky-200 rounded-lg px-3 py-2 bg-white text-slate-800 mt-1">
+                        <option value="Sudah Pindah KK Perumahan">Sudah Pindah KK Perumahan</option>
+                        <option value="KK Domisili">KK Domisili</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Efektif *</label>
+                        <input type="date" id="alih-tanggal" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan / Catatan</label>
+                        <input type="text" id="alih-keterangan" placeholder="Contoh: Kontrak 1 tahun, tanggungan dilanjutkan pengontrak" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeAlihHunianModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg transition cursor-pointer">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
          MODAL 2: TAMBAH / EDIT MASTER TARIF IURAN
     =========================================== -->
     <div id="modal-tarif" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
@@ -4792,10 +5025,11 @@
                             <input type="number" id="tarif-mulai-tahun" min="2020" max="2040" placeholder="2026" class="w-full text-xs font-mono tabular-nums border border-slate-200 rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
                         </div>
                     </div>
-                    <label class="flex items-start gap-2 cursor-pointer text-[11px] text-amber-900 leading-snug">
-                        <input type="checkbox" id="tarif-bukan-tanggungan" class="mt-0.5 w-3.5 h-3.5 rounded accent-amber-600">
-                        <span><strong>Tidak menjadi tanggungan di bulan mulai</strong> (iuran baru disepakati di tahun &amp; bulan berjalan). Bulan-bulan sebelumnya otomatis tidak menampilkan iuran ini.</span>
-                    </label>
+                    <p class="text-[11px] text-teal-900 bg-teal-50/70 border border-teal-200/80 rounded-md px-2.5 py-1.5 leading-snug">
+                        <i class="fa-solid fa-circle-info text-teal-700 mr-1"></i>
+                        Iuran baru <strong>langsung menjadi tanggungan</strong> mulai bulan &amp; tahun yang dipilih. Bulan-bulan sebelumnya otomatis tidak menampilkan iuran ini.
+                    </p>
+                    <input type="checkbox" id="tarif-bukan-tanggungan" class="hidden" value="0">
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closeTarifModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">Batal</button>
@@ -6273,6 +6507,7 @@ end $$;</pre>
                             <button type="button" onclick="toggleLampauWarga(false)" class="px-2 py-1 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium cursor-pointer">Tidak Bayar Semua</button>
                         </div>
                     </div>
+                    <div id="lampau-paid-hidden-note" class="hidden px-2.5 py-1.5 rounded-md bg-emerald-50 border border-emerald-200 text-[11px] font-medium text-emerald-800 flex items-center gap-1.5"></div>
                     <div id="lampau-warga-list" class="space-y-1.5 max-h-72 overflow-y-auto pr-1">
                         <!-- Rendered by JS -->
                     </div>
@@ -6471,7 +6706,9 @@ end $$;</pre>
             rtProfiles: {},
             riwayatRwList: [],
             tarifEffectiveMap: {},
-            trxHouseMap: {}
+            trxHouseMap: {},
+            unitOwnerMap: {},
+            wargaSnapshots: {}
         };
         let rt02BackingProfile = null;
         let tahlilData = {
@@ -6724,8 +6961,8 @@ end $$;</pre>
             if (!eff) return false;
             const targetYm = (Number(tahun) || 0) * 100 + (Number(bulan) || 0);
             if (!targetYm) return false;
-            if (targetYm < eff.ym) return true;
-            return eff.tidakTanggunganMulai && targetYm === eff.ym;
+            // Iuran baru langsung menjadi tanggungan sejak bulan mulai; hanya bulan sebelum mulai yang bukan tanggungan
+            return targetYm < eff.ym;
         }
 
         const DEFAULT_ARREARS_START_YM = 202406; // Tunggakan dihitung mulai bulan Juni 2024
@@ -6777,6 +7014,90 @@ end $$;</pre>
             return 0;
         }
 
+        function getUnitOwnerMap() {
+            if (!rtMeta || typeof rtMeta !== 'object') return {};
+            if (!rtMeta.unitOwnerMap || typeof rtMeta.unitOwnerMap !== 'object') rtMeta.unitOwnerMap = {};
+            return rtMeta.unitOwnerMap;
+        }
+
+        function getWargaSnapshotsMap() {
+            if (!rtMeta || typeof rtMeta !== 'object') return {};
+            if (!rtMeta.wargaSnapshots || typeof rtMeta.wargaSnapshots !== 'object') rtMeta.wargaSnapshots = {};
+            return rtMeta.wargaSnapshots;
+        }
+
+        function getUnitAddrMetaKey(w, rtLabel = null) {
+            if (!w) return '';
+            const wRt = normalizeRtLabel(rtLabel || getWargaRt(w));
+            const addr = normalizeWargaLoginKey(`${w.blok || ''}${w.nomor || ''}`);
+            return addr ? `addr|${wRt}|${addr}` : '';
+        }
+
+        function getUnitMeta(w, rtLabel = null) {
+            if (!w) return null;
+            const map = getUnitOwnerMap();
+            if (w.id && map[w.id] && typeof map[w.id] === 'object') return map[w.id];
+            const addrKey = getUnitAddrMetaKey(w, rtLabel);
+            if (addrKey && map[addrKey] && typeof map[addrKey] === 'object') return map[addrKey];
+            return null;
+        }
+
+        function setUnitMeta(w, rtLabel = null, info = null) {
+            if (!w) return;
+            const map = getUnitOwnerMap();
+            const clean = info && typeof info === 'object' ? {
+                pemilikRumah: String(info.pemilikRumah || '').trim(),
+                pemilikHp: String(info.pemilikHp || '').trim(),
+                peruntukan: info.peruntukan === 'Usaha' ? 'Usaha' : 'Hunian',
+                namaUsaha: String(info.namaUsaha || '').trim(),
+                mulaiKontrak: String(info.mulaiKontrak || '').trim(),
+                asalRumahInfo: String(info.asalRumahInfo || '').trim()
+            } : null;
+            const hasMeaningful = clean && (clean.pemilikRumah || clean.pemilikHp || clean.peruntukan === 'Usaha' || clean.namaUsaha || clean.mulaiKontrak || clean.asalRumahInfo);
+            const addrKey = getUnitAddrMetaKey(w, rtLabel);
+            if (hasMeaningful) {
+                if (w.id) map[w.id] = clean;
+                if (addrKey) map[addrKey] = clean;
+            } else {
+                if (w.id) delete map[w.id];
+                if (addrKey) delete map[addrKey];
+            }
+        }
+
+        function getUnitMetaBadgeHtml(w, rtLabel = null, compact = false) {
+            const meta = getUnitMeta(w, rtLabel);
+            if (!meta) return '';
+            const parts = [];
+            if (meta.pemilikRumah) {
+                parts.push(`<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 ${compact ? 'text-[9px]' : 'text-[10px]'} font-medium">Pemilik: ${escapeHTML(meta.pemilikRumah)}</span>`);
+            }
+            if (meta.peruntukan === 'Usaha') {
+                const usahaLbl = meta.namaUsaha ? `Usaha: ${escapeHTML(meta.namaUsaha)}` : 'Tempat Usaha';
+                parts.push(`<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 ${compact ? 'text-[9px]' : 'text-[10px]'} font-semibold"><i class="fa-solid fa-store text-[8px]"></i>${usahaLbl}</span>`);
+            }
+            if (meta.asalRumahInfo) {
+                parts.push(`<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 ${compact ? 'text-[9px]' : 'text-[10px]'} font-medium">Rumah ke-2 · Asal ${escapeHTML(meta.asalRumahInfo)}</span>`);
+            }
+            if (parts.length === 0) return '';
+            return `<div class="flex flex-wrap items-center gap-1 mt-1">${parts.join('')}</div>`;
+        }
+
+        function isExitRiwayatJenis(jenis) {
+            const j = String(jenis || '').toLowerCase();
+            if (j.includes('beli rumah') || j.includes('kontrak')) return false;
+            return j.includes('keluar') || j.includes('pindah');
+        }
+
+        function isReturnOrMoveInRiwayatJenis(jenis) {
+            const j = String(jenis || '').toLowerCase();
+            return j.includes('masuk') || j.includes('pendatang') || j.includes('kembali');
+        }
+
+        function isKontrakOrAlihRiwayatJenis(jenis) {
+            const j = String(jenis || '').toLowerCase();
+            return j.includes('kontrak') || j.includes('beli rumah') || j.includes('alih hunian') || j.includes('rumah kosong');
+        }
+
         function getWargaRiwayatMoveInDate(w, rtLabel = null) {
             if (!w) return '';
             const wRt = rtLabel || getWargaRt(w);
@@ -6785,14 +7106,13 @@ end $$;</pre>
             let bestDate = '';
             let bestYm = 0;
             (riwayatWargaList || []).forEach(r => {
-                const j = String(r.jenis || '').toLowerCase();
-                if (!j.includes('masuk') && !j.includes('pendatang')) return;
+                if (!isReturnOrMoveInRiwayatJenis(r.jenis)) return;
                 if (getRiwayatRt(r) !== wRt) return;
                 const rNameLow = String(r.nama || '').trim().toLowerCase();
                 const rAddrKey = normalizeWargaLoginKey(`${r.blok || ''}${r.nomor || ''}`);
-                const matchByName = wNameLow && rNameLow === wNameLow;
-                const matchByAddr = wAddrKey && rAddrKey === wAddrKey && (!wNameLow || !rNameLow || rNameLow === wNameLow);
-                if (matchByName || matchByAddr) {
+                const matchByAddrAndName = wAddrKey && rAddrKey === wAddrKey && (!wNameLow || !rNameLow || rNameLow === wNameLow);
+                const matchByNameNoAddr = !rAddrKey && wNameLow && rNameLow === wNameLow;
+                if (matchByAddrAndName || matchByNameNoAddr) {
                     const ym = extractYmNumber(r.tanggal);
                     if (ym && ym >= bestYm) {
                         bestYm = ym;
@@ -6822,16 +7142,23 @@ end $$;</pre>
             const wNameLow = String(w.nama || '').trim().toLowerCase();
             const wAddrKey = normalizeWargaLoginKey(`${w.blok || ''}${w.nomor || ''}`);
             let latestExit = '';
+            let latestReturn = '';
             (riwayatWargaList || []).forEach(r => {
-                const j = String(r.jenis || '').toLowerCase();
-                if (!j.includes('keluar') && !j.includes('pindah')) return;
                 if (getRiwayatRt(r) !== wRt) return;
                 const rNameLow = String(r.nama || '').trim().toLowerCase();
                 const rAddrKey = normalizeWargaLoginKey(`${r.blok || ''}${r.nomor || ''}`);
-                if ((wNameLow && rNameLow === wNameLow) || (wAddrKey && rAddrKey === wAddrKey)) {
-                    if (r.tanggal && (!latestExit || r.tanggal > latestExit)) latestExit = r.tanggal;
+                // Jangan sampai riwayat keluar milik penghuni lama menyembunyikan penghuni/pengontrak baru di rumah yang sama
+                const matchByAddrAndName = wAddrKey && rAddrKey === wAddrKey && (!wNameLow || !rNameLow || rNameLow === wNameLow);
+                const matchByNameNoAddr = !rAddrKey && wNameLow && rNameLow === wNameLow;
+                if (!matchByAddrAndName && !matchByNameNoAddr) return;
+                if (!r.tanggal) return;
+                if (isExitRiwayatJenis(r.jenis)) {
+                    if (!latestExit || r.tanggal > latestExit) latestExit = r.tanggal;
+                } else if (isReturnOrMoveInRiwayatJenis(r.jenis)) {
+                    if (!latestReturn || r.tanggal > latestReturn) latestReturn = r.tanggal;
                 }
             });
+            if (latestExit && latestReturn && latestReturn >= latestExit) return '';
             return latestExit;
         }
 
@@ -6879,8 +7206,7 @@ end $$;</pre>
             // Sertakan warga yang sudah keluar di riwayat jika pada bulan historis tsb mereka masih menghuni
             if (targetYm) {
                 getVisibleRiwayatWargaList().forEach(r => {
-                    const j = String(r.jenis || '').toLowerCase();
-                    if (!j.includes('keluar') && !j.includes('pindah')) return;
+                    if (!isExitRiwayatJenis(r.jenis)) return;
                     const exitYm = extractYmNumber(r.tanggal);
                     if (!exitYm || exitYm < targetYm) return;
                     const rRt = getRiwayatRt(r);
@@ -6962,12 +7288,21 @@ end $$;</pre>
                 return { matched: false, amount: 0 };
             }
 
-            // 3. Format pembayaran satuan per warga
-            if (wNameLow && wNameLow.length >= 3 && ketLow.includes(wNameLow)) {
-                return { matched: true, amount: nom };
-            }
+            // 3. Format pembayaran satuan per warga (cegah salah cocok antar unit milik/kontrak orang yang sama)
             const ketNorm = normalizeWargaLoginKey(ket.replace(/no\.?/gi, ''));
             if (wAddrRe && wAddrRe.test(ketNorm)) {
+                return { matched: true, amount: nom };
+            }
+            const explicitAddrMatch = ket.match(/\bblok\s*([a-z]{1,2})\s*(?:no\.?\s*|-?\s*)(\d+[a-z]?)\b/i)
+                || ket.match(/\(([a-z]{1,2})\s*[- ]?\s*(\d+[a-z]?)\)/i);
+            if (explicitAddrMatch) {
+                const ketHouse = `${explicitAddrMatch[1]}${explicitAddrMatch[2]}`.toLowerCase().replace(/([a-z])0+(\d)/, '$1$2');
+                if (ketHouse !== normNoZero) {
+                    return { matched: false, amount: 0 };
+                }
+                return { matched: true, amount: nom };
+            }
+            if (wNameLow && wNameLow.length >= 3 && ketLow.includes(wNameLow)) {
                 return { matched: true, amount: nom };
             }
             return { matched: false, amount: 0 };
@@ -8829,8 +9164,11 @@ end $$;</pre>
             toggleEl('btn-set-bayar-kolektif', canIuran);
             toggleEl('iuran-bulk-bar', canIuran);
             toggleEl('keuangan-admin-actions', canKeuangan);
+            toggleEl('iuran-shortcut-input-bar', canKeuangan);
             toggleEl('btn-massal-multibulan', isSuperAdmin() || isAdminRt(), 'inline-flex');
+            toggleEl('iuran-sc-massal-multi', isSuperAdmin() || isAdminRt(), 'inline-flex');
             toggleEl('btn-keluar-multibulan', isSuperAdmin(), 'inline-flex');
+            toggleEl('iuran-sc-keluar-multi', isSuperAdmin(), 'inline-flex');
             toggleEl('trx-th-aksi', canKeuangan);
             toggleEl('pengurus-admin-actions', canPengurus);
             toggleEl('pengurus-riwayat-rw-actions', canPengurus);
@@ -9931,8 +10269,9 @@ end $$;</pre>
                         </td>
                         <td class="py-3.5 px-4">
                             <p class="font-semibold ${isKosong ? 'text-slate-500 italic' : 'text-slate-900'}">${w.nama}</p>
+                            ${getUnitMetaBadgeHtml(w, getWargaRt(w), false)}
                             ${canManageWarga
-                                ? `<span class="text-[11px] font-mono text-slate-500"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>${w.hp || '-'}</span>`
+                                ? `<span class="text-[11px] font-mono text-slate-500 block mt-0.5"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>${w.hp || '-'}</span>`
                                 : ''
                             }
                         </td>
@@ -9945,7 +10284,7 @@ end $$;</pre>
                             </span>
                         </td>
                         <td class="py-3.5 px-4 whitespace-nowrap">
-                            <span class="px-2.5 py-0.5 rounded-md text-xs font-medium ${isPindahKK ? 'bg-teal-50 text-teal-800 border border-teal-200' : 'bg-slate-100 text-slate-700 border border-slate-200'}">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-medium ${isPindahKK ? 'bg-teal-50 text-teal-800 border border-teal-200' : (statusKK === 'Tempat Usaha / Bukan KK Baru' ? 'bg-indigo-50 text-indigo-800 border border-indigo-200' : 'bg-slate-100 text-slate-700 border border-slate-200')}">
                                 ${statusKK}
                             </span>
                         </td>
@@ -9964,6 +10303,9 @@ end $$;</pre>
                             <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
                                 <button onclick="openWargaPrivateModal('${w.id}')" class="p-1.5 text-blue-700 hover:bg-blue-50 rounded-md cursor-pointer" title="Data Keluarga & Dokumen (KTP/KK/KIA)">
                                     <i class="fa-solid fa-folder-open"></i>
+                                </button>
+                                <button onclick="openAlihHunianModal('${w.id}')" class="px-2 py-1 text-[11px] font-semibold text-indigo-800 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-md cursor-pointer" title="Dikontrakkan / Kontrak Usaha / Pindah Beli Rumah Baru / Kontrak Selesai">
+                                    <i class="fa-solid fa-key mr-1"></i>Alih / Kontrak
                                 </button>
                                 <button onclick="openRiwayatWargaModal('${w.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100 rounded-md cursor-pointer" title="Catat Warga Pindah / Keluar">
                                     <i class="fa-solid fa-right-from-bracket mr-1"></i>Keluar
@@ -10002,8 +10344,8 @@ end $$;</pre>
             const visibleRiwayat = getVisibleRiwayatWargaList();
             if (badgeRiwayat) badgeRiwayat.textContent = visibleRiwayat.length;
 
-            const masukCount = visibleRiwayat.filter(r => r.jenis === 'Pendatang / Masuk').length;
-            const keluarCount = visibleRiwayat.filter(r => r.jenis === 'Keluar / Pindah').length;
+            const masukCount = visibleRiwayat.filter(r => isReturnOrMoveInRiwayatJenis(r.jenis)).length;
+            const keluarCount = visibleRiwayat.filter(r => isExitRiwayatJenis(r.jenis)).length;
             const statMasuk = document.getElementById('stat-riwayat-masuk');
             const statKeluar = document.getElementById('stat-riwayat-keluar');
             const statTotal = document.getElementById('stat-riwayat-total');
@@ -10016,13 +10358,20 @@ end $$;</pre>
             const keyword = (document.getElementById('search-riwayat-warga')?.value || '').toLowerCase().trim();
             const showAllRt = isAllRtView();
             const filtered = [...visibleRiwayat]
-                .filter(r => activeRiwayatWargaFilter === 'SEMUA' || r.jenis === activeRiwayatWargaFilter)
+                .filter(r => {
+                    if (activeRiwayatWargaFilter === 'SEMUA') return true;
+                    if (activeRiwayatWargaFilter === 'KONTRAK_ALIH') return isKontrakOrAlihRiwayatJenis(r.jenis);
+                    if (activeRiwayatWargaFilter === 'Pendatang / Masuk') return isReturnOrMoveInRiwayatJenis(r.jenis);
+                    if (activeRiwayatWargaFilter === 'Keluar / Pindah') return isExitRiwayatJenis(r.jenis);
+                    return r.jenis === activeRiwayatWargaFilter;
+                })
                 .filter(r =>
                     !keyword ||
                     r.nama.toLowerCase().includes(keyword) ||
                     r.blok.toLowerCase().includes(keyword) ||
                     r.nomor.toLowerCase().includes(keyword) ||
                     getRiwayatRt(r).toLowerCase().includes(keyword) ||
+                    (r.jenis || '').toLowerCase().includes(keyword) ||
                     (r.keterangan || '').toLowerCase().includes(keyword) ||
                     (r.tanggal || '').includes(keyword)
                 )
@@ -10037,13 +10386,37 @@ end $$;</pre>
             }
 
             tbody.innerHTML = pageMeta.sliced.map(r => {
-                const isMasuk = r.jenis === 'Pendatang / Masuk';
+                const jLow = String(r.jenis || '').toLowerCase();
+                const isMasuk = isReturnOrMoveInRiwayatJenis(r.jenis);
+                const isKeluar = isExitRiwayatJenis(r.jenis);
+                let badgeCls = 'bg-slate-100 text-slate-700 border-slate-200';
+                let badgeIcon = 'fa-house';
+                if (isMasuk) {
+                    badgeCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                    badgeIcon = 'fa-arrow-right-to-bracket';
+                } else if (isKeluar) {
+                    badgeCls = 'bg-rose-50 text-rose-700 border-rose-200';
+                    badgeIcon = 'fa-arrow-right-from-bracket';
+                } else if (jLow.includes('usaha')) {
+                    badgeCls = 'bg-indigo-50 text-indigo-800 border-indigo-200';
+                    badgeIcon = 'fa-store';
+                } else if (jLow.includes('mulai kontrak')) {
+                    badgeCls = 'bg-amber-50 text-amber-800 border-amber-200';
+                    badgeIcon = 'fa-key';
+                } else if (jLow.includes('selesai')) {
+                    badgeCls = 'bg-sky-50 text-sky-800 border-sky-200';
+                    badgeIcon = 'fa-rotate-left';
+                } else if (jLow.includes('beli rumah')) {
+                    badgeCls = 'bg-teal-50 text-teal-800 border-teal-200';
+                    badgeIcon = 'fa-house-circle-check';
+                }
+                const canManage = isPengurusLoggedIn() && hasPermission('warga');
                 return `
                     <tr class="hover:bg-slate-50/80 transition">
                         <td class="py-3.5 px-4 whitespace-nowrap">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold border inline-flex items-center gap-1.5 ${isMasuk ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">
-                                <i class="fa-solid ${isMasuk ? 'fa-arrow-right-to-bracket' : 'fa-arrow-right-from-bracket'}"></i>
-                                ${r.jenis}
+                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold border inline-flex items-center gap-1.5 ${badgeCls}">
+                                <i class="fa-solid ${badgeIcon}"></i>
+                                ${escapeHTML(r.jenis)}
                             </span>
                         </td>
                         <td class="py-3.5 px-4 whitespace-nowrap font-semibold text-slate-700 text-xs tabular-nums">
@@ -10055,11 +10428,16 @@ end $$;</pre>
                                 <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-200">${escapeHTML(r.blok)} No. ${escapeHTML(r.nomor)}</span>
                             </div>
                         </td>
-                        <td class="py-3.5 px-4 font-semibold text-slate-900">${r.nama}</td>
-                        <td class="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-slate-600">${r.status || '-'}</td>
-                        <td class="py-3.5 px-4 text-xs text-slate-600">${r.keterangan || '-'}</td>
-                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                            ${isPengurusLoggedIn() && hasPermission('warga') ? `
+                        <td class="py-3.5 px-4 font-semibold text-slate-900">${escapeHTML(r.nama)}</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-slate-600">${escapeHTML(r.status || '-')}</td>
+                        <td class="py-3.5 px-4 text-xs text-slate-600">${escapeHTML(r.keterangan || '-')}</td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
+                            ${canManage ? `
+                                ${isKeluar ? `
+                                    <button onclick="aktifkanKembaliWarga('${r.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-md cursor-pointer" title="Aktifkan kembali warga jika salah input keluar atau kembali menghuni">
+                                        <i class="fa-solid fa-rotate-left mr-1"></i>Aktifkan Kembali
+                                    </button>
+                                ` : ''}
                                 <button onclick="deleteRiwayatWarga('${r.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-md cursor-pointer" title="Hapus Catatan Riwayat">
                                     <i class="fa-solid fa-trash-can"></i>
                                 </button>
@@ -10070,10 +10448,63 @@ end $$;</pre>
             }).join('');
         }
 
+        function onWargaPeruntukanChange() {
+            const peruntukan = document.getElementById('warga-peruntukan')?.value || 'Hunian';
+            const usahaWrap = document.getElementById('warga-nama-usaha-wrap');
+            const kkSelect = document.getElementById('warga-status-kk');
+            if (usahaWrap) usahaWrap.classList.toggle('hidden', peruntukan !== 'Usaha');
+            if (peruntukan === 'Usaha' && kkSelect && !document.getElementById('warga-edit-id')?.value) {
+                kkSelect.value = 'Tempat Usaha / Bukan KK Baru';
+            }
+        }
+
+        function populateExistingResidentPicker(selectId, excludeWargaId = '') {
+            const sel = document.getElementById(selectId);
+            if (!sel) return;
+            const defaultText = selectId === 'warga-existing-tenant-picker'
+                ? '-- Bukan / Isi Nama Pengontrak Manual --'
+                : '-- Pengontrak Baru / Isi Manual --';
+            const rows = getVisibleWargaList()
+                .filter(w => w.id !== excludeWargaId && w.status !== 'Rumah Kosong')
+                .sort((a, b) => compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''));
+            sel.innerHTML = `<option value="">${defaultText}</option>` +
+                rows.map(w => `<option value="${w.id}">${escapeHTML(w.blok)} No. ${escapeHTML(w.nomor)} — ${escapeHTML(w.nama)}</option>`).join('');
+        }
+
+        function onPickExistingTenantForWarga() {
+            const id = document.getElementById('warga-existing-tenant-picker')?.value || '';
+            const asalEl = document.getElementById('warga-asal-rumah-info');
+            if (!id) {
+                if (asalEl) asalEl.value = '';
+                return;
+            }
+            const src = wargaList.find(w => w.id === id);
+            if (!src) return;
+            document.getElementById('warga-nama').value = src.nama || '';
+            document.getElementById('warga-hp').value = src.hp || '';
+            document.getElementById('warga-peruntukan').value = 'Usaha';
+            document.getElementById('warga-status-kk').value = 'Tempat Usaha / Bukan KK Baru';
+            if (asalEl) asalEl.value = `${src.blok} No. ${src.nomor}`;
+            onWargaPeruntukanChange();
+        }
+
         function onWargaStatusChange() {
             const status = document.getElementById('warga-status')?.value;
             const namaInput = document.getElementById('warga-nama');
             const kkSelect = document.getElementById('warga-status-kk');
+            const kontrakWrap = document.getElementById('warga-kontrak-meta-wrap');
+            const existingTenantWrap = document.getElementById('warga-existing-tenant-wrap');
+            const isEdit = Boolean(document.getElementById('warga-edit-id')?.value);
+
+            if (kontrakWrap) kontrakWrap.classList.toggle('hidden', status === 'Tetap');
+            if (existingTenantWrap) existingTenantWrap.classList.toggle('hidden', status !== 'Kontrak' || isEdit);
+            if (status === 'Kontrak') {
+                onWargaPeruntukanChange();
+            } else {
+                const usahaWrap = document.getElementById('warga-nama-usaha-wrap');
+                if (usahaWrap) usahaWrap.classList.add('hidden');
+            }
+
             if (status === 'Rumah Kosong') {
                 if (namaInput && !namaInput.value.trim()) {
                     namaInput.value = 'Rumah Kosong (Belum Ditempati)';
@@ -10196,6 +10627,18 @@ end $$;</pre>
             const writeDefaultRt = getRtWriteDefault();
             if (rtSelect) rtSelect.value = writeDefaultRt;
 
+            populateExistingResidentPicker('warga-existing-tenant-picker', editId || '');
+            const pemilikEl = document.getElementById('warga-pemilik-rumah');
+            const peruntukanEl = document.getElementById('warga-peruntukan');
+            const usahaEl = document.getElementById('warga-nama-usaha');
+            const mulaiKontrakEl = document.getElementById('warga-mulai-kontrak');
+            const asalInfoEl = document.getElementById('warga-asal-rumah-info');
+            if (pemilikEl) pemilikEl.value = '';
+            if (peruntukanEl) peruntukanEl.value = 'Hunian';
+            if (usahaEl) usahaEl.value = '';
+            if (mulaiKontrakEl) mulaiKontrakEl.value = '';
+            if (asalInfoEl) asalInfoEl.value = '';
+
             if (editId) {
                 const w = wargaList.find(item => item.id === editId);
                 if (w) {
@@ -10208,6 +10651,14 @@ end $$;</pre>
                     document.getElementById('warga-hp').value = w.hp || '';
                     document.getElementById('warga-status').value = w.status;
                     document.getElementById('warga-status-kk').value = w.statusKK || (w.status === 'Rumah Kosong' ? 'Tidak Ada Penghuni (Kosong)' : 'Sudah Pindah KK Perumahan');
+                    const meta = getUnitMeta(w, wRt);
+                    if (meta) {
+                        if (pemilikEl) pemilikEl.value = meta.pemilikRumah || '';
+                        if (peruntukanEl) peruntukanEl.value = meta.peruntukan || 'Hunian';
+                        if (usahaEl) usahaEl.value = meta.namaUsaha || '';
+                        if (mulaiKontrakEl) mulaiKontrakEl.value = meta.mulaiKontrak || '';
+                        if (asalInfoEl) asalInfoEl.value = meta.asalRumahInfo || '';
+                    }
                     // Sengaja dikosongkan saat edit agar tanggal masuk lama tidak berubah tanpa disengaja
                     if (tglMasukEl) tglMasukEl.value = '';
                     if (tglMasukHint) {
@@ -10236,6 +10687,7 @@ end $$;</pre>
                     tglMasukHint.textContent = 'Kosongkan jika tanggal masuk belum ditentukan.';
                 }
             }
+            onWargaStatusChange();
             onBlokSelectChange('warga');
 
             modal.classList.remove('hidden');
@@ -10333,25 +10785,39 @@ end $$;</pre>
                 ? inferredRt
                 : ((!rawTargetRt || rawTargetRt === 'SEMUA') ? getRtWriteDefault() : rawTargetRt);
 
+            const pemilikRumah = (document.getElementById('warga-pemilik-rumah')?.value || '').trim();
+            const peruntukan = document.getElementById('warga-peruntukan')?.value || 'Hunian';
+            const namaUsaha = (document.getElementById('warga-nama-usaha')?.value || '').trim();
+            const mulaiKontrak = document.getElementById('warga-mulai-kontrak')?.value || '';
+            const asalRumahInfo = (document.getElementById('warga-asal-rumah-info')?.value || '').trim();
+            const nextUnitMeta = status === 'Tetap' ? null : {
+                pemilikRumah,
+                peruntukan,
+                namaUsaha,
+                mulaiKontrak,
+                asalRumahInfo
+            };
+
             if (editId) {
                 const idx = wargaList.findIndex(w => w.id === editId);
                 if (idx !== -1) {
                     const existing = wargaList[idx];
                     // Jika input tanggal masuk dibiarkan kosong saat edit, pertahankan tanggal masuk lama
                     const finalTglMasuk = tglMasuk ? tglMasuk : (existing.tglMasuk || '');
-                    wargaList[idx] = { ...existing, nama, blok, nomor, hp, status, statusKK, tglMasuk: finalTglMasuk, ketMasuk };
+                    const updatedWarga = { ...existing, nama, blok, nomor, hp, status, statusKK, tglMasuk: finalTglMasuk, ketMasuk };
+                    wargaList[idx] = updatedWarga;
                     rtMeta.wargaRtMap[editId] = targetRt;
+                    setUnitMeta(updatedWarga, targetRt, nextUnitMeta);
                     // Sinkronkan riwayat masuk jika admin mengubah tanggal masuk secara eksplisit
                     if (tglMasuk) {
                         const exNameLow = String(nama || existing.nama || '').trim().toLowerCase();
                         const exAddrKey = normalizeWargaLoginKey(`${blok || existing.blok || ''}${nomor || existing.nomor || ''}`);
                         (riwayatWargaList || []).forEach(r => {
-                            const j = String(r.jenis || '').toLowerCase();
-                            if (!j.includes('masuk') && !j.includes('pendatang')) return;
+                            if (!isReturnOrMoveInRiwayatJenis(r.jenis)) return;
                             if (getRiwayatRt(r) !== targetRt) return;
                             const rNameLow = String(r.nama || '').trim().toLowerCase();
                             const rAddrKey = normalizeWargaLoginKey(`${r.blok || ''}${r.nomor || ''}`);
-                            if ((exNameLow && rNameLow === exNameLow) || (exAddrKey && rAddrKey === exAddrKey && (!exNameLow || !rNameLow || rNameLow === exNameLow))) {
+                            if (exAddrKey && rAddrKey === exAddrKey && (!exNameLow || !rNameLow || rNameLow === exNameLow)) {
                                 r.tanggal = tglMasuk;
                             }
                         });
@@ -10361,7 +10827,7 @@ end $$;</pre>
             } else {
                 const newWargaId = 'w_' + Date.now();
                 const newRiwId = 'rw_' + Date.now();
-                wargaList.push({
+                const newWargaObj = {
                     id: newWargaId,
                     nama,
                     blok,
@@ -10373,25 +10839,33 @@ end $$;</pre>
                     ketMasuk,
                     iuran: 'Belum',
                     bayarDetail: {}
-                });
+                };
+                wargaList.push(newWargaObj);
                 rtMeta.wargaRtMap[newWargaId] = targetRt;
+                setUnitMeta(newWargaObj, targetRt, nextUnitMeta);
 
-                // Otomatis catat ke Riwayat Warga sebagai Pendatang / Masuk
+                const isUsaha = status === 'Kontrak' && peruntukan === 'Usaha';
+                // Otomatis catat ke Riwayat Warga sebagai Pendatang / Masuk atau Kontrak Usaha
                 riwayatWargaList.unshift({
                     id: newRiwId,
-                    jenis: 'Pendatang / Masuk',
-                    tanggal: tglMasuk || new Date().toISOString().split('T')[0],
+                    jenis: isUsaha ? 'Kontrak Usaha' : 'Pendatang / Masuk',
+                    tanggal: tglMasuk || mulaiKontrak || new Date().toISOString().split('T')[0],
                     blok,
                     nomor,
                     nama,
                     status,
-                    keterangan: ketMasuk || `Warga pendatang baru menempati ${blok} No. ${nomor} (${statusKK})`
+                    keterangan: ketMasuk || (isUsaha
+                        ? `Kontrak usaha${namaUsaha ? ' (' + namaUsaha + ')' : ''}${pemilikRumah ? ' · Pemilik: ' + pemilikRumah : ''}${asalRumahInfo ? ' · Asal: ' + asalRumahInfo : ''}`
+                        : `Warga pendatang baru menempati ${blok} No. ${nomor} (${statusKK})`)
                 });
                 rtMeta.riwayatRtMap[newRiwId] = targetRt;
-                showToast(`Warga baru ${targetRt} berhasil ditambahkan & tercatat di Riwayat Pendatang.`);
+                showToast(isUsaha
+                    ? `Unit kontrak usaha ${blok} No. ${nomor} berhasil ditambahkan.`
+                    : `Warga baru ${targetRt} berhasil ditambahkan & tercatat di Riwayat Pendatang.`);
             }
 
             saveDataToStorage();
+            if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
             closeWargaModal();
             refreshAllUI();
         }
@@ -10505,12 +10979,28 @@ end $$;</pre>
             rtMeta.riwayatRtMap[newRiwId] = activeRtView;
 
             if (jenis === 'Keluar / Pindah' && hapusDariAktif) {
-                if (sourceId) {
-                    wargaList = wargaList.filter(w => w.id !== sourceId);
-                } else {
-                    wargaList = wargaList.filter(w => !(w.nama.toLowerCase() === nama.toLowerCase() && w.blok === blok && w.nomor === nomor));
+                const targetWarga = sourceId
+                    ? wargaList.find(w => w.id === sourceId)
+                    : wargaList.find(w => w.nama.toLowerCase() === nama.toLowerCase() && w.blok === blok && w.nomor === nomor);
+                if (targetWarga) {
+                    const snapMap = getWargaSnapshotsMap();
+                    const wRt = getWargaRt(targetWarga);
+                    snapMap[newRiwId] = {
+                        id: targetWarga.id,
+                        nama: targetWarga.nama || nama,
+                        blok: targetWarga.blok || blok,
+                        nomor: targetWarga.nomor || nomor,
+                        hp: targetWarga.hp || '',
+                        status: targetWarga.status || status,
+                        statusKK: targetWarga.statusKK || 'Sudah Pindah KK Perumahan',
+                        tglMasuk: targetWarga.tglMasuk || '',
+                        ketMasuk: targetWarga.ketMasuk || '',
+                        rt: wRt,
+                        unitInfo: getUnitMeta(targetWarga, wRt) || null
+                    };
+                    wargaList = wargaList.filter(w => w.id !== targetWarga.id);
                 }
-            } else if ((String(jenis).toLowerCase().includes('masuk') || String(jenis).toLowerCase().includes('pendatang')) && tanggal) {
+            } else if (isReturnOrMoveInRiwayatJenis(jenis) && tanggal) {
                 const targetRt = rtMeta.riwayatRtMap[newRiwId] || activeRtView;
                 const matchWarga = sourceId
                     ? wargaList.find(w => w.id === sourceId)
@@ -10521,10 +11011,430 @@ end $$;</pre>
             }
 
             saveDataToStorage();
+            if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
             closeRiwayatWargaModal();
             refreshAllUI();
             switchWargaSubTab('riwayat');
             showToast(`Riwayat warga (${jenis}) pada ${formatTanggalID(tanggal)} berhasil dicatat.`);
+        }
+
+        function restoreWargaFromRiwayatRecord(r, options = {}) {
+            if (!r) return null;
+            const rRt = getRiwayatRt(r);
+            const snapMap = getWargaSnapshotsMap();
+            const snap = snapMap[r.id] || null;
+            const targetBlok = snap?.blok || r.blok || 'Blok B';
+            const targetNomor = snap?.nomor || r.nomor || '01';
+            const targetNama = snap?.nama || r.nama || '';
+            const targetAddrKey = normalizeWargaLoginKey(`${targetBlok}${targetNomor}`);
+            const targetNameLow = targetNama.trim().toLowerCase();
+
+            let restored = wargaList.find(w =>
+                getWargaRt(w) === rRt &&
+                normalizeWargaLoginKey(`${w.blok}${w.nomor}`) === targetAddrKey &&
+                String(w.nama || '').trim().toLowerCase() === targetNameLow
+            );
+            if (!restored && snap?.id) {
+                restored = wargaList.find(w => w.id === snap.id);
+            }
+            if (!restored) {
+                const newId = snap?.id && !wargaList.some(w => w.id === snap.id) ? snap.id : ('w_' + Date.now());
+                restored = {
+                    id: newId,
+                    nama: targetNama,
+                    blok: targetBlok,
+                    nomor: targetNomor,
+                    hp: snap?.hp || '',
+                    status: snap?.status || r.status || 'Tetap',
+                    statusKK: snap?.statusKK || ((snap?.status || r.status) === 'Rumah Kosong' ? 'Tidak Ada Penghuni (Kosong)' : 'Sudah Pindah KK Perumahan'),
+                    tglMasuk: snap?.tglMasuk || '',
+                    ketMasuk: snap?.ketMasuk || '',
+                    iuran: 'Belum',
+                    bayarDetail: {}
+                };
+                wargaList.push(restored);
+                rtMeta.wargaRtMap[newId] = snap?.rt || rRt;
+                if (snap?.unitInfo) {
+                    setUnitMeta(restored, snap?.rt || rRt, snap.unitInfo);
+                }
+            }
+
+            if (options.removeExitLog) {
+                riwayatWargaList = riwayatWargaList.filter(item => item.id !== r.id);
+                delete snapMap[r.id];
+                if (rtMeta.riwayatRtMap) delete rtMeta.riwayatRtMap[r.id];
+            } else {
+                const newRiwId = 'rw_' + (Date.now() + 1);
+                riwayatWargaList.unshift({
+                    id: newRiwId,
+                    jenis: 'Masuk Kembali',
+                    tanggal: new Date().toISOString().split('T')[0],
+                    blok: targetBlok,
+                    nomor: targetNomor,
+                    nama: targetNama,
+                    status: restored.status || 'Tetap',
+                    keterangan: `Diaktifkan kembali ke daftar warga aktif${r.tanggal ? ' (sebelumnya keluar ' + formatTanggalID(r.tanggal) + ')' : ''}`
+                });
+                rtMeta.riwayatRtMap[newRiwId] = snap?.rt || rRt;
+            }
+            return restored;
+        }
+
+        function aktifkanKembaliWarga(riwayatId) {
+            if (!canManageWargaData()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
+            const r = riwayatWargaList.find(item => item.id === riwayatId);
+            if (!r) return;
+            openConfirmModal(
+                'Aktifkan Kembali Warga?',
+                `Pilih cara mengaktifkan kembali "${r.nama}" (${r.blok} No. ${r.nomor}):\n• Salah Input: Warga kembali aktif dan catatan keluar ini dihapus.\n• Simpan Riwayat: Warga kembali aktif sebagai Masuk Kembali, catatan keluar lama tetap tersimpan.`,
+                () => {
+                    restoreWargaFromRiwayatRecord(r, { removeExitLog: true });
+                    saveDataToStorage();
+                    if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
+                    refreshAllUI();
+                    switchWargaSubTab('aktif');
+                    showToast(`Warga "${r.nama}" (${r.blok} No. ${r.nomor}) berhasil diaktifkan kembali & catatan salah input dihapus.`);
+                },
+                {
+                    primaryLabel: 'Salah Input (Hapus Keluar)',
+                    altLabel: 'Masuk Kembali (Simpan Riwayat)',
+                    onAlt: () => {
+                        restoreWargaFromRiwayatRecord(r, { removeExitLog: false });
+                        saveDataToStorage();
+                        if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
+                        refreshAllUI();
+                        switchWargaSubTab('aktif');
+                        showToast(`Warga "${r.nama}" (${r.blok} No. ${r.nomor}) diaktifkan kembali dengan riwayat Masuk Kembali.`);
+                    }
+                }
+            );
+        }
+
+        function openAlihHunianModal(wargaId) {
+            if (!canManageWargaData()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
+            const w = wargaList.find(item => item.id === wargaId);
+            if (!w) return;
+            const modal = document.getElementById('modal-alih-hunian');
+            if (!modal) return;
+            const wRt = getWargaRt(w);
+            const meta = getUnitMeta(w, wRt);
+
+            document.getElementById('form-alih-hunian').reset();
+            document.getElementById('alih-warga-id').value = w.id;
+            document.getElementById('alih-unit-subtitle').textContent = `${w.blok} No. ${w.nomor} (${wRt}) — Penghuni saat ini: ${w.nama} (${w.status})`;
+            document.getElementById('alih-tanggal').value = new Date().toISOString().split('T')[0];
+
+            // Isi blok untuk rumah baru
+            const blokBaruSel = document.getElementById('alih-blok-baru');
+            if (blokBaruSel) {
+                const bloks = getBloksForRt(wRt);
+                blokBaruSel.innerHTML = bloks.map(b => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join('') +
+                    `<option value="__CUSTOM__">+ Blok Lain...</option>`;
+                blokBaruSel.value = w.blok;
+            }
+            const customWrap = document.getElementById('alihbaru-blok-custom-wrap');
+            if (customWrap) customWrap.classList.add('hidden');
+
+            // Isi picker warga yang sudah punya rumah
+            populateExistingResidentPicker('alih-tenant-picker', w.id);
+
+            // Default nama pemilik = pemilikRumah yang tersimpan, atau penghuni sekarang jika berstatus Tetap
+            const defaultOwner = meta?.pemilikRumah || (w.status === 'Tetap' ? w.nama : '');
+            const defaultOwnerHp = meta?.pemilikHp || (w.status === 'Tetap' ? (w.hp || '') : '');
+            document.getElementById('alih-pemilik-nama').value = defaultOwner;
+            document.getElementById('alih-pemilik-hp').value = defaultOwnerHp;
+
+            const tabKembali = document.getElementById('alih-tab-kembali');
+            if (tabKembali) tabKembali.classList.toggle('hidden', !meta?.pemilikRumah);
+            const returnDesc = document.getElementById('alih-return-desc');
+            if (returnDesc && meta?.pemilikRumah) {
+                returnDesc.textContent = `Unit ${w.blok} No. ${w.nomor} akan dikembalikan dari "${w.nama}" ke pemilik asli "${meta.pemilikRumah}" dengan status Tetap.`;
+            }
+
+            selectAlihMode('kontrak');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAlihHunianModal() {
+            const modal = document.getElementById('modal-alih-hunian');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function selectAlihMode(mode) {
+            document.getElementById('alih-mode').value = mode;
+            document.querySelectorAll('.alih-mode-btn').forEach(btn => {
+                btn.classList.remove('border-teal-600', 'bg-teal-50/70', 'ring-2', 'ring-teal-500/20');
+                btn.classList.add('border-slate-200', 'bg-white', 'hover:bg-slate-50');
+            });
+            const activeTab = document.getElementById(`alih-tab-${mode}`);
+            if (activeTab) {
+                activeTab.classList.remove('border-slate-200', 'bg-white', 'hover:bg-slate-50');
+                activeTab.classList.add('border-teal-600', 'bg-teal-50/70', 'ring-2', 'ring-teal-500/20');
+            }
+
+            const newHouseBox = document.getElementById('alih-new-house-box');
+            const ownerBox = document.getElementById('alih-owner-box');
+            const tenantBox = document.getElementById('alih-tenant-box');
+            const usahaFields = document.getElementById('alih-usaha-fields');
+            const hunianKkWrap = document.getElementById('alih-hunian-kk-wrap');
+            const returnBox = document.getElementById('alih-return-box');
+            const banner = document.getElementById('alih-info-banner');
+            const tenantHeading = document.getElementById('alih-tenant-heading');
+
+            if (newHouseBox) newHouseBox.classList.toggle('hidden', mode !== 'pindah');
+            if (ownerBox) ownerBox.classList.toggle('hidden', mode === 'kembali');
+            if (returnBox) returnBox.classList.toggle('hidden', mode !== 'kembali');
+
+            if (mode === 'kontrak') {
+                if (tenantBox) tenantBox.classList.remove('hidden');
+                if (usahaFields) usahaFields.classList.add('hidden');
+                if (hunianKkWrap) hunianKkWrap.classList.remove('hidden');
+                if (tenantHeading) tenantHeading.textContent = 'Data Pengontrak Baru (Hunian)';
+                if (banner) banner.textContent = 'Pemilik rumah asli tetap tercatat pada unit ini. Tanggungan & riwayat iuran unit ini otomatis dilanjutkan oleh pengontrak selama masa kontrak.';
+            } else if (mode === 'usaha') {
+                if (tenantBox) tenantBox.classList.remove('hidden');
+                if (usahaFields) usahaFields.classList.remove('hidden');
+                if (hunianKkWrap) hunianKkWrap.classList.add('hidden');
+                if (tenantHeading) tenantHeading.textContent = 'Data Penyewa / Pemilik Usaha';
+                if (banner) banner.textContent = 'Jika penyewa sudah punya rumah di perumahan, pilih dari dropdown agar rumah asalnya tetap aman. Status KK default "Tempat Usaha / Bukan KK Baru" sehingga jumlah KK tidak ganda, namun tagihan iuran unit ini tetap aktif terpisah.';
+            } else if (mode === 'pindah') {
+                if (banner) banner.textContent = 'Pemilik akan dibuatkan data unit baru (Tetap). Rumah lama tetap aktif atas kepemilikan yang sama dan langsung diset menjadi dikontrakkan (hunian/usaha) atau rumah kosong.';
+                onAlihOldHouseActionChange();
+            } else if (mode === 'kembali') {
+                if (tenantBox) tenantBox.classList.add('hidden');
+                if (banner) banner.textContent = 'Masa kontrak selesai dan unit kembali ditempati pemilik asli. Riwayat transaksi & iuran unit tetap tersambung.';
+            }
+        }
+
+        function onAlihOldHouseActionChange() {
+            const action = document.getElementById('alih-old-house-action')?.value || 'kontrak';
+            const tenantBox = document.getElementById('alih-tenant-box');
+            const usahaFields = document.getElementById('alih-usaha-fields');
+            const hunianKkWrap = document.getElementById('alih-hunian-kk-wrap');
+            const tenantHeading = document.getElementById('alih-tenant-heading');
+            if (action === 'kosong') {
+                if (tenantBox) tenantBox.classList.add('hidden');
+            } else {
+                if (tenantBox) tenantBox.classList.remove('hidden');
+                const isUsaha = action === 'usaha';
+                if (usahaFields) usahaFields.classList.toggle('hidden', !isUsaha);
+                if (hunianKkWrap) hunianKkWrap.classList.toggle('hidden', isUsaha);
+                if (tenantHeading) tenantHeading.textContent = isUsaha ? 'Data Penyewa Tempat Usaha (Rumah Lama)' : 'Data Pengontrak Baru (Rumah Lama)';
+            }
+        }
+
+        function onPickExistingTenantForAlih() {
+            const id = document.getElementById('alih-tenant-picker')?.value || '';
+            if (!id) return;
+            const src = wargaList.find(w => w.id === id);
+            if (!src) return;
+            document.getElementById('alih-tenant-nama').value = src.nama || '';
+            document.getElementById('alih-tenant-hp').value = src.hp || '';
+        }
+
+        function saveAlihHunian(e) {
+            e.preventDefault();
+            if (!canManageWargaData()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
+            const wargaId = document.getElementById('alih-warga-id').value;
+            const idx = wargaList.findIndex(w => w.id === wargaId);
+            if (idx === -1) return;
+            const w = wargaList[idx];
+            const wRt = getWargaRt(w);
+            const oldMeta = getUnitMeta(w, wRt) || {};
+            const mode = document.getElementById('alih-mode').value;
+            const tanggal = document.getElementById('alih-tanggal').value || new Date().toISOString().split('T')[0];
+            const ket = (document.getElementById('alih-keterangan')?.value || '').trim();
+            const pemilikNama = (document.getElementById('alih-pemilik-nama')?.value || '').trim();
+            const pemilikHp = (document.getElementById('alih-pemilik-hp')?.value || '').trim();
+            const tenantPickerId = document.getElementById('alih-tenant-picker')?.value || '';
+            const tenantSrc = tenantPickerId ? wargaList.find(item => item.id === tenantPickerId) : null;
+            const asalRumahInfo = tenantSrc ? `${tenantSrc.blok} No. ${tenantSrc.nomor}` : '';
+            const tenantNama = (document.getElementById('alih-tenant-nama')?.value || '').trim();
+            const tenantHp = (document.getElementById('alih-tenant-hp')?.value || '').trim();
+            const namaUsaha = (document.getElementById('alih-nama-usaha')?.value || '').trim();
+            const nowTs = Date.now();
+
+            if (mode === 'kontrak' || mode === 'usaha') {
+                if (!pemilikNama) { showToast('Masukkan nama pemilik rumah asli.', 'error'); return; }
+                if (!tenantNama) { showToast('Masukkan nama pengontrak / penyewa.', 'error'); return; }
+                const isUsaha = mode === 'usaha';
+                const statusKK = isUsaha
+                    ? (document.getElementById('alih-tenant-kk-usaha')?.value || 'Tempat Usaha / Bukan KK Baru')
+                    : (document.getElementById('alih-tenant-kk')?.value || 'KK Domisili');
+                const oldOccupant = w.nama;
+                const updated = {
+                    ...w,
+                    nama: tenantNama,
+                    hp: tenantHp || w.hp || '',
+                    status: 'Kontrak',
+                    statusKK
+                    // tglMasuk unit sengaja dipertahankan agar histori & tanggungan unit berlanjut
+                };
+                wargaList[idx] = updated;
+                setUnitMeta(updated, wRt, {
+                    pemilikRumah: pemilikNama,
+                    pemilikHp,
+                    peruntukan: isUsaha ? 'Usaha' : 'Hunian',
+                    namaUsaha: isUsaha ? namaUsaha : '',
+                    mulaiKontrak: tanggal,
+                    asalRumahInfo
+                });
+                const newRiwId = 'rw_' + nowTs;
+                riwayatWargaList.unshift({
+                    id: newRiwId,
+                    jenis: isUsaha ? 'Kontrak Usaha' : 'Mulai Kontrak',
+                    tanggal,
+                    blok: w.blok,
+                    nomor: w.nomor,
+                    nama: tenantNama,
+                    status: 'Kontrak',
+                    keterangan: ket || `Pemilik: ${pemilikNama} (sebelumnya: ${oldOccupant})${isUsaha ? ' · Usaha: ' + (namaUsaha || 'Tempat Usaha') : ''}${asalRumahInfo ? ' · Asal rumah: ' + asalRumahInfo : ''}. Tanggungan dilanjutkan penyewa.`
+                });
+                rtMeta.riwayatRtMap[newRiwId] = wRt;
+                showToast(`${w.blok} No. ${w.nomor} kini dikontrak ${tenantNama} (Pemilik: ${pemilikNama}).`);
+            } else if (mode === 'pindah') {
+                if (!pemilikNama) { showToast('Masukkan nama pemilik yang pindah.', 'error'); return; }
+                const blokBaru = resolveBlokValue('alihbaru') || document.getElementById('alih-blok-baru')?.value || w.blok;
+                const nomorBaru = (document.getElementById('alih-nomor-baru')?.value || '').trim();
+                const statusBaru = document.getElementById('alih-status-baru')?.value || 'Tetap';
+                const oldAction = document.getElementById('alih-old-house-action')?.value || 'kontrak';
+                if (!nomorBaru) { showToast('Masukkan nomor rumah baru pemilik.', 'error'); return; }
+                if (oldAction !== 'kosong' && !tenantNama) { showToast('Masukkan nama pengontrak untuk rumah lama.', 'error'); return; }
+
+                const newHouseRt = resolveRtFromBlok(blokBaru) || wRt;
+                const newWargaId = 'w_' + nowTs;
+                const newWargaObj = {
+                    id: newWargaId,
+                    nama: pemilikNama,
+                    blok: blokBaru,
+                    nomor: nomorBaru,
+                    hp: pemilikHp || w.hp || '',
+                    status: statusBaru,
+                    statusKK: w.statusKK === 'Tidak Ada Penghuni (Kosong)' ? 'Sudah Pindah KK Perumahan' : (w.statusKK || 'Sudah Pindah KK Perumahan'),
+                    tglMasuk: tanggal,
+                    ketMasuk: `Pindah dari ${w.blok} No. ${w.nomor}${ket ? ' · ' + ket : ''}`,
+                    iuran: 'Belum',
+                    bayarDetail: {}
+                };
+                wargaList.push(newWargaObj);
+                rtMeta.wargaRtMap[newWargaId] = newHouseRt;
+
+                const riwNewId = 'rw_' + (nowTs + 1);
+                riwayatWargaList.unshift({
+                    id: riwNewId,
+                    jenis: 'Pindah / Beli Rumah',
+                    tanggal,
+                    blok: blokBaru,
+                    nomor: nomorBaru,
+                    nama: pemilikNama,
+                    status: statusBaru,
+                    keterangan: `Pindah dari ${w.blok} No. ${w.nomor} ke ${blokBaru} No. ${nomorBaru}${ket ? ' · ' + ket : ''}`
+                });
+                rtMeta.riwayatRtMap[riwNewId] = newHouseRt;
+
+                // Update rumah lama
+                if (oldAction === 'kosong') {
+                    const updatedOld = {
+                        ...w,
+                        nama: `Rumah Kosong (Milik ${pemilikNama})`,
+                        hp: pemilikHp || w.hp || '',
+                        status: 'Rumah Kosong',
+                        statusKK: 'Tidak Ada Penghuni (Kosong)'
+                    };
+                    wargaList[idx] = updatedOld;
+                    setUnitMeta(updatedOld, wRt, { pemilikRumah: pemilikNama, pemilikHp, peruntukan: 'Hunian', namaUsaha: '', mulaiKontrak: tanggal, asalRumahInfo: '' });
+                    const riwOldId = 'rw_' + (nowTs + 2);
+                    riwayatWargaList.unshift({
+                        id: riwOldId,
+                        jenis: 'Rumah Kosong',
+                        tanggal,
+                        blok: w.blok,
+                        nomor: w.nomor,
+                        nama: pemilikNama,
+                        status: 'Rumah Kosong',
+                        keterangan: `Pemilik pindah ke ${blokBaru} No. ${nomorBaru}; rumah lama dikosongkan.${ket ? ' ' + ket : ''}`
+                    });
+                    rtMeta.riwayatRtMap[riwOldId] = wRt;
+                } else {
+                    const isUsaha = oldAction === 'usaha';
+                    const statusKKOld = isUsaha
+                        ? (document.getElementById('alih-tenant-kk-usaha')?.value || 'Tempat Usaha / Bukan KK Baru')
+                        : (document.getElementById('alih-tenant-kk')?.value || 'KK Domisili');
+                    const updatedOld = {
+                        ...w,
+                        nama: tenantNama,
+                        hp: tenantHp || '',
+                        status: 'Kontrak',
+                        statusKK: statusKKOld
+                    };
+                    wargaList[idx] = updatedOld;
+                    setUnitMeta(updatedOld, wRt, {
+                        pemilikRumah: pemilikNama,
+                        pemilikHp,
+                        peruntukan: isUsaha ? 'Usaha' : 'Hunian',
+                        namaUsaha: isUsaha ? namaUsaha : '',
+                        mulaiKontrak: tanggal,
+                        asalRumahInfo
+                    });
+                    const riwOldId = 'rw_' + (nowTs + 2);
+                    riwayatWargaList.unshift({
+                        id: riwOldId,
+                        jenis: isUsaha ? 'Kontrak Usaha' : 'Mulai Kontrak',
+                        tanggal,
+                        blok: w.blok,
+                        nomor: w.nomor,
+                        nama: tenantNama,
+                        status: 'Kontrak',
+                        keterangan: `Pemilik ${pemilikNama} pindah ke ${blokBaru} No. ${nomorBaru}; rumah lama dikontrak ${tenantNama}${isUsaha ? ' untuk usaha ' + (namaUsaha || '') : ''}${asalRumahInfo ? ' (asal ' + asalRumahInfo + ')' : ''}.${ket ? ' ' + ket : ''}`
+                    });
+                    rtMeta.riwayatRtMap[riwOldId] = wRt;
+                }
+                showToast(`${pemilikNama} terdaftar di ${blokBaru} No. ${nomorBaru} & ${w.blok} No. ${w.nomor} tetap aktif terpisah.`);
+            } else if (mode === 'kembali') {
+                const ownerBack = oldMeta.pemilikRumah || w.nama;
+                const prevTenant = w.nama;
+                const returnKK = document.getElementById('alih-return-kk')?.value || 'Sudah Pindah KK Perumahan';
+                const updatedBack = {
+                    ...w,
+                    nama: ownerBack,
+                    hp: oldMeta.pemilikHp || w.hp || '',
+                    status: 'Tetap',
+                    statusKK: returnKK
+                };
+                wargaList[idx] = updatedBack;
+                setUnitMeta(updatedBack, wRt, null);
+                const newRiwId = 'rw_' + nowTs;
+                riwayatWargaList.unshift({
+                    id: newRiwId,
+                    jenis: 'Kontrak Selesai',
+                    tanggal,
+                    blok: w.blok,
+                    nomor: w.nomor,
+                    nama: ownerBack,
+                    status: 'Tetap',
+                    keterangan: ket || `Kontrak ${prevTenant} selesai, unit kembali ke pemilik asli ${ownerBack}.`
+                });
+                rtMeta.riwayatRtMap[newRiwId] = wRt;
+                showToast(`${w.blok} No. ${w.nomor} kembali atas nama pemilik ${ownerBack}.`);
+            }
+
+            saveDataToStorage();
+            if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
+            closeAlihHunianModal();
+            refreshAllUI();
         }
 
         function deleteRiwayatWarga(id) {
@@ -10532,12 +11442,39 @@ end $$;</pre>
                 showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
                 return;
             }
-            openConfirmModal('Hapus Catatan Riwayat Warga?', 'Catatan riwayat mutasi warga ini akan dihapus permanen.', () => {
-                riwayatWargaList = riwayatWargaList.filter(r => r.id !== id);
-                saveDataToStorage();
-                refreshAllUI();
-                showToast('Catatan riwayat warga dihapus.');
-            });
+            const r = riwayatWargaList.find(item => item.id === id);
+            const isKeluarMissing = r && isExitRiwayatJenis(r.jenis) && !wargaList.some(w =>
+                getWargaRt(w) === getRiwayatRt(r) &&
+                normalizeWargaLoginKey(`${w.blok}${w.nomor}`) === normalizeWargaLoginKey(`${r.blok}${r.nomor}`)
+            );
+            const msg = isKeluarMissing
+                ? `Menghapus catatan keluar "${r.nama}" (${r.blok} No. ${r.nomor}) hanya menghapus riwayatnya saja. Jika ingin mengembalikan warga ke daftar Warga Aktif, klik tombol "Aktifkan Kembali" di baris riwayat.`
+                : 'Catatan riwayat mutasi warga ini akan dihapus permanen.';
+            openConfirmModal(
+                'Hapus Catatan Riwayat Warga?',
+                msg,
+                () => {
+                    riwayatWargaList = riwayatWargaList.filter(item => item.id !== id);
+                    const snapMap = getWargaSnapshotsMap();
+                    if (snapMap[id]) delete snapMap[id];
+                    saveDataToStorage();
+                    if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
+                    refreshAllUI();
+                    showToast('Catatan riwayat warga dihapus.');
+                },
+                isKeluarMissing ? {
+                    primaryLabel: 'Hapus Riwayat Saja',
+                    altLabel: 'Aktifkan Kembali Warga',
+                    onAlt: () => {
+                        restoreWargaFromRiwayatRecord(r, { removeExitLog: true });
+                        saveDataToStorage();
+                        if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
+                        refreshAllUI();
+                        switchWargaSubTab('aktif');
+                        showToast(`Warga "${r.nama}" (${r.blok} No. ${r.nomor}) berhasil diaktifkan kembali.`);
+                    }
+                } : {}
+            );
         }
 
         function deleteWarga(id) {
@@ -10931,13 +11868,13 @@ end $$;</pre>
                     document.getElementById('tarif-sifat').value = t.sifat;
                     if (blnEl) blnEl.value = eff ? eff.mulaiBulan : '';
                     if (thnEl) thnEl.value = eff ? eff.mulaiTahun : cur.tahun;
-                    if (nonTanggunganEl) nonTanggunganEl.checked = eff ? Boolean(eff.tidakTanggunganMulai) : false;
+                    if (nonTanggunganEl) nonTanggunganEl.checked = false;
                 }
             } else {
                 document.getElementById('modal-tarif-title').textContent = '+ Tambah Tarif Iuran Baru';
                 if (blnEl) blnEl.value = cur.bulan;
                 if (thnEl) thnEl.value = cur.tahun;
-                if (nonTanggunganEl) nonTanggunganEl.checked = true;
+                if (nonTanggunganEl) nonTanggunganEl.checked = false;
             }
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -10968,7 +11905,7 @@ end $$;</pre>
             const sifat = document.getElementById('tarif-sifat').value;
             const mulaiBulan = (document.getElementById('tarif-mulai-bulan')?.value || '').trim();
             const mulaiTahun = mulaiBulan ? (document.getElementById('tarif-mulai-tahun')?.value || String(new Date().getFullYear())).trim() : '';
-            const tidakTanggunganMulai = Boolean(mulaiBulan && document.getElementById('tarif-bukan-tanggungan')?.checked);
+            const tidakTanggunganMulai = false;
 
             if (!rtMeta.tarifEffectiveMap) rtMeta.tarifEffectiveMap = {};
             const targetId = editId || ('tarif_' + Date.now());
@@ -11157,25 +12094,41 @@ end $$;</pre>
             );
 
             const sortedWarga = [...getVisibleWargaList()].sort((a, b) => compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''));
-            const wargaContainer = document.getElementById('kolektif-warga-list');
-            wargaContainer.innerHTML = sortedWarga.map(w => {
+            const unpaidWarga = [];
+            let hiddenLunasCount = 0;
+            sortedWarga.forEach(w => {
                 const isLunas = evaluateWargaLunasStatus(w);
-                const shouldCheck = useTableSelection && preselectedIds.size > 0
-                    ? preselectedIds.has(w.id)
-                    : !isLunas;
-                return `
-                    <label class="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <input type="checkbox" class="kol-warga-chk w-3.5 h-3.5 rounded accent-teal-700" value="${w.id}" data-lunas="${isLunas ? '1' : '0'}" ${shouldCheck ? 'checked' : ''} onchange="recalcBayarKolektif()">
-                            <span class="font-mono font-semibold text-slate-800 whitespace-nowrap">${w.blok} No.${w.nomor}</span>
-                            <span class="text-slate-600 truncate">${w.nama}</span>
-                        </div>
-                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold border shrink-0 ${isLunas ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}">
-                            ${isLunas ? 'Lunas' : 'Belum'}
-                        </span>
-                    </label>
-                `;
-            }).join('');
+                if (isLunas && !(useTableSelection && preselectedIds.has(w.id))) {
+                    hiddenLunasCount++;
+                    return;
+                }
+                unpaidWarga.push({ w, isLunas });
+            });
+            const wargaContainer = document.getElementById('kolektif-warga-list');
+            const hiddenNote = hiddenLunasCount > 0
+                ? `<div class="px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-medium text-emerald-800"><i class="fa-solid fa-circle-check mr-1"></i>${hiddenLunasCount} warga sudah lunas &amp; tidak ditampilkan untuk pembayaran.</div>`
+                : '';
+            if (unpaidWarga.length === 0) {
+                wargaContainer.innerHTML = hiddenNote + `<p class="text-xs text-slate-500 text-center py-4">Semua warga sudah lunas pada periode ini.</p>`;
+            } else {
+                wargaContainer.innerHTML = hiddenNote + unpaidWarga.map(({ w, isLunas }) => {
+                    const shouldCheck = useTableSelection && preselectedIds.size > 0
+                        ? preselectedIds.has(w.id)
+                        : !isLunas;
+                    return `
+                        <label class="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <input type="checkbox" class="kol-warga-chk w-3.5 h-3.5 rounded accent-teal-700" value="${w.id}" data-lunas="${isLunas ? '1' : '0'}" ${shouldCheck ? 'checked' : ''} onchange="recalcBayarKolektif()">
+                                <span class="font-mono font-semibold text-slate-800 whitespace-nowrap">${w.blok} No.${w.nomor}</span>
+                                <span class="text-slate-600 truncate">${w.nama}</span>
+                            </div>
+                            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold border shrink-0 ${isLunas ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}">
+                                ${isLunas ? 'Lunas' : 'Belum'}
+                            </span>
+                        </label>
+                    `;
+                }).join('');
+            }
 
             const tarifContainer = document.getElementById('kolektif-tarif-list');
             tarifContainer.innerHTML = tarifList.map(t => `
@@ -16177,11 +17130,12 @@ end $$;</pre>
                 const mutasiTag = w._isNewThisMonth
                     ? '<span class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-100 text-sky-800 border border-sky-200">Datang</span>'
                     : (w._isExitThisMonth ? '<span class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-100 text-rose-700 border border-rose-200">Keluar</span>' : '');
+                const unitMetaHtml = getUnitMetaBadgeHtml(w, getWargaRt(w), true);
                 return `
                     <tr>
                         <td class="py-2.5 px-3 border-r border-slate-200 text-center text-slate-600 tabular-nums">${idx + 1}</td>
                         <td class="py-2.5 px-3 border-r border-slate-200 font-mono font-semibold text-slate-800">${escapeHTML(w.blok)} No. ${escapeHTML(w.nomor)}</td>
-                        <td class="py-2.5 px-3 border-r border-slate-200 font-semibold text-slate-900">${escapeHTML(w.nama)}${mutasiTag}</td>
+                        <td class="py-2.5 px-3 border-r border-slate-200 font-semibold text-slate-900">${escapeHTML(w.nama)}${mutasiTag}${unitMetaHtml}</td>
                         ${canSeePrivateWarga ? `<td class="py-2.5 px-3 border-r border-slate-200 font-mono text-slate-600">${escapeHTML(w.hp || '-')}</td>` : ''}
                         <td class="py-2.5 px-3 border-r border-slate-200">${escapeHTML(statusLabel)}</td>
                         <td class="py-2.5 px-3 ${showIuranCol ? 'border-r border-slate-200 ' : ''}font-medium text-slate-700">${escapeHTML(statusKK)}</td>
@@ -17134,18 +18088,57 @@ end $$;</pre>
             renderBayarLampauWargaRows();
         }
 
-        function getLampauExistingCountMap(targetRt, sortedWarga, rtTarifs, periods) {
+        function getLampauExistingStats(targetRt, sortedWarga, rtTarifs, periods) {
             const countMap = new Map();
+            const activeTarifsByPeriod = [];
+            const dupSetsByPeriod = [];
             if (sortedWarga.length === 0 || rtTarifs.length === 0 || !Array.isArray(periods) || periods.length === 0) {
-                return countMap;
+                return { countMap, activeTarifsByPeriod, dupSetsByPeriod, activeTarifsUnion: [], fullyPaidIds: new Set() };
             }
+            const activeUnionIds = new Set();
             periods.forEach(p => {
+                const pActiveTarifs = rtTarifs.filter(t => isTarifActiveForPeriod(t, p.tahun, p.bulan));
+                pActiveTarifs.forEach(t => activeUnionIds.add(t.id));
                 const res = findDuplicateSetorEntries(targetRt, sortedWarga, rtTarifs, p.tahun, p.bulan);
                 res.duplicateKeySet.forEach(k => {
                     countMap.set(k, (countMap.get(k) || 0) + 1);
                 });
+                activeTarifsByPeriod.push({ period: p, tarifs: pActiveTarifs });
+                dupSetsByPeriod.push(res.duplicateKeySet);
             });
-            return countMap;
+            const activeTarifsUnion = rtTarifs.filter(t => activeUnionIds.has(t.id));
+            const fullyPaidIds = new Set();
+            sortedWarga.forEach(w => {
+                let hasAnyApplicablePeriod = false;
+                let allPaid = true;
+                for (let i = 0; i < activeTarifsByPeriod.length; i++) {
+                    const { period, tarifs } = activeTarifsByPeriod[i];
+                    if (!isWargaActiveInPeriod(w, period.tahun, period.bulan, targetRt)) continue;
+                    if (tarifs.length === 0) continue;
+                    hasAnyApplicablePeriod = true;
+                    const dupSet = dupSetsByPeriod[i];
+                    if (!tarifs.every(t => dupSet.has(`${w.id}::${t.id}`))) {
+                        allPaid = false;
+                        break;
+                    }
+                }
+                if (hasAnyApplicablePeriod && allPaid) fullyPaidIds.add(w.id);
+            });
+            return { countMap, activeTarifsByPeriod, dupSetsByPeriod, activeTarifsUnion, fullyPaidIds };
+        }
+
+        function getLampauExistingCountMap(targetRt, sortedWarga, rtTarifs, periods) {
+            return getLampauExistingStats(targetRt, sortedWarga, rtTarifs, periods).countMap;
+        }
+
+        function getLampauEligibleUnpaidWarga(targetRt, sortedWarga, rtTarifs, periods, stats = null) {
+            const st = stats || getLampauExistingStats(targetRt, sortedWarga, rtTarifs, periods);
+            const activeInPeriods = sortedWarga.filter(w =>
+                periods.length === 0 || periods.some(p => isWargaActiveInPeriod(w, p.tahun, p.bulan, targetRt))
+            );
+            const unpaidWarga = activeInPeriods.filter(w => !st.fullyPaidIds.has(w.id));
+            const hiddenPaidCount = activeInPeriods.length - unpaidWarga.length;
+            return { activeInPeriods, unpaidWarga, hiddenPaidCount, stats: st };
         }
 
         function renderBayarLampauWargaRows() {
@@ -17158,9 +18151,33 @@ end $$;</pre>
                 tahun: document.getElementById('lampau-tahun')?.value || DEFAULT_REPORT_YEAR,
                 bulan: document.getElementById('lampau-bulan')?.value || DEFAULT_REPORT_MONTH
             };
-            const existingCountMap = getLampauExistingCountMap(targetRt, sortedWarga, rtTarifs, periods);
+            const { unpaidWarga, hiddenPaidCount, stats } = getLampauEligibleUnpaidWarga(targetRt, sortedWarga, rtTarifs, periods);
+            const existingCountMap = stats.countMap;
+            const visibleTarifs = stats.activeTarifsUnion.length > 0 ? stats.activeTarifsUnion : rtTarifs;
             const wargaContainer = document.getElementById('lampau-warga-list');
+            const paidHiddenNoteEl = document.getElementById('lampau-paid-hidden-note');
             if (!wargaContainer) return;
+
+            const periodeLabel = isMulti && periods.length > 1
+                ? `${periods.length} bulan dipilih`
+                : `${NAMA_BULAN_ID[refPeriod.bulan] || refPeriod.bulan} ${refPeriod.tahun}`;
+
+            if (paidHiddenNoteEl) {
+                if (hiddenPaidCount > 0) {
+                    paidHiddenNoteEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i><span>${hiddenPaidCount} rumah sudah <strong>Lunas</strong> pada ${escapeHTML(periodeLabel)} &amp; disembunyikan dari daftar pembayaran.</span>`;
+                    paidHiddenNoteEl.classList.remove('hidden');
+                } else {
+                    paidHiddenNoteEl.classList.add('hidden');
+                    paidHiddenNoteEl.innerHTML = '';
+                }
+            }
+
+            // Pastikan rumah yang sudah lunas tidak ikut terhitung di total
+            stats.fullyPaidIds.forEach(id => {
+                if (lampauWargaTarifMap[id] && lampauWargaTarifMap[id].size > 0) {
+                    lampauWargaTarifMap[id] = new Set();
+                }
+            });
 
             if (sortedWarga.length === 0) {
                 wargaContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada data warga pada ${escapeHTML(targetRt)}.</p>`;
@@ -17168,13 +18185,20 @@ end $$;</pre>
                 return;
             }
 
-            const activeTarifs = rtTarifs.filter(t => isTarifActiveForPeriod(t, refPeriod.tahun, refPeriod.bulan));
-            const allTarifCount = rtTarifs.length;
+            if (unpaidWarga.length === 0) {
+                const msg = hiddenPaidCount > 0
+                    ? `Semua ${hiddenPaidCount} rumah aktif pada ${escapeHTML(periodeLabel)} sudah lunas.`
+                    : `Tidak ada rumah warga aktif pada ${escapeHTML(periodeLabel)}.`;
+                wargaContainer.innerHTML = `<p class="text-xs text-emerald-700 font-semibold text-center py-6"><i class="fa-solid fa-circle-check mr-1"></i>${msg}</p>`;
+                recalcBayarLampau();
+                return;
+            }
 
-            wargaContainer.innerHTML = sortedWarga.map(w => {
+            const refCount = visibleTarifs.length;
+
+            wargaContainer.innerHTML = unpaidWarga.map(w => {
                 const chosen = getLampauWargaTarifSet(w.id);
-                const chosenCount = rtTarifs.filter(t => chosen.has(t.id)).length;
-                const refCount = activeTarifs.length > 0 ? activeTarifs.length : allTarifCount;
+                const chosenCount = visibleTarifs.filter(t => chosen.has(t.id)).length;
                 const isFull = refCount > 0 && chosenCount >= refCount;
                 const isPartial = chosenCount > 0 && !isFull;
                 const statusBadge = isFull
@@ -17184,7 +18208,7 @@ end $$;</pre>
                         : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-semibold whitespace-nowrap">Tidak Bayar</span>`);
 
                 const searchKey = `${w.blok} ${w.nomor} ${w.blok}${w.nomor} ${w.nama}`.toLowerCase();
-                const chipsHtml = rtTarifs.map(t => {
+                const chipsHtml = visibleTarifs.map(t => {
                     const checked = chosen.has(t.id);
                     const existHits = existingCountMap.get(`${w.id}::${t.id}`) || 0;
                     const alreadyPaid = existHits > 0;
@@ -17225,7 +18249,7 @@ end $$;</pre>
                                 <span id="lampau-row-sub-${escapeHTML(w.id)}" class="text-xs font-bold tabular-nums ${chosenCount > 0 ? 'text-teal-800' : 'text-slate-400'}">Rp 0</span>
                             </div>
                         </div>
-                        ${rtTarifs.length > 0 ? `<div class="flex flex-wrap items-center gap-1.5 pl-5">${chipsHtml}</div>` : ''}
+                        ${visibleTarifs.length > 0 ? `<div class="flex flex-wrap items-center gap-1.5 pl-5">${chipsHtml}</div>` : ''}
                     </div>
                 `;
             }).join('');
@@ -17270,11 +18294,24 @@ end $$;</pre>
             }
 
             if (resetSelections) {
-                const defaultTarifIds = rtTarifs.filter(t => isTarifActiveForPeriod(t, selThn, selBln)).map(t => t.id);
+                const periods = getLampauSelectedMultiBulanPeriods();
                 const sortedWarga = getLampauSortedWarga(targetRt);
+                const { unpaidWarga, stats } = getLampauEligibleUnpaidWarga(targetRt, sortedWarga, rtTarifs, periods);
+                const defaultTarifs = stats.activeTarifsUnion.length > 0
+                    ? stats.activeTarifsUnion
+                    : rtTarifs.filter(t => isTarifActiveForPeriod(t, selThn, selBln));
+                const periodCount = Math.max(1, periods.length);
                 lampauWargaTarifMap = {};
                 sortedWarga.forEach(w => {
-                    lampauWargaTarifMap[w.id] = w.status !== 'Rumah Kosong' ? new Set(defaultTarifIds) : new Set();
+                    lampauWargaTarifMap[w.id] = new Set();
+                });
+                unpaidWarga.forEach(w => {
+                    if (w.status === 'Rumah Kosong') return;
+                    // Hanya default-centang tarif yang belum lunas pada periode terpilih
+                    const unpaidTarifIds = defaultTarifs
+                        .filter(t => (stats.countMap.get(`${w.id}::${t.id}`) || 0) < periodCount)
+                        .map(t => t.id);
+                    lampauWargaTarifMap[w.id] = new Set(unpaidTarifIds);
                 });
             }
 
@@ -17379,8 +18416,13 @@ end $$;</pre>
 
         function applyLampauTemplateToAll(includeEmpty = false) {
             const targetRt = getLampauTargetRt();
-            const templateIds = getLampauTemplateTarifIds();
-            getLampauSortedWarga(targetRt).forEach(w => {
+            const rtTarifs = getLampauTarifListForRt(targetRt);
+            const periods = getLampauSelectedMultiBulanPeriods();
+            const sortedWarga = getLampauSortedWarga(targetRt);
+            const { unpaidWarga, stats } = getLampauEligibleUnpaidWarga(targetRt, sortedWarga, rtTarifs, periods);
+            const allowedTarifIds = new Set(stats.activeTarifsUnion.length > 0 ? stats.activeTarifsUnion.map(t => t.id) : rtTarifs.map(t => t.id));
+            const templateIds = getLampauTemplateTarifIds().filter(id => allowedTarifIds.has(id));
+            unpaidWarga.forEach(w => {
                 if (includeEmpty || w.status !== 'Rumah Kosong') {
                     lampauWargaTarifMap[w.id] = new Set(templateIds);
                 }
@@ -17390,8 +18432,13 @@ end $$;</pre>
 
         function toggleLampauWarga(checked) {
             const targetRt = getLampauTargetRt();
-            const templateIds = getLampauTemplateTarifIds();
-            getLampauSortedWarga(targetRt).forEach(w => {
+            const rtTarifs = getLampauTarifListForRt(targetRt);
+            const periods = getLampauSelectedMultiBulanPeriods();
+            const sortedWarga = getLampauSortedWarga(targetRt);
+            const { unpaidWarga, stats } = getLampauEligibleUnpaidWarga(targetRt, sortedWarga, rtTarifs, periods);
+            const allowedTarifIds = new Set(stats.activeTarifsUnion.length > 0 ? stats.activeTarifsUnion.map(t => t.id) : rtTarifs.map(t => t.id));
+            const templateIds = getLampauTemplateTarifIds().filter(id => allowedTarifIds.has(id));
+            unpaidWarga.forEach(w => {
                 if (checked && w.status !== 'Rumah Kosong') {
                     lampauWargaTarifMap[w.id] = new Set(templateIds);
                 } else if (!checked) {
@@ -17414,9 +18461,9 @@ end $$;</pre>
             const periods = getLampauSelectedMultiBulanPeriods();
             const bulan = document.getElementById('lampau-bulan')?.value || DEFAULT_REPORT_MONTH;
             const tahun = document.getElementById('lampau-tahun')?.value || DEFAULT_REPORT_YEAR;
-            const refPeriod = periods[0] || { tahun, bulan };
-            const activeTarifs = rtTarifs.filter(t => isTarifActiveForPeriod(t, refPeriod.tahun, refPeriod.bulan));
-            const refCount = activeTarifs.length > 0 ? activeTarifs.length : rtTarifs.length;
+            const { unpaidWarga, hiddenPaidCount, stats } = getLampauEligibleUnpaidWarga(targetRt, sortedWarga, rtTarifs, periods);
+            const visibleTarifs = stats.activeTarifsUnion.length > 0 ? stats.activeTarifsUnion : rtTarifs;
+            const refCount = visibleTarifs.length;
 
             const nomByTarif = {};
             rtTarifs.forEach(t => {
@@ -17430,11 +18477,11 @@ end $$;</pre>
             let totalPairs = 0;
             let perMonthTotal = 0;
 
-            sortedWarga.forEach(w => {
+            unpaidWarga.forEach(w => {
                 const chosen = lampauWargaTarifMap[w.id] || new Set();
                 let houseSub = 0;
                 let houseCount = 0;
-                rtTarifs.forEach(t => {
+                visibleTarifs.forEach(t => {
                     if (chosen.has(t.id)) {
                         houseSub += nomByTarif[t.id];
                         houseCount++;
@@ -17451,7 +18498,8 @@ end $$;</pre>
 
             const countsEl = document.getElementById('lampau-status-counts');
             if (countsEl) {
-                countsEl.textContent = `Full: ${fullCount} rumah · Sebagian: ${partialCount} rumah · Tidak Bayar: ${unpaidCount} rumah`;
+                const hiddenText = hiddenPaidCount > 0 ? ` · ${hiddenPaidCount} sudah lunas (disembunyikan)` : '';
+                countsEl.textContent = `Belum Lunas: ${unpaidWarga.length} rumah (Full: ${fullCount} · Sebagian: ${partialCount} · Tidak Bayar: ${unpaidCount})${hiddenText}`;
             }
 
             const monthCount = isMulti ? periods.length : 1;
@@ -18075,7 +19123,9 @@ end $$;</pre>
                 rtProfiles: raw.rtProfiles && typeof raw.rtProfiles === 'object' ? raw.rtProfiles : {},
                 riwayatRwList: Array.isArray(raw.riwayatRwList) ? raw.riwayatRwList : [],
                 tarifEffectiveMap: raw.tarifEffectiveMap && typeof raw.tarifEffectiveMap === 'object' ? raw.tarifEffectiveMap : {},
-                trxHouseMap: raw.trxHouseMap && typeof raw.trxHouseMap === 'object' ? raw.trxHouseMap : {}
+                trxHouseMap: raw.trxHouseMap && typeof raw.trxHouseMap === 'object' ? raw.trxHouseMap : {},
+                unitOwnerMap: raw.unitOwnerMap && typeof raw.unitOwnerMap === 'object' ? raw.unitOwnerMap : {},
+                wargaSnapshots: raw.wargaSnapshots && typeof raw.wargaSnapshots === 'object' ? raw.wargaSnapshots : {}
             };
         }
 
