@@ -4651,6 +4651,22 @@
                     </div>
                     <input type="hidden" id="warga-asal-rumah-info">
                 </div>
+                <div id="warga-tarif-wajib-wrap" class="p-3 rounded-xl bg-teal-50/60 border border-teal-200 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-semibold text-teal-950 flex items-center gap-1.5">
+                            <i class="fa-solid fa-list-check text-teal-700"></i> Iuran Wajib Warga Ini
+                        </label>
+                        <div id="warga-tarif-wajib-actions" class="flex items-center gap-1.5 text-[10px]">
+                            <button type="button" onclick="setAllWargaTarifWajibChecks(true)" class="px-2 py-0.5 rounded bg-white border border-teal-300 text-teal-800 font-semibold hover:bg-teal-100 cursor-pointer">Semua</button>
+                            <button type="button" onclick="setAllWargaTarifWajibChecks(false)" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-600 font-semibold hover:bg-slate-100 cursor-pointer">Tidak Ada</button>
+                        </div>
+                    </div>
+                    <p id="warga-tarif-wajib-kosong-note" class="hidden text-[11px] text-slate-600 bg-white border border-slate-200 rounded-lg px-2.5 py-2">
+                        <i class="fa-solid fa-house-circle-xmark mr-1 text-slate-500"></i>Rumah kosong tidak dikenakan kewajiban iuran dan tidak dianggap memiliki tunggakan.
+                    </p>
+                    <div id="warga-tarif-wajib-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+                    <p id="warga-tarif-wajib-hint" class="text-[10px] text-teal-800/80">Iuran yang <strong>tidak dicentang</strong> tidak akan dianggap menunggak atau masuk target kroscek KK.</p>
+                </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan Asal / Pendatang (Opsional)</label>
                     <input type="text" id="warga-ket-masuk" placeholder="Contoh: Pendatang baru asal Lowokwaru Malang" class="w-full text-sm border border-slate-200 rounded-lg px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
@@ -5992,37 +6008,75 @@
                     <p id="trx-pos-saldo-hint" class="text-[11px] text-slate-500 mt-1 tabular-nums">-</p>
                 </div>
                 <!-- Kroscek Jumlah KK Pengeluaran & Talangan Kas RT -->
-                <div id="trx-kk-crosscheck-box" class="hidden p-3 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2 text-xs">
-                    <div class="flex items-center justify-between gap-2">
+                <div id="trx-kk-crosscheck-box" class="hidden p-3 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="font-bold text-amber-950 flex items-center gap-1.5"><i class="fa-solid fa-users-viewfinder text-amber-700"></i> Kroscek KK Setoran Pos</span>
-                        <span id="trx-kk-status-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-amber-300 text-amber-800 whitespace-nowrap">-</span>
+                        <span id="trx-kk-status-badge" class="hidden px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-amber-300 text-amber-800 whitespace-nowrap">-</span>
                     </div>
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="p-2 rounded-lg bg-white border border-amber-200/80">
-                            <span class="block text-[10px] text-slate-500">Wajib Setor</span>
-                            <div class="flex items-center justify-center gap-1 mt-0.5">
-                                <input type="number" id="trx-kk-target-input" min="1" oninput="updateTrxKkCrosscheck(true)" class="w-12 text-center font-bold text-slate-900 border border-slate-200 rounded px-1 py-0.5 text-xs tabular-nums">
-                                <span class="text-[10px] font-semibold text-slate-600">KK</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="trx-kk-bulan" class="block text-[10px] font-semibold text-amber-900 mb-0.5">Bulan Iuran (Kroscek)</label>
+                            <select id="trx-kk-bulan" onchange="updateTrxKkCrosscheck(false)" class="w-full text-xs font-semibold border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/20">
+                                <option value="">-- Pilih Bulan --</option>
+                                <option value="01">Januari</option>
+                                <option value="02">Februari</option>
+                                <option value="03">Maret</option>
+                                <option value="04">April</option>
+                                <option value="05">Mei</option>
+                                <option value="06">Juni</option>
+                                <option value="07">Juli</option>
+                                <option value="08">Agustus</option>
+                                <option value="09">September</option>
+                                <option value="10">Oktober</option>
+                                <option value="11">November</option>
+                                <option value="12">Desember</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="trx-kk-tahun" class="block text-[10px] font-semibold text-amber-900 mb-0.5">Tahun</label>
+                            <select id="trx-kk-tahun" onchange="updateTrxKkCrosscheck(false)" class="w-full text-xs font-semibold border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/20">
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p id="trx-kk-prompt-note" class="text-[11px] text-amber-900 bg-white/80 border border-dashed border-amber-300 rounded-lg px-2.5 py-2 leading-snug">
+                        <i class="fa-regular fa-calendar-check mr-1 text-amber-700"></i>Pilih <strong>Bulan &amp; Tahun</strong> iuran terlebih dahulu (contoh: Januari 2026) untuk menampilkan data kroscek KK.
+                    </p>
+                    <div id="trx-kk-result-body" class="hidden space-y-2">
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="p-2 rounded-lg bg-white border border-amber-200/80">
+                                <span class="block text-[10px] text-slate-500">Wajib Setor</span>
+                                <div class="flex items-center justify-center gap-1 mt-0.5">
+                                    <input type="number" id="trx-kk-target-input" min="0" oninput="updateTrxKkCrosscheck(true)" class="w-12 text-center font-bold text-slate-900 border border-slate-200 rounded px-1 py-0.5 text-xs tabular-nums">
+                                    <span class="text-[10px] font-semibold text-slate-600">KK</span>
+                                </div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+                                <span class="block text-[10px] text-emerald-700">Sudah Bayar</span>
+                                <strong id="trx-kk-paid-count" class="block text-sm font-bold text-emerald-800 mt-0.5 tabular-nums">0 KK</strong>
+                            </div>
+                            <div class="p-2 rounded-lg bg-rose-50 border border-rose-200">
+                                <span class="block text-[10px] text-rose-700">Belum Bayar</span>
+                                <strong id="trx-kk-missing-count" class="block text-sm font-bold text-rose-700 mt-0.5 tabular-nums">0 KK</strong>
                             </div>
                         </div>
-                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
-                            <span class="block text-[10px] text-emerald-700">Sudah Bayar</span>
-                            <strong id="trx-kk-paid-count" class="block text-sm font-bold text-emerald-800 mt-0.5 tabular-nums">0 KK</strong>
+                        <p id="trx-kk-excluded-note" class="hidden text-[10px] text-slate-600 bg-white/70 border border-slate-200 rounded-md px-2 py-1"></p>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-amber-950">
+                            <span id="trx-kk-nominal-note" class="tabular-nums">-</span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" onclick="openAturWajibPosModal()" class="px-2.5 py-1 rounded-md bg-white hover:bg-teal-50 text-teal-800 border border-teal-300 font-semibold cursor-pointer whitespace-nowrap"><i class="fa-solid fa-sliders mr-1"></i>Atur Wajib KK</button>
+                                <button type="button" onclick="applyTrxKkWajibNominal()" class="px-2.5 py-1 rounded-md bg-amber-800 hover:bg-amber-900 text-white font-semibold cursor-pointer whitespace-nowrap">Gunakan Wajib Setor</button>
+                            </div>
                         </div>
-                        <div class="p-2 rounded-lg bg-rose-50 border border-rose-200">
-                            <span class="block text-[10px] text-rose-700">Belum Bayar</span>
-                            <strong id="trx-kk-missing-count" class="block text-sm font-bold text-rose-700 mt-0.5 tabular-nums">0 KK</strong>
-                        </div>
+                        <p id="trx-kk-missing-names" class="hidden text-[11px] text-rose-800 bg-rose-50 border border-rose-200 rounded-lg p-2 leading-relaxed"></p>
+                        <label id="trx-kk-talangan-wrap" class="hidden flex items-start gap-2 p-2 rounded-lg bg-white border border-amber-300 cursor-pointer">
+                            <input type="checkbox" id="trx-kk-auto-talangan" checked class="w-4 h-4 mt-0.5 accent-amber-700 shrink-0">
+                            <span class="text-[11px] text-slate-800 leading-snug">Otomatis talangi kekurangan dari <strong>Kas RT</strong> &amp; catat sebagai <strong>Hutang Kas RT</strong>. Saat warga menunggak membayar iuran nanti, hutang otomatis dilunasi kembali ke Kas RT.</span>
+                        </label>
                     </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-amber-950">
-                        <span id="trx-kk-nominal-note" class="tabular-nums">-</span>
-                        <button type="button" onclick="applyTrxKkWajibNominal()" class="px-2.5 py-1 rounded-md bg-amber-800 hover:bg-amber-900 text-white font-semibold cursor-pointer whitespace-nowrap">Gunakan Wajib Setor</button>
-                    </div>
-                    <p id="trx-kk-missing-names" class="hidden text-[11px] text-rose-800 bg-rose-50 border border-rose-200 rounded-lg p-2 leading-relaxed"></p>
-                    <label id="trx-kk-talangan-wrap" class="hidden flex items-start gap-2 p-2 rounded-lg bg-white border border-amber-300 cursor-pointer">
-                        <input type="checkbox" id="trx-kk-auto-talangan" checked class="w-4 h-4 mt-0.5 accent-amber-700 shrink-0">
-                        <span class="text-[11px] text-slate-800 leading-snug">Otomatis talangi kekurangan dari <strong>Kas RT</strong> &amp; catat sebagai <strong>Hutang Kas RT</strong>. Saat warga menunggak membayar iuran nanti, hutang otomatis dilunasi kembali ke Kas RT.</span>
-                    </label>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div id="trx-tanggal-wrap">
@@ -6195,6 +6249,34 @@
                     <button type="submit" class="px-5 py-2 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg transition cursor-pointer">Simpan Akun</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- MODAL ATUR WAJIB / PENGECUALIAN IURAN PER POS -->
+    <div id="modal-atur-wajib-pos" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-3 max-h-[88vh] flex flex-col">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3 shrink-0">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Atur Warga Wajib Iuran</h3>
+                    <p id="atur-wajib-pos-subtitle" class="text-xs text-slate-500 mt-0.5">-</p>
+                </div>
+                <button type="button" onclick="closeAturWajibPosModal()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs shrink-0">
+                <span id="atur-wajib-pos-count" class="font-semibold text-teal-800">0 KK wajib</span>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="setAllAturWajibPos(true)" class="px-2 py-1 rounded-md bg-teal-50 border border-teal-200 text-teal-800 font-semibold cursor-pointer">Wajib Semua</button>
+                    <button type="button" onclick="setAllAturWajibPos(false)" class="px-2 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-600 font-semibold cursor-pointer">Lepas Semua</button>
+                </div>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-snug shrink-0">Hapus centang warga yang <strong>tidak mengikuti</strong> iuran ini agar tidak dihitung menunggak. Rumah kosong otomatis dikecualikan.</p>
+            <div id="atur-wajib-pos-list" class="overflow-y-auto space-y-1.5 pr-1 flex-1 min-h-[120px]"></div>
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 shrink-0">
+                <button type="button" onclick="closeAturWajibPosModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+                <button type="button" onclick="saveAturWajibPos()" class="px-4 py-2 text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg cursor-pointer">Simpan Aturan</button>
+            </div>
         </div>
     </div>
 
@@ -6938,7 +7020,9 @@ end $$;</pre>
             tarifEffectiveMap: {},
             trxHouseMap: {},
             unitOwnerMap: {},
-            wargaSnapshots: {}
+            wargaSnapshots: {},
+            wargaTarifWajibMap: {},
+            hutangKasList: []
         };
         let rt02BackingProfile = null;
         let tahlilData = {
@@ -7672,13 +7756,64 @@ end $$;</pre>
             return '';
         }
 
+        function isRumahKosongWarga(w) {
+            if (!w) return true;
+            const st = String(w.status || '').trim().toLowerCase();
+            const kk = String(w.statusKK || '').trim().toLowerCase();
+            const nm = String(w.nama || '').trim().toLowerCase();
+            return st === 'rumah kosong' || kk.includes('kosong') || nm.startsWith('rumah kosong');
+        }
+
+        function getWargaTarifWajibMap() {
+            if (!rtMeta || typeof rtMeta !== 'object') return {};
+            if (!rtMeta.wargaTarifWajibMap || typeof rtMeta.wargaTarifWajibMap !== 'object') {
+                rtMeta.wargaTarifWajibMap = {};
+            }
+            return rtMeta.wargaTarifWajibMap;
+        }
+
+        function getRtTarifsForRule(rtLabel) {
+            const normRt = normalizeRtLabel(rtLabel || getRtWriteDefault());
+            if (rtMeta?.rtProfiles?.[normRt]?.tarifList && rtMeta.rtProfiles[normRt].tarifList.length > 0) {
+                return rtMeta.rtProfiles[normRt].tarifList;
+            }
+            return Array.isArray(tarifList) ? tarifList : [];
+        }
+
+        function isWargaWajibTarif(w, tarifId) {
+            if (!w || !tarifId) return false;
+            if (isRumahKosongWarga(w)) return false;
+            const map = getWargaTarifWajibMap();
+            if (!Object.prototype.hasOwnProperty.call(map, w.id) || !Array.isArray(map[w.id])) {
+                return true; // Default: semua iuran aktif berlaku untuk warga aktif
+            }
+            return map[w.id].includes(String(tarifId));
+        }
+
+        function setWargaWajibTarifs(wargaId, tarifIdArrayOrNull, rtLabel = '') {
+            if (!wargaId) return;
+            const map = getWargaTarifWajibMap();
+            if (tarifIdArrayOrNull === null || tarifIdArrayOrNull === undefined) {
+                delete map[wargaId];
+                return;
+            }
+            const cleanIds = [...new Set(tarifIdArrayOrNull.map(x => String(x)).filter(Boolean))];
+            const rtTarifs = getRtTarifsForRule(rtLabel);
+            if (rtTarifs.length > 0 && rtTarifs.every(t => cleanIds.includes(String(t.id)))) {
+                delete map[wargaId]; // Jika semua tarif dipilih, gunakan perilaku default agar tarif baru otomatis ikut
+            } else {
+                map[wargaId] = cleanIds;
+            }
+        }
+
         function evaluateWargaLunasStatus(w, refTahun = null, refBulan = null, overrideTarifList = null) {
+            if (isRumahKosongWarga(w)) return true; // Rumah kosong tidak dianggap memiliki tunggakan
             const cur = getCurrentYearMonth();
             const thn = refTahun || cur.tahun;
             const bln = refBulan || cur.bulan;
             const srcTarifs = Array.isArray(overrideTarifList) ? overrideTarifList : tarifList;
-            const wajibTarifs = srcTarifs.filter(t => isTarifWajibForPeriod(t, thn, bln));
-            if (wajibTarifs.length === 0) return srcTarifs.length === 0 ? (w.iuran === 'Lunas') : true;
+            const wajibTarifs = srcTarifs.filter(t => isTarifWajibForPeriod(t, thn, bln) && isWargaWajibTarif(w, t.id));
+            if (wajibTarifs.length === 0) return true;
             if (!w.bayarDetail) return w.iuran === 'Lunas';
             return wajibTarifs.every(t => !!w.bayarDetail[t.id]);
         }
@@ -7709,7 +7844,7 @@ end $$;</pre>
             riwayatPengurusList = [];
             pawPengurusList = [];
             suratLogList = [];
-            rtMeta = { rtList: [...DEFAULT_RT_LIST], allBloks: [], wargaRtMap: {}, riwayatRtMap: {}, trxRtMap: {}, rtProfiles: {} };
+            rtMeta = { rtList: [...DEFAULT_RT_LIST], allBloks: [], wargaRtMap: {}, riwayatRtMap: {}, trxRtMap: {}, rtProfiles: {}, wargaTarifWajibMap: {}, hutangKasList: [] };
             rt02BackingProfile = null;
             tahlilData = { periode: { periodeKe: 1, label: 'Periode 1', mulaiTanggal: '', selesaiTanggal: '', noSK: '' }, pengurusAktif: [], riwayatPengurus: [], mutasiKas: [], tuanRumah: [], riwayatPutaran: [], peserta: [], sesiAbsensi: [] };
             if (!keepCurrentUser) {
@@ -10252,7 +10387,7 @@ end $$;</pre>
             }
             const tetapCount = visibleWarga.filter(w => w.status === 'Tetap').length;
             const kontrakCount = visibleWarga.filter(w => w.status === 'Kontrak').length;
-            const kosongCount = visibleWarga.filter(w => w.status === 'Rumah Kosong').length;
+            const kosongCount = visibleWarga.filter(w => isRumahKosongWarga(w)).length;
             const dihuniCount = Math.max(0, totalWarga - kosongCount);
             const kkPerumCount = visibleWarga.filter(w => w.statusKK === 'Sudah Pindah KK Perumahan').length;
             const kkDomisiliCount = visibleWarga.filter(w => w.statusKK === 'KK Domisili').length;
@@ -10522,8 +10657,8 @@ end $$;</pre>
             }
 
             tbody.innerHTML = pageMeta.sliced.map(w => {
+                const isKosong = isRumahKosongWarga(w);
                 const isLunas = evaluateWargaLunasStatus(w);
-                const isKosong = w.status === 'Rumah Kosong';
                 const statusKK = w.statusKK || (isKosong ? 'Tidak Ada Penghuni (Kosong)' : 'Sudah Pindah KK Perumahan');
                 const isPindahKK = statusKK === 'Sudah Pindah KK Perumahan';
                 const statusBadgeClass = w.status === 'Tetap'
@@ -10813,6 +10948,61 @@ end $$;</pre>
             } else if (kkSelect && kkSelect.value === 'Tidak Ada Penghuni (Kosong)') {
                 kkSelect.value = 'Sudah Pindah KK Perumahan';
             }
+            const curEditId = document.getElementById('warga-edit-id')?.value || '';
+            const curRt = document.getElementById('warga-rt')?.value || getRtWriteDefault();
+            renderWargaTarifWajibCheckboxes(curEditId, curRt);
+        }
+
+        function renderWargaTarifWajibCheckboxes(editId = '', rtLabel = '') {
+            const listEl = document.getElementById('warga-tarif-wajib-list');
+            const kosongNote = document.getElementById('warga-tarif-wajib-kosong-note');
+            const actionsEl = document.getElementById('warga-tarif-wajib-actions');
+            const hintEl = document.getElementById('warga-tarif-wajib-hint');
+            if (!listEl) return;
+
+            const status = document.getElementById('warga-status')?.value || 'Tetap';
+            const isKosong = status === 'Rumah Kosong';
+            if (kosongNote) kosongNote.classList.toggle('hidden', !isKosong);
+            if (actionsEl) actionsEl.classList.toggle('hidden', isKosong);
+            if (hintEl) hintEl.classList.toggle('hidden', isKosong);
+            if (isKosong) {
+                listEl.innerHTML = '';
+                listEl.classList.add('hidden');
+                return;
+            }
+            listEl.classList.remove('hidden');
+
+            const normRt = normalizeRtLabel(rtLabel || getRtWriteDefault());
+            const rtTarifs = getRtTarifsForRule(normRt);
+            if (rtTarifs.length === 0) {
+                listEl.innerHTML = `<p class="text-[11px] text-slate-400 col-span-full">Belum ada master tarif untuk ${escapeHTML(normRt)}.</p>`;
+                return;
+            }
+            const existingWarga = editId ? wargaList.find(item => item.id === editId) : null;
+            const prevMap = new Map();
+            listEl.querySelectorAll('.warga-tarif-wajib-chk').forEach(chk => prevMap.set(chk.value, chk.checked));
+
+            listEl.innerHTML = rtTarifs.map(t => {
+                let checked = true;
+                if (existingWarga && !prevMap.has(String(t.id))) {
+                    checked = isWargaWajibTarif(existingWarga, t.id);
+                } else if (prevMap.has(String(t.id))) {
+                    checked = prevMap.get(String(t.id));
+                }
+                return `
+                    <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-teal-200/80 hover:bg-teal-50 cursor-pointer text-xs">
+                        <input type="checkbox" class="warga-tarif-wajib-chk w-3.5 h-3.5 accent-teal-700 shrink-0" value="${escapeHTML(String(t.id))}" ${checked ? 'checked' : ''}>
+                        <span class="truncate font-medium text-slate-800">${escapeHTML(t.nama)}</span>
+                        <span class="ml-auto text-[10px] font-mono text-slate-500 shrink-0">${formatRupiah(t.nominal)}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function setAllWargaTarifWajibChecks(checked) {
+            document.querySelectorAll('.warga-tarif-wajib-chk').forEach(chk => {
+                chk.checked = Boolean(checked);
+            });
         }
 
         function getBloksForRt(rtLabel) {
@@ -10905,6 +11095,7 @@ end $$;</pre>
             const isEdit = !!document.getElementById('warga-edit-id')?.value;
             if (titleEl) titleEl.textContent = isEdit ? `Edit Data Warga ${finalRt}` : `Tambah Data Warga ${finalRt}`;
             setWargaBlokHint(`Aturan wilayah: RT 01 (A, D) · RT 02 (B, C) · RT 03 (E, F) · RT 04 (G, H) · RT 05 (I–L)`);
+            renderWargaTarifWajibCheckboxes(document.getElementById('warga-edit-id')?.value || '', finalRt);
         }
 
         function openWargaModal(editId = null) {
@@ -11099,6 +11290,7 @@ end $$;</pre>
                 asalRumahInfo
             };
 
+            let savedWargaIdForRule = editId || '';
             if (editId) {
                 const idx = wargaList.findIndex(w => w.id === editId);
                 if (idx !== -1) {
@@ -11127,6 +11319,7 @@ end $$;</pre>
                 showToast(`Data warga ${targetRt} berhasil diperbarui.`);
             } else {
                 const newWargaId = 'w_' + Date.now();
+                savedWargaIdForRule = newWargaId;
                 const newRiwId = 'rw_' + Date.now();
                 const newWargaObj = {
                     id: newWargaId,
@@ -11163,6 +11356,20 @@ end $$;</pre>
                 showToast(isUsaha
                     ? `Unit kontrak usaha ${blok} No. ${nomor} berhasil ditambahkan.`
                     : `Warga baru ${targetRt} berhasil ditambahkan & tercatat di Riwayat Pendatang.`);
+            }
+
+            const selectedWajibTarifIds = [...document.querySelectorAll('.warga-tarif-wajib-chk:checked')].map(c => c.value);
+            const hasWajibUi = document.querySelectorAll('.warga-tarif-wajib-chk').length > 0;
+            const targetWargaIdForRule = savedWargaIdForRule;
+            if (status === 'Rumah Kosong') {
+                setWargaWajibTarifs(targetWargaIdForRule, [], targetRt);
+            } else if (hasWajibUi) {
+                setWargaWajibTarifs(targetWargaIdForRule, selectedWajibTarifIds, targetRt);
+            }
+            // Sinkronkan status lunas warga sesuai aturan wajib tarif terbarunya
+            const savedWargaRef = wargaList.find(w => w.id === targetWargaIdForRule);
+            if (savedWargaRef) {
+                savedWargaRef.iuran = evaluateWargaLunasStatus(savedWargaRef) ? 'Lunas' : 'Belum';
             }
 
             saveDataToStorage();
@@ -12625,9 +12832,10 @@ end $$;</pre>
             `;
 
             tbody.innerHTML = pageMeta.sliced.map(w => {
+                const isKosong = isRumahKosongWarga(w);
                 const isLunas = evaluateWargaLunasStatus(w);
                 return `
-                    <tr class="hover:bg-slate-50/80">
+                    <tr class="hover:bg-slate-50/80 ${isKosong ? 'bg-slate-50/60' : ''}">
                         ${canManageIuran ? `
                             <td class="py-3 px-3 text-center">
                                 <input type="checkbox" class="iuran-warga-chk w-4 h-4 rounded accent-teal-700 cursor-pointer" value="${w.id}" data-lunas="${isLunas ? '1' : '0'}" onchange="updateIuranSelectedCount()">
@@ -12639,6 +12847,14 @@ end $$;</pre>
                         <td class="py-3 px-4 font-medium text-slate-800 whitespace-nowrap">${escapeHTML(w.nama)}</td>
                         ${visibleTarifs.map(t => {
                             const paid = w.bayarDetail && w.bayarDetail[t.id];
+                            const isWajib = isWargaWajibTarif(w, t.id);
+                            if (isKosong || (!isWajib && !paid)) {
+                                return `
+                                    <td class="py-3 px-3 text-center" title="${isKosong ? 'Rumah kosong — tidak ada tunggakan' : 'Tidak wajib iuran ini'}">
+                                        <span class="inline-flex items-center justify-center px-1.5 h-6 rounded-md bg-slate-100 border border-slate-200 text-slate-400 text-[10px] font-semibold">${isKosong ? '—' : 'Bebas'}</span>
+                                    </td>
+                                `;
+                            }
                             return `
                                 <td class="py-3 px-3 text-center">
                                     ${paid
@@ -12648,8 +12864,8 @@ end $$;</pre>
                             `;
                         }).join('')}
                         <td class="py-3 px-4 text-center">
-                            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${isLunas ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}">
-                                ${isLunas ? 'Lunas' : 'Belum'}
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${isKosong ? 'bg-slate-100 text-slate-600 border-slate-300' : (isLunas ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200')}">
+                                ${isKosong ? 'Kosong' : (isLunas ? 'Lunas' : 'Belum')}
                             </span>
                         </td>
                         ${canManageIuran ? `
@@ -14190,19 +14406,21 @@ end $$;</pre>
 
         function computePosKkCrosscheck(targetRt, posName, tahun, bulan, targetOverride = 0) {
             const normRt = normalizeRtLabel(targetRt || getRtWriteDefault());
-            const rtTarifs = (rtMeta?.rtProfiles?.[normRt]?.tarifList && rtMeta.rtProfiles[normRt].tarifList.length > 0)
-                ? rtMeta.rtProfiles[normRt].tarifList
-                : tarifList;
+            const rtTarifs = getRtTarifsForRule(normRt);
             const posLow = String(posName || '').trim().toLowerCase();
             const tarif = (rtTarifs || []).find(t => String(t.nama || '').trim().toLowerCase() === posLow);
             if (!tarif) return null;
 
-            const blnStr = String(bulan || '').padStart(2, '0');
+            const blnStr = String(bulan || '').trim().padStart(2, '0');
             const thnStr = String(tahun || '').trim();
-            if (!thnStr || !blnStr) return null;
+            if (!thnStr || !blnStr || blnStr === '00' || !/^(0[1-9]|1[0-2])$/.test(blnStr)) return null;
 
-            const allPeriodWarga = getWargaListForPeriod(thnStr, blnStr)
-                .filter(w => getWargaRt(w) === normRt && w.status !== 'Rumah Kosong');
+            const rtPeriodWarga = getWargaListForPeriod(thnStr, blnStr)
+                .filter(w => getWargaRt(w) === normRt);
+            const emptyWarga = rtPeriodWarga.filter(w => isRumahKosongWarga(w));
+            const excludedCustomWarga = rtPeriodWarga.filter(w => !isRumahKosongWarga(w) && !isWargaWajibTarif(w, tarif.id));
+            const allWajibWarga = rtPeriodWarga.filter(w => !isRumahKosongWarga(w) && isWargaWajibTarif(w, tarif.id));
+
             const periodTrx = transaksiList.filter(trx =>
                 getTrxRt(trx) === normRt &&
                 doesTrxBelongToPeriod(trx, thnStr, blnStr) &&
@@ -14213,7 +14431,7 @@ end $$;</pre>
             const missingWarga = [];
             let actualPaidNominal = 0;
 
-            allPeriodWarga.forEach(w => {
+            allWajibWarga.forEach(w => {
                 const wNameLow = String(w.nama || '').trim().toLowerCase();
                 const wShortCode = formatShortBlokCode(w.blok, w.nomor);
                 const wAddrKey = normalizeWargaLoginKey(`${w.blok || ''}${w.nomor || ''}`);
@@ -14234,8 +14452,8 @@ end $$;</pre>
             });
 
             const unitNominal = Number(tarif.nominal) || 0;
-            const autoTargetKk = allPeriodWarga.length;
-            const targetKk = targetOverride > 0 ? Math.floor(targetOverride) : autoTargetKk;
+            const autoTargetKk = allWajibWarga.length;
+            const targetKk = targetOverride > 0 ? Math.floor(targetOverride) : (targetOverride === 0 ? autoTargetKk : 0);
             const paidKk = paidWarga.length;
             const missingKk = Math.max(0, targetKk - paidKk);
             const wajibSetor = targetKk * unitNominal;
@@ -14257,8 +14475,18 @@ end $$;</pre>
                 paidNominal,
                 missingNominal,
                 paidWarga,
-                missingWarga
+                missingWarga,
+                excludedRumahKosongCount: emptyWarga.length,
+                excludedCustomCount: excludedCustomWarga.length,
+                excludedCustomWarga
             };
+        }
+
+        function getTrxKkSelectedPeriod() {
+            const bln = String(document.getElementById('trx-kk-bulan')?.value || '').trim();
+            const thn = String(document.getElementById('trx-kk-tahun')?.value || '').trim();
+            if (!bln || !thn) return null;
+            return { tahun: thn, bulan: bln.padStart(2, '0') };
         }
 
         function updateTrxKkCrosscheck(keepUserTarget = false) {
@@ -14271,37 +14499,76 @@ end $$;</pre>
                 return;
             }
             const posName = document.getElementById('trx-pos')?.value || '';
-            const tanggal = document.getElementById('trx-tanggal')?.value || getLocalTodayISO();
-            const thn = tanggal.slice(0, 4);
-            const bln = tanggal.slice(5, 7);
             const targetRt = isSuperAdmin()
                 ? normalizeRtLabel(document.getElementById('trx-rt')?.value || getRtWriteDefault())
                 : activeRtView;
             const normRt = (!targetRt || targetRt === 'SEMUA') ? getRtWriteDefault() : targetRt;
-            const targetInput = document.getElementById('trx-kk-target-input');
-            const overrideVal = keepUserTarget ? (Number(targetInput?.value) || 0) : 0;
 
-            const cc = computePosKkCrosscheck(normRt, posName, thn, bln, overrideVal);
-            if (!cc || cc.unitNominal <= 0) {
+            const rtTarifs = getRtTarifsForRule(normRt);
+            const tarifExists = (rtTarifs || []).find(t =>
+                String(t.nama || '').trim().toLowerCase() === String(posName || '').trim().toLowerCase() &&
+                (Number(t.nominal) || 0) > 0
+            );
+            if (!tarifExists) {
                 box.classList.add('hidden');
                 return;
             }
+
             box.classList.remove('hidden');
+            const badge = document.getElementById('trx-kk-status-badge');
+            const promptEl = document.getElementById('trx-kk-prompt-note');
+            const resultBody = document.getElementById('trx-kk-result-body');
+            const selPeriod = getTrxKkSelectedPeriod();
+
+            // Wajib memilih bulan & tahun dulu sebelum menampilkan data kroscek
+            if (!selPeriod) {
+                if (badge) badge.classList.add('hidden');
+                if (promptEl) promptEl.classList.remove('hidden');
+                if (resultBody) resultBody.classList.add('hidden');
+                return;
+            }
+
+            if (promptEl) promptEl.classList.add('hidden');
+            if (resultBody) resultBody.classList.remove('hidden');
+            if (badge) badge.classList.remove('hidden');
+
+            const targetInput = document.getElementById('trx-kk-target-input');
+            const overrideVal = keepUserTarget ? (Number(targetInput?.value) || 0) : 0;
+
+            const cc = computePosKkCrosscheck(normRt, posName, selPeriod.tahun, selPeriod.bulan, overrideVal);
+            if (!cc || cc.unitNominal <= 0) {
+                if (resultBody) resultBody.classList.add('hidden');
+                if (badge) badge.classList.add('hidden');
+                if (promptEl) promptEl.classList.remove('hidden');
+                return;
+            }
             if (targetInput && !keepUserTarget) targetInput.value = cc.targetKk;
 
             const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             setT('trx-kk-paid-count', `${cc.paidKk} KK`);
             setT('trx-kk-missing-count', `${cc.missingKk} KK`);
 
-            const badge = document.getElementById('trx-kk-status-badge');
             const noteEl = document.getElementById('trx-kk-nominal-note');
+            const exclEl = document.getElementById('trx-kk-excluded-note');
             const namesEl = document.getElementById('trx-kk-missing-names');
             const talWrap = document.getElementById('trx-kk-talangan-wrap');
             const namaBln = NAMA_BULAN_ID[cc.bulan] || cc.bulan;
 
+            if (exclEl) {
+                const parts = [];
+                if (cc.excludedRumahKosongCount > 0) parts.push(`${cc.excludedRumahKosongCount} rumah kosong`);
+                if (cc.excludedCustomCount > 0) parts.push(`${cc.excludedCustomCount} warga tidak wajib iuran ini`);
+                if (parts.length > 0) {
+                    exclEl.innerHTML = `<i class="fa-solid fa-circle-info mr-1 text-slate-400"></i>Dikecualikan (tidak dihitung tunggakan): <strong>${parts.join(' &amp; ')}</strong>.`;
+                    exclEl.classList.remove('hidden');
+                } else {
+                    exclEl.classList.add('hidden');
+                }
+            }
+
             if (cc.missingKk === 0 && cc.missingNominal === 0) {
                 if (badge) {
-                    badge.textContent = 'Sesuai / Lunas Semua';
+                    badge.textContent = cc.targetKk === 0 ? 'Tidak Ada Wajib KK' : 'Sesuai / Lunas Semua';
                     badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 border border-emerald-300 text-emerald-800 whitespace-nowrap';
                 }
                 if (noteEl) noteEl.innerHTML = `${namaBln} ${cc.tahun}: <strong>${cc.targetKk} KK × ${formatRupiah(cc.unitNominal)}</strong> = <strong>${formatRupiah(cc.wajibSetor)}</strong>`;
@@ -14312,7 +14579,7 @@ end $$;</pre>
                     badge.textContent = `Kurang ${cc.missingKk} KK (${formatRupiah(cc.missingNominal)})`;
                     badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-100 border border-rose-300 text-rose-800 whitespace-nowrap';
                 }
-                if (noteEl) noteEl.innerHTML = `Wajib: <strong>${formatRupiah(cc.wajibSetor)}</strong> · Terkumpul: <strong class="text-emerald-700">${formatRupiah(cc.paidNominal)}</strong> · Talangan Kas RT: <strong class="text-rose-700">${formatRupiah(cc.missingNominal)}</strong>`;
+                if (noteEl) noteEl.innerHTML = `${namaBln} ${cc.tahun} · Wajib: <strong>${formatRupiah(cc.wajibSetor)}</strong> · Terkumpul: <strong class="text-emerald-700">${formatRupiah(cc.paidNominal)}</strong> · Talangan Kas RT: <strong class="text-rose-700">${formatRupiah(cc.missingNominal)}</strong>`;
                 if (namesEl) {
                     const missingTxt = cc.missingWarga.length > 0
                         ? cc.missingWarga.slice(0, 12).map(w => `${w.blok} No.${w.nomor} (${w.nama})`).join(', ') + (cc.missingWarga.length > 12 ? `, +${cc.missingWarga.length - 12} warga` : '')
@@ -14325,14 +14592,18 @@ end $$;</pre>
         }
 
         function applyTrxKkWajibNominal() {
+            const selPeriod = getTrxKkSelectedPeriod();
+            if (!selPeriod) {
+                showToast('Pilih Bulan & Tahun iuran terlebih dahulu.', 'error');
+                return;
+            }
             const posName = document.getElementById('trx-pos')?.value || '';
-            const tanggal = document.getElementById('trx-tanggal')?.value || getLocalTodayISO();
             const targetRt = isSuperAdmin()
                 ? normalizeRtLabel(document.getElementById('trx-rt')?.value || getRtWriteDefault())
                 : activeRtView;
             const normRt = (!targetRt || targetRt === 'SEMUA') ? getRtWriteDefault() : targetRt;
             const targetVal = Number(document.getElementById('trx-kk-target-input')?.value) || 0;
-            const cc = computePosKkCrosscheck(normRt, posName, tanggal.slice(0, 4), tanggal.slice(5, 7), targetVal);
+            const cc = computePosKkCrosscheck(normRt, posName, selPeriod.tahun, selPeriod.bulan, targetVal);
             if (!cc) return;
             const nomInput = document.getElementById('trx-nominal');
             if (nomInput) nomInput.value = cc.wajibSetor;
@@ -14341,6 +14612,122 @@ end $$;</pre>
                 ketInput.value = `Setoran ${cc.posName} ${NAMA_BULAN_ID[cc.bulan] || cc.bulan} ${cc.tahun} (${cc.targetKk} KK)`;
             }
             updateTrxMultiBulanPreview();
+        }
+
+        let aturWajibPosCtx = { rt: '', tarifId: '', posName: '' };
+
+        function openAturWajibPosModal() {
+            if (!canManageWargaData() && !canManageKeuangan()) {
+                showToast('Akses terbatas untuk Pengurus/Admin.', 'error');
+                return;
+            }
+            const posName = document.getElementById('trx-pos')?.value || '';
+            const targetRt = isSuperAdmin()
+                ? normalizeRtLabel(document.getElementById('trx-rt')?.value || getRtWriteDefault())
+                : activeRtView;
+            const normRt = (!targetRt || targetRt === 'SEMUA') ? getRtWriteDefault() : targetRt;
+            const rtTarifs = getRtTarifsForRule(normRt);
+            const tarif = (rtTarifs || []).find(t => String(t.nama || '').trim().toLowerCase() === String(posName || '').trim().toLowerCase());
+            if (!tarif) {
+                showToast('Pilih pos tarif terlebih dahulu.', 'error');
+                return;
+            }
+
+            aturWajibPosCtx = { rt: normRt, tarifId: String(tarif.id), posName: tarif.nama };
+            const subEl = document.getElementById('atur-wajib-pos-subtitle');
+            if (subEl) subEl.textContent = `${tarif.nama} · ${normRt} (${formatRupiah(tarif.nominal)}/KK)`;
+
+            const selPeriod = getTrxKkSelectedPeriod();
+            const baseWarga = selPeriod
+                ? getWargaListForPeriod(selPeriod.tahun, selPeriod.bulan).filter(w => getWargaRt(w) === normRt)
+                : wargaList.filter(w => getWargaRt(w) === normRt);
+            const activeWarga = baseWarga
+                .filter(w => !isRumahKosongWarga(w))
+                .sort((a, b) => compareBlokAlpha(a.blok || '', b.blok || '') || compareBlokAlpha(a.nomor || '', b.nomor || ''));
+
+            const listEl = document.getElementById('atur-wajib-pos-list');
+            if (listEl) {
+                listEl.innerHTML = activeWarga.map(w => {
+                    const checked = isWargaWajibTarif(w, tarif.id);
+                    return `
+                        <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border ${checked ? 'bg-teal-50/50 border-teal-200' : 'bg-slate-50 border-slate-200'} cursor-pointer text-xs">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <input type="checkbox" class="atur-wajib-pos-chk w-4 h-4 accent-teal-700 shrink-0" value="${escapeHTML(w.id)}" ${checked ? 'checked' : ''} onchange="updateAturWajibPosCount()">
+                                <span class="font-mono font-bold text-slate-900 whitespace-nowrap">${escapeHTML(w.blok)} No.${escapeHTML(w.nomor)}</span>
+                                <span class="text-slate-700 truncate">${escapeHTML(w.nama)}</span>
+                            </div>
+                            <span class="text-[10px] font-semibold shrink-0 ${checked ? 'text-teal-700' : 'text-slate-400'}">${checked ? 'Wajib' : 'Bebas'}</span>
+                        </label>
+                    `;
+                }).join('') || `<p class="text-xs text-slate-400 text-center py-4">Tidak ada warga aktif pada ${escapeHTML(normRt)}.</p>`;
+            }
+            updateAturWajibPosCount();
+            const modal = document.getElementById('modal-atur-wajib-pos');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeAturWajibPosModal() {
+            const modal = document.getElementById('modal-atur-wajib-pos');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function updateAturWajibPosCount() {
+            const all = document.querySelectorAll('.atur-wajib-pos-chk');
+            const checked = document.querySelectorAll('.atur-wajib-pos-chk:checked');
+            const countEl = document.getElementById('atur-wajib-pos-count');
+            if (countEl) countEl.textContent = `${checked.length} / ${all.length} KK wajib`;
+            all.forEach(chk => {
+                const label = chk.closest('label');
+                const tag = label?.querySelector('span:last-child');
+                if (label) {
+                    label.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-lg border ${chk.checked ? 'bg-teal-50/50 border-teal-200' : 'bg-slate-50 border-slate-200'} cursor-pointer text-xs`;
+                }
+                if (tag) {
+                    tag.textContent = chk.checked ? 'Wajib' : 'Bebas';
+                    tag.className = `text-[10px] font-semibold shrink-0 ${chk.checked ? 'text-teal-700' : 'text-slate-400'}`;
+                }
+            });
+        }
+
+        function setAllAturWajibPos(checked) {
+            document.querySelectorAll('.atur-wajib-pos-chk').forEach(chk => { chk.checked = Boolean(checked); });
+            updateAturWajibPosCount();
+        }
+
+        function saveAturWajibPos() {
+            const { rt, tarifId, posName } = aturWajibPosCtx;
+            if (!rt || !tarifId) return;
+            const rtTarifs = getRtTarifsForRule(rt);
+            const allTarifIds = rtTarifs.map(t => String(t.id));
+            const map = getWargaTarifWajibMap();
+
+            document.querySelectorAll('.atur-wajib-pos-chk').forEach(chk => {
+                const wId = chk.value;
+                const w = wargaList.find(item => item.id === wId);
+                if (!w || isRumahKosongWarga(w)) return;
+                const currentSet = new Set(
+                    Object.prototype.hasOwnProperty.call(map, wId) && Array.isArray(map[wId])
+                        ? map[wId].map(String)
+                        : allTarifIds
+                );
+                if (chk.checked) currentSet.add(tarifId);
+                else currentSet.delete(tarifId);
+                setWargaWajibTarifs(wId, [...currentSet], rt);
+                w.iuran = evaluateWargaLunasStatus(w) ? 'Lunas' : 'Belum';
+            });
+
+            saveDataToStorage();
+            if (typeof saveRtMetaToSupabase === 'function') saveRtMetaToSupabase(false);
+            closeAturWajibPosModal();
+            updateTrxKkCrosscheck(false);
+            refreshAllUI();
+            showToast(`Aturan wajib iuran ${posName} (${rt}) berhasil disimpan.`);
         }
 
         function renderHutangKasPanel() {
@@ -14597,6 +14984,14 @@ end $$;</pre>
 
             const autoTalChk = document.getElementById('trx-kk-auto-talangan');
             if (autoTalChk) autoTalChk.checked = true;
+            // Reset bulan kroscek agar user memilih bulan terlebih dahulu sebelum kroscek muncul
+            const kkBlnEl = document.getElementById('trx-kk-bulan');
+            const kkThnEl = document.getElementById('trx-kk-tahun');
+            if (kkBlnEl) kkBlnEl.value = '';
+            if (kkThnEl) {
+                ensureSelectYearOption(kkThnEl, curY);
+                kkThnEl.value = curY;
+            }
 
             setTrxJenis(jenis);
             onTrxPosChange();
@@ -15010,13 +15405,14 @@ end $$;</pre>
                 return;
             }
 
-            // Kroscek KK Pengeluaran & Talangan Hutang Kas RT
+            // Kroscek KK Pengeluaran & Talangan Hutang Kas RT (hanya jika bulan kroscek dipilih)
             const thnStr = String(tanggal || '').slice(0, 4);
             const blnStr = String(tanggal || '').slice(5, 7);
+            const selKkPeriod = getTrxKkSelectedPeriod();
             const autoTalangan = Boolean(document.getElementById('trx-kk-auto-talangan')?.checked);
-            if (jenis === 'Pengeluaran' && autoTalangan && thnStr && blnStr) {
+            if (jenis === 'Pengeluaran' && autoTalangan && selKkPeriod) {
                 const targetOverride = Number(document.getElementById('trx-kk-target-input')?.value) || 0;
-                const cc = computePosKkCrosscheck(targetRt, pos, thnStr, blnStr, targetOverride);
+                const cc = computePosKkCrosscheck(targetRt, pos, selKkPeriod.tahun, selKkPeriod.bulan, targetOverride);
                 if (cc && cc.missingKk > 0 && nominal > cc.paidNominal) {
                     const talAmt = nominal - cc.paidNominal;
                     const namaBln = NAMA_BULAN_ID[cc.bulan] || cc.bulan;
@@ -18229,6 +18625,9 @@ end $$;</pre>
         }
 
         function getWargaPeriodPaymentStatus(w, selTahun, selBulan, detailRow, detailTarifs = null) {
+            if (isRumahKosongWarga(w)) {
+                return { status: 'KOSONG', label: 'KOSONG', isLunas: true, paidCount: 0, wajibCount: 0 };
+            }
             const wRt = getWargaRt(w);
             const showAllRt = isAllRtView();
             const rtTarifs = (!showAllRt && Array.isArray(detailTarifs) && detailTarifs.length > 0)
@@ -18236,7 +18635,7 @@ end $$;</pre>
                 : ((rtMeta?.rtProfiles?.[wRt]?.tarifList && rtMeta.rtProfiles[wRt].tarifList.length > 0)
                     ? rtMeta.rtProfiles[wRt].tarifList
                     : getVisibleTarifList());
-            const wajibTarifs = rtTarifs.filter(t => isTarifWajibForPeriod(t, selTahun, selBulan));
+            const wajibTarifs = rtTarifs.filter(t => isTarifWajibForPeriod(t, selTahun, selBulan) && isWargaWajibTarif(w, t.id));
 
             if (!detailRow || !detailRow.amountsByTarif) {
                 const isLunas = evaluateWargaLunasStatus(w, selTahun, selBulan, rtTarifs);
@@ -19406,20 +19805,25 @@ end $$;</pre>
             const activeTarifsUnion = rtTarifs.filter(t => activeUnionIds.has(t.id));
             const fullyPaidIds = new Set();
             sortedWarga.forEach(w => {
+                if (isRumahKosongWarga(w)) {
+                    fullyPaidIds.add(w.id); // Rumah kosong tidak dianggap menunggak
+                    return;
+                }
                 let hasAnyApplicablePeriod = false;
                 let allPaid = true;
                 for (let i = 0; i < activeTarifsByPeriod.length; i++) {
                     const { period, tarifs } = activeTarifsByPeriod[i];
                     if (!isWargaActiveInPeriod(w, period.tahun, period.bulan, targetRt)) continue;
-                    if (tarifs.length === 0) continue;
+                    const wajibForWarga = tarifs.filter(t => isWargaWajibTarif(w, t.id));
+                    if (wajibForWarga.length === 0) continue;
                     hasAnyApplicablePeriod = true;
                     const dupSet = dupSetsByPeriod[i];
-                    if (!tarifs.every(t => dupSet.has(`${w.id}::${t.id}`))) {
+                    if (!wajibForWarga.every(t => dupSet.has(`${w.id}::${t.id}`))) {
                         allPaid = false;
                         break;
                     }
                 }
-                if (hasAnyApplicablePeriod && allPaid) fullyPaidIds.add(w.id);
+                if (allPaid && (hasAnyApplicablePeriod || activeTarifsByPeriod.length > 0)) fullyPaidIds.add(w.id);
             });
             return { countMap, activeTarifsByPeriod, dupSetsByPeriod, activeTarifsUnion, fullyPaidIds };
         }
@@ -19431,7 +19835,8 @@ end $$;</pre>
         function getLampauEligibleUnpaidWarga(targetRt, sortedWarga, rtTarifs, periods, stats = null) {
             const st = stats || getLampauExistingStats(targetRt, sortedWarga, rtTarifs, periods);
             const activeInPeriods = sortedWarga.filter(w =>
-                periods.length === 0 || periods.some(p => isWargaActiveInPeriod(w, p.tahun, p.bulan, targetRt))
+                !isRumahKosongWarga(w) &&
+                (periods.length === 0 || periods.some(p => isWargaActiveInPeriod(w, p.tahun, p.bulan, targetRt)))
             );
             const unpaidWarga = activeInPeriods.filter(w => !st.fullyPaidIds.has(w.id));
             const hiddenPaidCount = activeInPeriods.length - unpaidWarga.length;
@@ -19603,10 +20008,10 @@ end $$;</pre>
                     lampauWargaTarifMap[w.id] = new Set();
                 });
                 unpaidWarga.forEach(w => {
-                    if (w.status === 'Rumah Kosong') return;
-                    // Hanya default-centang tarif yang belum lunas pada periode terpilih
+                    if (isRumahKosongWarga(w)) return;
+                    // Hanya default-centang tarif yang wajib untuk warga ini & belum lunas pada periode terpilih
                     const unpaidTarifIds = defaultTarifs
-                        .filter(t => (stats.countMap.get(`${w.id}::${t.id}`) || 0) < periodCount)
+                        .filter(t => isWargaWajibTarif(w, t.id) && (stats.countMap.get(`${w.id}::${t.id}`) || 0) < periodCount)
                         .map(t => t.id);
                     lampauWargaTarifMap[w.id] = new Set(unpaidTarifIds);
                 });
@@ -19690,7 +20095,7 @@ end $$;</pre>
             const periodCount = Math.max(1, periods.length);
             const defaultTarifs = stats.activeTarifsUnion.length > 0 ? stats.activeTarifsUnion : rtTarifs;
             const unpaidTarifIds = defaultTarifs
-                .filter(t => (stats.countMap.get(`${w.id}::${t.id}`) || 0) < periodCount)
+                .filter(t => isWargaWajibTarif(w, t.id) && (stats.countMap.get(`${w.id}::${t.id}`) || 0) < periodCount)
                 .map(t => t.id);
 
             const sameChk = document.getElementById('lampau-quick-same-date-chk')?.checked;
@@ -20766,7 +21171,9 @@ end $$;</pre>
                 tarifEffectiveMap: raw.tarifEffectiveMap && typeof raw.tarifEffectiveMap === 'object' ? raw.tarifEffectiveMap : {},
                 trxHouseMap: raw.trxHouseMap && typeof raw.trxHouseMap === 'object' ? raw.trxHouseMap : {},
                 unitOwnerMap: raw.unitOwnerMap && typeof raw.unitOwnerMap === 'object' ? raw.unitOwnerMap : {},
-                wargaSnapshots: raw.wargaSnapshots && typeof raw.wargaSnapshots === 'object' ? raw.wargaSnapshots : {}
+                wargaSnapshots: raw.wargaSnapshots && typeof raw.wargaSnapshots === 'object' ? raw.wargaSnapshots : {},
+                wargaTarifWajibMap: raw.wargaTarifWajibMap && typeof raw.wargaTarifWajibMap === 'object' ? raw.wargaTarifWajibMap : {},
+                hutangKasList: Array.isArray(raw.hutangKasList) ? raw.hutangKasList : []
             };
         }
 
